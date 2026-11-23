@@ -1,30 +1,141 @@
-// NOPHYTE single-Worker deployment. UI source is index.html; embedded copy keeps Worker deploy self-contained.
-const HTML = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111116"><title>NOPHYTE — The Archive Beyond Stories</title>
-<style>
-:root{--bg:#111116;--surface:#191820;--elev:#22212b;--border:#302e39;--violet:#a58ad8;--text:#eae7ef;--secondary:#a6a1ad;--muted:#77727f;--gold:#b9a16a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{max-width:920px;margin:auto;padding:20px 22px 92px}.top{display:flex;align-items:center;justify-content:space-between;padding:8px 0 22px}.brand{font-family:Georgia,serif;letter-spacing:.16em;font-size:19px}.subbrand{font-size:10px;letter-spacing:.13em;color:var(--muted);margin-top:3px}.navtop{display:flex;gap:8px}.navtop button,.chip,.select{background:var(--surface);border:1px solid var(--border);color:var(--secondary);border-radius:999px;padding:9px 13px}.navtop button.active,.chip.active{color:var(--text);border-color:#65527f;background:#2a2535}.view{display:none}.view.active{display:block}.hero{padding:44px 0 24px}.eyebrow{color:var(--violet);letter-spacing:.16em;text-transform:uppercase;font-size:11px}.h1{font:clamp(36px,8vw,54px)/1.12 Georgia,serif;margin:16px 0 14px;letter-spacing:-.025em}.lead{font:18px/1.65 Georgia,serif;color:var(--secondary);max-width:610px}.manifesto{border-left:2px solid var(--violet);padding:4px 0 4px 18px;margin:34px 0;color:#c7c1cf;line-height:1.8;font:17px/1.8 Georgia,serif}.heading{display:flex;justify-content:space-between;align-items:end;margin:30px 0 20px}.heading h2{font:30px Georgia,serif;margin:0}.searchbar{display:flex;gap:10px;margin:18px 0}.searchbar input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 15px;color:var(--text);outline:none}.filters{display:flex;gap:8px;overflow:auto;padding-bottom:10px}.filters select{background:var(--surface);color:var(--secondary);border:1px solid var(--border);border-radius:10px;padding:10px;max-width:48%}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden}.cover{height:138px;display:flex;align-items:end;padding:15px;background:linear-gradient(135deg,#514066,#1b1924);font:21px Georgia,serif}.card:nth-child(2) .cover{background:linear-gradient(135deg,#6c4d50,#251a24)}.card:nth-child(3) .cover{background:linear-gradient(135deg,#405d70,#171e29)}.card:nth-child(4) .cover{background:linear-gradient(135deg,#5c6250,#22221e)}.card:nth-child(5) .cover{background:linear-gradient(135deg,#775d42,#26201b)}.card:nth-child(6) .cover{background:linear-gradient(135deg,#5e3d67,#221a28)}.cardbody{padding:13px}.title{font:18px/1.3 Georgia,serif}.meta{color:var(--secondary);font-size:12px;margin:7px 0}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:10px;color:var(--muted);border:1px solid var(--border);border-radius:99px;padding:4px 7px}.save{float:right;border:0;background:none;color:var(--secondary);font-size:18px;padding:0}.note{color:var(--muted);font-size:12px;margin:18px 0}.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(17,17,22,.95);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:10px 10px max(10px,env(safe-area-inset-bottom));display:flex;justify-content:space-around}.bottom button{border:0;background:none;color:var(--muted);font-size:11px;display:grid;gap:5px;justify-items:center;padding:6px 10px}.bottom button.active{color:var(--violet)}.bottom .ico{font-size:17px}.empty{display:none;color:var(--secondary);padding:26px;text-align:center}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--elev);border:1px solid var(--border);padding:10px 14px;border-radius:12px;display:none;font-size:13px}
-@media(max-width:420px){.wrap{padding-left:20px;padding-right:20px}.hero{padding-top:34px}.h1{font-size:40px}.grid{gap:11px}.cover{height:124px}.cardbody{padding:11px}.title{font-size:17px}.lead{font-size:17px}.navtop button{padding:8px 10px}}
-</style></head><body><main class="wrap">
-<header class="top"><div><div class="brand">NOPHYTE</div><div class="subbrand">THE ARCHIVE BEYOND STORIES</div></div><div class="navtop"><button class="active" data-view="entrance">Entrance</button><button data-view="repository">Repository</button></div></header>
-<section id="entrance" class="view active"><div class="hero"><div class="eyebrow">Welcome, Wanderer</div><h1 class="h1">A sanctuary for those<br>who wander between stories.</h1><p class="lead">An archive for worlds waiting to be found, stories waiting to be read, and echoes waiting to be left behind.</p></div><div class="manifesto">Not every Wanderer seeks recognition. Some come to explore. Some come to remember. Some leave their words upon the margins. And some simply wish to disappear between the pages.<br><br>Yet every journey leaves an echo. And every echo becomes part of the Archive.</div><button class="chip active" onclick="switchView('repository')">Explore the Repository →</button></section>
-<section id="repository" class="view"><div class="hero"><div class="eyebrow">The Repository</div><h1 class="h1">Worlds await discovery.</h1><p class="lead">Find your next journey among the archived worlds.</p></div><div class="searchbar"><input id="search" placeholder="Search titles, authors, genres…" aria-label="Search novels"></div><div class="filters"><select id="genre"><option value="">All genres</option><option>Fantasy</option><option>Romance</option><option>Sci-Fi</option><option>Mystery</option><option>Drama</option></select><select id="status"><option value="">All statuses</option><option>Ongoing</option><option>Completed</option></select></div><div class="heading"><h2>Archived Worlds</h2><span id="count" class="meta">6 worlds</span></div><div class="grid" id="cards"></div><div class="empty" id="empty">No worlds match your search.</div><p class="note">Preview catalogue · Sample titles only, not yet connected to Supabase.</p></section>
-<section id="reading" class="view"><div class="hero"><div class="eyebrow">Reading Room</div><h1 class="h1">Your reading journey.</h1><p class="lead">Reading history and progress will appear here when connected to your account.</p></div></section><section id="gathering" class="view"><div class="hero"><div class="eyebrow">Gathering Hall</div><h1 class="h1">Leave an echo.</h1><p class="lead">Community discussions will be archived here.</p></div></section><section id="profile" class="view"><div class="hero"><div class="eyebrow">Wanderer Profile</div><h1 class="h1">Your archive.</h1><p class="lead">Saved worlds and profile features are coming here.</p></div></section>
-</main><nav class="bottom"><button class="active" data-view="entrance"><span class="ico">⌂</span>Entrance</button><button data-view="repository"><span class="ico">⌕</span>Repository</button><button data-view="reading"><span class="ico">▤</span>Reading</button><button data-view="gathering"><span class="ico">✦</span>Gathering</button><button data-view="profile"><span class="ico">◉</span>Profile</button></nav><div id="toast" class="toast"></div>
-<script>
-const worlds=[{title:'The Glass Orchard',author:'E. V. Rowan',genre:'Fantasy',status:'Ongoing',desc:'A hidden garden of impossible memories.'},{title:'Letters After Midnight',author:'Mira Sol',genre:'Romance',status:'Completed',desc:'Two strangers, one archive of unsent letters.'},{title:'A Map of Quiet Stars',author:'N. Aster',genre:'Sci-Fi',status:'Ongoing',desc:'A cartographer charts the silence between galaxies.'},{title:'The House That Remembers',author:'H. Wren',genre:'Mystery',status:'Completed',desc:'Every room keeps a secret of its own.'},{title:'Where the River Sleeps',author:'Jun Vale',genre:'Drama',status:'Ongoing',desc:'A village changes when the river stops dreaming.'},{title:'Thorn & Stardust',author:'Ari Lennox',genre:'Fantasy',status:'Completed',desc:'An oath woven between magic and moonlight.'}];let saved=new Set();const $=id=>document.getElementById(id);
-function render(){const q=$('search').value.toLowerCase(),g=$('genre').value,s=$('status').value;const filtered=worlds.filter(w=>(w.title+' '+w.author+' '+w.genre+' '+w.desc).toLowerCase().includes(q)&&(!g||w.genre===g)&&(!s||w.status===s));$('count').textContent=filtered.length+' worlds';$('cards').innerHTML=filtered.map((w,i)=>\`<article class="card"><div class="cover">\${w.title}</div><div class="cardbody"><button class="save" onclick="bookmark('\${w.title.replace(/'/g,"\'")}')" title="Save">\${saved.has(w.title)?'♥':'♡'}</button><div class="title">\${w.title}</div><div class="meta">\${w.author} · \${w.status}</div><div class="tags"><span class="tag">\${w.genre}</span></div></div></article>\`).join('');$('empty').style.display=filtered.length?'none':'block'}
-function bookmark(t){if(saved.has(t)){saved.delete(t);toast('Removed from your saved worlds')}else{saved.add(t);toast('Saved to your archive')}render()}
-function switchView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'})}
-function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1800)}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));$('search').addEventListener('input',render);$('genre').addEventListener('change',render);$('status').addEventListener('change',render);render();
-</script></body></html>`;
+/**
+ * NOPHYTE — Cloudflare Worker API
+ * Bindings required:
+ *   SUPABASE_URL            e.g. https://xxxx.supabase.co
+ *   SUPABASE_SERVICE_ROLE_KEY  service_role secret (never expose in frontend)
+ * Optional:
+ *   ALLOWED_ORIGIN          e.g. https://nophyte.pages.dev (defaults to request origin)
+ *   SUPABASE_ANON_KEY       used for Auth endpoints if configured; service key fallback
+ *
+ * SUPABASE TABLES (run once in Supabase SQL Editor):
+ *
+ * create table if not exists public.profiles (
+ *   id uuid primary key references auth.users(id) on delete cascade,
+ *   username text not null unique,
+ *   exp integer not null default 0,
+ *   level integer not null default 1,
+ *   chapters_completed integer not null default 0,
+ *   novels_completed integer not null default 0,
+ *   created_at timestamptz not null default now()
+ * );
+ * create table if not exists public.novels (
+ *   id text primary key, title text not null, author text, synopsis text,
+ *   status text default 'ongoing', genres text[] default '{}', cover_url text,
+ *   total_chapters integer default 0, is_published boolean default true,
+ *   created_at timestamptz not null default now()
+ * );
+ * create table if not exists public.chapters (
+ *   id bigint generated by default as identity primary key,
+ *   novel_id text not null references public.novels(id) on delete cascade,
+ *   chapter_number integer not null, title text, content text not null,
+ *   is_published boolean default true, created_at timestamptz default now(),
+ *   unique(novel_id, chapter_number)
+ * );
+ * create table if not exists public.reading_progress (
+ *   id bigint generated by default as identity primary key,
+ *   user_id uuid not null references auth.users(id) on delete cascade,
+ *   novel_id text not null references public.novels(id) on delete cascade,
+ *   last_chapter integer not null default 1, updated_at timestamptz default now(),
+ *   unique(user_id, novel_id)
+ * );
+ * create table if not exists public.chapter_completions (
+ *   id bigint generated by default as identity primary key,
+ *   user_id uuid not null references auth.users(id) on delete cascade,
+ *   novel_id text not null references public.novels(id) on delete cascade,
+ *   chapter_number integer not null, exp_awarded integer not null default 10,
+ *   completed_at timestamptz not null default now(),
+ *   unique(user_id, novel_id, chapter_number)
+ * );
+ * create table if not exists public.novel_completions (
+ *   id bigint generated by default as identity primary key,
+ *   user_id uuid not null references auth.users(id) on delete cascade,
+ *   novel_id text not null references public.novels(id) on delete cascade,
+ *   completed_at timestamptz not null default now(), unique(user_id, novel_id)
+ * );
+ * create table if not exists public.badges (
+ *   id bigint generated by default as identity primary key,
+ *   code text unique not null, name text not null, description text
+ * );
+ * create table if not exists public.user_badges (
+ *   id bigint generated by default as identity primary key,
+ *   user_id uuid references auth.users(id) on delete cascade,
+ *   badge_id bigint references public.badges(id) on delete cascade,
+ *   awarded_at timestamptz default now(), unique(user_id,badge_id)
+ * );
+ * create table if not exists public.discussions (
+ *   id bigint generated by default as identity primary key,
+ *   user_id uuid not null references auth.users(id) on delete cascade,
+ *   title text not null, body text not null,
+ *   category text not null default 'umum' check(category in ('umum','diskusi','teori')),
+ *   created_at timestamptz not null default now()
+ * );
+ *
+ * Seed novels:
+ * insert into public.novels(id,title,author,synopsis,status,genres,total_chapters) values
+ * ('ghost-work','Got Dropped Into A Ghost Story, Still Gotta Work','백덕수','Sebuah kisah tentang seseorang yang terlempar ke dalam cerita misteri dan tetap harus bekerja.','ongoing',array['Drama','Fantasy','Mystery'],100),
+ * ('debut-bias',E'I''m Debuting With The Bias I Killed','유쓰','Sebuah kisah tentang panggung, takdir, dan hubungan yang rumit.','ongoing',array['Drama','Fantasy'],86)
+ * on conflict(id) do nothing;
+ *
+ * Auth users can be created through /api/auth/register. Keep RLS enabled for client access;
+ * this Worker uses the service role only server-side and validates the user's JWT before
+ * every private operation. Do not put the service role key in index.html.
+ */
+const corsHeaders = origin => ({
+  'Access-Control-Allow-Origin': origin,
+  'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type,Authorization',
+  'Access-Control-Max-Age': '86400',
+  'Vary': 'Origin'
+});
+const json = (data,status=200,headers={}) => new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers}});
+const rankFor = level => level>=100?'Eternal Witness':level>=90?'Mythbearer':level>=70?'Lorekeeper':level>=50?'Archivist':level>=35?'Pathfinder':level>=20?'Wayfarer':level>=10?'Seeker':level>=5?'Wanderer':'Lost Soul';
+const levelFor = exp => Math.max(1,Math.floor(Math.sqrt(Math.max(0,exp)/50))+1);
+const safeInt = (v,min=1,max=100000) => Number.isInteger(Number(v))&&Number(v)>=min&&Number(v)<=max?Number(v):null;
+class ApiError extends Error { constructor(message,status=400){super(message);this.status=status;} }
 export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    if (url.pathname === '/api/health') return new Response(JSON.stringify({status:'ok',app:'NOPHYTE'}), {headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
-    if (url.pathname.startsWith('/api/')) return new Response(JSON.stringify({error:'API not yet implemented'}), {status:501,headers:{'content-type':'application/json; charset=utf-8'}});
-    return new Response(HTML, {headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-cache'}});
-  }
+ async fetch(request,env){
+  const url=new URL(request.url);const origin=request.headers.get('Origin')||url.origin;const allowed=env.ALLOWED_ORIGIN||url.origin;
+  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:corsHeaders(allowed)});
+  const headers=corsHeaders(allowed);
+  try{
+   if(!url.pathname.startsWith('/api/'))return json({service:'Nophyte Archive API',status:'online'},200,headers);
+   if(!env.SUPABASE_URL||!env.SUPABASE_SERVICE_ROLE_KEY)throw new ApiError('Worker belum dikonfigurasi: SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY wajib diisi.',503);
+   const ctx={env,headers};const path=url.pathname.replace(/^\/api/,'');
+   if(path==='/auth/register'&&request.method==='POST')return json(await register(request,ctx),200,headers);
+   if(path==='/auth/login'&&request.method==='POST')return json(await login(request,ctx),200,headers);
+   if(path==='/stats'&&request.method==='GET')return json(await stats(ctx),200,headers);
+   if(path==='/novels'&&request.method==='GET')return json(await novels(ctx),200,headers);
+   if(path==='/community/posts'&&request.method==='GET')return json(await posts(ctx),200,headers);
+   if(path==='/community/posts'&&request.method==='POST'){const user=await authenticate(request,ctx);return json(await createPost(request,ctx,user),201,headers)}
+   if(path==='/leaderboard'&&request.method==='GET')return json(await leaderboard(url,ctx),200,headers);
+   if(path==='/me'&&request.method==='GET'){const user=await authenticate(request,ctx);return json(await me(ctx,user),200,headers)}
+   if(path==='/progress'&&request.method==='GET'){const user=await authenticate(request,ctx);return json(await progress(ctx,user),200,headers)}
+   if(path==='/progress/complete'&&request.method==='POST'){const user=await authenticate(request,ctx);return json(await completeChapter(request,ctx,user),200,headers)}
+   const chapterMatch=path.match(/^\/novels\/([a-z0-9-]+)\/chapters\/(\d+)$/);
+   if(chapterMatch&&request.method==='GET')return json(await chapter(ctx,chapterMatch[1],Number(chapterMatch[2])),200,headers);
+   throw new ApiError('Rute tidak ditemukan.',404);
+  }catch(e){return json({error:e.message||'Terjadi kesalahan server.'},e.status||500,headers)}
+ }
 };
+async function sb(ctx,path,options={}){
+ const {env}=ctx;const base=env.SUPABASE_URL.replace(/\/$/,'');const headers={apikey:env.SUPABASE_SERVICE_ROLE_KEY,Authorization:`Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,'Content-Type':'application/json',Prefer:options.prefer||'return=representation',...(options.headers||{})};
+ const r=await fetch(base+'/rest/v1/'+path,{method:options.method||'GET',headers,body:options.body?JSON.stringify(options.body):undefined});const txt=await r.text();let data;try{data=txt?JSON.parse(txt):null}catch{data=txt}if(!r.ok){let msg=data?.message||data?.hint||'Database request failed';if(r.status===409)msg='Data tersebut sudah tercatat.';throw new ApiError(msg,r.status>=500?502:400)}return data;
+}
+async function authRequest(ctx,path,body){const key=ctx.env.SUPABASE_ANON_KEY||ctx.env.SUPABASE_SERVICE_ROLE_KEY;const r=await fetch(ctx.env.SUPABASE_URL.replace(/\/$/,'')+'/auth/v1/'+path,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)});let d=await r.json().catch(()=>({}));if(!r.ok)throw new ApiError(d.msg||d.message||d.error_description||'Autentikasi gagal.',400);return d}
+async function register(req,ctx){const b=await req.json();const username=String(b.username||'').trim();const email=String(b.email||'').trim().toLowerCase();const password=String(b.password||'');if(!/^[\p{L}\p{N}_ -]{3,24}$/u.test(username))throw new ApiError('Nama pengelana harus 3–24 karakter.');if(!/^\S+@\S+\.\S+$/.test(email))throw new ApiError('Alamat email tidak valid.');if(password.length<8)throw new ApiError('Kata sandi minimal 8 karakter.');const d=await authRequest(ctx,'signup',{email,password,data:{username}});if(d.user?.id){try{await sb(ctx,'profiles',{method:'POST',body:{id:d.user.id,username,exp:0,level:1}})}catch(e){if(!String(e.message).toLowerCase().includes('duplicate'))throw e}}return {access_token:d.access_token||null,user:d.user||null,confirmation_required:!d.access_token}}
+async function login(req,ctx){const b=await req.json();if(!b.email||!b.password)throw new ApiError('Email dan kata sandi wajib diisi.');const d=await authRequest(ctx,'token?grant_type=password',{email:String(b.email).trim().toLowerCase(),password:String(b.password)});return {access_token:d.access_token,user:d.user}}
+async function authenticate(req,ctx){const h=req.headers.get('Authorization')||'';const token=h.startsWith('Bearer ')?h.slice(7):'';if(!token)throw new ApiError('Silakan masuk terlebih dahulu.',401);const r=await fetch(ctx.env.SUPABASE_URL.replace(/\/$/,'')+'/auth/v1/user',{headers:{apikey:ctx.env.SUPABASE_ANON_KEY||ctx.env.SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+token}});const u=await r.json().catch(()=>null);if(!r.ok||!u?.id)throw new ApiError('Sesi tidak valid. Silakan masuk kembali.',401);return u}
+async function stats(ctx){const [n,c,p]=await Promise.all([sb(ctx,'novels?select=id&is_published=eq.true'),sb(ctx,'chapters?select=id&is_published=eq.true'),sb(ctx,'profiles?select=id')]);return {novels:n.length,chapters:c.length,readers:p.length}}
+async function novels(ctx){const data=await sb(ctx,'novels?select=id,title,author,synopsis,status,genres,cover_url,total_chapters&is_published=eq.true&order=created_at.desc');return {novels:data}}
+async function chapter(ctx,id,num){if(!Number.isInteger(num)||num<1)throw new ApiError('Nomor bab tidak valid.');const rows=await sb(ctx,`chapters?select=novel_id,chapter_number,title,content&novel_id=eq.${encodeURIComponent(id)}&chapter_number=eq.${num}&is_published=eq.true&limit=1`);if(!rows.length)throw new ApiError('Bab belum tersedia di Arsip.',404);return {chapter:rows[0]}}
+async function me(ctx,user){let rows=await sb(ctx,`profiles?select=id,username,exp,level,chapters_completed,novels_completed&id=eq.${user.id}&limit=1`);if(!rows.length){const username=String(user.user_metadata?.username||user.email?.split('@')[0]||'Wanderer').slice(0,24);rows=await sb(ctx,'profiles',{method:'POST',body:{id:user.id,username,exp:0,level:1}})}const p=rows[0];const badges=await sb(ctx,`user_badges?select=id&user_id=eq.${user.id}`);return {profile:{...p,rank_name:rankFor(p.level),badge_count:badges.length}}}
+async function progress(ctx,user){const rows=await sb(ctx,`reading_progress?select=novel_id,last_chapter,updated_at&user_id=eq.${user.id}&order=updated_at.desc`);return {progress:rows}}
+async function completeChapter(req,ctx,user){const b=await req.json();const novelId=String(b.novel_id||'');const num=safeInt(b.chapter_number,1,100000);if(!/^[a-z0-9-]{2,80}$/.test(novelId)||!num)throw new ApiError('Data bab tidak valid.');const novel=await sb(ctx,`novels?select=id,total_chapters,status&is_published=eq.true&id=eq.${encodeURIComponent(novelId)}&limit=1`);if(!novel.length)throw new ApiError('Dunia tidak ditemukan.',404);const actual=await sb(ctx,`chapters?select=id&novel_id=eq.${encodeURIComponent(novelId)}&chapter_number=eq.${num}&is_published=eq.true&limit=1`);if(!actual.length)throw new ApiError('Bab ini belum tersedia atau belum diterbitkan.',404);
+ let awarded=false;try{await sb(ctx,'chapter_completions',{method:'POST',body:{user_id:user.id,novel_id:novelId,chapter_number:num,exp_awarded:10}});awarded=true}catch(e){if(!String(e.message).toLowerCase().includes('already')&&!String(e.message).toLowerCase().includes('duplicate')&&!String(e.message).toLowerCase().includes('unique'))throw e}
+ await sb(ctx,'reading_progress?on_conflict=user_id,novel_id',{method:'POST',prefer:'resolution=merge-duplicates,return=representation',body:{user_id:user.id,novel_id:novelId,last_chapter:num,updated_at:new Date().toISOString()}});
+ let bonus=0;if(awarded){const rows=await sb(ctx,`profiles?select=exp,chapters_completed&id=eq.${user.id}&limit=1`);const p=rows[0]||{exp:0,chapters_completed:0};const nextExp=(p.exp||0)+10;await sb(ctx,`profiles?id=eq.${user.id}`,{method:'PATCH',body:{exp:nextExp,level:levelFor(nextExp),chapters_completed:(p.chapters_completed||0)+1}});}
+ const total=Number(novel[0].total_chapters||0);let novelCompleted=false;if(total>0&&num>=total){try{await sb(ctx,'novel_completions',{method:'POST',body:{user_id:user.id,novel_id:novelId}});novelCompleted=true}catch(e){if(!String(e.message).toLowerCase().includes('duplicate')&&!String(e.message).toLowerCase().includes('unique'))throw e}if(novelCompleted){const rows=await sb(ctx,`profiles?select=exp,novels_completed&id=eq.${user.id}&limit=1`);const p=rows[0]||{exp:0,novels_completed:0};const first=(p.novels_completed||0)===0;bonus=100+(first?25:0);const exp=(p.exp||0)+bonus;await sb(ctx,`profiles?id=eq.${user.id}`,{method:'PATCH',body:{exp,level:levelFor(exp),novels_completed:(p.novels_completed||0)+1}})}}
+ return {ok:true,awarded,exp_awarded:(awarded?10:0)+bonus,novel_completed:novelCompleted};}
+async function posts(ctx){const rows=await sb(ctx,'discussions?select=id,title,body,category,created_at,user_id&order=created_at.desc&limit=40');const ids=[...new Set(rows.map(x=>x.user_id))];let users=[];if(ids.length)users=await sb(ctx,`profiles?select=id,username&id=in.(${ids.join(',')})`);const map=Object.fromEntries(users.map(u=>[u.id,u.username]));return {posts:rows.map(({user_id,...p})=>({...p,username:map[user_id]||'Pengelana'}))}}
+async function createPost(req,ctx,user){const b=await req.json();const title=String(b.title||'').trim();const body=String(b.body||'').trim();const category=['umum','diskusi','teori'].includes(b.category)?b.category:'umum';if(title.length<4||title.length>120)throw new ApiError('Judul harus 4–120 karakter.');if(body.length<8||body.length>3000)throw new ApiError('Isi diskusi harus 8–3000 karakter.');const recent=await sb(ctx,`discussions?select=id&user_id=eq.${user.id}&created_at=gt.${encodeURIComponent(new Date(Date.now()-30000).toISOString())}`);if(recent.length)throw new ApiError('Tunggu sebentar sebelum membuat catatan berikutnya.',429);const rows=await sb(ctx,'discussions',{method:'POST',body:{user_id:user.id,title,body,category}});return {post:rows[0]}}
+async function leaderboard(url,ctx){const by=['level','chapters','completed'].includes(url.searchParams.get('by'))?url.searchParams.get('by'):'level';const sort=by==='chapters'?'chapters_completed.desc':by==='completed'?'novels_completed.desc':'level.desc,exp.desc';const rows=await sb(ctx,`profiles?select=username,level,exp,chapters_completed,novels_completed&order=${sort}&limit=50`);return {entries:rows.map(p=>({...p,rank_name:rankFor(p.level)}))}}
