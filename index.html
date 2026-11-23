@@ -33,7 +33,7 @@ html[data-theme=light]{color-scheme:light;--bg:#f4f6f9;--bg2:#e9edf3;--panel:#ff
 <div class="toast" id="toast"></div>
 <script>
 /* NOPHYTE FRONTEND — API berada di /api/* pada Cloudflare Worker. */
-const API='/api';const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
+const API='https://nophyte-api-v2.galaksirwana.workers.dev/api';const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
 const novels=[{id:'ghost-work',code:'WF-001',title:'Got Dropped Into A Ghost Story, Still Gotta Work',author:'백덕수',status:'Berjalan',genres:['Drama','Fantasy','Mystery'],cover:'WF<br>001',synopsis:'Sebuah fragmen tentang seseorang yang terlempar ke dalam kisah misteri dan tetap harus menjalani pekerjaannya. Di balik rutinitas, ada sesuatu yang jauh dari kata biasa.',chapters:100,alt:false},{id:'debut-bias',code:'WF-002',title:"I'm Debuting With The Bias I Killed",author:'유쓰',status:'Berjalan',genres:['Drama','Fantasy'],cover:'WF<br>002',synopsis:'Sebuah dunia tentang panggung, takdir, dan hubungan yang tidak sesederhana kelihatannya. Setiap keputusan meninggalkan gema tersendiri.',chapters:86,alt:true}];
 let state={user:null,token:null,novel:novels[0],chapter:1,board:'level',filter:'Semua',posts:[],progress:[]};
 function toast(msg){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
