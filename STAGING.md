@@ -48,7 +48,7 @@ The workflow uploads the two staging Worker secrets using `wrangler.staging.json
 
 ## Auth configuration
 
-The staging Pages preview URL is already present in the **Noct erra Staging** project's Auth redirect URL allowlist:
+The staging Pages preview URL is already present in the **Nocterra Staging** project's Auth redirect URL allowlist:
 
 `https://redesign-nocterra-sanctuary.nocterra-digital.pages.dev/**`
 
