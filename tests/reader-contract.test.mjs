@@ -181,6 +181,6 @@ test("Public library fetches chapter metadata without downloading full chapter b
   const libraryEnd = worker.indexOf('if (path.startsWith("/admin/upcoming-realms"))', libraryStart);
   const libraryHandler = worker.slice(libraryStart, libraryEnd);
   assert.match(libraryHandler, /select=id,novel_id,number,title,category,publish_date,published_at,is_draft,appreciations/);
-  assert.doesNotMatch(libraryHandler, /select=\\*&novel_id=in/);
-  assert.match(worker, /chapterContentMatch\\s*=\\s*path\\.match/);
+  assert.doesNotMatch(libraryHandler, /select=\*&novel_id=in/);
+  assert.match(worker, /chapterContentMatch\s*=\s*path\.match/);
 });
