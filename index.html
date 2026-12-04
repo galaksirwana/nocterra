@@ -2429,7 +2429,6 @@
     }
 
     async function loadSiteSettingsFromServer() {
-      if (!currentServerIsAdmin || !currentAuthSession?.access_token) return;
       const result = await readerApi("/site-settings");
       if (result.settings) {
         state.tagline = result.settings.tagline || state.tagline;
@@ -8355,6 +8354,10 @@
       checkScheduleReminders(null, false);
       render();
       await initNocterraAuth();
+      try {
+        await loadSiteSettingsFromServer();
+        render();
+      } catch (error) { console.warn("NOCTERRA site settings load:", error); }
       try {
         await loadLibraryFromServer();
         applyRouteFromUrl();
