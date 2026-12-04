@@ -17,10 +17,10 @@ test("Worker exposes a dedicated protected chapter-content route", () => {
 test("Worker runtime accepts preflight only from the production Pages origin", async () => {
   const allowed = await workerRuntime.fetch(new Request("https://nocterra-api.nocterrars.workers.dev/reader/profile", {
     method: "OPTIONS",
-    headers: { Origin: "https://nocterra-digital.pages.dev" }
+    headers: { Origin: "https://nocterra.pages.dev" }
   }), {});
   assert.equal(allowed.status, 204);
-  assert.equal(allowed.headers.get("Access-Control-Allow-Origin"), "https://nocterra-digital.pages.dev");
+  assert.equal(allowed.headers.get("Access-Control-Allow-Origin"), "https://nocterra.pages.dev");
   assert.equal(allowed.headers.get("Access-Control-Allow-Credentials"), "true");
 
   const preview = await workerRuntime.fetch(new Request("https://nocterra-api.nocterrars.workers.dev/reader/profile", {
@@ -32,6 +32,7 @@ test("Worker runtime accepts preflight only from the production Pages origin", a
 });
 
 test("Production CORS allowlist does not trust preview or arbitrary subdomains", () => {
+  assert.match(worker, /https:\/\/nocterra\.pages\.dev/);
   assert.match(worker, /https:\/\/nocterra-digital\.pages\.dev/);
   assert.doesNotMatch(worker, /https:\/\/redesign-nocterra-sanctuary\.nocterra-digital\.pages\.dev/);
   assert.doesNotMatch(worker, /https:\/\/\*\.nocterra-digital\.pages\.dev/);
