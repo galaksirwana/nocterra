@@ -4052,6 +4052,56 @@
       .story-flow-identical { font-size: 15.5px; }
       .reliquary-collection.is-grid { gap: 10px 8px; }
     }
+
+    /* Compact control scale: keep dense admin screens readable without oversized buttons. */
+    .admin-workspace button,
+    .admin-workspace [role="button"],
+    .admin-workspace .admin-sidebar-link {
+      min-height: 34px;
+      padding-block: 7px;
+      padding-inline: 10px;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .admin-workspace table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+    }
+    .admin-workspace th,
+    .admin-workspace td {
+      padding: 8px 10px !important;
+      line-height: 1.4;
+      vertical-align: middle;
+    }
+    .admin-workspace input:not([type="checkbox"]):not([type="radio"]),
+    .admin-workspace select,
+    .admin-workspace textarea {
+      min-height: 38px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .admin-workspace textarea { min-height: 84px; }
+    .admin-workspace .admin-sidebar-link {
+      min-height: 42px;
+      padding: 9px 11px;
+    }
+    .reliquary-search-wrap { min-height: 42px; }
+    .reliquary-search-wrap input { font-size: 13px; }
+    .reliquary-heading { padding: 13px 14px 15px; }
+    .reliquary-heading h1 { font-size: clamp(22px, 3vw, 28px); }
+    @media(max-width:767px) {
+      .admin-workspace button,
+      .admin-workspace [role="button"] {
+        min-height: 36px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+      .admin-workspace th,
+      .admin-workspace td { padding: 7px 8px !important; }
+      .admin-workspace .admin-sidebar-link { min-height: 44px; }
+    }
 </style>
 
           ${publishedNovels.length >= 2 ? `
@@ -4344,8 +4394,28 @@
         .reduce((latest, chapter) => Math.max(latest, Number(chapter.publishedAt) || 0), 0);
     }
 
+    function isNocterraLayoutPreview() {
+      const host = window.location.hostname.toLowerCase();
+      return host === "redesign-nocterra-sanctuary.nocterra.pages.dev"
+        || /^[a-f0-9]{8}\.nocterra\.pages\.dev$/.test(host);
+    }
+
+    function getNocterraPreviewCatalogue() {
+      return [
+        { id: "preview-demo-01", title: "The Last Archivist", author: "NOCTERRA Studio", status: "Ongoing", categories: ["Fantasy", "Mystery"], synopsis: "Di antara rak-rak yang menyimpan ingatan dunia, seorang penjaga menemukan naskah yang seharusnya tidak pernah ada.", isDraft: false, announcements: [], isPreviewSample: true },
+        { id: "preview-demo-02", title: "Where the Moon Sleeps", author: "NOCTERRA Studio", status: "Completed", categories: ["Romance", "Drama"], synopsis: "Dua orang asing dipertemukan oleh surat-surat lama dan rahasia sebuah kota pesisir.", isDraft: false, announcements: [], isPreviewSample: true },
+        { id: "preview-demo-03", title: "Ashes of the Crown", author: "NOCTERRA Studio", status: "Ongoing", categories: ["Action", "Fantasy"], synopsis: "Pewaris takhta yang kehilangan segalanya harus memilih antara balas dendam dan menyelamatkan kerajaannya.", isDraft: false, announcements: [], isPreviewSample: true },
+        { id: "preview-demo-04", title: "A Quiet Place for Ghosts", author: "NOCTERRA Studio", status: "Hiatus", categories: ["Supernatural", "Slice of Life"], synopsis: "Sebuah toko buku kecil menjadi tempat singgah bagi arwah yang belum selesai berpamitan.", isDraft: false, announcements: [], isPreviewSample: true },
+        { id: "preview-demo-05", title: "The Glass Meridian", author: "NOCTERRA Studio", status: "Ongoing", categories: ["Adventure", "Sci-Fi"], synopsis: "Ekspedisi melintasi batas dimensi mengungkap peta yang terus berubah setiap kali dibaca.", isDraft: false, announcements: [], isPreviewSample: true },
+        { id: "preview-demo-06", title: "Letters After Winter", author: "NOCTERRA Studio", status: "Completed", categories: ["Drama", "Mystery"], synopsis: "Sebuah kotak surat tanpa alamat membawa kembali kisah yang dikira telah terkubur.", isDraft: false, announcements: [], isPreviewSample: true }
+      ];
+    }
+
     function renderKatalog() {
-      const publishedNovels = state.novels.filter(n => !n.isDraft && isUploadedNovel(n));
+      const serverNovels = state.novels.filter(n => !n.isDraft && isUploadedNovel(n));
+      const publishedNovels = serverNovels.length || !isNocterraLayoutPreview()
+        ? serverNovels
+        : getNocterraPreviewCatalogue();
       const q = (state.catalogSearchQuery || "").trim().toLowerCase();
       const genreFilter = state.catalogGenreFilter || "Semua";
       const statusFilter = state.catalogStatusFilter || "Semua";
@@ -8621,6 +8691,9 @@
       try {
         await loadLibraryFromServer();
         applyRouteFromUrl();
+        if (isNocterraLayoutPreview() && !new URLSearchParams(window.location.search).has("tab")) {
+          state.activeTab = "katalog";
+        }
         render();
       } catch (error) { console.warn("NOCTERRA library load:", error); }
       try {
