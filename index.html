@@ -1675,6 +1675,34 @@
     }
 
   
+    /* Let the Reliquary list frame follow the full cover image, not a cropped fixed-height box. */
+    .reliquary-list-cover {
+      height: auto !important;
+      min-height: 0 !important;
+      align-self: flex-start;
+      overflow: hidden;
+    }
+    .reliquary-list-cover img {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      object-position: center top !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+    }
+    .reliquary-list-cover > div {
+      height: auto !important;
+      min-height: 0 !important;
+      aspect-ratio: 100 / 130;
+    }
+    .reliquary-list-cover > div > svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     /* Reliquary typography: consistent, readable supporting text without enlarging controls. */
     .reliquary-status { font-size:9px; }
     .reliquary-card-copy .realm-novel-mark { font-size:8px; }
