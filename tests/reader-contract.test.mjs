@@ -129,7 +129,7 @@ test("Member reading history rejects missing and unpublished chapters", () => {
 });
 
 test("Member reading progression is synchronized from the durable history table", async () => {
-  const migration = await readFile(new URL("../supabase/migrations/202612040001_nocterra_authoritative_member_read_progress.sql", import.meta.url), "utf8");
+  const migration = await readFile(new URL("../supabase/migrations/20261204112548_nocterra_authoritative_member_read_progress.sql", import.meta.url), "utf8");
   assert.match(migration, /pg_advisory_xact_lock/);
   assert.match(migration, /jsonb_agg\(chapter_id ORDER BY read_at DESC\)/i);
   assert.match(migration, /read_count\s*=\s*progress\.read_count/i);
