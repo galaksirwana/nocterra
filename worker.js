@@ -355,15 +355,25 @@ function novelToRow(body) {
   };
 }
 
+function formatPublishDateJakarta(timestamp) {
+  return new Date(timestamp).toLocaleDateString("id-ID", {
+    timeZone: "Asia/Jakarta",
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
 function chapterToRow(body) {
+  const publishedAt = body.isDraft === true ? null : new Date().toISOString();
   return {
     id: String(body.id || "").trim(),
     novel_id: String(body.novelId || "").trim(),
     number: parseChapterNumber(body.number),
     title: String(body.title || "").trim(),
     category: String(body.category || "None"),
-    publish_date: String(body.publishDate || ""),
-    published_at: body.isDraft === true ? null : (body.publishedAt ? new Date(Number(body.publishedAt)).toISOString() : new Date().toISOString()),
+    publish_date: publishedAt ? formatPublishDateJakarta(publishedAt) : "Draf",
+    published_at: publishedAt,
     is_draft: body.isDraft === true,
     appreciations: Math.max(0, Number(body.appreciations || 0)),
     translator_note: String(body.translatorNote || ""),
@@ -394,7 +404,7 @@ function chapterPatchToRow(body) {
   if (Object.hasOwn(body, "title")) row.title = String(body.title || "").trim();
   if (Object.hasOwn(body, "category")) row.category = String(body.category || "None");
   if (Object.hasOwn(body, "publishDate")) row.publish_date = String(body.publishDate || "");
-  if (Object.hasOwn(body, "publishedAt")) row.published_at = body.publishedAt ? new Date(Number(body.publishedAt)).toISOString() : null;
+  // published_at is server-owned and intentionally ignored from browser PATCH payloads.
   if (Object.hasOwn(body, "isDraft")) row.is_draft = body.isDraft === true;
   if (Object.hasOwn(body, "appreciations")) row.appreciations = Math.max(0, Number(body.appreciations || 0));
   if (Object.hasOwn(body, "translatorNote")) row.translator_note = String(body.translatorNote || "");
@@ -1392,13 +1402,12 @@ export default {
           if (row.is_draft === true) {
             row.published_at = null;
           } else {
-            // Catat waktu aktual ketika bab dipublikasikan, bukan saat draf dibuat.
-            row.published_at = new Date().toISOString();
-            if (row.published_at) {
-              row.publish_date = new Date(row.published_at).toLocaleDateString("id-ID", {
-                day: "numeric", month: "short", year: "numeric"
-              });
-            }
+            // Gunakan waktu server hanya saat pertama kali terbit; edit bab terbit
+            // tidak boleh menggeser tanggal/waktu rilis aslinya.
+            row.published_at = beforeChapter?.is_draft === true || !beforeChapter?.published_at
+              ? new Date().toISOString()
+              : beforeChapter.published_at;
+            row.publish_date = formatPublishDateJakarta(row.published_at);
           }
         }
 

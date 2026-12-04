@@ -1614,23 +1614,31 @@
       if (typeof ts === "string") return ts;
       const d = new Date(ts);
       if (Number.isNaN(d.getTime())) return "";
-      const day = String(d.getDate()).padStart(2, "0");
-      const month = MONTHS_ID[d.getMonth()];
-      const year = d.getFullYear();
-      return `${day} ${month} ${year}`;
+      return new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      }).format(d);
     }
 
     function formatTimeHHMM(ts) {
       const d = new Date(ts);
-      const hh = String(d.getHours()).padStart(2, "0");
-      const mm = String(d.getMinutes()).padStart(2, "0");
+      const parts = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      }).formatToParts(d);
+      const hh = parts.find(part => part.type === "hour")?.value || "00";
+      const mm = parts.find(part => part.type === "minute")?.value || "00";
       return `${hh}.${mm}`;
     }
 
     function isSameDay(d1, d2) {
-      return d1.getFullYear() === d2.getFullYear() &&
-             d1.getMonth() === d2.getMonth() &&
-             d1.getDate() === d2.getDate();
+      const options = { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" };
+      const formatter = new Intl.DateTimeFormat("en-CA", options);
+      return formatter.format(d1) === formatter.format(d2);
     }
 
     function formatRelativeTime(ts, fallbackStr = "") {
