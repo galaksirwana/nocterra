@@ -4238,6 +4238,7 @@
       }
       const announcements = Array.isArray(novel.announcements) ? novel.announcements : [];
       const isBookmarked = state.user.bookmarks.includes(novel.id);
+      const firstChapter = getSortedChaptersForNovel(novel.id, false)[0] || null;
       const chapterSort = state.detailChapterSort || "terbaru";
       const allChaps = getSortedChaptersForNovel(novel.id, false).sort((a, b) => {
         const at = Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0;
@@ -4260,27 +4261,29 @@
             </button>
           </div>
 
-          <section class="p-4 rounded-xl surface space-y-4">
-            <div class="flex gap-4">
-              ${renderNovelCover(novel, "w-24 h-36")}
+          <section class="p-5 rounded-xl surface space-y-4">
+            <div class="flex items-start gap-4">
+              ${renderNovelCover(novel, "w-28 h-[168px]")}
               <div class="min-w-0 flex-1 space-y-1.5">
-                <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-acc-soft text-acc">
+                <span class="inline-block px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider bg-acc-soft text-acc">
                   ${escapeHtml(novel.status)}
                 </span>
                 <div class="realm-novel-mark">${escapeHtml(getNovelRealmMark(novel))}</div>
                 
-                <h1 class="font-literary text-xl font-bold leading-snug">${escapeHtml(novel.title)}</h1>
-                <p class="text-xs text-sec font-medium">Original Creator: ${escapeHtml(novel.author)}</p>
+                <h1 class="font-literary text-2xl font-bold leading-snug">${escapeHtml(novel.title)}</h1>
+                <p class="text-sm text-sec font-medium">Original Creator: ${escapeHtml(novel.author)}</p>
               </div>
             </div>
 
+            ${firstChapter ? `<button type="button" data-action="open-reader" data-chapter-id="${firstChapter.id}" class="w-full flex items-center justify-between gap-3 rounded-xl border border-acc/50 bg-acc-soft px-4 py-3.5 text-left shadow-sm active:scale-[0.99] transition-transform"><span class="min-w-0"><span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-acc">THE FIRST FOLIO AWAITS</span><span class="block mt-1 text-sm font-bold text-pri">Mulai Membaca</span><span class="block mt-0.5 text-xs text-sec line-clamp-1">${escapeHtml(firstChapter.title)}</span></span><span class="shrink-0 text-xl text-acc" aria-hidden="true">→</span></button>` : `<div class="rounded-xl border border-sub bg-ele px-4 py-3 text-xs text-mut">Folio pertama belum tersedia.</div>`}
+
             <div class="pt-3 border-t border-sub">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-mut mb-1">Relic Description</div>
-              <div class="text-xs text-sec leading-relaxed font-reading-serif ${synopsisExpanded ? '' : 'line-clamp-3'}">
+              <div class="text-xs font-semibold uppercase tracking-wider text-mut mb-1">Relic Description</div>
+              <div class="text-sm text-sec leading-relaxed font-reading-serif ${synopsisExpanded ? '' : 'line-clamp-3'}">
                 ${sanitizeHtml(novel.synopsis)}
               </div>
-              ${(novel.categories || []).length ? `<div class="flex flex-wrap gap-1.5 mt-2.5" aria-label="Genre">${(novel.categories || []).map(cat => `<span class="px-2 py-0.5 rounded-md bg-ele border border-sub text-[10px] text-sec">${escapeHtml(cat)}</span>`).join("")}</div>` : ""}
-              <button data-action="toggle-synopsis" class="mt-2 text-xs font-semibold text-acc">
+              ${(novel.categories || []).length ? `<div class="flex flex-wrap gap-1.5 mt-2.5" aria-label="Genre">${(novel.categories || []).map(cat => `<span class="px-2.5 py-1 rounded-md bg-ele border border-sub text-xs text-sec">${escapeHtml(cat)}</span>`).join("")}</div>` : ""}
+              <button data-action="toggle-synopsis" class="mt-2 text-sm font-semibold text-acc">
                 ${synopsisExpanded ? 'Tutup Deskripsi ▲' : 'Baca Deskripsi Lengkap ▼'}
               </button>
             </div>
