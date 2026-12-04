@@ -1710,6 +1710,51 @@
     .reliquary-tags span { font-size:9px; }
     .reliquary-stats { font-size:9px; }
 
+  
+
+    /* Compact controls: reduce oversized buttons and form fields without changing layout or behavior. */
+    button,
+    [role="button"] {
+      min-height: 36px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8125rem;
+      line-height: 1.25;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+    select,
+    textarea {
+      min-height: 38px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.875rem;
+      line-height: 1.35;
+    }
+
+    textarea {
+      min-height: 88px;
+    }
+
+    @media (max-width: 640px) {
+      button,
+      [role="button"] {
+        min-height: 34px;
+        padding: 0.4rem 0.65rem;
+        font-size: 0.8rem;
+      }
+
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+      select,
+      textarea {
+        min-height: 36px;
+        padding: 0.45rem 0.6rem;
+        font-size: 0.84rem;
+      }
+
+      textarea {
+        min-height: 80px;
+      }
+    }
+
   </style>
 </head>
 <body>
