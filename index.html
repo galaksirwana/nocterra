@@ -914,17 +914,17 @@
     #reader-story-article .story-paragraph-content > p { margin:0 !important; line-height:inherit; }
     #reader-story-article .story-block-item.has-comments { border-left:0 !important; padding-left:0 !important; }
     #reader-story-article .story-paragraph-content { min-width:0; }
-    /* Match editor spacing exactly: no added gap between content blocks.
-       Each intentional empty block occupies one ordinary blank text line.
-       Explicit filler characters (for example ㅤ) remain literal content. */
+    /* Normalize imported empty separator blocks so every novel uses
+       the same 16px paragraph gap. Actual text/filler characters remain intact. */
     #reader-story-article .story-empty-line {
-      display: block !important;
-      flex: 0 0 1.78em !important;
-      height: 1.78em !important;
-      min-height: 1.78em !important;
+      display: none !important;
+      flex: 0 0 0 !important;
+      width: 0 !important;
+      height: 0 !important;
+      min-height: 0 !important;
       margin: 0 !important;
       padding: 0 !important;
-      line-height: 1.78 !important;
+      line-height: 0 !important;
     }
     #reader-story-article .kotak-sistem, #reader-story-article .kotak-biasa { margin:1.15em 0; padding:1em 1.05em; border-radius:10px; }
     @media (min-width:640px) { .home-novel-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; } }
