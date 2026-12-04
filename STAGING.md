@@ -2,6 +2,12 @@
 
 Staging is isolated from the production Supabase project and production Worker.
 
+Production:
+- Pages: `https://nocterra.pages.dev/`
+- Worker: `https://nocterra-api.galaksirwana.workers.dev/`
+- Legacy Pages origin `https://nocterra-digital.pages.dev/` is temporarily retained in the production Worker CORS allowlist during migration.
+
+Staging:
 - Supabase project: `Nocterra Staging`
 - Project ref: `fyfqshhmhsprzmshqyyz`
 - Supabase URL: `https://fyfqshhmhsprzmshqyyz.supabase.co`
@@ -9,16 +15,16 @@ Staging is isolated from the production Supabase project and production Worker.
 - Staging Worker name: `nocterra-api-staging`
 - Staging Worker URL: `https://nocterra-api-staging.nocterrars.workers.dev`
 
-Pages preview hosts ending in `.nocterra-digital.pages.dev` select staging Supabase and the staging Worker. The production host `nocterra-digital.pages.dev` continues to use production services.
+Pages preview hosts ending in `.nocterra-digital.pages.dev` select staging Supabase and the staging Worker. The production host `nocterra.pages.dev` uses production services.
 
 ## GitHub Actions pipeline
 
 The single workflow is `.github/workflows/nocterra.yml`:
 
 - Runs Worker syntax checks and Reader/Worker contract tests on pushes and pull requests.
-- Deploys only the staging Worker when `worker.js`, `wrangler.staging.jsonc`, or the pipeline workflow changes on `redesign/nocterra-sanctuary`.
+- Deploys only the staging Worker when the staging branch and workflow conditions are met.
 - Can be run manually through **Actions → Nocterra Pipeline → Run workflow**.
-- Never deploys the production Worker.
+- Never deploys the production Worker or production Pages site.
 
 Repository Actions secrets required by the staging deployment:
 
@@ -29,9 +35,9 @@ Repository Actions secrets required by the staging deployment:
 | `STAGING_SUPABASE_SERVICE_ROLE_KEY` | Service-role/secret key from **Nocterra Staging** only. Never use the production key. |
 | `STAGING_NOCTERRA_GUEST_SIGNING_SECRET` | Unique random value of at least 32 characters. Do not reuse the production signing secret. |
 
-**No Cloudflare Zone or DNS permission is needed** for this `workers.dev` deployment. A zero-zone result in the SentinelX DNS listing is expected when the account does not use a custom domain.
+**No Cloudflare Zone or DNS permission is needed** for this `workers.dev` deployment.
 
-The pipeline uploads the two staging Worker secrets using `wrangler.staging.jsonc`, then deploys that same staging config. It does not deploy `nocterra-api`, modify production secrets, or run database migrations. Do not upgrade plans or enable paid services.
+The workflow uploads the two staging Worker secrets using `wrangler.staging.jsonc`, then deploys that same staging config. It does not deploy `nocterra-api`, modify production secrets, or run database migrations. Do not upgrade plans or enable paid services.
 
 ## Staging Supabase state
 
@@ -42,8 +48,8 @@ The pipeline uploads the two staging Worker secrets using `wrangler.staging.json
 
 ## Auth configuration
 
-The staging Pages preview URL is already present in the **Nocterra Staging** project's Auth redirect URL allowlist:
+The staging Pages preview URL is already present in the **Noct erra Staging** project's Auth redirect URL allowlist:
 
 `https://redesign-nocterra-sanctuary.nocterra-digital.pages.dev/**`
 
-No further Auth dashboard change is pending. Production Auth settings remain separate and unchanged.
+Production Auth settings remain separate and unchanged.
