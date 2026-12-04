@@ -184,3 +184,20 @@ test("Public library fetches chapter metadata without downloading full chapter b
   assert.doesNotMatch(libraryHandler, /select=\*&novel_id=in/);
   assert.match(worker, /chapterContentMatch\s*=\s*path\.match/);
 });
+
+
+test("Chapter publication timestamps are server-authoritative and stable after first release", () => {
+  assert.match(worker, /const publishedAt = body\.isDraft === true \? null : new Date\(\)\.toISOString\(\)/);
+  assert.doesNotMatch(worker.match(/function chapterToRow\(body\) \{[\s\S]*?\n\}/)?.[0] || "", /body\.publishedAt/);
+  assert.match(worker, /beforeChapter\?\.is_draft === true \|\| !beforeChapter\?\.published_at/);
+  assert.match(worker, /: beforeChapter\.published_at/);
+  assert.match(worker, /timeZone: "Asia\/Jakarta"/);
+  const patchMapper = worker.match(/function chapterPatchToRow\(body\) \{[\s\S]*?\n\}/)?.[0] || "";
+  assert.doesNotMatch(patchMapper, /body\.publishedAt/);
+});
+
+test("Published chapter dates and clock labels always render in WIB", () => {
+  assert.match(index, /function formatShortDate\(ts\)[\s\S]*?timeZone: "Asia\/Jakarta"/);
+  assert.match(index, /function formatTimeHHMM\(ts\)[\s\S]*?timeZone: "Asia\/Jakarta"/);
+  assert.match(index, /function isSameDay\(d1, d2\)[\s\S]*?timeZone: "Asia\/Jakarta"/);
+});
