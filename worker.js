@@ -1086,6 +1086,39 @@ export default {
     }
 
     // ==========================================
+    // PUBLIC COMMUNITY READING TOTAL
+    // ==========================================
+    if (path === "/public/reading-stats" && request.method === "GET") {
+      try {
+        const [reads, chapters, novels] = await Promise.all([
+          readRowsPaged(env, "member_read_chapters", "select=chapter_id"),
+          readRowsPaged(env, "chapters", "select=id,novel_id,is_draft"),
+          readRowsPaged(env, "novels", "select=id,is_draft")
+        ]);
+        const publishedNovelIds = new Set(
+          novels.filter(row => row.is_draft !== true).map(row => String(row.id))
+        );
+        const publishedChapterToNovel = new Map(
+          chapters
+            .filter(row => row.is_draft !== true && publishedNovelIds.has(String(row.novel_id)))
+            .map(row => [String(row.id), String(row.novel_id)])
+        );
+        const novelsRead = new Set();
+        for (const row of reads) {
+          const novelId = publishedChapterToNovel.get(String(row.chapter_id));
+          if (novelId) novelsRead.add(novelId);
+        }
+        return json(
+          { novelsRead: novelsRead.size },
+          200,
+          { ...headers, "Cache-Control": "public, max-age=60, s-maxage=60" }
+        );
+      } catch (error) {
+        return json({ error: "Gagal memuat statistik bacaan komunitas." }, 502, { ...headers, "Cache-Control": "no-store" });
+      }
+    }
+
+    // ==========================================
     // LIBRARY (NOVELS & CHAPTERS)
     // ==========================================
     if (path === "/library" && request.method === "GET") {
