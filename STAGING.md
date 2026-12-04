@@ -2,12 +2,12 @@
 
 Staging is isolated from the production Supabase project and production Worker.
 
-Production:
+## Production
 - Pages: `https://nocterra.pages.dev/`
 - Worker: `https://nocterra-api.galaksirwana.workers.dev/`
 - Legacy Pages origin `https://nocterra-digital.pages.dev/` is temporarily retained in the production Worker CORS allowlist during migration.
 
-Staging:
+## Staging
 - Supabase project: `Nocterra Staging`
 - Project ref: `fyfqshhmhsprzmshqyyz`
 - Supabase URL: `https://fyfqshhmhsprzmshqyyz.supabase.co`
@@ -17,27 +17,24 @@ Staging:
 
 Pages preview hosts ending in `.nocterra-digital.pages.dev` select staging Supabase and the staging Worker. The production host `nocterra.pages.dev` uses production services.
 
-## GitHub Actions pipeline
+## Manual validation and staging deployment
 
-The single workflow is `.github/workflows/nocterra.yml`:
+This repository does not use GitHub Actions for validation or deployment. Run checks locally from the repository root:
 
-- Runs Worker syntax checks and Reader/Worker contract tests on pushes and pull requests.
-- Deploys only the staging Worker when the staging branch and workflow conditions are met.
-- Can be run manually through **Actions → Nocterra Pipeline → Run workflow**.
-- Never deploys the production Worker or production Pages site.
+```sh
+node --experimental-default-type=module --check worker.js
+node --experimental-default-type=module --test tests/reader-contract.test.mjs
+```
 
-Repository Actions secrets required by the staging deployment:
+To deploy only the staging Worker, use the staging configuration:
 
-| Secret name | Value |
-| --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare API token for the account that owns the Nocterra Workers. It needs **Account → Workers Scripts: Edit** and **Account → Account Settings: Read**. |
-| `CLOUDFLARE_ACCOUNT_ID` | Account ID shown on the Cloudflare account overview. |
-| `STAGING_SUPABASE_SERVICE_ROLE_KEY` | Service-role/secret key from **Nocterra Staging** only. Never use the production key. |
-| `STAGING_NOCTERRA_GUEST_SIGNING_SECRET` | Unique random value of at least 32 characters. Do not reuse the production signing secret. |
+```sh
+npx wrangler deploy --config wrangler.staging.jsonc
+```
 
-**No Cloudflare Zone or DNS permission is needed** for this `workers.dev` deployment.
+The staging Worker credentials/secrets are managed in the Cloudflare Worker settings and must not be copied into Git, committed files, or production configuration. The command above targets `nocterra-api-staging`; do not substitute the production Wrangler configuration.
 
-The workflow uploads the two staging Worker secrets using `wrangler.staging.jsonc`, then deploys that same staging config. It does not deploy `nocterra-api`, modify production secrets, or run database migrations. Do not upgrade plans or enable paid services.
+The optional integration smoke test is `scripts/staging-smoke.mjs`. It requires these local environment variables: `NOCTERRA_PREVIEW_URL`, `NOCTERRA_STAGING_WORKER_URL`, `NOCTERRA_STAGING_SUPABASE_URL`, and the public `NOCTERRA_STAGING_SUPABASE_KEY`. Do not place credentials in the repository.
 
 ## Staging Supabase state
 
@@ -48,7 +45,7 @@ The workflow uploads the two staging Worker secrets using `wrangler.staging.json
 
 ## Auth configuration
 
-The staging Pages preview URL is already present in the **Nocterra Staging** project's Auth redirect URL allowlist:
+The staging Pages preview URL is already present in the **Noctera Staging** project's Auth redirect URL allowlist:
 
 `https://redesign-nocterra-sanctuary.nocterra-digital.pages.dev/**`
 
