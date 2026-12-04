@@ -2562,6 +2562,19 @@
     async function loadLibraryFromServer() {
       const result = await libraryApi("/library");
       state.novels = Array.isArray(result.novels) ? result.novels : [];
+      // Preview-only visual fixtures: never sent to the API or written to the database.
+      // Keep the staging catalogue reviewable when its isolated database is empty.
+      const isNocterraPreview = window.location.hostname === "redesign-nocterra-sanctuary.nocterra.pages.dev";
+      if (isNocterraPreview && state.novels.length === 0) {
+        state.novels = [
+          { id: "preview-demo-01", title: "The Last Archivist", author: "NOCTERRA Studio", status: "Ongoing", categories: ["Fantasy", "Mystery"], synopsis: "Di antara rak-rak yang menyimpan ingatan dunia, seorang penjaga menemukan naskah yang seharusnya tidak pernah ada.", isDraft: false, announcements: [], isPreviewSample: true },
+          { id: "preview-demo-02", title: "Where the Moon Sleeps", author: "NOCTERRA Studio", status: "Completed", categories: ["Romance", "Drama"], synopsis: "Dua orang asing dipertemukan oleh surat-surat lama dan rahasia sebuah kota pesisir.", isDraft: false, announcements: [], isPreviewSample: true },
+          { id: "preview-demo-03", title: "Ashes of the Crown", author: "NOCTERRA Studio", status: "Ongoing", categories: ["Action", "Fantasy"], synopsis: "Pewaris takhta yang kehilangan segalanya harus memilih antara balas dendam dan menyelamatkan kerajaannya.", isDraft: false, announcements: [], isPreviewSample: true },
+          { id: "preview-demo-04", title: "A Quiet Place for Ghosts", author: "NOCTERRA Studio", status: "Hiatus", categories: ["Supernatural", "Slice of Life"], synopsis: "Sebuah toko buku kecil menjadi tempat singgah bagi arwah yang belum selesai berpamitan.", isDraft: false, announcements: [], isPreviewSample: true },
+          { id: "preview-demo-05", title: "The Glass Meridian", author: "NOCTERRA Studio", status: "Ongoing", categories: ["Adventure", "Sci-Fi"], synopsis: "Ekspedisi melintasi batas dimensi mengungkap peta yang terus berubah setiap kali dibaca.", isDraft: false, announcements: [], isPreviewSample: true },
+          { id: "preview-demo-06", title: "Letters After Winter", author: "NOCTERRA Studio", status: "Completed", categories: ["Drama", "Mystery"], synopsis: "Sebuah kotak surat tanpa alamat membawa kembali kisah yang dikira telah terkubur.", isDraft: false, announcements: [], isPreviewSample: true }
+        ];
+      }
       state.chapters = Array.isArray(result.chapters) ? result.chapters : [];
       state.upcomingRealms = Array.isArray(result.upcomingRealms) ? result.upcomingRealms : [];
       await refreshCommunityNovelReadCount();
