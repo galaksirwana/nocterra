@@ -2997,6 +2997,7 @@
       chapterLivePreview: null,
       confirmDeleteModal: null,
       adminReplyModal: null,
+      adminEditingCommentId: null,
       editingNotificationId: null
     };
 
@@ -5514,10 +5515,19 @@
                       <div class="min-w-0">
                         <div class="text-[10px] font-semibold text-acc truncate">${escapeHtml(nov?.title || 'Relic')} • ${escapeHtml(ch?.title || 'Folio')}</div>
                         <span class="font-bold">${escapeHtml(c.authorName)}:</span>
-                        <span class="text-sec">${escapeHtml(c.text)}</span>
+                        ${ui.adminEditingCommentId === String(c.id) ? `
+                          <form class="admin-edit-comment-form mt-1 space-y-1.5" data-comment-id="${c.id}">
+                            <textarea name="text" rows="3" maxlength="3000" class="w-full rounded-lg border border-str bg-sur px-2 py-1.5 text-xs" required>${escapeHtml(c.text)}</textarea>
+                            <div class="flex justify-end gap-1.5">
+                              <button type="button" data-action="admin-cancel-edit-comment" class="px-2 py-1 rounded border border-sub text-[10px]">Batal</button>
+                              <button type="submit" class="px-2 py-1 rounded btn-accent text-[10px] font-semibold">Simpan</button>
+                            </div>
+                          </form>
+                        ` : `<span class="text-sec">${escapeHtml(c.text)}</span>`}
                       </div>
                       <div class="flex items-center gap-1 shrink-0">
                         <button type="button" data-action="admin-reply-comment-prompt" data-comment-id="${c.id}" class="px-2 py-1 rounded border border-str text-[10px] font-semibold text-acc">Balas</button>
+                        <button type="button" data-action="admin-edit-comment-prompt" data-comment-id="${c.id}" class="px-2 py-1 rounded border border-sub text-[10px] font-semibold text-sec">Edit</button>
                         <button type="button" data-action="admin-toggle-pin-comment" data-comment-id="${c.id}" data-pinned="${c.isPinned ? "true" : "false"}" class="px-2 py-1 rounded border border-sub text-[10px] font-semibold text-sec">${c.isPinned ? "Lepas pin" : "Pin"}</button>
                         <button type="button" data-action="admin-del-comment" data-comment-id="${c.id}" class="px-2 py-1 rounded border border-sub text-[10px]" style="color:var(--danger);">Hapus</button>
                       </div>
@@ -6503,6 +6513,30 @@
             saveState();
             render();
             showToast(replyId ? "Balasan diperbarui." : "Marginalia diperbarui.");
+          } catch (error) {
+            showToast(error.message || "Gagal memperbarui Marginalia.");
+          }
+        });
+      });
+
+      document.querySelectorAll(".admin-edit-comment-form").forEach(form => {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const commentId = form.getAttribute("data-comment-id");
+          const text = form.querySelector("[name='text']")?.value.trim();
+          if (!commentId || !text || text.length > 3000) return;
+          try {
+            const result = await readerApi(`/admin/reader/comments/${encodeURIComponent(commentId)}`, {
+              method: "PATCH",
+              body: JSON.stringify({ text })
+            });
+            if (result.comment) {
+              state.chapterComments = state.chapterComments.map(item => String(item.id) === String(commentId) ? result.comment : item);
+            }
+            ui.adminEditingCommentId = null;
+            saveState();
+            render();
+            showToast("Marginalia berhasil diperbarui.");
           } catch (error) {
             showToast(error.message || "Gagal memperbarui Marginalia.");
           }
@@ -8219,6 +8253,15 @@
             }
             return;
           }
+          case "admin-edit-comment-prompt": {
+            ui.adminEditingCommentId = String(actionEl.getAttribute("data-comment-id") || "");
+            render();
+            return;
+          }
+          case "admin-cancel-edit-comment":
+            ui.adminEditingCommentId = null;
+            render();
+            return;
           case "admin-toggle-pin-comment": {
             const cid = actionEl.getAttribute("data-comment-id");
             const comment = state.chapterComments.find(item => String(item.id) === String(cid));
