@@ -3700,7 +3700,7 @@
                       <div class="newly-home-copy">
                         <div class="realm-novel-mark mb-0.5">${escapeHtml(getNovelRealmMark(novel))}</div>
                         <h3 class="newly-home-title">${escapeHtml(novel.title)}</h3>
-                        <div class="newly-home-chapter">Folio ${escapeHtml(getDisplayChapterNumber(novel.id, chap.number))} · ${escapeHtml(chap.title)}</div>
+                        <div class="newly-home-chapter">${escapeHtml(chap.title)}</div>
                         <div class="newly-home-meta">
                           <span data-live-ts="${chap.publishedAt || ''}" data-live-mode="relative">${escapeHtml(relTime)}</span>
                           ${isRead ? `<span class="text-acc font-semibold">• WITNESSED</span>` : `<span class="text-acc font-semibold">• UNWITNESSED</span>`}
