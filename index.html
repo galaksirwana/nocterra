@@ -2428,6 +2428,16 @@
       saveState();
     }
 
+    async function loadSiteSettingsFromServer() {
+      if (!currentServerIsAdmin || !currentAuthSession?.access_token) return;
+      const result = await readerApi("/site-settings");
+      if (result.settings) {
+        state.tagline = result.settings.tagline || state.tagline;
+        state.siteNotice = result.settings.siteNotice || state.siteNotice;
+        saveState();
+      }
+    }
+
     async function loadComplaintsFromServer() {
       if (!currentServerIsAdmin || !currentAuthSession?.access_token) return;
       const result = await readerApi("/admin/complaints");
@@ -5533,9 +5543,12 @@
             ${state.complaintMessages.length === 0 ? `<p class="text-xs text-mut">Belum ada pesan pengaduan pembaca.</p>` : ""}
             ${state.complaintMessages.map(comp => `
               <div class="p-3 rounded-lg border border-sub bg-pri space-y-1 text-xs">
-                <div class="flex justify-between font-bold">
-                  <span>${escapeHtml(comp.sender)} (${escapeHtml(comp.email)})</span>
-                  <span data-live-ts="${comp.createdAt || ''}" data-live-mode="relative" class="text-[10px] text-mut font-normal">${escapeHtml(formatRelativeTime(comp.createdAt, comp.time))}</span>
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="font-bold break-words">${escapeHtml(comp.sender)} · ${escapeHtml(comp.email || "Email tidak dicantumkan")}</div>
+                    <span data-live-ts="${comp.createdAt || ''}" data-live-mode="relative" class="text-[10px] text-mut font-normal">${escapeHtml(formatRelativeTime(comp.createdAt, comp.time))}</span>
+                  </div>
+                  <button type="button" data-action="admin-delete-complaint" data-complaint-id="${comp.id}" class="px-2 py-1 rounded border border-sub text-[10px] font-semibold shrink-0" style="color:var(--danger);">Hapus</button>
                 </div>
                 <div class="text-acc font-semibold">${escapeHtml(comp.subject)}</div>
                 <p class="text-sec leading-relaxed">${escapeHtml(comp.message)}</p>
@@ -7334,6 +7347,13 @@
             clearSelectedEditorImage();
             state.adminSubTab = actionEl.getAttribute("data-subtab");
             state.adminSidebarOpen = false;
+            if (state.adminSubTab === "manage") {
+              Promise.all([loadSiteSettingsFromServer(), loadComplaintsFromServer(), loadAdminNotificationsFromServer()])
+                .then(() => render())
+                .catch(error => showToast(error.message || "Gagal menyelaraskan Sanctuary Affairs."));
+              render();
+              return;
+            }
             if (state.adminSubTab === "stats") { loadAdminStats(); return; }
             if (state.adminSubTab === "realms") { loadLibraryFromServer().then(() => render()).catch(error => showToast(error.message || "Gagal memuat proyek mendatang.")); return; }
             saveState();
@@ -8091,13 +8111,38 @@
 
           case "admin-manage-section":
             state.adminManageSection = actionEl.getAttribute("data-section") || "settings"; render(); return;
-          case "admin-save-site-info":
-            state.tagline = document.getElementById("admin-site-tagline")?.value.trim() || state.tagline;
-            state.siteNotice = document.getElementById("admin-site-notice")?.value.trim() || state.siteNotice;
-            saveState();
-            render();
-            showToast("Identitas dan pemberitahuan beranda berhasil diperbarui.");
+          case "admin-save-site-info": {
+            const tagline = document.getElementById("admin-site-tagline")?.value.trim() || "";
+            const siteNotice = document.getElementById("admin-site-notice")?.value.trim() || "";
+            try {
+              const result = await readerApi("/admin/site-settings", {
+                method: "PATCH",
+                body: JSON.stringify({ tagline, siteNotice })
+              });
+              state.tagline = result.settings?.tagline || tagline;
+              state.siteNotice = result.settings?.siteNotice || siteNotice;
+              saveState();
+              render();
+              showToast("Identitas dan pemberitahuan beranda tersimpan di server.");
+            } catch (error) {
+              showToast(error.message || "Gagal menyimpan pengaturan situs.");
+            }
             return;
+          }
+          case "admin-delete-complaint": {
+            const id = actionEl.getAttribute("data-complaint-id");
+            if (!id) return;
+            try {
+              await readerApi(`/admin/complaints/${encodeURIComponent(id)}`, { method: "DELETE" });
+              state.complaintMessages = state.complaintMessages.filter(item => String(item.id) !== String(id));
+              saveState();
+              render();
+              showToast("Pengaduan dihapus.");
+            } catch (error) {
+              showToast(error.message || "Gagal menghapus pengaduan.");
+            }
+            return;
+          }
           case "admin-delete-notification": {
             const id = actionEl.getAttribute("data-notif-id");
             if (!id) return;
