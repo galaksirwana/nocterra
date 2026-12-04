@@ -2500,11 +2500,22 @@
       if (result.member) currentServerMember = result.member;
     }
 
+    async function refreshCommunityNovelReadCount() {
+      try {
+        const result = await libraryApi("/public/reading-stats");
+        state.communityNovelsRead = Number.isFinite(Number(result.novelsRead)) ? Number(result.novelsRead) : 0;
+        if (state.activeTab === "beranda") render();
+      } catch (error) {
+        console.warn("NOCTERRA community reading stats:", error);
+      }
+    }
+
     async function loadLibraryFromServer() {
       const result = await libraryApi("/library");
       state.novels = Array.isArray(result.novels) ? result.novels : [];
       state.chapters = Array.isArray(result.chapters) ? result.chapters : [];
       state.upcomingRealms = Array.isArray(result.upcomingRealms) ? result.upcomingRealms : [];
+      await refreshCommunityNovelReadCount();
       saveState();
       return result;
     }
@@ -2638,6 +2649,7 @@
       adminNotifications: [],
       novels: [],
       chapters: [],
+      communityNovelsRead: 0,
       chapterComments: [],
       leaderboardSeed: [],
       relicLeaderboardSeed: [],
@@ -3244,6 +3256,8 @@
       if (state.user.isRegistered && currentAuthSession?.access_token) {
         readerApi("/members/reading-history", {
           method: "POST", body: JSON.stringify({ chapterId: chap.id })
+        }).then(async () => {
+          await refreshCommunityNovelReadCount();
         }).catch(error => console.warn("NOCTERRA reading-history sync:", error));
       }
     }
@@ -3802,7 +3816,7 @@
           <section class="noct-home-stats" aria-label="Archive overview">
             <div><strong>${publishedNovels.length}</strong><span>RELICS IN THE ARCHIVE</span></div>
             <div><strong>${state.chapters.filter(c => !c.isDraft && uploadedNovelIds.has(c.novelId)).length}</strong><span>UNSEALED FOLIOS</span></div>
-            <div><strong>07</strong><span>KEEPER RANKS</span></div>
+            <div><strong>${Number(state.communityNovelsRead || 0).toLocaleString("id-ID")}</strong><span>NOVELS READ BY MEMBERS</span></div>
           </section>
 
           <style>
