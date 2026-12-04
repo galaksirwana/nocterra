@@ -1582,6 +1582,76 @@
       .bottom-nav-bar button, .reliquary-card, .reliquary-view-toggle button { transition: background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease; }
     }
 
+  
+    /* Mobile visual balance: compact controls and aligned catalogue cards */
+    @media (max-width: 767px) {
+      #main-app-header { padding: 9px 13px !important; gap: 10px; }
+      #nocterra-logo-trigger { gap: 8px; min-width: 0; }
+      #nocterra-logo-trigger > div:first-child { width: 30px; height: 30px; flex: 0 0 30px; }
+      #nocterra-logo-trigger > div:first-child svg { width: 17px; height: 17px; }
+      #nocterra-logo-trigger .font-literary { font-size: 17px; letter-spacing: .12em; }
+      #nocterra-logo-trigger .text-\[9px\] { font-size: 7px; letter-spacing: .16em; }
+      #main-app-header > div:last-child { gap: 6px; flex: 0 0 auto; }
+      #main-app-header > div:last-child > button,
+      #main-app-header > div:last-child > a {
+        width: 36px; height: 36px; padding: 0 !important;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 9px;
+      }
+      #main-app-header > div:last-child svg { width: 15px; height: 15px; }
+      .bottom-nav-bar {
+        padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px)) !important;
+        gap: 3px;
+      }
+      .bottom-nav-bar button { min-height: 44px; padding: 4px 2px; border-radius: 9px; }
+      .bottom-nav-bar button svg { width: 18px; height: 18px; margin-bottom: 1px; }
+      .bottom-nav-bar button span { font-size: 9px; line-height: 1.2; }
+      .app-shell { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+      .reliquary-toolbar { padding-bottom: 10px; }
+      .reliquary-sort select { min-height: 34px; padding: 5px 9px; font-size: 11px; }
+      .reliquary-view-toggle { padding: 3px; }
+      .reliquary-view-toggle button { min-width: 32px; min-height: 30px; width: 32px; height: 30px; font-size: 14px; }
+      .reliquary-collection.is-grid { align-items: stretch; gap: 10px 9px; }
+      .reliquary-grid-card { display: flex; flex-direction: column; min-height: 0; }
+      .reliquary-grid-card .reliquary-cover-wrap { flex: 0 0 auto; }
+      .reliquary-grid-card .reliquary-card-copy {
+        display: flex; flex: 1 1 auto; flex-direction: column;
+        min-height: 0; padding: 9px 9px 10px;
+      }
+      .reliquary-grid-card .reliquary-card-copy h2 {
+        min-height: 2.6em; margin-top: 5px; font-size: 12px; line-height: 1.3;
+      }
+      .reliquary-grid-card .reliquary-author { min-height: 1.35em; }
+      .reliquary-grid-card .reliquary-tags { min-height: 31px; align-content: flex-start; margin-top: 7px; }
+      .reliquary-grid-card .reliquary-stats { margin-top: auto; padding-top: 8px; }
+      .reliquary-card-copy .realm-novel-mark { min-height: 2.8em; font-size: 7px; }
+      .reliquary-list-card .reliquary-card-copy .realm-novel-mark { min-height: 0; }
+      .reliquary-list-card { min-height: 0; }
+      .reliquary-list-cover { flex-basis: 76px; width: 76px; min-height: 108px; }
+      .reliquary-list-cover > div, .reliquary-list-cover img { min-height: 108px; }
+      .reliquary-list-card .reliquary-card-copy h2 { min-height: 0; font-size: 12px; }
+      .reliquary-list-card .reliquary-tags { min-height: 0; }
+      main > div.flex.items-center.justify-between:has(> button[data-action="toggle-bookmark"]) { gap: 10px; }
+      main > div.flex.items-center.justify-between:has(> button[data-action="toggle-bookmark"]) button {
+        min-height: 32px; padding: 6px 10px !important; font-size: 10px; line-height: 1.2;
+        border-radius: 8px;
+      }
+      main > section.surface > div.flex.gap-4 { gap: 12px; }
+      main > section.surface > div.flex.gap-4 > div:first-child { flex: 0 0 auto; }
+      main > section.surface > div.flex.gap-4 h1 { font-size: 19px; line-height: 1.28; }
+      main > section.surface > div.flex.gap-4 .text-\[10px\] { font-size: 9px; }
+    }
+    @media (max-width: 380px) {
+      #nocterra-logo-trigger .font-literary { font-size: 15px; }
+      #nocterra-logo-trigger .text-\[9px\] { font-size: 6px; }
+      #main-app-header > div:last-child { gap: 4px; }
+      #main-app-header > div:last-child > button,
+      #main-app-header > div:last-child > a { width: 33px; height: 33px; }
+      .reliquary-grid-card .reliquary-card-copy { padding: 8px; }
+      .reliquary-grid-card .reliquary-card-copy h2 { font-size: 11px; }
+      .reliquary-card-copy .realm-novel-mark { font-size: 6.5px; }
+    }
+
   </style>
 </head>
 <body>
