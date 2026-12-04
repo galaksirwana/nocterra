@@ -3926,7 +3926,120 @@
               .home-newly-unsealed .newly-home-cover {flex-basis:72px;width:72px}
               .home-newly-unsealed .newly-home-entry {gap:10px;padding:9px}
             }
-          </style>
+          
+    /* NOCTERRA layout pass — staging only: consistent page width, spacing and reading comfort. */
+    #app > main {
+      width: 100%;
+      max-width: 1240px;
+      margin-inline: auto;
+      padding-inline: clamp(14px, 2.2vw, 28px);
+    }
+    .noct-home {
+      width: 100%;
+      max-width: 1160px;
+      padding-inline: clamp(14px, 2.2vw, 26px);
+    }
+    #main-app-header {
+      padding-inline: clamp(14px, 2.2vw, 28px);
+    }
+    #main-app-header > * {
+      min-width: 0;
+    }
+    .chapter-reading-column {
+      max-width: min(var(--chapter-content-max-w), 100%);
+      padding-inline: clamp(8px, 1.8vw, 18px);
+    }
+    .story-flow-identical {
+      font-size: clamp(15px, 1.15vw, 17px);
+      line-height: 1.88 !important;
+    }
+    .story-flow-identical > div,
+    .story-flow-identical > p,
+    .story-flow-identical > .story-block-item {
+      line-height: 1.88 !important;
+      margin-bottom: var(--paragraph-gap-after, var(--reader-paragraph-gap, 1.15em)) !important;
+    }
+    .reliquary-collection.is-grid {
+      align-items: stretch;
+      gap: clamp(12px, 1.5vw, 18px);
+    }
+    .reliquary-grid-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .reliquary-grid-card .reliquary-cover-wrap {
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+    }
+    .reliquary-grid-card .reliquary-cover-wrap > img,
+    .reliquary-grid-card .reliquary-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+    .reliquary-grid-card .reliquary-card-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    button, a, input, select, textarea, [role="button"] {
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
+    }
+    @media (min-width: 768px) {
+      #app > main { padding-top: 22px; padding-bottom: 42px; }
+      .reliquary-collection.is-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .chapter-reading-column { padding-inline: 12px; }
+    }
+    @media (min-width: 1200px) {
+      .reliquary-collection.is-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 767px) {
+      #app > main {
+        padding-inline: 12px;
+        padding-top: 12px;
+      }
+      .noct-home { padding-inline: 0; }
+      .noct-home-gateway {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: clamp(22px, 6vw, 30px);
+        border-radius: 14px;
+      }
+      .chapter-reading-column {
+        padding-inline: 4px;
+      }
+      .story-flow-identical {
+        font-size: 16px;
+        line-height: 1.9 !important;
+      }
+      .story-flow-identical > div,
+      .story-flow-identical > p,
+      .story-flow-identical > .story-block-item {
+        line-height: 1.9 !important;
+        margin-bottom: var(--paragraph-gap-after, var(--reader-paragraph-gap, 1.2em)) !important;
+      }
+      .reliquary-collection.is-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 10px;
+      }
+    }
+    @media (max-width: 380px) {
+      #app > main { padding-inline: 10px; }
+      .story-flow-identical { font-size: 15.5px; }
+      .reliquary-collection.is-grid { gap: 10px 8px; }
+    }
+</style>
 
           ${publishedNovels.length >= 2 ? `
             <section class="featured-dominions-section space-y-3">
