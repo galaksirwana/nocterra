@@ -1855,6 +1855,9 @@
         return;
       }
       applyRouteFromUrl();
+      if (state.activeTab === "reader" && state.selectedChapterId) {
+        recordChapterRead(state.selectedChapterId);
+      }
       render();
     });
 
@@ -8454,7 +8457,13 @@
       } catch (error) { console.warn("NOCTERRA library load:", error); }
       try {
         await loadReaderDataFromServer();
-        if (state.user.isRegistered) await loadReadingHistoryFromServer();
+        if (state.user.isRegistered) {
+          await loadReadingHistoryFromServer();
+          // Direct chapter links and page refreshes must also persist a read event.
+          if (state.activeTab === "reader" && state.selectedChapterId) {
+            recordChapterRead(state.selectedChapterId);
+          }
+        }
         if (currentServerIsAdmin) {
           await loadComplaintsFromServer();
           await loadAdminNotificationsFromServer();
