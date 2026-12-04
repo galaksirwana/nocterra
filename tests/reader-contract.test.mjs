@@ -167,7 +167,8 @@ test("Public-facing terminology follows the Nocterra lore without changing route
 
   for (const routeContract of [
     'data-tab="katalog"',
-    'data-tab="peringkat"',
+    'id: "peringkat"',
+    'data-tab="${item.id}"',
     'data-tab="akun"',
     'data-action="open-reader"',
     'data-action="open-novel"'
