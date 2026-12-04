@@ -2230,6 +2230,7 @@
         fontFamilyCss = "var(--font-body-serif)",
         fontSizePx = 15,
         paragraphSpacingPx = 16,
+        forceParagraphSpacing = false,
         extraClass = ""
       } = options;
 
@@ -2248,7 +2249,7 @@
           ? state.chapterComments.filter(c => c.chapterId === chapterId && c.paragraphId === pid).length
           : 0;
         const isSelectedPara = isInteractiveReader && activeParagraphId === pid;
-        const gapAfter = format.spacingAfter || paragraphSpacingPx;
+        const gapAfter = forceParagraphSpacing ? paragraphSpacingPx : (format.spacingAfter || paragraphSpacingPx);
         const paragraphStyle = [
           `--paragraph-gap-after:${Math.max(4, Math.min(48, Number(gapAfter) || 16))}px`
         ].join(";");
@@ -5622,7 +5623,8 @@
       };
       const currentFont = fontFamilies[state.readerSettings.fontFamily] || fontFamilies.lora;
       const fontSize = state.readerSettings.fontSize || 15;
-      const paragraphSpacing = 16;
+      const forceParagraphSpacing = novel?.title?.trim().toLowerCase() === "the laws of the hunt";
+      const paragraphSpacing = forceParagraphSpacing ? 24 : 16;
 
       const commentSort = ["terbaru", "terlama", "terpopuler"].includes(ui.commentSort) ? ui.commentSort : "terbaru";
       const chapComments = state.chapterComments.filter(c => c.chapterId === chap.id && !c.paragraphId).slice().sort((a, b) => {
@@ -5682,7 +5684,7 @@
                     <span class="text-xs text-sec font-medium">Paragraph Spacing</span>
                     <span class="font-code text-xs text-acc">${paragraphSpacing}px</span>
                   </div>
-                  <div class="rounded-lg border border-str bg-ele px-3 py-3 text-xs font-semibold text-acc">16px · Standard spacing</div>
+                  <div class="rounded-lg border border-str bg-ele px-3 py-3 text-xs font-semibold text-acc">${paragraphSpacing}px · Standard spacing</div>
                 </div>
                 <div class="space-y-2">
                   <div class="text-xs text-sec font-medium">Jenis Huruf</div>
@@ -5800,7 +5802,8 @@
               activeParagraphId: ui.activeParagraphId,
               fontFamilyCss: currentFont,
               fontSizePx: fontSize,
-              paragraphSpacingPx: paragraphSpacing
+              paragraphSpacingPx: paragraphSpacing,
+              forceParagraphSpacing
             })}
 
             ${chap.translatorNote ? `
