@@ -1923,7 +1923,7 @@ export default {
       }
     }
 
-    const adminReplyMatch = path.match(/^\\/admin\\/reader\\/comments\\/([^/]+)\\/replies\\/([^/]+)$/);
+    const adminReplyMatch = path.match(/^\/admin\/reader\/comments\/([^/]+)\/replies\/([^/]+)$/);
     if (adminReplyMatch) {
       const auth = await requireAdmin(request, env);
       if (auth.error) return withCors(auth.error, headers);
