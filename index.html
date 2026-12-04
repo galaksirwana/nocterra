@@ -284,7 +284,7 @@
     .story-flow-identical > div,
     .story-flow-identical > p,
     .story-flow-identical > .story-block-item {
-      margin: 0 0 var(--paragraph-gap-after, var(--reader-paragraph-gap, 24px)) 0 !important;
+      margin: 0 0 var(--paragraph-gap-after, var(--reader-paragraph-gap, 16px)) 0 !important;
       padding: 0 !important;
       line-height: 1.78 !important;
       min-height: 1.5em;
@@ -2096,7 +2096,7 @@
       const indent = Number(source.indent);
       if ([0, 24, 40].includes(indent)) clean.indent = indent;
       const spacingAfter = Number(source.spacingAfter);
-      if ([12, 24, 36].includes(spacingAfter)) clean.spacingAfter = spacingAfter;
+      if ([12, 16, 24, 36].includes(spacingAfter)) clean.spacingAfter = spacingAfter;
       return clean;
     }
 
@@ -2228,7 +2228,7 @@
         activeParagraphId = null,
         fontFamilyCss = "var(--font-body-serif)",
         fontSizePx = 15,
-        paragraphSpacingPx = 24,
+        paragraphSpacingPx = 16,
         extraClass = ""
       } = options;
 
@@ -2249,7 +2249,7 @@
         const isSelectedPara = isInteractiveReader && activeParagraphId === pid;
         const gapAfter = format.spacingAfter || paragraphSpacingPx;
         const paragraphStyle = [
-          `--paragraph-gap-after:${Math.max(4, Math.min(48, Number(gapAfter) || 24))}px`
+          `--paragraph-gap-after:${Math.max(4, Math.min(48, Number(gapAfter) || 16))}px`
         ].join(";");
         const contentStyle = [
           format.lineHeight ? `line-height:${format.lineHeight}` : "",
@@ -2263,7 +2263,7 @@
 
       return `
         <div class="story-flow-identical chapter-reading-column ${mode === "reader" ? "protected-story" : ""} ${extraClass}"
-          style="font-family:${fontFamilyCss}; font-size:${fontSizePx}px; --reader-paragraph-gap:${Math.max(4, Math.min(48, Number(paragraphSpacingPx) || 24))}px;">
+          style="font-family:${fontFamilyCss}; font-size:${fontSizePx}px; --reader-paragraph-gap:${Math.max(4, Math.min(48, Number(paragraphSpacingPx) || 16))}px;">
           ${blocksHtml}
         </div>
       `;
@@ -2665,7 +2665,7 @@
       readerSettings: {
         fontSize: 15,
         fontFamily: "serif",
-        paragraphSpacing: 24
+        paragraphSpacing: 16
       },
       user: {
         authUserId: null,
@@ -5303,7 +5303,7 @@
                   </div></div>
                   <div class="space-y-1.5"><span class="block text-[10px] font-semibold text-mut">Space After</span><div class="flex flex-wrap gap-1.5">
                     <button type="button" data-action="rte-paragraph-format" data-prop="spacingAfter" data-value="12" class="px-2.5 py-2 rounded-lg border border-str bg-sur text-[10px]">12px</button>
-                    <button type="button" data-action="rte-paragraph-format" data-prop="spacingAfter" data-value="24" class="px-2.5 py-2 rounded-lg border border-str bg-sur text-[10px]">24px · Default</button>
+                    <button type="button" data-action="rte-paragraph-format" data-prop="spacingAfter" data-value="16" class="px-2.5 py-2 rounded-lg border border-str bg-sur text-[10px]">16px · Default</button>
                     <button type="button" data-action="rte-paragraph-format" data-prop="spacingAfter" data-value="36" class="px-2.5 py-2 rounded-lg border border-str bg-sur text-[10px]">36px</button>
                   </div></div>
                   <p class="text-[10px] text-mut">Pengaturan hanya berlaku untuk paragraf tempat kursor berada. Paragraf lain tidak ikut berubah.</p>
@@ -5622,7 +5622,7 @@
       };
       const currentFont = fontFamilies[state.readerSettings.fontFamily] || fontFamilies.lora;
       const fontSize = state.readerSettings.fontSize || 15;
-      const paragraphSpacing = 24;
+      const paragraphSpacing = 16;
 
       const commentSort = ["terbaru", "terlama", "terpopuler"].includes(ui.commentSort) ? ui.commentSort : "terbaru";
       const chapComments = state.chapterComments.filter(c => c.chapterId === chap.id && !c.paragraphId).slice().sort((a, b) => {
@@ -5682,7 +5682,7 @@
                     <span class="text-xs text-sec font-medium">Paragraph Spacing</span>
                     <span class="font-code text-xs text-acc">${paragraphSpacing}px</span>
                   </div>
-                  <div class="rounded-lg border border-str bg-ele px-3 py-3 text-xs font-semibold text-acc">24px · Standard spacing</div>
+                  <div class="rounded-lg border border-str bg-ele px-3 py-3 text-xs font-semibold text-acc">16px · Standard spacing</div>
                 </div>
                 <div class="space-y-2">
                   <div class="text-xs text-sec font-medium">Jenis Huruf</div>
