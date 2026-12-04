@@ -664,12 +664,52 @@ export default {
       }
     }
 
+    if (path === "/site-settings" && request.method === "GET") {
+      try {
+        const rows = await readRows(env, "site_settings", "id=eq.true&select=tagline,site_notice,updated_at&limit=1");
+        const row = rows[0] || {};
+        return json({
+          settings: {
+            tagline: row.tagline || "Where Forgotten Words Find Eternity.",
+            siteNotice: row.site_notice || "Setiap karya memiliki hak untuk dikenang. Nocterra menjaga asal-usulnya, memahami maknanya, dan membuka jalan agar dapat diwariskan.",
+            updatedAt: row.updated_at || null
+          }
+        }, 200, headers);
+      } catch (error) {
+        return json({ error: "Gagal memuat pengaturan situs." }, 502, headers);
+      }
+    }
+
+    if (path === "/admin/site-settings" && request.method === "PATCH") {
+      const auth = await requireAdmin(request, env);
+      if (auth.error) return withCors(auth.error, headers);
+      try {
+        const parsed = await readJsonWithLimit(request, 12 * 1024);
+        if (parsed.error) return json({ error: parsed.error }, 413, headers);
+        const body = parsed.body && typeof parsed.body === "object" && !Array.isArray(parsed.body) ? parsed.body : {};
+        const tagline = typeof body.tagline === "string" ? body.tagline.trim() : "";
+        const siteNotice = typeof body.siteNotice === "string" ? body.siteNotice.trim() : "";
+        if (!tagline || tagline.length > 180) return json({ error: "Tagline wajib diisi dan maksimal 180 karakter." }, 400, headers);
+        if (!siteNotice || siteNotice.length > 5000) return json({ error: "Pengumuman wajib diisi dan maksimal 5.000 karakter." }, 400, headers);
+        const rows = await writeRow(env, "site_settings", "PATCH", {
+          tagline,
+          site_notice: siteNotice,
+          updated_at: new Date().toISOString()
+        }, "true");
+        if (!rows.length) return json({ error: "Pengaturan situs belum tersedia." }, 404, headers);
+        return json({ success: true, settings: { tagline: rows[0].tagline, siteNotice: rows[0].site_notice, updatedAt: rows[0].updated_at } }, 200, headers);
+      } catch (error) {
+        return json({ error: "Gagal menyimpan pengaturan situs.", detail: String(error.message || "") }, 502, headers);
+      }
+    }
+
     if (path === "/complaints" && request.method === "POST") {
       try {
         const parsed = await readJsonWithLimit(request, 16 * 1024);
         if (parsed.error) return json({ error: parsed.error }, 413, headers);
         const body = parsed.body && typeof parsed.body === "object" && !Array.isArray(parsed.body) ? parsed.body : {};
         const name = typeof body.name === "string" ? body.name.trim() : "Pembaca NOCTERRA";
+        const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
         const subject = typeof body.subject === "string" ? body.subject.trim() : "";
         const message = typeof body.message === "string" ? body.message.trim() : "";
         if (!subject || subject.length > 160) {
@@ -681,11 +721,15 @@ export default {
         if (name.length > 80) {
           return json({ error: "Nama maksimal 80 karakter." }, 400, headers);
         }
+        if (email.length > 254 || (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))) {
+          return json({ error: "Alamat email tidak valid." }, 400, headers);
+        }
         if (!(await allowComplaintSubmission(request, env))) {
           return json({ error: "Terlalu banyak pengaduan. Coba lagi nanti." }, 429, headers);
         }
         const rows = await writeRow(env, "complaints", "POST", {
           name: name || "Pembaca NOCTERRA",
+          email,
           subject,
           message
         });
@@ -699,13 +743,15 @@ export default {
       const auth = await requireAdmin(request, env);
       if (auth.error) return withCors(auth.error, headers);
       try {
-        const rows = await readRows(env, "complaints", "select=id,name,subject,message,created_at&order=created_at.desc&limit=200");
+        const rows = await readRows(env, "complaints", "select=id,name,email,subject,message,created_at&order=created_at.desc&limit=200");
         const complaints = rows.map(row => ({
           id: row.id,
           sender: row.name || "Pembaca NOCTERRA",
+          email: row.email || "",
           subject: row.subject || "",
           message: row.message || "",
-          date: row.created_at ? new Date(row.created_at).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) : ""
+          createdAt: row.created_at ? new Date(row.created_at).getTime() : null,
+          time: row.created_at ? new Date(row.created_at).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) : ""
         }));
         return json({ complaints }, 200, headers);
       } catch (error) {
