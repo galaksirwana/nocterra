@@ -546,8 +546,12 @@ async function createPublicNotification(env, { type, title, body, novelId = null
     created_at: new Date().toISOString(),
     timestamp_label: "Baru saja"
   };
-  try { await writeRow(env, "reader_notifications", "POST", row); }
-  catch (error) { /* Publishing must not fail because notification delivery failed. */ }
+  try {
+    await writeRow(env, "reader_notifications", "POST", row);
+  } catch (error) {
+    // Keep publishing resilient, but expose the reason in Worker logs for diagnosis.
+    console.warn("NOCTERRA notification insert failed:", type, String(error?.message || error));
+  }
 }
 
 function withCors(response, headers) {
