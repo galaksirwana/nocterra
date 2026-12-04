@@ -12,7 +12,7 @@ Staging is isolated from production. See [STAGING.md](STAGING.md) before changin
 - Worker syntax: `node --experimental-default-type=module --check worker.js`
 - Reader/Worker contract tests: `node --experimental-default-type=module --test tests/reader-contract.test.mjs`
 
-The `.github/workflows/nocterra.yml` workflow validates changes and only contains the staging Worker deployment path. It does not deploy the production Worker or Pages site, and it does not run database migrations.
+Validation and deployment are performed manually; this repository branch does not include a GitHub Actions workflow. The production Worker and Pages site are not deployed by this PR, and database migrations must not be replayed against production.
 
 ## Supabase
 
