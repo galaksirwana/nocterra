@@ -2539,6 +2539,28 @@
           } catch (error) { console.warn("NOCTERRA release sync:", error); }
         })
         .subscribe();
+
+      // Sanctuary Dispatches harus ikut tersinkron tanpa menunggu halaman dimuat ulang.
+      supabaseClient.channel("nocterra-notification-dispatches")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "reader_notifications" }, async payload => {
+          try {
+            const recipientId = payload.new?.recipient_user_id || null;
+            if (recipientId && recipientId !== currentAuthUser?.id) return;
+            const result = await readerApi("/notifications");
+            const serverNotifications = Array.isArray(result.notifications) ? result.notifications : [];
+            const serverIds = new Set(serverNotifications.map(n => String(n.id)));
+            state.notifications = [
+              ...serverNotifications,
+              ...state.notifications.filter(n => n.type === "reminder" && !serverIds.has(String(n.id)))
+            ];
+            if (currentServerIsAdmin) await loadAdminNotificationsFromServer();
+            saveState();
+            render();
+          } catch (error) {
+            console.warn("NOCTERRA notification realtime sync:", error);
+          }
+        })
+        .subscribe();
     }
 
     async function refreshServerAuth(sessionOverride, useSessionOverride = false) {
