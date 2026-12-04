@@ -1923,6 +1923,32 @@ export default {
       }
     }
 
+    const adminReplyMatch = path.match(/^\\/admin\\/reader\\/comments\\/([^/]+)\\/replies\\/([^/]+)$/);
+    if (adminReplyMatch) {
+      const auth = await requireAdmin(request, env);
+      if (auth.error) return withCors(auth.error, headers);
+      const commentId = decodeURIComponent(adminReplyMatch[1]);
+      const replyId = decodeURIComponent(adminReplyMatch[2]);
+      if (request.method !== "DELETE") return json({ error: "Method not allowed." }, 405, headers);
+      try {
+        const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
+        if (!rows.length) return json({ error: "Komentar induk tidak ditemukan." }, 404, headers);
+        const replies = Array.isArray(rows[0].replies) ? rows[0].replies : [];
+        const nextReplies = replies.filter(reply => String(reply.id) !== replyId);
+        if (nextReplies.length === replies.length) return json({ error: "Balasan tidak ditemukan." }, 404, headers);
+        const updated = await supabaseRequest(env, `/rest/v1/reader_comments?id=eq.${encodeURIComponent(commentId)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+          body: JSON.stringify({ replies: nextReplies })
+        });
+        const raw = await updated.text();
+        if (!updated.ok) throw new Error(`admin_reply_delete_${updated.status}: ${raw.slice(0, 250)}`);
+        return json({ comment: mapReaderComment(JSON.parse(raw)[0], auth.user.id) }, 200, headers);
+      } catch (error) {
+        return json({ error: "Gagal menghapus balasan.", detail: String(error.message || "") }, 502, headers);
+      }
+    }
+
     if (path.startsWith("/admin/reader/comments/")) {
       const auth = await requireAdmin(request, env);
       if (auth.error) return withCors(auth.error, headers);
