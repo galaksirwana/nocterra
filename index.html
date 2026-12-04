@@ -5518,6 +5518,7 @@
                       </div>
                       <div class="flex items-center gap-1 shrink-0">
                         <button type="button" data-action="admin-reply-comment-prompt" data-comment-id="${c.id}" class="px-2 py-1 rounded border border-str text-[10px] font-semibold text-acc">Balas</button>
+                        <button type="button" data-action="admin-toggle-pin-comment" data-comment-id="${c.id}" data-pinned="${c.isPinned ? "true" : "false"}" class="px-2 py-1 rounded border border-sub text-[10px] font-semibold text-sec">${c.isPinned ? "Lepas pin" : "Pin"}</button>
                         <button type="button" data-action="admin-del-comment" data-comment-id="${c.id}" class="px-2 py-1 rounded border border-sub text-[10px]" style="color:var(--danger);">Hapus</button>
                       </div>
                     </div>
@@ -8218,6 +8219,29 @@
             }
             return;
           }
+          case "admin-toggle-pin-comment": {
+            const cid = actionEl.getAttribute("data-comment-id");
+            const comment = state.chapterComments.find(item => String(item.id) === String(cid));
+            if (!comment) return;
+            const nextPinned = !comment.isPinned;
+            try {
+              const result = await readerApi(`/admin/reader/comments/${encodeURIComponent(cid)}`, {
+                method: "PATCH",
+                body: JSON.stringify({ isPinned: nextPinned })
+              });
+              if (result.comment) {
+                state.chapterComments = state.chapterComments.map(item => String(item.id) === String(cid) ? result.comment : item);
+              } else {
+                comment.isPinned = nextPinned;
+              }
+              saveState();
+              render();
+              showToast(nextPinned ? "Marginalia disematkan." : "Sematan Marginalia dilepas.");
+            } catch (error) {
+              showToast(error.message || "Gagal mengubah sematan Marginalia.");
+            }
+            return;
+          }
           case "admin-del-comment": {
             const cid = actionEl.getAttribute("data-comment-id");
             try {
@@ -8237,7 +8261,7 @@
             const comment = state.chapterComments.find(c => c.id === cid);
             if (comment && comment.replies) {
               try {
-                const result = await readerApi(`/reader/comments/${encodeURIComponent(cid)}/replies/${encodeURIComponent(rid)}`, { method: "DELETE" });
+                const result = await readerApi(`/admin/reader/comments/${encodeURIComponent(cid)}/replies/${encodeURIComponent(rid)}`, { method: "DELETE" });
                 if (result.comment) {
                   state.chapterComments = state.chapterComments.map(item => item.id === cid ? result.comment : item);
                 } else {
