@@ -3548,8 +3548,12 @@
       // Tampilkan bab yang benar-benar sudah diterbitkan dari novel yang tersedia di arsip.
       const publishedChapters = state.chapters
         .filter(chap => !chap.isDraft && publishedNovels.some(novel => String(novel.id) === String(chap.novelId)))
-        .sort((a, b) => (Number(b.publishedAt) || Date.parse(b.publishDate || "") || 0) - (Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0))
-        .slice(0, 4);
+        .sort((a, b) => (Number(b.publishedAt) || Date.parse(b.publishDate || "") || 0) - (Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0));
+      // Beranda hanya menampilkan satu Folio terbaru untuk setiap Relic.
+      // Urutan tetap mengikuti waktu publikasi terbaru secara keseluruhan.
+      const latestPublishedChapters = publishedChapters.filter((chap, index, all) =>
+        all.findIndex(candidate => String(candidate.novelId) === String(chap.novelId)) === index
+      );
       const lastRead = state.user.lastRead;
       const lastNovel = lastRead ? publishedNovels.find(n => n.id === lastRead.novelId) : null;
       const lastChapter = lastRead ? state.chapters.find(c => c.id === lastRead.chapterId) : null;
@@ -3580,16 +3584,20 @@
 
           <style>
             .home-newly-unsealed .newly-home-entry {
-              display:flex;align-items:center;gap:13px;padding:11px;
-              border:1px solid var(--border-subtle);border-radius:15px;
-              background:var(--bg-surface);min-width:0;
+              display:flex;align-items:center;gap:14px;padding:12px;
+              border:1px solid var(--border-subtle);border-left:2px solid var(--accent-primary);
+              border-radius:13px;background:var(--bg-surface);min-width:0;
+              box-shadow:0 5px 18px rgba(0,0,0,.045);
+              transition:border-color .18s ease,transform .18s ease;
             }
+            .home-newly-unsealed .newly-home-entry:active {transform:scale(.99)}
             .home-newly-unsealed .newly-home-cover {
-              position:relative;flex:0 0 76px;width:76px;aspect-ratio:2/3;
-              overflow:hidden;border-radius:9px;background:var(--bg-elevated);
+              position:relative;flex:0 0 84px;width:84px;aspect-ratio:2/3;
+              overflow:hidden;border-radius:8px;background:var(--bg-elevated);
+              box-shadow:0 4px 12px rgba(0,0,0,.18);
             }
             .home-newly-unsealed .newly-home-cover img {
-              width:100%;height:100%;object-fit:contain!important;
+              width:100%;height:100%;object-fit:cover!important;
             }
             .home-newly-unsealed .newly-home-copy {min-width:0;flex:1}
             .home-newly-unsealed .newly-home-title {
@@ -3606,7 +3614,7 @@
               margin-top:5px;font-size:10px;color:var(--text-muted);
             }
             @media(max-width:380px) {
-              .home-newly-unsealed .newly-home-cover {flex-basis:68px;width:68px}
+              .home-newly-unsealed .newly-home-cover {flex-basis:72px;width:72px}
               .home-newly-unsealed .newly-home-entry {gap:10px;padding:9px}
             }
           </style>
@@ -3670,7 +3678,7 @@
             `}
           </section>
 
-          ${publishedChapters.length ? `
+          ${latestPublishedChapters.length ? `
             <section class="home-newly-unsealed">
               <div class="flex items-center justify-between mb-3">
                 <div>
@@ -3681,7 +3689,7 @@
                 <button data-action="nav" data-tab="releases" class="text-xs font-semibold text-acc px-2.5 py-1.5 rounded-lg border border-sub bg-sur shrink-0 self-start">View All →</button>
               </div>
               <div class="space-y-2.5">
-                ${publishedChapters.slice(0,4).map(chap => {
+                ${latestPublishedChapters.map(chap => {
                   const novel = state.novels.find(n => n.id === chap.novelId);
                   if (!novel) return "";
                   const isRead = state.user.readChapterIds.includes(chap.id);
