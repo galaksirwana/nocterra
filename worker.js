@@ -1,4 +1,6 @@
 const ALLOWED_ORIGINS = new Set([
+  "https://nocterra.pages.dev",
+  // Retain the previous production domain during the migration window.
   "https://nocterra-digital.pages.dev"
 ]);
 
