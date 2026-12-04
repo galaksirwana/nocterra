@@ -1514,15 +1514,15 @@
     .reliquary-author{overflow:hidden;margin-top:4px;color:var(--text-muted);font-size:9px;text-overflow:ellipsis;white-space:nowrap}
     .reliquary-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.reliquary-tags span{max-width:100%;overflow:hidden;padding:3px 6px;border:1px solid var(--border-subtle);border-radius:999px;background:var(--bg-elevated);color:var(--text-secondary);font-size:8px;text-overflow:ellipsis;white-space:nowrap}
     .reliquary-stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 7px;margin-top:9px;padding-top:8px;border-top:1px solid var(--border-subtle);color:var(--text-muted);font-size:8px}
-    .reliquary-list-card{display:flex;align-items:stretch;gap:11px;padding:9px}.reliquary-list-cover{flex:0 0 84px;width:84px;min-height:120px;overflow:hidden;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-elevated)}
-    .reliquary-list-cover>div,.reliquary-list-cover img{display:block;width:100%!important;height:100%!important;min-height:120px;object-fit:cover!important}
+    .reliquary-list-card{display:flex;align-items:stretch;gap:11px;padding:9px}.reliquary-list-cover{flex:0 0 90px;width:90px;min-height:128px;overflow:hidden;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-elevated)}
+    .reliquary-list-cover>div,.reliquary-list-cover img{display:block;width:100%!important;height:100%!important;min-height:128px;object-fit:cover!important}
     .reliquary-list-card .reliquary-card-copy{display:flex;flex:1;flex-direction:column;justify-content:center;padding:2px 0}
-    .reliquary-list-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}.reliquary-status-inline,.reliquary-new-label{color:var(--accent-primary);font-size:8px;font-weight:800}.reliquary-new-label{color:var(--danger)}
-    .reliquary-list-card .reliquary-card-copy h2{font-size:14px}.reliquary-list-card .reliquary-tags{margin-top:7px}.reliquary-list-card .reliquary-stats{justify-content:flex-start;gap:10px;margin-top:8px;font-size:8px}
+    .reliquary-list-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}.reliquary-status-inline,.reliquary-new-label{color:var(--accent-primary);font-size:9px;font-weight:800}.reliquary-new-label{color:var(--danger)}
+    .reliquary-list-card .reliquary-card-copy h2{font-size:15px}.reliquary-list-card .reliquary-tags{margin-top:7px}.reliquary-list-card .reliquary-stats{justify-content:flex-start;gap:10px;margin-top:8px;font-size:9px}
     .reliquary-chevron{align-self:center;color:var(--accent-primary);font-family:Georgia,serif;font-size:26px}
     .reliquary-empty{grid-column:1/-1;padding:30px 18px;border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-surface);text-align:center}.reliquary-empty>span{color:var(--accent-primary);font-size:24px}.reliquary-empty p{margin-top:6px;color:var(--text-muted);font-size:11px}.reliquary-empty button{margin-top:14px;padding:8px 12px;border:1px solid var(--border-subtle);border-radius:9px;color:var(--accent-primary);font-size:10px;font-weight:700}
     @media(min-width:640px){.reliquary-collection.is-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.reliquary-card-copy{padding:12px}.reliquary-card-copy h2{font-size:15px}.reliquary-list-cover{flex-basis:96px;width:96px;min-height:136px}.reliquary-list-cover>div,.reliquary-list-cover img{min-height:136px}}
-    @media(max-width:360px){.reliquary-toolbar-actions{gap:5px}.reliquary-sort select{max-width:86px}.reliquary-list-cover{flex-basis:70px;width:70px;min-height:106px}.reliquary-list-cover>div,.reliquary-list-cover img{min-height:106px}.reliquary-list-card{gap:8px;padding:8px}}
+    @media(max-width:360px){.reliquary-toolbar-actions{gap:5px}.reliquary-sort select{max-width:86px}.reliquary-list-cover{flex-basis:82px;width:82px;min-height:116px}.reliquary-list-cover>div,.reliquary-list-cover img{min-height:116px}.reliquary-list-card{gap:8px;padding:8px}}
 
     /* Touch-first responsive refinements */
     @media (max-width: 767px) {
@@ -1558,8 +1558,8 @@
       .reliquary-card-copy { padding: 9px; }
       .reliquary-card-copy h2 { font-size: 12px; }
       .reliquary-list-card { min-height: 126px; }
-      .reliquary-list-cover { flex-basis: 82px; width: 82px; min-height: 116px; }
-      .reliquary-list-cover > div, .reliquary-list-cover img { min-height: 116px; }
+      .reliquary-list-cover { flex-basis: 88px; width: 88px; min-height: 124px; }
+      .reliquary-list-cover > div, .reliquary-list-cover img { min-height: 124px; }
       .reliquary-card:active, .featured-dominion-open:active { transform: scale(.985); }
       .noct-home section:has(> .rounded-xl.surface.border-str) { padding-left: 10px; }
       .noct-home .noct-mobile-grid { grid-template-columns: minmax(0,1fr); }
@@ -1625,13 +1625,13 @@
       .reliquary-grid-card .reliquary-author { min-height: 1.35em; }
       .reliquary-grid-card .reliquary-tags { min-height: 31px; align-content: flex-start; margin-top: 7px; }
       .reliquary-grid-card .reliquary-stats { margin-top: auto; padding-top: 8px; }
-      .reliquary-card-copy .realm-novel-mark { min-height: 2.8em; font-size: 7px; }
-      .reliquary-list-card .reliquary-card-copy .realm-novel-mark { min-height: 0; }
+      .reliquary-card-copy .realm-novel-mark { min-height: 2.8em; font-size: 8px; }
+      .reliquary-list-card .reliquary-card-copy .realm-novel-mark { min-height: 0; font-size: 9px; }
       .reliquary-list-card { min-height: 0; }
       .reliquary-list-cover { flex-basis: 76px; width: 76px; min-height: 108px; }
       .reliquary-list-cover > div, .reliquary-list-cover img { min-height: 108px; }
-      .reliquary-list-card .reliquary-card-copy h2 { min-height: 0; font-size: 12px; }
-      .reliquary-list-card .reliquary-tags { min-height: 0; }
+      .reliquary-list-card .reliquary-card-copy h2 { min-height: 0; font-size: 14px; }
+      .reliquary-list-card .reliquary-tags { min-height: 0; } .reliquary-list-card .reliquary-tags span { font-size: 9px; }
       main > div.flex.items-center.justify-between:has(> button[data-action="toggle-bookmark"]) { gap: 10px; }
       main > div.flex.items-center.justify-between:has(> button[data-action="toggle-bookmark"]) button {
         min-height: 32px; padding: 6px 10px !important; font-size: 10px; line-height: 1.2;
@@ -4275,7 +4275,7 @@
               </div>
             </div>
 
-            ${firstChapter ? `<button type="button" data-action="open-reader" data-chapter-id="${firstChapter.id}" class="w-full flex items-center justify-between gap-3 rounded-xl border border-acc/50 bg-acc-soft px-4 py-3.5 text-left shadow-sm active:scale-[0.99] transition-transform"><span class="min-w-0"><span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-acc">THE FIRST FOLIO AWAITS</span><span class="block mt-1 text-sm font-bold text-pri">Mulai Membaca</span><span class="block mt-0.5 text-xs text-sec line-clamp-1">${escapeHtml(firstChapter.title)}</span></span><span class="shrink-0 text-xl text-acc" aria-hidden="true">→</span></button>` : `<div class="rounded-xl border border-sub bg-ele px-4 py-3 text-xs text-mut">Folio pertama belum tersedia.</div>`}
+            ${firstChapter ? `<button type="button" data-action="open-reader" data-chapter-id="${firstChapter.id}" aria-label="Mulai membaca dari Folio pertama" class="w-full flex items-center justify-between gap-3 rounded-lg border border-acc/35 bg-acc-soft/60 px-3.5 py-3 text-left active:opacity-80 transition-opacity"><span class="min-w-0"><span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-acc">FIRST FOLIO · ACCESS GRANTED</span><span class="block mt-1 text-[13px] font-bold text-pri">Mulai Membaca</span><span class="block mt-0.5 text-[11px] text-sec line-clamp-1">${escapeHtml(firstChapter.title)}</span></span><span class="shrink-0 text-lg text-acc" aria-hidden="true">→</span></button>` : `<div class="rounded-lg border border-sub bg-ele px-3.5 py-3 text-[11px] text-mut">Folio pertama belum tersedia.</div>`}
 
             <div class="pt-3 border-t border-sub">
               <div class="text-xs font-semibold uppercase tracking-wider text-mut mb-1">Relic Description</div>
