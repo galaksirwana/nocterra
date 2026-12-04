@@ -1,0 +1,98 @@
+name: Nocterra Pipeline
+# One pipeline: validate every change, deploy only the staging Worker.
+# Production is intentionally not a deployment target.
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nocterra-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Worker syntax
+        run: node --experimental-default-type=module --check worker.js
+      - name: Run Reader and Worker contract tests
+        run: node --experimental-default-type=module --test tests/reader-contract.test.mjs
+
+  deploy-staging:
+    name: Deploy Staging Worker
+    needs: quality
+    if: >-
+      github.ref == 'refs/heads/redesign/nocterra-sanctuary' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.STAGING_SUPABASE_SERVICE_ROLE_KEY }}
+      NOCTERRA_GUEST_SIGNING_SECRET: ${{ secrets.STAGING_NOCTERRA_GUEST_SIGNING_SECRET }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate staging credentials
+        shell: bash
+        run: |
+          missing=0
+          for key in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID SUPABASE_SERVICE_ROLE_KEY NOCTERRA_GUEST_SIGNING_SECRET; do
+            if [ -z "${!key}" ]; then
+              echo "::error::Missing GitHub Actions secret for ${key} (see STAGING.md)."
+              missing=1
+            fi
+          done
+          if [ "${#NOCTERRA_GUEST_SIGNING_SECRET}" -lt 32 ]; then
+            echo "::error::STAGING_NOCTERRA_GUEST_SIGNING_SECRET must contain at least 32 characters."
+            missing=1
+          fi
+          exit "$missing"
+      - name: Upload staging secrets
+        shell: bash
+        run: |
+          printf '%s' "$SUPABASE_SERVICE_ROLE_KEY" | npx --yes wrangler@3.90.0 secret put SUPABASE_SERVICE_ROLE_KEY --config wrangler.staging.jsonc
+          printf '%s' "$NOCTERRA_GUEST_SIGNING_SECRET" | npx --yes wrangler@3.90.0 secret put NOCTERRA_GUEST_SIGNING_SECRET --config wrangler.staging.jsonc
+      - name: Deploy staging Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.staging.jsonc
+
+  smoke-staging:
+    name: Staging Integration Smoke Test
+    needs: deploy-staging
+    if: needs.deploy-staging.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NOCTERRA_PREVIEW_URL: https://redesign-nocterra-sanctuary.nocterra-digital.pages.dev
+      NOCTERRA_STAGING_WORKER_URL: https://nocterra-api-staging.nocterrars.workers.dev
+      NOCTERRA_STAGING_SUPABASE_URL: https://fyfqshhmhsprzmshqyyz.supabase.co
+      NOCTERRA_STAGING_SUPABASE_KEY: sb_publishable_I3IjhgVXlwli6QiFiw7dgw_UORovAiM
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify deployed staging integration
+        run: node scripts/staging-smoke.mjs
