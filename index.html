@@ -910,7 +910,8 @@
     #reader-story-article .story-flow-identical { display:flex !important; flex-direction:column !important; gap:0 !important; line-height:1.78 !important; }
     #reader-story-article .story-block-item { display:block; position:relative; margin:0 0 var(--paragraph-gap-after, var(--reader-paragraph-gap, 16px)) 0 !important; padding:0 !important; line-height:inherit !important; }
     #reader-story-article .story-empty-line { margin:0 !important; }
-    #reader-story-article .story-paragraph-content { line-height:inherit; }
+    #reader-story-article .story-paragraph-content { line-height:inherit; font-size:inherit !important; }
+    #reader-story-article .story-paragraph-content * { font-size:inherit !important; }
     #reader-story-article .story-paragraph-content > p { margin:0 !important; line-height:inherit; }
     #reader-story-article .story-block-item.has-comments { border-left:0 !important; padding-left:0 !important; }
     #reader-story-article .story-paragraph-content { min-width:0; }
@@ -2253,7 +2254,6 @@
         ].join(";");
         const contentStyle = [
           format.lineHeight ? `line-height:${format.lineHeight}` : "",
-          format.fontSize ? `font-size:${format.fontSize}px` : "",
           format.align ? `text-align:${format.align}` : "",
           format.indent !== undefined ? `text-indent:${format.indent}px` : ""
         ].filter(Boolean).join(";");
