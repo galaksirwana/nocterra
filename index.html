@@ -4243,7 +4243,7 @@
               <div class="text-xs text-sec leading-relaxed font-reading-serif ${synopsisExpanded ? '' : 'line-clamp-3'}">
                 ${sanitizeHtml(novel.synopsis)}
               </div>
-              ${(novel.categories || []).length ? `<div class="flex flex-wrap gap-1.5 mt-2.5" aria-label="Genre">${(novel.categories || []).slice(0,2).map(cat => `<span class="px-2 py-0.5 rounded-md bg-ele border border-sub text-[10px] text-sec">${escapeHtml(cat)}</span>`).join("")}</div>` : ""}
+              ${(novel.categories || []).length ? `<div class="flex flex-wrap gap-1.5 mt-2.5" aria-label="Genre">${(novel.categories || []).map(cat => `<span class="px-2 py-0.5 rounded-md bg-ele border border-sub text-[10px] text-sec">${escapeHtml(cat)}</span>`).join("")}</div>` : ""}
               <button data-action="toggle-synopsis" class="mt-2 text-xs font-semibold text-acc">
                 ${synopsisExpanded ? 'Tutup Deskripsi ▲' : 'Baca Deskripsi Lengkap ▼'}
               </button>
