@@ -174,3 +174,13 @@ test("Public-facing terminology follows the Nocterra lore without changing route
     'data-action="open-novel"'
   ]) assert.ok(index.includes(routeContract), `Internal route contract changed: ${routeContract}`);
 });
+
+
+test("Public library fetches chapter metadata without downloading full chapter bodies", () => {
+  const libraryStart = worker.indexOf('if (path === "/library" && request.method === "GET")');
+  const libraryEnd = worker.indexOf('if (path.startsWith("/admin/upcoming-realms"))', libraryStart);
+  const libraryHandler = worker.slice(libraryStart, libraryEnd);
+  assert.match(libraryHandler, /select=id,novel_id,number,title,category,publish_date,published_at,is_draft,appreciations/);
+  assert.doesNotMatch(libraryHandler, /select=\*&novel_id=in/);
+  assert.match(worker, /chapterContentMatch\s*=\s*path\.match/);
+});

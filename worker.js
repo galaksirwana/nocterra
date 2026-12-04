@@ -1104,10 +1104,13 @@ export default {
 
           const chapterFilter = admin ? "" : "&is_draft=eq.false";
 
+          // The library only needs chapter metadata. Fetching paragraphs for hundreds
+          // of chapters here needlessly inflates the Worker subrequest and CPU cost;
+          // full chapter bodies are fetched on demand by /chapters/:id/content.
           chapterRows = await readRows(
             env,
             "chapters",
-            `select=*&novel_id=in.(${encodeURIComponent(ids)})${chapterFilter}&order=number.asc`
+            `select=id,novel_id,number,title,category,publish_date,published_at,is_draft,appreciations&novel_id=in.(${encodeURIComponent(ids)})${chapterFilter}&order=number.asc`
           );
         }
 
