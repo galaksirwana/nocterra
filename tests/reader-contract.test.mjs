@@ -17,10 +17,10 @@ test("Worker exposes a dedicated protected chapter-content route", () => {
 test("Worker runtime accepts preflight only from the production Pages origin", async () => {
   const allowed = await workerRuntime.fetch(new Request("https://nocterra-api.nocterrars.workers.dev/reader/profile", {
     method: "OPTIONS",
-    headers: { Origin: "https://nocterra-digital.pages.dev" }
+    headers: { Origin: "https://nocterra.pages.dev" }
   }), {});
   assert.equal(allowed.status, 204);
-  assert.equal(allowed.headers.get("Access-Control-Allow-Origin"), "https://nocterra-digital.pages.dev");
+  assert.equal(allowed.headers.get("Access-Control-Allow-Origin"), "https://nocterra.pages.dev");
   assert.equal(allowed.headers.get("Access-Control-Allow-Credentials"), "true");
 
   const preview = await workerRuntime.fetch(new Request("https://nocterra-api.nocterrars.workers.dev/reader/profile", {
@@ -32,6 +32,7 @@ test("Worker runtime accepts preflight only from the production Pages origin", a
 });
 
 test("Production CORS allowlist does not trust preview or arbitrary subdomains", () => {
+  assert.match(worker, /https:\/\/nocterra\.pages\.dev/);
   assert.match(worker, /https:\/\/nocterra-digital\.pages\.dev/);
   assert.doesNotMatch(worker, /https:\/\/redesign-nocterra-sanctuary\.nocterra-digital\.pages\.dev/);
   assert.doesNotMatch(worker, /https:\/\/\*\.nocterra-digital\.pages\.dev/);
@@ -128,7 +129,7 @@ test("Member reading history rejects missing and unpublished chapters", () => {
 });
 
 test("Member reading progression is synchronized from the durable history table", async () => {
-  const migration = await readFile(new URL("../supabase/migrations/202612040001_nocterra_authoritative_member_read_progress.sql", import.meta.url), "utf8");
+  const migration = await readFile(new URL("../supabase/migrations/20261204112548_nocterra_authoritative_member_read_progress.sql", import.meta.url), "utf8");
   assert.match(migration, /pg_advisory_xact_lock/);
   assert.match(migration, /jsonb_agg\(chapter_id ORDER BY read_at DESC\)/i);
   assert.match(migration, /read_count\s*=\s*progress\.read_count/i);
@@ -166,7 +167,8 @@ test("Public-facing terminology follows the Nocterra lore without changing route
 
   for (const routeContract of [
     'data-tab="katalog"',
-    'data-tab="peringkat"',
+    'id: "peringkat"',
+    'data-tab="${item.id}"',
     'data-tab="akun"',
     'data-action="open-reader"',
     'data-action="open-novel"'

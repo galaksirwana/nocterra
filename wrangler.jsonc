@@ -24,5 +24,10 @@
         }
       }
     ]
+  },
+  "workers_dev": true,
+  "vars": {
+    "SUPABASE_URL": "https://ksjsfxlmmvpnfuunzsrs.supabase.co",
+    "CORS_ALLOWED_ORIGINS": "https://nocterra.pages.dev,https://nocterra-digital.pages.dev"
   }
 }
