@@ -2256,6 +2256,9 @@ footer { background:transparent !important; }
     };
 
     let state = loadState();
+    if (state.activeTab === "percakapan") state.activeTab = "beranda";
+    if (state.previousTab === "percakapan") state.previousTab = "beranda";
+    if (state.detailSubTab === "review") state.detailSubTab = "bab";
 
     function loadState() {
       try {
