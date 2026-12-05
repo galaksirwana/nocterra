@@ -452,3 +452,215 @@ select {
     transition: none !important;
   }
 }
+
+
+/* Pass 3 — the Grand Archive colophon. A more deliberate ending to the Sanctuary. */
+html[data-theme][data-theme-variant] .noct-colophon.noct-colophon-reimagined {
+  margin-top: clamp(52px, 8vw, 88px) !important;
+  padding: 34px 20px calc(30px + env(safe-area-inset-bottom, 0px)) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--border-strong) !important;
+  background:
+    radial-gradient(ellipse at 16% 0%, color-mix(in srgb, var(--accent-primary) 13%, transparent), transparent 42%),
+    radial-gradient(ellipse at 88% 30%, color-mix(in srgb, var(--accent-primary) 7%, transparent), transparent 38%),
+    linear-gradient(180deg, var(--bg-elevated), var(--bg-primary) 62%, var(--bg-surface)) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme][data-theme-variant] .noct-colophon.noct-colophon-reimagined::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .12;
+  background-image: linear-gradient(90deg, transparent 49.8%, var(--accent-primary) 50%, transparent 50.2%), radial-gradient(var(--accent-primary) .65px, transparent .7px);
+  background-size: 100% 100%, 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+  pointer-events: none;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-inner {
+  max-width: 1040px;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--accent-primary);
+  font: 800 9px/1.4 var(--font-mono);
+  letter-spacing: .16em;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-index {
+  color: var(--text-muted);
+  text-align: right;
+  letter-spacing: .1em;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-masthead {
+  gap: 16px;
+  padding: 24px 0 20px;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-sigil {
+  position: relative;
+  flex-basis: 62px;
+  width: 62px;
+  height: 62px;
+  border: 1px solid var(--accent-primary);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 5px var(--bg-elevated), inset 0 0 0 6px color-mix(in srgb, var(--accent-primary) 35%, transparent), 0 0 24px color-mix(in srgb, var(--accent-primary) 10%, transparent);
+  font-size: 30px;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-sigil i {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 48%, transparent);
+  border-radius: 50%;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-brand strong {
+  font-size: clamp(26px, 4vw, 34px);
+  letter-spacing: .2em;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-overline {
+  letter-spacing: .2em;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-tagline {
+  letter-spacing: .17em;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-curator-presence {
+  padding: 8px 11px;
+  font-size: 8px;
+  letter-spacing: .09em;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 0 25px;
+  color: var(--accent-primary);
+  font: 16px/1 var(--font-serif);
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-divider::before,
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--border-strong));
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-divider::after {
+  transform: scaleX(-1);
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 76px);
+  align-items: start;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-manifesto p {
+  max-width: 48ch;
+  margin: 13px 0 20px;
+  color: var(--text-secondary);
+  font: 400 clamp(15px, 1.8vw, 18px)/1.75 var(--font-body-serif);
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-creed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 10px;
+  color: var(--accent-primary);
+  font: 800 9px/1.5 var(--font-sans);
+  letter-spacing: .13em;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-creed b {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding: 0;
+  border: 0;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-link-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-link-group .noct-colophon-heading {
+  margin-bottom: 9px;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-link-group button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary) !important;
+  text-align: left;
+  font: 500 11px/1.4 var(--font-sans);
+  transition: color .18s ease, border-color .18s ease, padding .18s ease;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-link-group button span {
+  color: var(--accent-primary);
+  opacity: .65;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-link-group button:hover {
+  padding-left: 5px;
+  border-bottom-color: var(--border-subtle);
+  color: var(--text-primary) !important;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font: 9px/1.6 var(--font-mono);
+  letter-spacing: .07em;
+}
+html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-final-line {
+  color: var(--accent-primary);
+  text-align: right;
+  letter-spacing: .11em;
+}
+@media (max-width: 640px) {
+  html[data-theme][data-theme-variant] .noct-colophon.noct-colophon-reimagined {
+    margin-top: 48px !important;
+    padding: 27px 16px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-masthead {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-curator-presence {
+    margin-left: 74px;
+  }
+  html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-nav {
+    gap: 18px;
+  }
+  html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-bottom {
+    flex-direction: column;
+  }
+  html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-final-line {
+    text-align: left;
+  }
+}
+@media (max-width: 380px) {
+  html[data-theme][data-theme-variant] .noct-colophon-reimagined .noct-colophon-nav {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
