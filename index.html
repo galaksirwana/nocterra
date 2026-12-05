@@ -4012,81 +4012,6 @@ button:hover{filter:brightness(1.08)}
 
 
 
-          <section>
-            <div class="flex items-center justify-between mb-2.5">
-              <h2 class="font-literary text-xl font-bold">Last Journey</h2>
-              ${lastNovel ? `<span data-live-ts="${lastRead.updatedAtTs || ''}" data-live-mode="relative" class="text-[11px] text-mut">${escapeHtml(formatRelativeTime(lastRead.updatedAtTs, lastRead.updatedAt))}</span>` : ""}
-            </div>
-            ${lastNovel && lastChapter ? `
-              <div class="p-3.5 rounded-xl surface flex items-center gap-3.5">
-                ${renderNovelCover(lastNovel, "w-16 h-24")}
-                <div class="flex-1 min-w-0">
-                  <div class="realm-novel-mark mb-1">${escapeHtml(getNovelRealmMark(lastNovel))}</div><div class="text-[11px] text-acc font-semibold truncate">${escapeHtml(lastNovel.title)}</div>
-                  <div class="text-sm font-semibold truncate mt-0.5">${escapeHtml(lastChapter.title)}</div>
-                  <div class="mt-2.5">
-                    <div class="flex justify-between text-[10px] text-mut mb-1">
-                      <span>Reading Progress</span>
-                      <span>${lastRead.progress}%</span>
-                    </div>
-                    <div class="w-full h-1.5 rounded-full bg-ele overflow-hidden">
-                      <div class="h-full rounded-full" style="width:${lastRead.progress}%; background-color: var(--accent-primary);"></div>
-                    </div>
-                  </div>
-                  <button data-action="open-reader" data-chapter-id="${lastChapter.id}" class="mt-3 px-3.5 py-2 rounded-lg btn-accent text-[11px] font-bold">Continue Reading →</button>
-                </div>
-              </div>
-            ` : `
-              <div class="p-4 rounded-xl surface flex items-center justify-between gap-3">
-                <div>
-                  <div class="text-xs font-semibold">No Reading History Yet</div>
-                  <p class="text-[11px] text-mut mt-0.5">Mulailah menjelajahi katalog kisah pilihan kami.</p>
-                </div>
-                <button data-action="nav" data-tab="katalog" class="px-3 py-2 rounded-lg btn-accent text-xs font-semibold shrink-0">Explore</button>
-              </div>
-            `}
-          </section>
-
-
-
-
-
-          <section class="noct-panel space-y-3" id="upcoming-realms">
-            <div class="home-section-heading mb-0">
-              <div>
-                <div class="home-kicker">BEYOND THE KNOWN DOMINION</div>
-                <h2 class="font-literary text-xl font-bold">Upcoming Realms</h2>
-                <p class="text-[11px] text-mut mt-1">Proyek-proyek baru yang tengah dipersiapkan untuk membuka lembaran berikutnya di Nocterra.</p>
-              </div>
-              <span class="noct-chip shrink-0">FUTURE PROJECTS</span>
-            </div>
-            ${state.upcomingRealms.length ? `
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${state.upcomingRealms.map((realm, index) => `
-                  <article class="upcoming-realm-card rounded-xl border border-sub bg-pri overflow-hidden">
-                    <div class="upcoming-realm-banner flex items-center justify-between gap-2 px-3 py-2">
-                      <span class="text-[9px] font-extrabold tracking-[.18em] text-acc">${escapeHtml(({ "Coming Soon": "Coming Soon", "Planned": "Planned", "In Development": "In Development" })[realm.status || "Coming Soon"] || realm.status || "Coming Soon")}</span>
-                      <span class="text-[9px] text-mut tracking-widest">PROJECT ${String(index + 1).padStart(3, "0")}</span>
-                    </div>
-                    <div class="upcoming-realm-body ${realm.image ? '' : 'upcoming-realm-no-image'}">
-                      ${realm.image ? `<div class="upcoming-realm-art"><img src="${escapeHtml(realm.image)}" alt="Cover ${escapeHtml(realm.title || 'Upcoming Realm')}" loading="lazy"></div>` : ""}
-                      <div class="upcoming-realm-copy">
-                        <h3 class="font-literary font-bold">${escapeHtml(realm.title || "Unnamed Realm")}</h3>
-                        <p class="text-sec">${escapeHtml(realm.description || "A new world is being prepared behind the mist.")}</p>
-                      </div>
-                    </div>
-                  </article>
-                `).join("")}
-              </div>
-            ` : `
-              <div class="upcoming-realm-empty rounded-xl border border-sub bg-pri p-4 text-center space-y-2">
-                <div class="text-2xl text-acc" aria-hidden="true">✦</div>
-                <div class="inline-flex items-center rounded-full border border-sub px-2.5 py-1 text-[9px] font-extrabold tracking-[.18em] text-acc">SEGERA HADIR</div>
-                <h3 class="font-literary text-lg font-bold">Alam Baru Sedang Terbentuk</h3>
-                <p class="text-[11px] text-mut leading-relaxed max-w-sm mx-auto">The next gateway remains sealed. Await the announcement of a new Realm.</p>
-              </div>
-            `}
-          </section>
-
           ${publishedChapters.length ? `<section>
             <div class="flex items-center justify-between mb-3">
               <div>
@@ -4129,6 +4054,79 @@ button:hover{filter:brightness(1.08)}
               <p class="text-[11px] text-mut">Belum ada chapter yang diterbitkan. Catatan baru akan muncul di sini setelah resmi dibuka.</p>
             </div>
           </section>`}
+
+
+          <section>
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="font-literary text-xl font-bold">Last Journey</h2>
+              ${lastNovel ? `<span data-live-ts="${lastRead.updatedAtTs || ''}" data-live-mode="relative" class="text-[11px] text-mut">${escapeHtml(formatRelativeTime(lastRead.updatedAtTs, lastRead.updatedAt))}</span>` : ""}
+            </div>
+            ${lastNovel && lastChapter ? `
+              <div class="p-3.5 rounded-xl surface flex items-center gap-3.5">
+                ${renderNovelCover(lastNovel, "w-16 h-24")}
+                <div class="flex-1 min-w-0">
+                  <div class="realm-novel-mark mb-1">${escapeHtml(getNovelRealmMark(lastNovel))}</div><div class="text-[11px] text-acc font-semibold truncate">${escapeHtml(lastNovel.title)}</div>
+                  <div class="text-sm font-semibold truncate mt-0.5">${escapeHtml(lastChapter.title)}</div>
+                  <div class="mt-2.5">
+                    <div class="flex justify-between text-[10px] text-mut mb-1">
+                      <span>Reading Progress</span>
+                      <span>${lastRead.progress}%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-ele overflow-hidden">
+                      <div class="h-full rounded-full" style="width:${lastRead.progress}%; background-color: var(--accent-primary);"></div>
+                    </div>
+                  </div>
+                  <button data-action="open-reader" data-chapter-id="${lastChapter.id}" class="mt-3 px-3.5 py-2 rounded-lg btn-accent text-[11px] font-bold">Continue Reading →</button>
+                </div>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl surface flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-semibold">No Reading History Yet</div>
+                  <p class="text-[11px] text-mut mt-0.5">Mulailah menjelajahi katalog kisah pilihan kami.</p>
+                </div>
+                <button data-action="nav" data-tab="katalog" class="px-3 py-2 rounded-lg btn-accent text-xs font-semibold shrink-0">Explore</button>
+              </div>
+            `}
+          </section>
+
+          <section class="noct-panel space-y-3" id="upcoming-realms">
+            <div class="home-section-heading mb-0">
+              <div>
+                <div class="home-kicker">BEYOND THE KNOWN DOMINION</div>
+                <h2 class="font-literary text-xl font-bold">Upcoming Realms</h2>
+                <p class="text-[11px] text-mut mt-1">Proyek-proyek baru yang tengah dipersiapkan untuk membuka lembaran berikutnya di Nocterra.</p>
+              </div>
+              <span class="noct-chip shrink-0">FUTURE PROJECTS</span>
+            </div>
+            ${state.upcomingRealms.length ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${state.upcomingRealms.map((realm, index) => `
+                  <article class="upcoming-realm-card rounded-xl border border-sub bg-pri overflow-hidden">
+                    <div class="upcoming-realm-banner flex items-center justify-between gap-2 px-3 py-2">
+                      <span class="text-[9px] font-extrabold tracking-[.18em] text-acc">${escapeHtml(({ "Coming Soon": "Coming Soon", "Planned": "Planned", "In Development": "In Development" })[realm.status || "Coming Soon"] || realm.status || "Coming Soon")}</span>
+                      <span class="text-[9px] text-mut tracking-widest">PROJECT ${String(index + 1).padStart(3, "0")}</span>
+                    </div>
+                    <div class="upcoming-realm-body ${realm.image ? '' : 'upcoming-realm-no-image'}">
+                      ${realm.image ? `<div class="upcoming-realm-art"><img src="${escapeHtml(realm.image)}" alt="Cover ${escapeHtml(realm.title || 'Upcoming Realm')}" loading="lazy"></div>` : ""}
+                      <div class="upcoming-realm-copy">
+                        <h3 class="font-literary font-bold">${escapeHtml(realm.title || "Unnamed Realm")}</h3>
+                        <p class="text-sec">${escapeHtml(realm.description || "A new world is being prepared behind the mist.")}</p>
+                      </div>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            ` : `
+              <div class="upcoming-realm-empty rounded-xl border border-sub bg-pri p-4 text-center space-y-2">
+                <div class="text-2xl text-acc" aria-hidden="true">✦</div>
+                <div class="inline-flex items-center rounded-full border border-sub px-2.5 py-1 text-[9px] font-extrabold tracking-[.18em] text-acc">SEGERA HADIR</div>
+                <h3 class="font-literary text-lg font-bold">Alam Baru Sedang Terbentuk</h3>
+                <p class="text-[11px] text-mut leading-relaxed max-w-sm mx-auto">The next gateway remains sealed. Await the announcement of a new Realm.</p>
+              </div>
+            `}
+          </section>
+
           <section class="noct-mobile-grid">
             <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">The Chronicles</div><p class="text-xs text-sec leading-relaxed">Sejarah kerajaan, relik, zaman, dan rahasia yang membentuk Nocterra.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
             <button data-action="nav" data-tab="lexicon" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">WORDS HAVE MEANING</div><div class="font-literary text-2xl font-bold text-acc">The Lexicon</div><p class="text-xs text-sec leading-relaxed">Glosarium istilah dan catatan makna untuk membantu memahami setiap kisah.</p><span class="text-[10px] font-bold text-acc tracking-widest">FIND A MEANING →</span></button>
