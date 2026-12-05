@@ -7451,8 +7451,19 @@ footer { background:transparent !important; }
               if (state.editingChapterId) {
                 const existing = state.chapters.find(c => c.id === state.editingChapterId);
                 const wasDraft = existing?.isDraft === true;
-                const publishedAt = !isDraft ? (wasDraft ? nowTs : (existing?.publishedAt || nowTs)) : null;
-                const publishDate = isDraft ? "Draf" : (existing?.publishDate && existing.publishDate !== "Draf" ? existing.publishDate : dateStr);
+                // Revisions must retain the original publication timestamp/date.
+                // Only a draft being published for the first time receives a new publish date.
+                const originalPublishDate = existing?.publishDate && existing.publishDate !== "Draf"
+                  ? existing.publishDate
+                  : null;
+                const originalPublishedAt = Number(existing?.publishedAt)
+                  || (originalPublishDate ? (Date.parse(originalPublishDate) || null) : null);
+                const publishedAt = wasDraft
+                  ? (isDraft ? null : nowTs)
+                  : originalPublishedAt;
+                const publishDate = wasDraft
+                  ? (isDraft ? "Draf" : dateStr)
+                  : (originalPublishDate || "Draf");
                 const result = await libraryApi(`/admin/chapters/${encodeURIComponent(state.editingChapterId)}`, {
                   method: "PATCH",
                   body: JSON.stringify({
