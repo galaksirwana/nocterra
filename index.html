@@ -3916,7 +3916,7 @@ button:hover{filter:brightness(1.08)}
       const tier = getTierForCount(state.user.readChapterIds.length);
       const topMembers = getCombinedLeaderboard().slice(0,3);
       const featured = publishedNovels.slice(0,6);
-      return '<style>
+      return `<style>
         .noct-home{width:100%;max-width:1240px;margin:auto;padding:26px clamp(16px,4vw,48px) 124px;display:flex;flex-direction:column;gap:clamp(34px,5vw,64px)}
         .noct-home .nh-kicker{font:800 9px/1.5 var(--font-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent-primary)}
         .noct-home .nh-hero{position:relative;isolation:isolate;overflow:hidden;min-height:460px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:clamp(26px,5vw,64px);border:1px solid var(--border-subtle);background:radial-gradient(ellipse at 78% 45%,color-mix(in srgb,var(--accent-primary) 18%,transparent),transparent 38%),linear-gradient(135deg,var(--bg-surface),var(--bg-primary))}
@@ -3957,7 +3957,7 @@ button:hover{filter:brightness(1.08)}
         <section class="nh-rankgrid"><div class="nh-panel"><div class="nh-kicker">THE RECORD OF THE WANDERERS</div><h2 class="font-literary text-3xl mt-2">Hall of Ascendants</h2><p class="text-xs text-sec mt-2">Jejak perjalanan para pembaca tercatat sebagai Resonance di dalam Sanctuary.</p>${topMembers.length?topMembers.map((member,index)=>`<div class="nh-rankrow"><span class="nh-ranknum">${["I","II","III"][index]}</span><span class="flex-1 min-w-0"><strong class="block truncate">${escapeHtml(member.penName||"Wanderer")}</strong><small>${Number(member.readCount||0).toLocaleString("id-ID")} chapters read</small></span><small>${Number(member.xp||0).toLocaleString("id-ID")} RP</small></div>`).join(""):`<p class="text-xs text-sec mt-4">The first record has yet to be written.</p>`}<button data-action="nav" data-tab="peringkat" class="nh-link mt-4">Enter the Hall ↗</button></div>
           <div class="nh-panel nh-lore flex flex-col justify-center"><div class="nh-kicker">YOUR PLACE IN THE SANCTUARY</div><h3>${escapeHtml(tier.name)}</h3><p class="text-xs text-sec leading-relaxed">${escapeHtml(tier.desc)}</p><div class="nh-kicker mt-5">THE FOUR REMEMBRANCES</div><p class="text-xs text-sec mt-2">☽ Protection · ◇ Passage · ✧ Knowledge · ▤ Preservation</p><button data-action="nav" data-tab="akun" class="nh-link mt-5 text-left">View your Character Record ↗</button></div></section>
         <section class="nh-support"><div><div class="nh-kicker">KEEP THE SANCTUARY ALIVE</div><h2 class="font-literary text-3xl mt-2">Every story deserves a keeper.</h2><p class="text-xs text-sec mt-2">Dukunganmu membantu menjaga ruang literasi, penerjemahan, dan pengarsipan NOCTERRA tetap berjalan.</p></div><a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" class="nh-btn nh-btn-main">Support NOCTERRA ↗</a></section>
-      </main>${renderFooter()} ';
+      </main>${renderFooter()} `;
     }
     function renderAllReleasesPage() {
       const publishedNovelIds = new Set(state.novels.filter(n => !n.isDraft && isUploadedNovel(n)).map(n => String(n.id)));
