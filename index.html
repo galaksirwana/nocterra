@@ -2348,7 +2348,7 @@
       clone.querySelectorAll("img.story-inline-img").forEach(img => {
         const width = getImgWidthPercent(img);
         img.setAttribute("data-img-width", String(width));
-        img.style.width = \`\${width}%\`;
+        img.style.width = `${width}%`;
       });
 
       let index = 0;
@@ -2477,7 +2477,7 @@
         const hasContent = blockHasMeaningfulContent(htmlContent);
 
         if (!hasContent) {
-          return \`<div class="story-empty-line" data-explicit-empty="true" aria-hidden="true"></div>\`;
+          return `<div class="story-empty-line" data-explicit-empty="true" aria-hidden="true"></div>`;
         }
 
         const nextParagraph = list[idx + 1];
@@ -2487,7 +2487,7 @@
             : ""
         );
         const noTrailingGap = idx < list.length - 1 && !nextHasContent;
-        const pid = p.id || \`preview_p_\${idx}\`;
+        const pid = p.id || `preview_p_${idx}`;
         const pCommentsCount = isInteractiveReader
           ? paragraphCommentCounts.get(pid) || 0
           : 0;
@@ -2495,53 +2495,53 @@
         const gapAfter = forceParagraphSpacing
           ? paragraphSpacingPx
           : (format.spacingAfter || paragraphSpacingPx);
-        const paragraphStyle = \`--paragraph-gap-after:\${Math.max(
+        const paragraphStyle = `--paragraph-gap-after:${Math.max(
           4,
           Math.min(48, Number(gapAfter) || 16)
-        )}px\`;
+        )}px`;
         const lineHeightMatch = htmlContent.match(
           /line-height\s*:\s*(1(?:\.0|\.15|\.5)?|2(?:\.0)?)(?:\s*;|["'])/i
         );
         const lineHeight = format.lineHeight || (lineHeightMatch ? lineHeightMatch[1] : "1.5");
         const contentStyle = [
-          \`line-height:\${lineHeight}\`,
-          format.align ? \`text-align:\${format.align}\` : "",
-          format.indent !== undefined ? \`text-indent:\${format.indent}px\` : ""
+          `line-height:${lineHeight}`,
+          format.align ? `text-align:${format.align}` : "",
+          format.indent !== undefined ? `text-indent:${format.indent}px` : ""
         ].filter(Boolean).join(";");
 
-        return \`
+        return `
           <div
-            \${isInteractiveReader ? \`data-para-block="\${escapeHtml(pid)}"\` : ""}
+            ${isInteractiveReader ? `data-para-block="${escapeHtml(pid)}"` : ""}
             class="story-block-item
-              \${noTrailingGap ? "has-explicit-empty-line" : ""}
-              \${pCommentsCount > 0 ? "has-comments" : ""}
-              \${isSelectedPara ? "bg-ele" : ""}"
-            style="\${paragraphStyle}"
+              ${noTrailingGap ? "has-explicit-empty-line" : ""}
+              ${pCommentsCount > 0 ? "has-comments" : ""}
+              ${isSelectedPara ? "bg-ele" : ""}"
+            style="${paragraphStyle}"
           >
-            <div class="story-paragraph-content" style="\${contentStyle}">
-              \${htmlContent}
+            <div class="story-paragraph-content" style="${contentStyle}">
+              ${htmlContent}
             </div>
-            \${pCommentsCount > 0 ? \`
+            ${pCommentsCount > 0 ? `
               <button
                 type="button"
                 class="reader-para-comment-count"
                 data-action="open-paragraph-comments"
-                data-paragraph-id="\${escapeHtml(pid)}"
-                aria-label="\${pCommentsCount} komentar paragraf"
+                data-paragraph-id="${escapeHtml(pid)}"
+                aria-label="${pCommentsCount} komentar paragraf"
               >
-                <span>\${pCommentsCount}</span>
+                <span>${pCommentsCount}</span>
               </button>
-            \` : ""}
+            ` : ""}
           </div>
-        \`;
+        `;
       }).join("");
 
-      return \`
-        <div class="story-flow-identical chapter-reading-column \${mode === "reader" ? "protected-story" : ""} \${extraClass}"
-          style="font-family:\${fontFamilyCss}; font-size:\${fontSizePx}px; --reader-paragraph-gap:\${Math.max(4, Math.min(48, Number(paragraphSpacingPx) || 16))}px;">
-          \${blocksHtml}
+      return `
+        <div class="story-flow-identical chapter-reading-column ${mode === "reader" ? "protected-story" : ""} ${extraClass}"
+          style="font-family:${fontFamilyCss}; font-size:${fontSizePx}px; --reader-paragraph-gap:${Math.max(4, Math.min(48, Number(paragraphSpacingPx) || 16))}px;">
+          ${blocksHtml}
         </div>
-      \`;
+      `;
     }
 
     function getSortedChaptersForNovel(novelId, includeDrafts = false) {
