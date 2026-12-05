@@ -225,5 +225,8 @@ test("Reader typography is consistent across novels and remains reader-configura
   assert.match(index, /case "reader-line-height"/);
   assert.match(index, /--reader-line-height/);
   assert.match(index, /data-explicit-empty="true"/);
+  assert.match(index, /consecutiveBlankLines/);
+  assert.match(index, /Math\.min\(3, consecutiveBlankLines\)/);
+  assert.match(index, /--blank-lines:/);
   assert.match(index, /const gapAfter = paragraphSpacingPx/);
 });
