@@ -2038,6 +2038,17 @@ input,select,textarea{background:#101B2A!important;color:#E0EAF5!important;borde
  .home-hero-sigil{animation:none!important}
  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* Final Celestial polish: keep every surface and navigation area within the same nocturnal palette. */
+#main-app-header,.app-shell,.responsive-drawer-sheet,.chat-composer-bar{background-color:#080B12!important;color:#E0EAF5!important;border-color:#26364B!important}
+#main-app-header{box-shadow:0 8px 28px rgba(0,0,0,.28)!important;border-bottom:1px solid #26364B!important}
+.realm-novel-mark,.realm-small-kicker,.realm-section-divider{color:#8CC9EA!important}
+.upcoming-realm-banner{background:linear-gradient(100deg,#172B42,#101B2B)!important;border-color:#30465F!important}
+.upcoming-realm-card,.home-remembrance-card,.editor-novel-slide{border-color:#293D54!important}
+.noct-title,.noct-page h1,.noct-page h2,.realm-detail-title{color:#E0EAF5!important}
+.noct-lead,.noct-page p{color:#B9C8D9}
+#reader-wrapper,#reader-main{background:#080B12!important;color:#E0EAF5!important}
+#reader-wrapper .chapter-content,#reader-main .chapter-content{color:#D5E1EE!important}
 </style>
 
 </head>
@@ -4038,7 +4049,7 @@ input,select,textarea{background:#101B2A!important;color:#E0EAF5!important;borde
             </div>
           </section>
 
-          ${publishedNovels.length >= 2 ? `
+          ${publishedNovels.length >= 1 ? `
             <section id="home-grand-archive" class="space-y-3">
               <div class="home-section-heading"><div><div class="home-kicker">CURATED RECORDS</div><h2 class="font-literary text-2xl font-bold">Editor's Selection</h2><p class="text-[11px] text-mut mt-1">Kisah pilihan yang mendapat tempat istimewa di dalam arsip.</p></div></div>
               <div class="editor-novel-carousel">${publishedNovels.map(n => `<div class="editor-novel-slide">${renderNovelMiniCard(n, (n.categories || []).slice(0,2).join(" · "))}</div>`).join("")}</div>
@@ -4051,7 +4062,7 @@ input,select,textarea{background:#101B2A!important;color:#E0EAF5!important;borde
 
           <section id="home-support" class="p-4 rounded-xl surface space-y-3">
             <div class="rounded-xl border border-sub bg-pri p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest text-acc">SUPPORT THE SANCTUARY</div><h3 class="font-literary text-lg font-bold mt-1">Keep the Nexus Alive.</h3><p class="text-[11px] text-sec mt-1">Dukungan kecil darimu membantu kami menjaga ruang sastra dan alih bahasa ini tetap berjalan.</p></div>
+              <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest text-acc">SUPPORT THE SANCTUARY</div><h3 class="font-literary text-lg font-bold mt-1">Keep the Sanctuary Alive.</h3><p class="text-[11px] text-sec mt-1">Dukunganmu membantu menjaga ruang sastra dan alih bahasa Nocterra tetap berjalan.</p></div>
               <a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg btn-accent text-xs font-bold shrink-0">Support NOCTERRA ↗</a>
             </div>
           </section>
@@ -4097,7 +4108,7 @@ input,select,textarea{background:#101B2A!important;color:#E0EAF5!important;borde
           <section id="home-upcoming" class="noct-panel space-y-3">
             <div class="home-section-heading mb-0">
               <div>
-                <div class="home-kicker">BEYOND THE KNOWN DOMINION</div>
+                <div class="home-kicker">BEYOND THE KNOWN RECORDS</div>
                 <h2 class="font-literary text-xl font-bold">Upcoming Realms</h2>
                 <p class="text-[11px] text-mut mt-1">Proyek-proyek baru yang tengah dipersiapkan untuk membuka lembaran berikutnya di Nocterra.</p>
               </div>
@@ -4187,7 +4198,7 @@ input,select,textarea{background:#101B2A!important;color:#E0EAF5!important;borde
             </div>
           </section>`}
           <section id="home-reference" class="noct-mobile-grid">
-            <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">The Chronicles</div><p class="text-xs text-sec leading-relaxed">Sejarah kerajaan, relik, zaman, dan rahasia yang membentuk Nocterra.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
+            <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">The Chronicles</div><p class="text-xs text-sec leading-relaxed">Mitologi, prinsip sanctuary, dan catatan yang menjaga identitas Nocterra.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
             <button data-action="nav" data-tab="lexicon" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">WORDS HAVE MEANING</div><div class="font-literary text-2xl font-bold text-acc">The Lexicon</div><p class="text-xs text-sec leading-relaxed">Glosarium istilah dan catatan makna untuk membantu memahami setiap kisah.</p><span class="text-[10px] font-bold text-acc tracking-widest">FIND A MEANING →</span></button>
           </section>
         </main>
