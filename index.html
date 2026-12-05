@@ -44,8 +44,7 @@
     .realm-section-divider:before,.realm-section-divider:after { content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--border-strong)); }
     .realm-section-divider:after { transform:scaleX(-1); }
     .realm-small-kicker { color:var(--accent-primary); font-size:8px; letter-spacing:.17em; font-weight:800; }
-.realm-rating-star.is-selected { color:var(--accent-primary); text-shadow:0 0 12px color-mix(in srgb,var(--accent-primary) 35%,transparent); }
-    @media(max-width:420px) { .realm-detail-page { padding-left:10px!important; padding-right:10px!important; gap:12px!important; } .realm-detail-hero { padding:12px!important; border-radius:20px!important; } .realm-detail-cover { width:min(38vw,142px)!important; } .realm-rating-star { font-size:24px; } }
+@media(max-width:420px) { .realm-detail-page { padding-left:10px!important; padding-right:10px!important; gap:12px!important; } .realm-detail-hero { padding:12px!important; border-radius:20px!important; } .realm-detail-cover { width:min(38vw,142px)!important; } }
 
 
     
@@ -1750,15 +1749,12 @@ footer { background:transparent !important; }
       { id: "deep-chronicle", name: "Deep Chronicle", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
       { id: "realm-keeper", name: "Realm Keeper", desc: "Menyimpan 5 Realm ke Saved Realms.", metric: "saved", goal: 5, mark: "⌑" },
       { id: "first-voice", name: "First Voice", desc: "Mengirim komentar pertama pada chapter.", metric: "comments", goal: 1, mark: "✧" },
-      { id: "gathering-presence", name: "Gathering Presence", desc: "Mengirim 10 komentar yang tercatat.", metric: "comments", goal: 10, mark: "☽" },
-      { id: "kindred-response", name: "Kindred Response", desc: "Memberikan 5 balasan yang tercatat.", metric: "replies", goal: 5, mark: "❂" }
     ];
     const NOCTERRA_EPITHETS = [
       { id: "page-turner", name: "The Page-Turner", desc: "Diberikan setelah membaca 100 chapter.", metric: "chapters", goal: 100 },
       { id: "realm-walker", name: "The Realm-Walker", desc: "Diberikan setelah menyimpan 10 Realm.", metric: "saved", goal: 10 },
       { id: "archive-voice", name: "The Archive Voice", desc: "Diberikan setelah menulis 25 komentar.", metric: "comments", goal: 25 },
       { id: "steadfast-witness", name: "The Steadfast Witness", desc: "Diberikan setelah membaca 1.000 chapter.", metric: "chapters", goal: 1000 },
-      { id: "gathering-pillar", name: "Pillar of the Gathering", desc: "Diberikan setelah menulis 50 komentar dan balasan.", metric: "community", goal: 50 }
     ];
     function getMemberDeedProgress(metrics) {
       return NOCTERRA_DEEDS.map(deed => ({ ...deed, value: metrics[deed.metric] || 0, earned: (metrics[deed.metric] || 0) >= deed.goal }));
@@ -3579,16 +3575,12 @@ footer { background:transparent !important; }
             "title": "The Hidden Orders",
             "tag": "COMMUNITY AND PARTICIPATION",
             "summary": "Wanderers adalah komunitas pembaca NOCTERRA. Mereka menjelajahi karya, mengikuti perkembangan Realm, dan berinteraksi tanpa harus menjadi bagian dari kanon fiksi.",
-            "record": "The Gathering adalah ruang komunitas untuk percakapan, berbagi wawasan, dan membangun hubungan antarpembaca. Aturan komunitas berlaku sebagai tata kelola platform. Character Record adalah profil anggota yang menampilkan identitas akun, pen name, emblem, dan rekam aktivitas yang diizinkan.",
+            "record": "Character Record adalah profil anggota yang menampilkan identitas akun, pen name, emblem, dan rekam aktivitas yang diizinkan.",
             "principle": "Diskusi harus menghormati penulis, pembaca, perbedaan interpretasi, dan batas antara teori penggemar dengan informasi resmi.",
             "sections": [
                   {
                         "heading": "The Wanderers",
                         "body": "Wanderers adalah komunitas pembaca NOCTERRA. Mereka menjelajahi karya, mengikuti perkembangan Realm, dan berinteraksi tanpa harus menjadi bagian dari kanon fiksi."
-                  },
-                  {
-                        "heading": "The Gathering",
-                        "body": "The Gathering adalah ruang komunitas untuk percakapan, berbagi wawasan, dan membangun hubungan antarpembaca. Aturan komunitas berlaku sebagai tata kelola platform."
                   },
                   {
                         "heading": "Character Record",
@@ -3924,7 +3916,6 @@ footer { background:transparent !important; }
       { term:"The Manuscript", type:"Feature", meaning:"Antarmuka membaca yang menampilkan chapter dari suatu Realm.", note:"Teks chapter dan format penulisannya merupakan bagian dari karya, sehingga tidak boleh diubah akibat pembaruan lore platform." },
       { term:"The Chronicles", type:"Reference", meaning:"Ensiklopedia yang memuat mitologi platform, prinsip, catatan, dan lore NOCTERRA yang telah ditetapkan.", note:"Bagian ini mencatat Nexus dan kanon platform. Isinya tidak boleh menggantikan kanon novel yang berdiri sendiri." },
       { term:"The Lexicon", type:"Reference", meaning:"Glosarium yang memuat istilah resmi, nama, label fitur, beserta maknanya.", note:"Bagian ini menjaga konsistensi istilah, bukan menyajikan sejarah naratif atau katalog novel." },
-      { term:"The Gathering", type:"Community", meaning:"Ruang komunitas tempat para Wanderers berdiskusi tentang cerita dan berinteraksi.", note:"Aktivitas komunitas terpisah dari peristiwa fiksi di dalam setiap Realm." },
       { term:"Wanderer", type:"Community", meaning:"Anggota atau pembaca NOCTERRA yang menjelajahi karya-karya di The Grand Archive.", note:"Identitas dalam platform, bukan kelas karakter yang diterapkan kepada tokoh novel." },
       { term:"Character Record", type:"Feature", meaning:"Profil anggota yang memuat identitas, progres membaca, karya tersimpan, dan catatan partisipasi.", note:"Ini adalah profil platform, bukan lembar karakter dari semesta fiksi sebuah novel." },
       { term:"Hierarchy", type:"Progression", meaning:"Sistem tingkatan anggota yang mencerminkan akumulasi partisipasi di platform.", note:"Batas setiap tier dan catatan anggota tetap dipertahankan saat nama tampilan diperbarui." },
