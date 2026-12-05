@@ -931,8 +931,8 @@
       display: block !important;
       flex: 0 0 auto !important;
       width: 100% !important;
-      height: calc(var(--reader-line-height, 1.78) * 1em) !important;
-      min-height: calc(var(--reader-line-height, 1.78) * 1em) !important;
+      height: var(--reader-blank-line-height, 1.78em) !important;
+      min-height: var(--reader-blank-line-height, 1.78em) !important;
       margin: 0 0 0.35em 0 !important;
       padding: 0 !important;
       line-height: var(--reader-line-height, 1.78) !important;
@@ -2539,7 +2539,7 @@
 
       return `
         <div class="story-flow-identical chapter-reading-column ${mode === "reader" ? "protected-story" : ""} ${extraClass}"
-          style="font-family:${fontFamilyCss}; font-size:${fontSizePx}px; --reader-paragraph-gap:${Math.max(4, Math.min(48, Number(paragraphSpacingPx) || 16))}px; --reader-line-height:${Math.max(1.5, Math.min(2, Number(readerLineHeight) || 1.78))};">
+          style="font-family:${fontFamilyCss}; font-size:${fontSizePx}px; --reader-paragraph-gap:${Math.max(4, Math.min(48, Number(paragraphSpacingPx) || 16))}px; --reader-line-height:${Math.max(1.5, Math.min(2, Number(readerLineHeight) || 1.78))}; --reader-blank-line-height:${Math.max(1.5, Math.min(2, Number(readerLineHeight) || 1.78))}em;">
           ${blocksHtml}
         </div>
       `;
