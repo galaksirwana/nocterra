@@ -1946,6 +1946,100 @@ button:hover{filter:brightness(1.08)}
  .bottom-nav-bar{max-width:calc(100vw - 24px)!important}
 }
 </style>
+
+<style id="nocterra-celestial-global">
+:root,[data-theme]{
+ --bg-primary:#080B12!important;--bg-surface:#101725!important;--bg-elevated:#172438!important;
+ --border-subtle:#26364B!important;--border-strong:#405873!important;
+ --text-primary:#E0EAF5!important;--text-secondary:#B9C8D9!important;--text-muted:#8295AA!important;
+ --accent-primary:#78BCE0!important;--accent-secondary:#A8D8F2!important;--accent-contrast:#07111B!important;--accent-soft:#172F43!important;
+ --font-serif:'Cormorant Garamond',Georgia,serif;--font-body-serif:'Lora',Georgia,serif;--font-sans:'Plus Jakarta Sans',system-ui,sans-serif;
+ --txt-abu:#9AADC1!important;--txt-biru:#78BCE0!important;--txt-dongker:#B9DDF2!important;
+ --hl-kuning-bg:#35475A!important;--hl-kuning-fg:#E0EAF5!important;--hl-merah-bg:#512B3A!important;--hl-merah-fg:#FFD5DF!important;--hl-biru-bg:#173A55!important;--hl-biru-fg:#D7F0FF!important;
+ color-scheme:dark;
+}
+html,body{background:#080B12!important;color:#E0EAF5}
+body{font-family:var(--font-sans)}
+::selection{background:#28506B;color:#F1F8FF}
+a{color:var(--accent-primary)}
+button,[role=button]{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid #78BCE0;outline-offset:3px}
+.surface,.noct-panel,.rounded-xl.surface,.rounded-2xl.surface{background:linear-gradient(145deg,rgba(20,34,52,.94),rgba(12,19,30,.97))!important;border-color:#2A4058!important;box-shadow:inset 0 1px 0 rgba(210,232,255,.035),0 14px 38px rgba(0,0,0,.14)}
+input,select,textarea{background:#101B2A!important;color:#E0EAF5!important;border-color:#344A63!important}
+.btn-accent,.realm-primary-action{background:linear-gradient(115deg,#78BCE0,#A8D8F2)!important;color:#07111B!important;border-color:#8BC9EA!important}
+.btn-accent:hover,.realm-primary-action:hover{box-shadow:0 0 24px rgba(120,188,224,.2);transform:translateY(-1px)}
+.home-page{display:flex!important;flex-direction:column!important;gap:clamp(28px,5vw,66px)!important;max-width:1440px!important;padding:clamp(22px,5vw,76px) clamp(18px,6vw,92px) 130px!important}
+.home-page>section{width:100%;min-width:0}
+#home-sanctuary-entrance{order:1}
+#home-nature{order:2}
+#home-grand-archive{order:3}
+#home-recent{order:4}
+#home-resume{order:5}
+#home-upcoming{order:6}
+#home-remembrances{order:7}
+#home-reference{order:8}
+#home-support{order:9}
+.home-hero{min-height:560px!important;position:relative!important;isolation:isolate;overflow:hidden!important;border:1px solid #2B4058!important;border-radius:5px!important;padding:clamp(28px,5vw,68px)!important;background:radial-gradient(ellipse at 76% 45%,rgba(73,139,183,.19),transparent 42%),linear-gradient(125deg,#101A2A 0%,#090E18 64%,#111D2D 100%)!important;box-shadow:0 28px 90px rgba(0,0,0,.25)!important}
+.home-hero:before{content:"";position:absolute;inset:13px;border:1px solid rgba(153,194,222,.17);pointer-events:none}
+.home-hero:after{content:"";position:absolute;width:520px;height:520px;right:-100px;top:0;border-radius:50%;border:1px solid rgba(120,188,224,.14);box-shadow:0 0 0 34px rgba(120,188,224,.025),0 0 0 82px rgba(120,188,224,.018),0 0 110px rgba(75,151,201,.12);pointer-events:none}
+.home-kicker,.noct-eyebrow{color:#86C5E8!important;letter-spacing:.2em!important;font-size:9px!important;font-weight:700!important}
+.home-hero-copy h1{font-family:var(--font-serif)!important;font-weight:500!important;letter-spacing:-.045em!important;line-height:.86!important;color:#E5EFF9!important}
+.home-hero-copy h1 em{color:#8CC9EA!important}
+.home-hero-copy p{color:#B9C8D9!important;font-size:13px!important;line-height:1.9!important}
+.home-hero-sigil{filter:drop-shadow(0 0 22px rgba(120,188,224,.19));animation:noct-sigil-breathe 7s ease-in-out infinite}
+.home-hero-sigil svg{overflow:visible}
+.home-hero-sigil svg circle,.home-hero-sigil svg path{stroke:#8CC9EA!important}
+.home-hero-sigil .sigil-core{fill:#C8E9FA!important}
+.home-hero-actions button{min-height:46px;border-radius:3px!important;letter-spacing:.12em!important}
+.home-lore-intro{padding:clamp(22px,4vw,48px)!important;border-radius:4px!important}
+.home-lore-layout{display:grid;grid-template-columns:minmax(100px,180px) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px);margin-top:18px}
+.home-lore-sigil{width:100%;max-width:170px;justify-self:center;opacity:.8;filter:drop-shadow(0 0 18px rgba(120,188,224,.16))}
+.home-lore-sigil svg{width:100%;fill:none;stroke:#78BCE0;stroke-width:.8}
+.home-text-link{font-size:9px;font-weight:800;letter-spacing:.15em;color:#8CC9EA}
+.home-text-link:hover{color:#D5F0FF}
+.home-section-heading h2,.home-page h2{color:#E0EAF5}
+.editor-novel-slide,.home-novel-grid>*{transition:transform .25s ease,border-color .25s ease}
+.editor-novel-slide:hover,.home-novel-grid>*:hover{transform:translateY(-3px)}
+#home-upcoming{padding:clamp(20px,3vw,34px)!important;border-radius:4px!important}
+.home-remembrances{display:flex;flex-direction:column;gap:18px}
+.home-remembrance-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-remembrance-card{min-width:0;padding:22px 18px;border:1px solid #293D54;background:linear-gradient(155deg,#142237,#0C1421);border-radius:4px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.home-remembrance-card:hover{transform:translateY(-4px);border-color:#5D91B4;box-shadow:0 16px 35px rgba(0,0,0,.2)}
+.home-remembrance-symbol{display:block;color:#91CBEA;font-size:32px;line-height:1;margin-bottom:20px;text-shadow:0 0 22px rgba(120,188,224,.25)}
+.home-remembrance-card h3{color:#E0EAF5;margin:5px 0 8px}
+.home-remembrance-card p{line-height:1.7}
+#home-support{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#home-support>div{padding:clamp(18px,3vw,30px)!important;border-color:#30465F!important;background:linear-gradient(120deg,#14243A,#0D1522)!important;border-radius:4px!important}
+#home-resume{padding:clamp(18px,3vw,26px);border:1px solid #293D54;background:#0D1522;border-radius:4px}
+.home-page .surface,.home-page .rounded-xl,.home-page .rounded-2xl{border-radius:4px!important}
+.bottom-nav-bar{background:rgba(9,15,25,.94)!important;border-color:#2B4058!important;backdrop-filter:blur(18px)}
+@keyframes noct-sigil-breathe{0%,100%{opacity:.76;transform:scale(.985)}50%{opacity:1;transform:scale(1.015)}}
+@media(max-width:760px){
+ .home-page{padding:22px 18px 112px!important;gap:34px!important}
+ .home-hero{min-height:0!important;padding:24px 20px!important;display:flex!important;flex-direction:column!important;gap:18px!important}
+ .home-hero:before{inset:8px}
+ .home-hero:after{width:260px;height:260px;right:-100px;top:20px}
+ .home-kicker{line-height:1.7!important}
+ .home-hero-sigil{display:block!important;order:2;width:min(54vw,210px)!important;margin:0 auto!important}
+ .home-hero-copy{order:1}
+ .home-hero-actions{order:3}
+ .home-hero-copy h1{font-size:clamp(46px,12vw,76px)!important}
+ .home-lore-layout{grid-template-columns:1fr;gap:16px}
+ .home-lore-sigil{max-width:110px}
+ .home-remembrance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-remembrance-card{padding:17px 14px}
+}
+@media(max-width:390px){
+ .home-remembrance-grid{grid-template-columns:1fr}
+ .home-hero{padding:22px 16px!important}
+ .home-hero-actions button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-hero-sigil{animation:none!important}
+ *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
@@ -3921,7 +4015,7 @@ button:hover{filter:brightness(1.08)}
 
       return `
         <main class="home-page px-3 sm:px-4 pt-4 pb-4 space-y-5 flex-1 max-w-4xl mx-auto w-full">
-          <section class="home-hero space-y-4">
+          <section id="home-sanctuary-entrance" class="home-hero space-y-4">
             <div class="home-kicker"><span class="home-hero-star">✧</span> THE SANCTUARY BEYOND TIME <span class="home-hero-edition">A PLACE FOR STORIES THAT ENDURE</span></div><div class="home-hero-sigil" aria-hidden="true"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="104"/><circle cx="120" cy="120" r="88" stroke-dasharray="2 7"/><path d="M120 18 205 67v106l-85 49-85-49V67zM120 43v154M53 81l134 78M187 81 53 159M120 70l30 50-30 50-30-50z"/><circle cx="120" cy="120" r="12"/><circle cx="120" cy="120" r="3" class="sigil-core"/></svg></div>
             <div class="home-hero-copy">
               <h1 class="font-literary font-bold">Even the<br/><em>forgotten</em><br/>deserve eternity.</h1>
@@ -3932,8 +4026,20 @@ button:hover{filter:brightness(1.08)}
             </div>
           </section>
 
+          <section id="home-nature" class="noct-panel home-lore-intro">
+            <div class="home-kicker">A PLACE BEYOND THE FLOW OF TIME</div>
+            <div class="home-lore-layout">
+              <div class="home-lore-sigil" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="51"/><circle cx="60" cy="60" r="42" stroke-dasharray="2 5"/><path d="M60 9 104 35v50L60 111 16 85V35zM60 23v74M27 41l66 38M93 41 27 79M60 35l15 25-15 25-15-25z"/><circle cx="60" cy="60" r="4"/></svg></div>
+              <div>
+                <h2 class="font-literary text-2xl sm:text-3xl font-semibold">A Sanctuary, Not a Kingdom.</h2>
+                <p class="text-sm text-sec leading-relaxed mt-2">Nocterra bukan kerajaan, surga, atau satu semesta yang menuntut semua kisah tunduk pada aturan yang sama. Ia adalah tempat perlindungan simbolis bagi cerita, nama, ingatan, dan pengetahuan yang layak untuk tetap dikenang.</p>
+                <button data-action="nav" data-tab="codex" class="home-text-link mt-4">READ THE SANCTUARY CODEX <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </section>
+
           ${publishedNovels.length >= 2 ? `
-            <section class="space-y-3">
+            <section id="home-grand-archive" class="space-y-3">
               <div class="home-section-heading"><div><div class="home-kicker">CURATED RECORDS</div><h2 class="font-literary text-2xl font-bold">Editor's Selection</h2><p class="text-[11px] text-mut mt-1">Kisah pilihan yang mendapat tempat istimewa di dalam arsip.</p></div></div>
               <div class="editor-novel-carousel">${publishedNovels.map(n => `<div class="editor-novel-slide">${renderNovelMiniCard(n, (n.categories || []).slice(0,2).join(" · "))}</div>`).join("")}</div>
             </section>
@@ -3943,14 +4049,14 @@ button:hover{filter:brightness(1.08)}
             </section>` : ""}
           ` : ""}
 
-          <section class="p-4 rounded-xl surface space-y-3">
+          <section id="home-support" class="p-4 rounded-xl surface space-y-3">
             <div class="rounded-xl border border-sub bg-pri p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest text-acc">SUPPORT THE SANCTUARY</div><h3 class="font-literary text-lg font-bold mt-1">Keep the Nexus Alive.</h3><p class="text-[11px] text-sec mt-1">Dukungan kecil darimu membantu kami menjaga ruang sastra dan alih bahasa ini tetap berjalan.</p></div>
               <a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg btn-accent text-xs font-bold shrink-0">Support NOCTERRA ↗</a>
             </div>
           </section>
 
-          <section>
+          <section id="home-resume">
             <div class="flex items-center justify-between mb-2.5">
               <h2 class="font-literary text-xl font-bold">Last Journey</h2>
               ${lastNovel ? `<span data-live-ts="${lastRead.updatedAtTs || ''}" data-live-mode="relative" class="text-[11px] text-mut">${escapeHtml(formatRelativeTime(lastRead.updatedAtTs, lastRead.updatedAt))}</span>` : ""}
@@ -3988,7 +4094,7 @@ button:hover{filter:brightness(1.08)}
 
 
 
-          <section class="noct-panel space-y-3" id="upcoming-realms">
+          <section id="home-upcoming" class="noct-panel space-y-3">
             <div class="home-section-heading mb-0">
               <div>
                 <div class="home-kicker">BEYOND THE KNOWN DOMINION</div>
@@ -4025,7 +4131,20 @@ button:hover{filter:brightness(1.08)}
             `}
           </section>
 
-          ${publishedChapters.length ? `<section>
+          <section id="home-remembrances" class="home-remembrances">
+            <div class="home-section-heading">
+              <div><div class="home-kicker">THE SYMBOLS OF THE SANCTUARY</div><h2 class="font-literary text-2xl font-semibold">The Four Remembrances</h2><p class="text-[11px] text-mut mt-1">Four symbols. One enduring promise.</p></div>
+              <button data-action="nav" data-tab="codex" class="home-text-link">THE CODEX ↗</button>
+            </div>
+            <div class="home-remembrance-grid">
+              <article class="home-remembrance-card"><span class="home-remembrance-symbol" aria-hidden="true">☾</span><div class="home-kicker">PROTECTION</div><h3 class="font-literary text-xl">The Moon</h3><p class="text-xs text-sec">A quiet light that shelters what the passing world leaves behind.</p></article>
+              <article class="home-remembrance-card"><span class="home-remembrance-symbol" aria-hidden="true">⌑</span><div class="home-kicker">TRANSITION</div><h3 class="font-literary text-xl">The Gate</h3><p class="text-xs text-sec">A threshold between the noise outside and the sanctuary within.</p></article>
+              <article class="home-remembrance-card"><span class="home-remembrance-symbol" aria-hidden="true">♨</span><div class="home-kicker">KNOWLEDGE</div><h3 class="font-literary text-xl">The Eternal Flame</h3><p class="text-xs text-sec">The enduring spark of stories and knowledge passed forward.</p></article>
+              <article class="home-remembrance-card"><span class="home-remembrance-symbol" aria-hidden="true">▤</span><div class="home-kicker">PRESERVATION</div><h3 class="font-literary text-xl">The Archive</h3><p class="text-xs text-sec">A place where every recorded journey can be found again.</p></article>
+            </div>
+          </section>
+
+          ${publishedChapters.length ? `<section id="home-recent">
             <div class="flex items-center justify-between mb-3">
               <div>
                 <div class="home-kicker">RECENTLY RECORDED IN THE GRAND ARCHIVE</div>
@@ -4067,7 +4186,7 @@ button:hover{filter:brightness(1.08)}
               <p class="text-[11px] text-mut">Belum ada chapter yang diterbitkan. Catatan baru akan muncul di sini setelah resmi dibuka.</p>
             </div>
           </section>`}
-          <section class="noct-mobile-grid">
+          <section id="home-reference" class="noct-mobile-grid">
             <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">The Chronicles</div><p class="text-xs text-sec leading-relaxed">Sejarah kerajaan, relik, zaman, dan rahasia yang membentuk Nocterra.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
             <button data-action="nav" data-tab="lexicon" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">WORDS HAVE MEANING</div><div class="font-literary text-2xl font-bold text-acc">The Lexicon</div><p class="text-xs text-sec leading-relaxed">Glosarium istilah dan catatan makna untuk membantu memahami setiap kisah.</p><span class="text-[10px] font-bold text-acc tracking-widest">FIND A MEANING →</span></button>
           </section>
