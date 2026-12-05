@@ -3919,7 +3919,13 @@ footer { background:transparent !important; }
       const announcements = Array.isArray(novel.announcements) ? novel.announcements : [];
       const isBookmarked = state.user.bookmarks.includes(novel.id);
       const chapterSort = state.detailChapterSort || "terbaru";
+      const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
       const allChaps = getSortedChaptersForNovel(novel.id, false).sort((a, b) => {
+        if (isGhostStoryVolume) {
+          const an = Number(a.number) || 0;
+          const bn = Number(b.number) || 0;
+          return chapterSort === "terlama" ? an - bn : bn - an;
+        }
         const at = Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0;
         const bt = Number(b.publishedAt) || Date.parse(b.publishDate || "") || 0;
         return chapterSort === "terlama" ? at - bt : bt - at;
