@@ -1,4 +1,4 @@
-# NOCTERRA Digital
+# NOCTERRA
 
 Production:
 - Pages: https://nocterra.pages.dev/
