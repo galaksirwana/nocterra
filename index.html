@@ -931,8 +931,8 @@
       display: block !important;
       flex: 0 0 auto !important;
       width: 100% !important;
-      height: var(--reader-blank-line-height, 1.78em) !important;
-      min-height: var(--reader-blank-line-height, 1.78em) !important;
+      height: calc(var(--reader-blank-line-height, 1.78em) * var(--blank-lines, 1)) !important;
+      min-height: calc(var(--reader-blank-line-height, 1.78em) * var(--blank-lines, 1)) !important;
       margin: 0 0 0.35em 0 !important;
       padding: 0 !important;
       line-height: var(--reader-line-height, 1.78) !important;
@@ -2478,7 +2478,18 @@
         const hasContent = blockHasMeaningfulContent(htmlContent);
 
         if (!hasContent) {
-          return `<div class="story-empty-line" data-explicit-empty="true" aria-hidden="true"></div>`;
+          const previousHtml = typeof list[idx - 1]?.html === "string" ? list[idx - 1].html : "";
+          if (idx > 0 && !blockHasMeaningfulContent(previousHtml)) return "";
+          let consecutiveBlankLines = 0;
+          for (let blankIndex = idx; blankIndex < list.length; blankIndex++) {
+            const blankHtml = typeof list[blankIndex]?.html === "string" ? list[blankIndex].html : "";
+            if (blockHasMeaningfulContent(blankHtml)) break;
+            consecutiveBlankLines++;
+          }
+          // Keep deliberate pauses, but prevent imported runs of empty editor blocks
+          // from creating hundreds of pixels of accidental whitespace.
+          const visualBlankLines = Math.min(3, consecutiveBlankLines);
+          return `<div class="story-empty-line" data-explicit-empty="true" style="--blank-lines:${visualBlankLines}" aria-hidden="true"></div>`;
         }
 
         const nextParagraph = list[idx + 1];
