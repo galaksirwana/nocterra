@@ -4057,7 +4057,118 @@
               .home-newly-unsealed .newly-home-cover {flex-basis:72px;width:72px}
               .home-newly-unsealed .newly-home-entry {gap:10px;padding:9px}
             }
-          </style>
+        
+    /* NOCTERRA TYPOGRAPHY + CONTRAST NORMALIZATION */
+    html[data-theme][data-theme-variant] {
+      font-synthesis:none;
+      text-rendering:optimizeLegibility;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    html[data-theme][data-theme-variant] body,
+    html[data-theme][data-theme-variant] #app,
+    html[data-theme][data-theme-variant] .app-shell {
+      font-family:var(--font-sans) !important;
+      font-size:14px;
+      line-height:1.6;
+      color:var(--text-primary) !important;
+    }
+    html[data-theme][data-theme-variant] :is(p,li,dd,dt,label,legend,figcaption,blockquote) {
+      line-height:1.6;
+      overflow-wrap:anywhere;
+    }
+    html[data-theme][data-theme-variant] :is(h1,h2,h3,h4,h5,h6) {
+      font-family:var(--font-serif) !important;
+      font-weight:700;
+      line-height:1.22 !important;
+      letter-spacing:-.018em;
+      text-wrap:balance;
+      overflow-wrap:anywhere;
+      color:var(--text-primary);
+    }
+    html[data-theme][data-theme-variant] :is(main h1,.noct-title) {
+      font-size:clamp(1.7rem,5.5vw,2.45rem);
+      line-height:1.18 !important;
+    }
+    html[data-theme][data-theme-variant] :is(main h2,.noct-panel h2,.home-section-heading h2) {
+      font-size:clamp(1.25rem,3.8vw,1.65rem);
+      line-height:1.25 !important;
+    }
+    html[data-theme][data-theme-variant] main h3 { font-size:1.08rem; line-height:1.32 !important; }
+    html[data-theme][data-theme-variant] :is(button,input,textarea,select,option,.admin-sidebar-link,.bottom-nav-bar button) {
+      font-family:var(--font-sans) !important;
+      letter-spacing:normal;
+    }
+    html[data-theme][data-theme-variant] :is(input,textarea,select) {
+      font-size:13px !important;
+      line-height:1.45 !important;
+    }
+    html[data-theme][data-theme-variant] :is(input,textarea,select)::placeholder {
+      color:var(--text-muted) !important;
+      opacity:1;
+    }
+    html[data-theme][data-theme-variant] :is(small,.text-\\[8px\\],.text-\\[9px\\],.text-\\[10px\\]) {
+      font-size:11px !important;
+      line-height:1.45 !important;
+    }
+    html[data-theme][data-theme-variant] :is(.home-kicker,.noct-eyebrow,.noct-hero-mark,.reliquary-kicker,.realm-novel-mark) {
+      font-size:10px !important;
+      line-height:1.5 !important;
+      letter-spacing:.12em !important;
+      overflow-wrap:anywhere;
+    }
+    html[data-theme][data-theme-variant] :is(.noct-lead,.noct-entry p,.announcement-richtext,.reader-chapter-meta) {
+      line-height:1.7 !important;
+    }
+    html[data-theme][data-theme-variant] :is(.home-novel-card h3,.bookmark-card h3,.reliquary-card-copy h2) {
+      font-size:13px !important;
+      line-height:1.4 !important;
+      overflow-wrap:anywhere;
+    }
+    html[data-theme][data-theme-variant] :is(.home-novel-card p,.bookmark-card p,.reliquary-author,.reliquary-stats,.noct-ledger-stats span,.noct-ledger-stats small) {
+      font-size:11px !important;
+      line-height:1.45 !important;
+    }
+    html[data-theme][data-theme-variant] .bottom-nav-bar button span {
+      font-size:10px !important;
+      line-height:1.3 !important;
+    }
+    html[data-theme][data-theme-variant] :is(.text-white,.text-gray-100,.text-gray-200,.text-gray-300,.text-gray-400,.text-gray-500,.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-slate-500,.text-zinc-100,.text-zinc-200,.text-zinc-300,.text-zinc-400,.text-stone-100,.text-stone-200,.text-stone-300,.text-stone-400):not(button):not(.btn-accent):not(.bottom-nav-bar button) {
+      color:var(--text-primary) !important;
+    }
+    html[data-theme][data-theme-variant] :is(.text-gray-500,.text-gray-400,.text-slate-500,.text-slate-400,.text-zinc-500,.text-zinc-400,.text-stone-500,.text-stone-400) {
+      color:var(--text-secondary) !important;
+    }
+    html[data-theme][data-theme-variant] :is(.text-amber-300,.text-amber-400,.text-yellow-300,.text-yellow-400) {
+      color:var(--accent-primary) !important;
+    }
+    html[data-theme][data-theme-variant] :is(.text-pri,.text-sec,.text-mut,.text-acc) {
+      font-family:inherit;
+    }
+    html[data-theme][data-theme-variant] :is(a,button) {
+      -webkit-tap-highlight-color:transparent;
+    }
+    html[data-theme][data-theme-variant] :is(main .flex > *,main .grid > *,footer .flex > *) {
+      min-width:0;
+    }
+    html[data-theme][data-theme-variant] #reader-story-article {
+      font-family:inherit;
+      overflow-wrap:anywhere;
+    }
+    html[data-theme][data-theme-variant] #reader-story-article .story-flow-identical,
+    html[data-theme][data-theme-variant] #reader-story-article .story-block-item,
+    html[data-theme][data-theme-variant] #reader-story-article .story-paragraph-content {
+      line-height:inherit !important;
+    }
+    html[data-theme][data-theme-variant] #reader-story-article :is(.reader-chapter-heading h1,.reader-novel-link) {
+      color:var(--text-primary) !important;
+    }
+    @media(max-width:480px) {
+      html[data-theme][data-theme-variant] body { font-size:13px; }
+      html[data-theme][data-theme-variant] :is(main h1,.noct-title) { font-size:clamp(1.55rem,7vw,2rem); }
+      html[data-theme][data-theme-variant] :is(main h2,.noct-panel h2,.home-section-heading h2) { font-size:1.25rem; }
+    }
+  </style>
 
           ${publishedNovels.length >= 2 ? `
             <section class="featured-dominions-section space-y-3">
