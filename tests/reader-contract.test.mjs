@@ -73,6 +73,18 @@ test("Reader loads protected chapter content from the Worker and handles guest l
   assert.match(index, /error\.reason\s*===\s*"guest_limit_reached"/);
 });
 
+test("Unified chapter paragraphs preserve editor blocks, stable IDs, blank lines, and paragraph comments", () => {
+  assert.match(index, /const EDITOR_BLOCK_TAGS = new Set\(\[/);
+  assert.match(index, /while \(seenParagraphIds\.has\(id\)\)/);
+  assert.match(index, /const paragraphCommentCounts = new Map\(\)/);
+  assert.match(index, /data-explicit-empty="true"/);
+  assert.match(index, /has-explicit-empty-line/);
+  assert.match(index, /data-para-block=/);
+  assert.match(index, /paragraphsToEditorHtml\(editingChapter\.paragraphs\)/);
+  assert.match(index, /serializeEditorCanvasToParagraphs\(canvas\)/);
+  assert.match(index, /renderUnifiedChapterBody\(chap\.paragraphs/);
+});
+
 test("Chapter bodies are not persisted in browser local storage", () => {
   assert.match(index, /Chapter bodies stay in memory only/);
   assert.match(index, /const \{ paragraphs, translatorNote, contentLoaded, contentLoadError, \.\.\.metadata \}/);
