@@ -4088,14 +4088,14 @@ footer { background:transparent !important; }
                 const relTime = chap.publishedAt ? formatRelativeTime(chap.publishedAt, chap.publishDate) : chap.publishDate;
                 const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
                 const chapterLabel = isGhostStoryVolume && chap.title ? escapeHtml(String(chap.title)) : (chap.number != null && chap.number !== "" ? `Chapter ${escapeHtml(String(chap.number))}` : "Latest Chapter");
-                const description = novel.synopsis || novel.description || novel.summary || "";
+
                 return `
                   <article data-action="open-reader" data-chapter-id="${chap.id}" class="new-release-card group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl surface cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg">
                     <div class="new-release-cover shrink-0">${renderNovelCover(novel, "w-full h-full")}</div>
                     <div class="min-w-0 flex-1 self-stretch flex flex-col justify-center">
                       <h3 class="font-semibold text-base sm:text-lg leading-tight line-clamp-2">${escapeHtml(novel.title)}</h3>
                       <p class="text-xs sm:text-sm text-sec mt-1 line-clamp-1">${escapeHtml((novel.categories || []).slice(0,2).join(" · ") || getNovelRealmMark(novel))}</p>
-                      ${description ? `<div class="new-release-description text-mut mt-1.5">${sanitizeHtml(description)}</div>` : ""}
+
                       <div class="flex flex-wrap items-center gap-2 mt-2.5 text-[11px] sm:text-xs text-mut">
                         <span class="new-release-badge">NEW</span>
                         <span>${chapterLabel}</span>
