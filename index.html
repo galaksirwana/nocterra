@@ -962,6 +962,76 @@ footer { background:transparent !important; }
 .admin-identity-card .admin-menu-panel{top:calc(100% + 12px)}
 @media(max-width:420px){.admin-identity-card{padding:13px!important;border-radius:20px!important}.admin-identity-sigil{flex-basis:50px;width:50px;height:50px;font-size:28px;border-radius:15px}.admin-identity-main{gap:9px}.admin-identity-eyebrow{font-size:7px;letter-spacing:.14em}.admin-identity-role{font-size:8px}.admin-identity-card .admin-menu-trigger{padding:8px 9px;font-size:11px}}
 </style>
+<style id="nocterra-frost-appearance">
+:root[data-noct-theme="frost"] {
+  color-scheme:light;
+  --bg-primary:#EDF1F5; --bg-surface:#FFFFFF; --bg-elevated:#E2E8EF;
+  --border-subtle:#D2DAE3; --border-strong:#9AAABD;
+  --text-primary:#202B38; --text-secondary:#465568; --text-muted:#718096;
+  --accent-primary:#557A9F; --accent-contrast:#FFFFFF; --accent-soft:#DCE7F1;
+}
+:root[data-noct-theme="frost"] html,
+:root[data-noct-theme="frost"] body,
+:root[data-noct-theme="frost"] .app-shell {
+  background:#EDF1F5 !important; color:#202B38 !important;
+}
+:root[data-noct-theme="frost"] body { background-image:none !important; }
+:root[data-noct-theme="frost"] #main-app-header {
+  background:rgba(247,249,252,.96) !important;
+  border-bottom:1px solid #D2DAE3 !important;
+  box-shadow:0 5px 20px rgba(35,52,72,.09) !important;
+}
+:root[data-noct-theme="frost"] #nocterra-logo-trigger .w-8 {
+  background:#E4EBF2 !important; border-color:#9AAABD !important; box-shadow:none !important;
+}
+:root[data-noct-theme="frost"] #nocterra-logo-trigger .font-literary { color:#334B65 !important; }
+:root[data-noct-theme="frost"] #nocterra-logo-trigger .text-\\[9px\\] { color:#718096 !important; }
+:root[data-noct-theme="frost"] .surface,
+:root[data-noct-theme="frost"] .elevated,
+:root[data-noct-theme="frost"] .noct-panel,
+:root[data-noct-theme="frost"] .noct-entry {
+  background:#FFFFFF !important; color:#202B38 !important;
+  border-color:#D2DAE3 !important; box-shadow:0 8px 24px rgba(35,52,72,.07) !important;
+}
+:root[data-noct-theme="frost"] .bg-pri { background-color:#EDF1F5 !important; }
+:root[data-noct-theme="frost"] .bg-sur { background-color:#FFFFFF !important; }
+:root[data-noct-theme="frost"] .bg-ele { background-color:#E2E8EF !important; }
+:root[data-noct-theme="frost"] .text-white { color:#202B38 !important; }
+:root[data-noct-theme="frost"] .text-sec { color:#465568 !important; }
+:root[data-noct-theme="frost"] .text-mut { color:#718096 !important; }
+:root[data-noct-theme="frost"] .border-sub,
+:root[data-noct-theme="frost"] .border-str { border-color:#D2DAE3 !important; }
+:root[data-noct-theme="frost"] .text-acc { color:#557A9F !important; }
+:root[data-noct-theme="frost"] .btn-accent {
+  background:#557A9F !important; color:#FFFFFF !important;
+  border-color:#557A9F !important; box-shadow:0 5px 14px rgba(63,99,137,.16) !important;
+}
+:root[data-noct-theme="frost"] .home-hero {
+  background:linear-gradient(140deg,#FFFFFF 0%,#E8EEF4 100%) !important;
+  border-color:#B9C7D5 !important; box-shadow:0 14px 34px rgba(35,52,72,.08) !important;
+}
+:root[data-noct-theme="frost"] .home-hero h1,
+:root[data-noct-theme="frost"] .noct-title { color:#26384C !important; text-shadow:none !important; }
+:root[data-noct-theme="frost"] .home-kicker,
+:root[data-noct-theme="frost"] .noct-eyebrow { color:#557A9F !important; }
+:root[data-noct-theme="frost"] .home-hero-copy p { color:#526174 !important; }
+:root[data-noct-theme="frost"] .bottom-nav-bar {
+  background:rgba(247,249,252,.97) !important;
+  border-top:1px solid #D2DAE3 !important;
+  box-shadow:0 -6px 20px rgba(35,52,72,.08) !important;
+}
+:root[data-noct-theme="frost"] .bottom-nav-bar button.text-acc { color:#42698F !important; }
+:root[data-noct-theme="frost"] input,
+:root[data-noct-theme="frost"] textarea,
+:root[data-noct-theme="frost"] select,
+:root[data-noct-theme="frost"] .noct-search {
+  background:#FFFFFF !important; color:#202B38 !important; border-color:#CBD5DF !important;
+}
+:root[data-noct-theme="frost"] #reader-story-article { color:#263445 !important; }
+:root[data-noct-theme="frost"] .noct-chip { background:#E8EEF4 !important; color:#42698F !important; border-color:#C6D2DE !important; }
+:root[data-noct-theme="frost"] .home-hero::before,
+:root[data-noct-theme="frost"] .home-hero::after { display:none !important; content:none !important; }
+</style>
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
@@ -2516,6 +2586,9 @@ footer { background:transparent !important; }
             <a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" aria-label="Support NOCTERRA" title="Support NOCTERRA" class="p-2.5 rounded-lg border border-sub bg-sur hover:bg-ele transition-colors text-acc">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>
             </a>
+            <button data-action="toggle-appearance" aria-label="Switch appearance" title="Switch appearance" class="p-2.5 rounded-lg border border-sub bg-sur hover:bg-ele transition-colors text-acc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            </button>
 >
           </div>
         </header>
@@ -6347,6 +6420,14 @@ footer { background:transparent !important; }
             }
             return;
           }
+          case "toggle-appearance": {
+            const nextTheme = document.documentElement.dataset.noctTheme === "frost" ? "charcoal" : "frost";
+            if (nextTheme === "charcoal") delete document.documentElement.dataset.noctTheme;
+            else document.documentElement.dataset.noctTheme = nextTheme;
+            try { localStorage.setItem("nocterra_appearance", nextTheme); } catch (error) {}
+            render();
+            return;
+          }
           case "toggle-notifications":
             ui.showNotifications = !ui.showNotifications;
             render();
@@ -7645,6 +7726,12 @@ footer { background:transparent !important; }
         }
       });
     }
+
+    try {
+      const savedAppearance = localStorage.getItem("nocterra_appearance");
+      if (savedAppearance === "frost") document.documentElement.dataset.noctTheme = "frost";
+      else delete document.documentElement.dataset.noctTheme;
+    } catch (error) {}
 
     (async () => {
       checkScheduleReminders(null, false);
