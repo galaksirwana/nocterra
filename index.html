@@ -2060,6 +2060,151 @@ button:hover{filter:brightness(1.08)}
   }
 </style>
 
+
+<style id="noct-cosmic-open-layout">
+/* Open editorial composition: no enclosing panels, generous page gutters. */
+.home-page.noct-home-cosmic {
+  width:100%!important;
+  max-width:1600px!important;
+  margin-inline:auto!important;
+  padding:clamp(28px,5vw,72px) clamp(26px,7.2vw,116px) 120px!important;
+  gap:clamp(64px,9vw,132px)!important;
+}
+.noct-home-cosmic > section { width:100%; min-width:0; }
+.noct-home-cosmic .home-hero {
+  width:100%;
+  min-height:clamp(520px,64vw,760px);
+  padding:clamp(42px,8vw,120px) clamp(4px,3vw,48px)!important;
+  background:
+    radial-gradient(ellipse at 78% 48%,rgba(56,112,190,.22),transparent 31%),
+    radial-gradient(ellipse at 12% 95%,rgba(28,72,130,.2),transparent 43%),
+    linear-gradient(135deg,#070B13 4%,#0B1729 54%,#080E19 100%)!important;
+}
+.noct-home-cosmic .home-hero-copy { max-width:920px; }
+.noct-home-cosmic .home-hero-copy h1 { max-width:11ch; }
+.noct-home-cosmic .home-hero-copy p { max-width:510px; }
+.noct-home-cosmic .home-hero-actions button { box-shadow:none!important; }
+.noct-home-cosmic .home-curated-section,
+.noct-home-cosmic .home-curated-section + section,
+.noct-home-cosmic .noct-remembrances,
+.noct-home-cosmic .home-support-section,
+.noct-home-cosmic .home-last-journey,
+.noct-home-cosmic .home-upcoming-section,
+.noct-home-cosmic .home-recent-section,
+.noct-home-cosmic .home-reference-section {
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.noct-home-cosmic .home-curated-section + section,
+.noct-home-cosmic .home-upcoming-section,
+.noct-home-cosmic .home-recent-section,
+.noct-home-cosmic .home-last-journey {
+  border:0!important;
+}
+.noct-home-cosmic .home-section-heading { margin-bottom:28px!important; }
+.noct-home-cosmic .home-novel-grid { gap:clamp(24px,4vw,56px)!important; }
+.noct-home-cosmic .editor-novel-carousel {
+  gap:clamp(26px,4vw,58px)!important;
+  padding:8px 0 20px!important;
+}
+.noct-home-cosmic .editor-novel-slide { flex-basis:clamp(170px,19vw,245px)!important; }
+.noct-home-cosmic .home-novel-card,
+.noct-home-cosmic .home-novel-card > div,
+.noct-home-cosmic .home-novel-card .cover-wrap {
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.noct-home-cosmic .home-novel-card .cover-wrap { overflow:visible!important; }
+.noct-home-cosmic .home-support-inner {
+  display:flex;
+  align-items:center;
+  gap:28px;
+  padding:clamp(24px,4vw,46px) 0!important;
+  border:0!important;
+  border-top:1px solid rgba(143,184,242,.24)!important;
+  border-bottom:1px solid rgba(143,184,242,.24)!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.noct-home-cosmic .home-support-inner a { border-radius:2px!important; }
+.noct-home-cosmic .home-last-journey > div:last-child,
+.noct-home-cosmic .home-recent-section [data-action="open-reader"],
+.noct-home-cosmic .home-upcoming-section article,
+.noct-home-cosmic .home-upcoming-empty,
+.noct-home-cosmic .home-reference-section button,
+.noct-home-cosmic .home-curated-section + section > div,
+.noct-home-cosmic .home-last-journey .surface {
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.noct-home-cosmic .home-last-journey > div:last-child,
+.noct-home-cosmic .home-recent-section [data-action="open-reader"] {
+  border-top:1px solid rgba(143,184,242,.18)!important;
+  padding:22px 0!important;
+}
+.noct-home-cosmic .home-upcoming-section .upcoming-realm-card {
+  padding:18px 0!important;
+  border-top:1px solid rgba(143,184,242,.18)!important;
+}
+.noct-home-cosmic .home-upcoming-section .upcoming-realm-banner {
+  padding:0 0 12px!important;
+  border:0!important;
+}
+.noct-home-cosmic .home-upcoming-section .upcoming-realm-body { padding:0!important; }
+.noct-home-cosmic .home-reference-section {
+  gap:clamp(24px,5vw,72px)!important;
+}
+.noct-home-cosmic .home-reference-section button {
+  border-top:1px solid rgba(143,184,242,.18)!important;
+  padding:22px 0!important;
+}
+.noct-home-cosmic .noct-remembrances { padding:0!important; }
+.noct-home-cosmic .noct-section-intro { margin-bottom:38px!important; }
+.noct-home-cosmic .noct-remembrance-list {
+  column-gap:clamp(34px,7vw,110px)!important;
+}
+.noct-home-cosmic .noct-remembrance {
+  padding:28px 0!important;
+  border-top:1px solid rgba(143,184,242,.18)!important;
+}
+.noct-home-cosmic .home-section-heading h2,
+.noct-home-cosmic .home-recent-section h2 { line-height:1.08; }
+.noct-home-cosmic .home-hero:after { pointer-events:none; }
+@media(max-width:700px) {
+  .home-page.noct-home-cosmic {
+    padding:24px 24px 112px!important;
+    gap:66px!important;
+  }
+  .noct-home-cosmic .home-hero {
+    min-height:590px;
+    padding:32px 2px!important;
+  }
+  .noct-home-cosmic .home-hero-copy h1 { max-width:10ch; }
+  .noct-home-cosmic .home-hero-sigil { right:2px; }
+  .noct-home-cosmic .home-curated-section + section .home-novel-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:26px 18px!important;
+  }
+  .noct-home-cosmic .home-support-inner {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:18px;
+  }
+  .noct-home-cosmic .home-support-inner a { align-self:flex-start; }
+  .noct-home-cosmic .noct-remembrance-list { grid-template-columns:1fr!important; }
+}
+@media(max-width:390px) {
+  .home-page.noct-home-cosmic { padding-inline:20px!important; }
+  .noct-home-cosmic .home-hero-copy h1 { font-size:clamp(2.8rem,14vw,3.6rem)!important; }
+}
+</style>
+
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
