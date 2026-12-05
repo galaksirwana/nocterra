@@ -2583,16 +2583,9 @@
     const HOUR_MS = 3600 * 1000;
     const DAY_MS = 24 * HOUR_MS;
 
-    const NOCTERRA_IS_PREVIEW = window.location.hostname.endsWith(".nocterra-digital.pages.dev");
-    const NOCTERRA_SUPABASE_URL = NOCTERRA_IS_PREVIEW
-      ? "https://fyfqshhmhsprzmshqyyz.supabase.co"
-      : "https://ksjsfxlmmvpnfuunzsrs.supabase.co";
-    const NOCTERRA_SUPABASE_KEY = NOCTERRA_IS_PREVIEW
-      ? "sb_publishable_I3IjhgVXlwli6QiFiw7dgw_UORovAiM"
-      : "sb_publishable_vugNJdyOLYnYnJaCQT6WeQ_jw7OKhZs";
-    const NOCTERRA_API_URL = NOCTERRA_IS_PREVIEW
-      ? "https://nocterra-api-staging.nocterrars.workers.dev"
-      : "https://nocterra-api.galaksirwana.workers.dev";
+    const NOCTERRA_SUPABASE_URL = "https://ksjsfxlmmvpnfuunzsrs.supabase.co";
+    const NOCTERRA_SUPABASE_KEY = "sb_publishable_vugNJdyOLYnYnJaCQT6WeQ_jw7OKhZs";
+    const NOCTERRA_API_URL = "https://nocterra-api.galaksirwana.workers.dev";
 
     function normalizePenName(value) {
       return String(value || "").trim().replace(/\s+/gu, " ");
