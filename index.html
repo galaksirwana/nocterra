@@ -5858,7 +5858,7 @@ footer { background:transparent !important; }
               <div class="flex items-center justify-between gap-2">
                 <label class="flex items-center gap-1.5 text-[11px] text-sec"><input type="checkbox" name="isSpoiler" ${c.isSpoiler ? "checked" : ""}/> Mark as Spoiler</label>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" data-action="cancel-edit-comment" class="px-2.5 py-1 rounded border border-sub text-[11px] text-sec">Cancel</button>
+                  <button type="button" data-action="cancel-edit-comment" data-comment-id="${c.id}" class="px-2.5 py-1 rounded border border-sub text-[11px] text-sec">Cancel</button>
                   <button type="submit" class="px-3 py-1 rounded btn-accent text-[11px] font-semibold">Save</button>
                 </div>
               </div>
@@ -5915,7 +5915,7 @@ footer { background:transparent !important; }
                       <form class="edit-comment-form space-y-1.5 pt-1" data-comment-id="${c.id}" data-reply-id="${r.id}">
                         <input type="text" name="text" value="${escapeHtml(r.text)}" class="w-full py-1.5 px-2 rounded border border-str bg-pri text-xs" required />
                         <div class="flex justify-end gap-1.5">
-                          <button type="button" data-action="cancel-edit-comment" class="px-2 py-0.5 rounded border border-sub text-[10px] text-sec">Cancel</button>
+                          <button type="button" data-action="cancel-edit-comment" data-comment-id="${c.id}" data-reply-id="${r.id}" class="px-2 py-0.5 rounded border border-sub text-[10px] text-sec">Cancel</button>
                           <button type="submit" class="px-2.5 py-0.5 rounded btn-accent text-[10px] font-semibold">Save</button>
                         </div>
                       </form>
