@@ -4,7 +4,6 @@ const ALLOWED_ORIGINS = new Set([
   "https://nocterra-digital.pages.dev"
 ]);
 
-// Staging deployments use the isolated wrangler.staging.jsonc configuration.
 // Rate-limit fallback is isolate-local; the Cloudflare binding is preferred.
 const complaintRateBuckets = new Map();
 async function allowComplaintSubmission(request, env) {
@@ -46,21 +45,9 @@ function json(data, status = 200, headers = {}) {
   });
 }
 
-function corsHeaders(request, env = {}) {
+function corsHeaders(request) {
   const origin = request.headers.get("Origin");
-  const allowedOrigins = new Set(ALLOWED_ORIGINS);
-  const configuredOrigins = typeof env.CORS_ALLOWED_ORIGINS === "string"
-    ? env.CORS_ALLOWED_ORIGINS.split(",").map(value => value.trim()).filter(Boolean)
-    : [];
-  for (const candidate of configuredOrigins) {
-    try {
-      const parsed = new URL(candidate);
-      if (parsed.protocol === "https:" && parsed.origin === candidate) allowedOrigins.add(candidate);
-    } catch {
-      // Ignore malformed staging origin configuration.
-    }
-  }
-  const allowed = !origin || allowedOrigins.has(origin);
+  const allowed = !origin || ALLOWED_ORIGINS.has(origin);
   return {
     "Access-Control-Allow-Origin": origin && allowed ? origin : "null",
     "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
