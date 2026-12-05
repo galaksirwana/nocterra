@@ -2655,8 +2655,10 @@ footer { background:transparent !important; }
       activeFootnoteText: null,
       activeParagraphId: null,
       commentReplyToId: null,
+      replyingCommentIds: {},
       collapsedCommentReplies: {},
       editingCommentTarget: null,
+      editingCommentTargets: {},
       previewModalHtml: null,
       chapterLivePreview: null,
       confirmDeleteModal: null,
@@ -4079,7 +4081,8 @@ footer { background:transparent !important; }
                 const novel = publishedNovels.find(n => String(n.id) === String(chap.novelId));
                 if (!novel) return "";
                 const relTime = chap.publishedAt ? formatRelativeTime(chap.publishedAt, chap.publishDate) : chap.publishDate;
-                const chapterLabel = chap.title ? escapeHtml(String(chap.title)) : (chap.number != null && chap.number !== "" ? `Chapter ${escapeHtml(String(chap.number))}` : "Latest Chapter");
+                const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
+                const chapterLabel = isGhostStoryVolume && chap.title ? escapeHtml(String(chap.title)) : (chap.number != null && chap.number !== "" ? `Chapter ${escapeHtml(String(chap.number))}` : "Latest Chapter");
                 const description = novel.synopsis || novel.description || novel.summary || "";
                 return `
                   <article data-action="open-reader" data-chapter-id="${chap.id}" class="new-release-card group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl surface cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg">
@@ -5825,7 +5828,7 @@ footer { background:transparent !important; }
       const commentRelTime = c.createdAt ? formatRelativeTime(c.createdAt, c.timestamp) : c.timestamp;
       const replies = Array.isArray(c.replies) ? c.replies : [];
       const isRepliesCollapsed = !!ui.collapsedCommentReplies[c.id];
-      const isEditingMain = ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && !ui.editingCommentTarget.replyId;
+      const isEditingMain = !!ui.editingCommentTargets?.[`comment:${c.id}`] || (ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && !ui.editingCommentTarget.replyId);
       const canModifyMain = state.isAdminUnlocked || (state.user.isRegistered && c.authorName === state.user.penName);
       return `
         <div class="p-3.5 rounded-xl surface space-y-2.5">
@@ -5842,15 +5845,7 @@ footer { background:transparent !important; }
                 <div data-live-ts="${c.createdAt || ''}" data-live-mode="relative" class="text-[10px] text-mut">${escapeHtml(commentRelTime)}</div>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-action="toggle-comment-reply" data-comment-id="${c.id}" class="text-[11px] font-semibold text-acc px-2 py-0.5 rounded border border-sub bg-pri">
-                Reply
-              </button>
-              ${canModifyMain ? `
-                <button type="button" data-action="start-edit-comment" data-comment-id="${c.id}" class="text-[11px] font-semibold text-sec px-2 py-0.5 rounded border border-sub bg-pri">Edit Project</button>
-                <button type="button" data-action="delete-comment" data-comment-id="${c.id}" class="text-[11px] font-semibold px-2 py-0.5 rounded border border-sub bg-pri" style="color:var(--danger);">Delete</button>
-              ` : ""}
-            </div>
+
           </div>
 
           ${c.isSpoiler && !isRevealed ? `
@@ -5871,13 +5866,18 @@ footer { background:transparent !important; }
           ` : `
             <p class="text-xs text-pri leading-relaxed">${escapeHtml(c.text)}</p>
           `}
-          <div class="flex items-center gap-2">
+          <div class="flex items-center flex-wrap gap-2 border-t border-sub pt-2">
             <button type="button" data-action="toggle-comment-like" data-comment-id="${c.id}" class="text-[11px] font-semibold px-2 py-1 rounded border border-sub ${c.isLiked ? 'text-acc bg-ele' : 'text-sec bg-pri'}" aria-label="Sukai komentar">
               ${c.isLiked ? '♥' : '♡'} ${Number(c.likesCount || 0)}
             </button>
+            <button type="button" data-action="toggle-comment-reply" data-comment-id="${c.id}" class="text-[11px] font-semibold px-2 py-1 rounded border border-sub text-acc bg-pri">Reply</button>
+            ${canModifyMain ? `
+              <button type="button" data-action="start-edit-comment" data-comment-id="${c.id}" class="text-[11px] font-semibold px-2 py-1 rounded border border-sub text-sec bg-pri">Edit</button>
+              <button type="button" data-action="delete-comment" data-comment-id="${c.id}" class="text-[11px] font-semibold px-2 py-1 rounded border border-sub bg-pri" style="color:var(--danger);">Delete</button>
+            ` : ""}
           </div>
 
-          ${ui.commentReplyToId === c.id ? `
+          ${(ui.replyingCommentIds?.[c.id] || ui.commentReplyToId === c.id) ? `
             <form class="comment-reply-form flex items-center gap-2 pt-1" data-comment-id="${c.id}">
               <input type="text" placeholder="Write a reply to ${escapeHtml(c.authorName)}..." class="flex-1 py-1.5 px-2.5 rounded-lg border border-str bg-pri text-xs" required />
               <button type="submit" class="px-3 py-1.5 rounded-lg btn-accent text-xs font-semibold">Submit</button>
@@ -5897,7 +5897,7 @@ footer { background:transparent !important; }
             <div class="pl-3 border-l-2 border-str space-y-2 pt-1">
               ${replies.map(r => {
                 const replyRelTime = r.createdAt ? formatRelativeTime(r.createdAt, r.timestamp) : r.timestamp;
-                const isEditingReply = ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && ui.editingCommentTarget.replyId === r.id;
+                const isEditingReply = !!ui.editingCommentTargets?.[`reply:${c.id}:${r.id}`] || (ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && ui.editingCommentTarget.replyId === r.id);
                 const canModifyReply = state.isAdminUnlocked || (state.user.isRegistered && r.authorName === state.user.penName);
                 return `
                   <div class="p-2 rounded-lg bg-ele text-xs space-y-1">
@@ -6421,6 +6421,8 @@ footer { background:transparent !important; }
             if (result.comment) {
               state.chapterComments = state.chapterComments.map(item => item.id === commentId ? result.comment : item);
             }
+            ui.replyingCommentIds = ui.replyingCommentIds || {};
+            delete ui.replyingCommentIds[commentId];
             ui.commentReplyToId = null;
             saveState();
             render();
@@ -6449,6 +6451,8 @@ footer { background:transparent !important; }
             if (result.comment) {
               state.chapterComments = state.chapterComments.map(item => item.id === commentId ? result.comment : item);
             }
+            ui.editingCommentTargets = ui.editingCommentTargets || {};
+            delete ui.editingCommentTargets[replyId ? `reply:${commentId}:${replyId}` : `comment:${commentId}`];
             ui.editingCommentTarget = null;
             saveState();
             render();
@@ -6782,6 +6786,22 @@ footer { background:transparent !important; }
     document.addEventListener("input", (e) => {
       if (e.target?.id === "realm-review-text" && state.selectedNovelId) ui.realmReviewDrafts[state.selectedNovelId] = e.target.value;
     });
+
+    document.addEventListener("click", (e) => {
+      if (state.activeTab !== "reader") return;
+      const target = e.target instanceof Element ? e.target : null;
+      if (!target || target.closest("#reader-top-header, #reader-floating-bar, .footnote-ref")) return;
+      const paragraph = target.closest("[data-para-block]");
+      if (!paragraph) return;
+      const paragraphId = paragraph.getAttribute("data-para-block");
+      if (!paragraphId) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      ui.activeParagraphId = paragraphId;
+      ui.showReaderTypoPopover = false;
+      ui.showReaderThemePanel = false;
+      render();
+    }, true);
 
     document.addEventListener("click", async (e) => {
       const fnBtn = e.target.closest(".footnote-ref");
@@ -7161,7 +7181,8 @@ footer { background:transparent !important; }
           }
           case "toggle-comment-reply": {
             const cid = actionEl.getAttribute("data-comment-id");
-            ui.commentReplyToId = ui.commentReplyToId === cid ? null : cid;
+            ui.replyingCommentIds = ui.replyingCommentIds || {};
+            ui.replyingCommentIds[cid] = !ui.replyingCommentIds[cid];
             render();
             return;
           }
@@ -7176,14 +7197,19 @@ footer { background:transparent !important; }
             const commentId = actionEl.getAttribute("data-comment-id");
             const replyId = actionEl.getAttribute("data-reply-id") || null;
             if (!commentId) return;
-            ui.editingCommentTarget = { commentId, replyId };
+            ui.editingCommentTargets = ui.editingCommentTargets || {};
+            ui.editingCommentTargets[replyId ? `reply:${commentId}:${replyId}` : `comment:${commentId}`] = true;
             render();
             return;
           }
-          case "cancel-edit-comment":
+          case "cancel-edit-comment": {
+            const commentId = actionEl.getAttribute("data-comment-id");
+            const replyId = actionEl.getAttribute("data-reply-id");
+            if (commentId) { ui.editingCommentTargets = ui.editingCommentTargets || {}; delete ui.editingCommentTargets[replyId ? `reply:${commentId}:${replyId}` : `comment:${commentId}`]; }
             ui.editingCommentTarget = null;
             render();
             return;
+          }
           case "delete-comment": {
             const commentId = actionEl.getAttribute("data-comment-id");
             const replyId = actionEl.getAttribute("data-reply-id") || null;
