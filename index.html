@@ -8890,10 +8890,28 @@
             return;
           }
           case "editor-load-chapter": {
-            state.editorChapterDraftOpen = true;
             const cid = actionEl.getAttribute("data-chapter-id");
-            const ch = state.chapters.find(c => c.id === cid);
-            if (ch) {
+            const ch = state.chapters.find(c => String(c.id) === String(cid));
+            if (!ch) {
+              showToast("Folio tidak ditemukan di daftar.");
+              return;
+            }
+
+            // The library endpoint intentionally returns chapter metadata only.
+            // Load the protected full chapter payload before opening the editor.
+            try {
+              let chapterForEditor = ch;
+              if (ch.contentLoaded !== true || !Array.isArray(ch.paragraphs)) {
+                showToast("Memuat naskah Folio...");
+                const result = await readerApi(`/chapters/${encodeURIComponent(ch.id)}/content`);
+                if (!result.chapter || !Array.isArray(result.chapter.paragraphs)) {
+                  throw new Error("Isi Folio tidak tersedia atau format naskah tidak valid.");
+                }
+                Object.assign(ch, result.chapter, { contentLoaded: true });
+                chapterForEditor = ch;
+              }
+
+              state.editorChapterDraftOpen = true;
               state.editingChapterId = ch.id;
               state.editorSelectedNovelId = ch.novelId;
               clearSelectedEditorImage();
@@ -8902,10 +8920,12 @@
                 number: ch.number,
                 title: ch.title || "",
                 category: ch.category || "None",
-                bodyHtml: paragraphsToEditorHtml(ch.paragraphs),
+                bodyHtml: paragraphsToEditorHtml(chapterForEditor.paragraphs),
                 translatorNote: ch.translatorNote || ""
               };
               render();
+            } catch (error) {
+              showToast(error.message || "Naskah Folio gagal dimuat. Coba buka kembali.");
             }
             return;
           }
