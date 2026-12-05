@@ -3706,42 +3706,59 @@
       const currentYear = new Date().getFullYear();
       const adminOnline = isAdminCurrentlyOnline();
       return `
-        <footer class="noct-colophon" aria-label="Nocterra Archive Colophon">
+        <footer class="noct-colophon noct-colophon-reimagined" aria-label="Nocterra Grand Archive">
           <div class="noct-colophon-inner">
+            <div class="noct-colophon-topline">
+              <span>THE GRAND ARCHIVE</span>
+              <span class="noct-colophon-index">ARCHIVE RECORD · EST. IN WORDS</span>
+            </div>
+
             <section class="noct-colophon-masthead">
-              <div class="noct-colophon-sigil" aria-hidden="true">✦</div>
+              <div class="noct-colophon-sigil" aria-hidden="true">
+                <span>✦</span>
+                <i></i>
+              </div>
               <div class="noct-colophon-brand">
-                <span class="noct-colophon-overline">THE GRAND ARCHIVE</span>
+                <span class="noct-colophon-overline">A SANCTUARY BEYOND TIME</span>
                 <strong>NOCTERRA</strong>
                 <span class="noct-colophon-tagline">THE SANCTUARY OF LETTERS</span>
               </div>
               <span id="admin-presence-badge" title="${adminOnline ? 'Grand Curator sedang menjaga Sanctuary' : 'Grand Curator sedang tidak aktif'}" class="noct-curator-presence">
-                ${adminOnline
-                  ? `<span class="noct-presence-dot is-online"></span><span>CURATOR PRESENT</span>`
-                  : `<span class="noct-presence-dot"></span><span>CURATOR AWAY</span>`
-                }
+                <span class="noct-presence-dot ${adminOnline ? 'is-online' : ''}"></span>
+                <span>${adminOnline ? 'CURATOR ON DUTY' : 'CURATOR AWAY'}</span>
               </span>
             </section>
-            <div class="noct-colophon-rule"><span>✧</span></div>
+
+            <div class="noct-colophon-divider" aria-hidden="true"><span>✧</span></div>
+
             <div class="noct-colophon-grid">
-              <section class="noct-colophon-note">
-                <span class="noct-colophon-heading">A SANCTUARY FOR STORIES</span>
-                <p>${escapeHtml(state.tagline)}</p>
-                <span class="noct-colophon-motto">Every relic keeps a story. Every folio keeps its echo.</span>
+              <section class="noct-colophon-manifesto">
+                <span class="noct-colophon-heading">THE ARCHIVE'S PURPOSE</span>
+                <p>Some words are too meaningful to be lost to time. Nocterra keeps them safe, gives them meaning, and carries their echoes into what comes next.</p>
+                <div class="noct-colophon-creed" aria-label="Nocterra's creed">
+                  <span>WE PRESERVE</span><b>·</b><span>WE INTERPRET</span><b>·</b><span>WE INHERIT</span>
+                </div>
               </section>
-              <section class="noct-colophon-links">
-                <span class="noct-colophon-heading">ARCHIVE SERVICES</span>
-                <nav aria-label="Archive services">
-                  <button data-action="nav" data-tab="privacy">Privacy Charter</button>
-                  <button data-action="nav" data-tab="terms">Terms of Archive</button>
-                  <button data-action="nav" data-tab="service">Curator's Desk</button>
-                </nav>
-              </section>
+
+              <nav class="noct-colophon-nav" aria-label="Explore the Sanctuary">
+                <div class="noct-colophon-link-group">
+                  <span class="noct-colophon-heading">ENTER THE ARCHIVE</span>
+                  <button data-action="nav" data-tab="beranda">The Sanctuary <span>↗</span></button>
+                  <button data-action="nav" data-tab="katalog">The Reliquary <span>↗</span></button>
+                  <button data-action="nav" data-tab="service">The Curator's Desk <span>↗</span></button>
+                </div>
+                <div class="noct-colophon-link-group">
+                  <span class="noct-colophon-heading">THE CHARTER</span>
+                  <button data-action="nav" data-tab="privacy">Privacy Charter <span>↗</span></button>
+                  <button data-action="nav" data-tab="terms">Terms of Archive <span>↗</span></button>
+                  <button data-action="open-complaint-modal">Contact the Curator <span>↗</span></button>
+                </div>
+              </nav>
             </div>
+
             <div class="noct-colophon-bottom">
-              <span>© ${currentYear} NOCTERRA ARCHIVE</span>
-              <span> PRESERVED · INTERPRETED · INHERITED </span>
-              <button data-action="open-complaint-modal" aria-label="Contact the Curators">CONTACT THE CURATOR ↗</button>
+              <span>© ${currentYear} NOCTERRA · THE GRAND ARCHIVE</span>
+              <span class="noct-colophon-final-line">EVERY RELIC KEEPS A STORY. EVERY FOLIO KEEPS ITS ECHO.</span>
             </div>
           </div>
         </footer>
