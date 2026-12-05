@@ -1,26 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
+:where(html) { font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+:where(code,pre,kbd,samp) { font-family:'JetBrains Mono',ui-monospace,monospace; }
 
     html, body { max-width:100%; overflow-x:clip; }
     #app, #main-app, .app-shell { min-width:0; max-width:100%; }
@@ -78,7 +60,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-primary: #F7F5F0;
@@ -663,7 +645,7 @@
     .podium-slot { display:flex; flex-direction:column; align-items:center; min-width:0; }
     .podium-person { width:100%; min-width:0; text-align:center; padding:8px 3px; border:1px solid var(--border-subtle); border-radius:12px 12px 8px 8px; background:var(--bg-primary); }
     .podium-avatar { width:38px; height:38px; margin:0 auto 5px; padding:8px; border-radius:50%; border:1px solid var(--border-strong); background:var(--bg-elevated); color:var(--accent-primary); }
-    .podium-step { width:100%; display:flex; align-items:center; justify-content:center; margin-top:5px; border:1px solid var(--border-subtle); border-bottom:0; border-radius:9px 9px 0 0; background:var(--bg-elevated); color:var(--text-secondary); font-family:Georgia,serif; font-size:24px; font-weight:800; }
+    .podium-step { width:100%; display:flex; align-items:center; justify-content:center; margin-top:5px; border:1px solid var(--border-subtle); border-bottom:0; border-radius:9px 9px 0 0; background:var(--bg-elevated); color:var(--text-secondary); font-family:var(--font-serif); font-size:24px; font-weight:800; }
     .podium-slot.first .podium-step { background:var(--accent-soft); color:var(--accent-primary); border-color:var(--border-strong); }
     .home-novel-card { min-width:0; cursor:pointer; }
     .admin-tab-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding:4px; border-radius:12px; border:1px solid var(--border-subtle); background:var(--bg-surface); align-items:stretch; }
@@ -683,10 +665,8 @@
     .bookmark-card h3 { font-size:12px; line-height:1.35; font-weight:700; margin-top:7px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
     .bookmark-card p { font-size:10px; color:var(--text-muted); margin-top:3px; }
 .reader-font-georgia { font-family:Georgia,'Times New Roman',serif; }
-    .reader-font-merriweather { font-family:'Merriweather',Georgia,serif; }
     .reader-font-lora { font-family:'Lora',Georgia,serif; }
-    .reader-font-opensans { font-family:'Open Sans',Arial,sans-serif; }
-    .reader-font-roboto { font-family:'Roboto',Arial,sans-serif; }
+    .reader-font-plus-jakarta { font-family:'Plus Jakarta Sans',Arial,sans-serif; }
     #reader-story-article .story-flow-identical { display:flex !important; flex-direction:column !important; gap:0 !important; line-height:1.78 !important; }
     #reader-story-article .story-block-item { display:block; position:relative; margin:0 !important; padding:0 !important; line-height:1.78 !important; }
     #reader-story-article .story-empty-line { margin:0 !important; }
@@ -1463,7 +1443,7 @@ footer { background:transparent !important; }
       font-weight:800; letter-spacing:.11em; text-transform:uppercase;
     }
     .editor-novel-slide h3 {
-      margin-top:5px; font-family:Georgia,serif; font-size:clamp(14px,4vw,17px);
+      margin-top:5px; font-family:var(--font-serif); font-size:clamp(14px,4vw,17px);
       line-height:1.28; display:-webkit-box; -webkit-line-clamp:2;
       -webkit-box-orient:vertical; overflow:hidden;
     }
@@ -1491,6 +1471,21 @@ footer { background:transparent !important; }
     .chapter-list-grid .chapter-list-copy { min-width:0; overflow-wrap:anywhere; }
     .chapter-list-grid .chapter-list-state { white-space:nowrap; }
     @media(min-width:520px) { .new-release-cover { width:88px; height:132px; flex-basis:88px; } .new-release-card h3 { font-size:15px; } }
+  </style>
+
+  <style id="nocterra-global-typography">
+    :root {
+      --font-serif:'Cormorant Garamond',Georgia,serif;
+      --font-body-serif:'Lora',Georgia,serif;
+      --font-sans:'Plus Jakarta Sans',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    }
+    html,body,#app,#main-app,.app-shell { font-family:var(--font-sans) !important; }
+    .font-sans,.font-ui { font-family:var(--font-sans) !important; }
+    .font-serif,.font-literary { font-family:var(--font-serif) !important; }
+    .font-mono,.font-code { font-family:var(--font-mono) !important; }
+    body h1,body h2,body h3,body h4,body h5,body h6 { font-family:var(--font-serif) !important; }
+    .story-flow-identical h1,.story-flow-identical h2,.story-flow-identical h3,.story-flow-identical h4,.story-flow-identical h5,.story-flow-identical h6 { font-family:inherit !important; }
   </style>
 </head>
 <body>
@@ -2341,6 +2336,8 @@ footer { background:transparent !important; }
           const cleanedSeed = Array.isArray(parsed.leaderboardSeed)
             ? parsed.leaderboardSeed.filter(item => !defaultSeedIds.has(item.id))
             : [];
+          const savedReaderFont = String(parsed.readerSettings?.fontFamily || "lora").toLowerCase();
+          const normalizedReaderFont = savedReaderFont === "georgia" ? "georgia" : (["sans","opensans","roboto","plus-jakarta"].includes(savedReaderFont) ? "plus-jakarta" : "lora");
           return {
             ...DEFAULT_STATE,
             ...parsed,
@@ -2360,7 +2357,7 @@ footer { background:transparent !important; }
                 ? parsed.user.appreciatedChapterIds
                 : []
             },
-            readerSettings: { ...DEFAULT_STATE.readerSettings, ...(parsed.readerSettings || {}) }
+            readerSettings: { ...DEFAULT_STATE.readerSettings, ...(parsed.readerSettings || {}), fontFamily: normalizedReaderFont }
           };
         }
       } catch (e) {}
@@ -5587,12 +5584,8 @@ footer { background:transparent !important; }
 
       const fontFamilies = {
         georgia: "Georgia, 'Times New Roman', serif",
-        merriweather: "'Merriweather', Georgia, serif",
         lora: "'Lora', Georgia, serif",
-        opensans: "'Open Sans', Arial, sans-serif",
-        roboto: "'Roboto', Arial, sans-serif",
-        serif: "'Lora', Georgia, serif",
-        sans: "'Open Sans', Arial, sans-serif"
+        "plus-jakarta": "'Plus Jakarta Sans', Arial, sans-serif"
       };
       const currentFont = fontFamilies[state.readerSettings.fontFamily] || fontFamilies.lora;
       const fontSize = state.readerSettings.fontSize || 15;
@@ -5649,12 +5642,10 @@ footer { background:transparent !important; }
                   <div class="text-xs text-sec font-medium">Font Family</div>
                   <div class="grid grid-cols-1 gap-1.5">
                     ${[
-                      ["georgia", "Georgia (Classic)", "reader-font-georgia"],
-                      ["merriweather", "Merriweather (Editorial)", "reader-font-merriweather"],
                       ["lora", "Lora (Literary)", "reader-font-lora"],
-                      ["opensans", "Open Sans (Clean)", "reader-font-opensans"],
-                      ["roboto", "Roboto (Modern)", "reader-font-roboto"]
-                    ].map(([id, label, cls]) => `<button data-action="reader-font-family" data-family="${id}" class="py-2.5 px-3 rounded-lg border text-xs text-left flex items-center justify-between ${cls} ${(state.readerSettings.fontFamily === id || (id === 'lora' && state.readerSettings.fontFamily === 'serif') || (id === 'opensans' && state.readerSettings.fontFamily === 'sans')) ? 'btn-accent font-semibold' : 'border-sub bg-pri text-sec'}"><span>${label}</span><span class="text-[11px] opacity-80">Aa Bb</span></button>`).join("")}
+                      ["georgia", "Georgia (Classic)", "reader-font-georgia"],
+                      ["plus-jakarta", "Plus Jakarta Sans (Modern)", "reader-font-plus-jakarta"]
+                    ].map(([id, label, cls]) => `<button data-action="reader-font-family" data-family="${id}" class="py-2.5 px-3 rounded-lg border text-xs text-left flex items-center justify-between ${cls} ${state.readerSettings.fontFamily === id ? 'btn-accent font-semibold' : 'border-sub bg-pri text-sec'}"><span>${label}</span><span class="text-[11px] opacity-80">Aa Bb</span></button>`).join("")}}
                   </div>
                 </div>
               </div>
@@ -6034,9 +6025,9 @@ footer { background:transparent !important; }
         const lp = ui.chapterLivePreview;
         const previewNovel = state.novels.find(n => n.id === lp.novelId);
         const fontFamilies = {
-          serif: "var(--font-body-serif)",
-          sans: "var(--font-sans)",
-          mono: "var(--font-mono)"
+          lora: "var(--font-body-serif)",
+          georgia: "Georgia, 'Times New Roman', serif",
+          "plus-jakarta": "var(--font-sans)"
         };
         const currentFont = fontFamilies[state.readerSettings.fontFamily] || fontFamilies.serif;
         const fontSize = state.readerSettings.fontSize;
