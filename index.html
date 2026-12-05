@@ -35,8 +35,7 @@
     .realm-cover-frame { position:relative; flex:0 0 auto; }
     .realm-detail-info { min-height:100%; display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
     .realm-detail-action { margin-top:auto; padding-top:8px; }
-.realm-review-card { border:1px solid var(--border-subtle); background:var(--bg-surface); border-radius:12px; padding:12px; }
-    .realm-tag { font-size: 9px; line-height: 1.2; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); background: var(--bg-elevated); }
+.realm-tag { font-size: 9px; line-height: 1.2; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); background: var(--bg-elevated); }
     .realm-primary-action { color: var(--accent-contrast); background: linear-gradient(110deg,var(--accent-primary),var(--accent-secondary,var(--accent-primary))); border: 1px solid var(--border-strong); }
     .realm-save-action { border: 1px solid var(--accent-primary); color: var(--text-primary); background: var(--bg-elevated); }
     .realm-save-action.is-saved { color: var(--accent-primary); background: var(--accent-soft); }
@@ -2524,19 +2523,22 @@ footer { background:transparent !important; }
       }
     });
 
-    function syncViewportComposer() {else {
-          document.body.classList.remove("keyboard-open");
-        }
+    function syncViewportComposer() {
+      const paraDrawer = document.getElementById("para-comment-drawer");
+      const active = document.activeElement;
+      const isTextFocused = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable);
 
-        if (paraDrawer) {
-          paraDrawer.style.paddingBottom = keyboardHeight > 80 ? `${keyboardHeight}px` : "0px";
-        }
+      if (window.visualViewport) {
+        const vv = window.visualViewport;
+        const keyboardHeight = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+        const isKbVisible = keyboardHeight > 80 || isTextFocused;
+        if (isKbVisible) document.body.classList.add("keyboard-open");
+        else document.body.classList.remove("keyboard-open");
+        if (paraDrawer) paraDrawer.style.paddingBottom = keyboardHeight > 80 ? `${keyboardHeight}px` : "0px";
+      } else if (isTextFocused) {
+        document.body.classList.add("keyboard-open");
       } else {
-        if (isTextFocused) {
-          document.body.classList.add("keyboard-open");
-        } else {
-          document.body.classList.remove("keyboard-open");
-        }
+        document.body.classList.remove("keyboard-open");
       }
     }
 
