@@ -122,14 +122,34 @@
     .member-archive article h4{
       min-width:0!important;
       max-width:100%!important;
+      display:-webkit-box!important;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:2;
+      white-space:normal!important;
       overflow:hidden;
       overflow-wrap:anywhere;
       word-break:normal;
+      font-size:14px!important;
+      line-height:1.4!important;
     }
-    .member-archive article p{
+    .member-archive article>div[data-action="open-reader"] p:first-of-type{
       min-width:0!important;
       max-width:100%!important;
+      display:-webkit-box!important;
+      -webkit-box-orient:vertical;
+      -webkit-line-clamp:2;
+      white-space:normal!important;
+      overflow:hidden;
       overflow-wrap:anywhere;
+      font-size:12px!important;
+      line-height:1.4!important;
+    }
+    .member-archive article>div[data-action="open-reader"] p:last-of-type{
+      min-width:0!important;
+      max-width:100%!important;
+      white-space:normal!important;
+      font-size:11px!important;
+      line-height:1.35!important;
     }
     @media(max-width:420px){
       .member-comment-grid{gap:5px!important;padding:4px!important}
