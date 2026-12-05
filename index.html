@@ -61,6 +61,27 @@
     .member-hierarchy-block{padding-top:16px}
     .member-tier-card.is-current{background:linear-gradient(135deg,color-mix(in srgb,var(--accent-primary) 13%,var(--bg-primary)),var(--bg-primary))}
     @media(max-width:380px){.member-profile-panel{padding:15px!important}.member-profile-panel .member-sigil{width:58px;height:58px}.member-stat-grid .member-stat{min-height:90px}}
+
+    /* Sanctum identity row: keep sigil, Pen Name, tier, rank and sign-out aligned. */
+    .member-profile-panel > div:first-child{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;min-width:0}
+    .member-profile-panel > div:first-child > div:first-child{display:flex!important;flex:1 1 auto!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;min-width:0}
+    .member-profile-panel > div:first-child > div:first-child > div:last-child{flex:1 1 auto!important;min-width:0!important}
+    .member-profile-panel .member-eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .member-profile-panel h1{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%}
+    .member-profile-panel .member-tier-line{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+    .member-profile-panel > div:first-child > div:last-child{flex:0 0 auto!important;white-space:nowrap}
+    .member-profile-panel .member-member-chip{white-space:nowrap}
+    @media(max-width:420px){
+      .member-profile-panel{padding:13px!important}
+      .member-profile-panel > div:first-child{gap:7px!important}
+      .member-profile-panel > div:first-child > div:first-child{gap:8px!important}
+      .member-profile-panel .member-sigil{width:48px!important;height:48px!important;padding:9px!important}
+      .member-profile-panel .member-eyebrow{font-size:8px!important;letter-spacing:.12em!important}
+      .member-profile-panel h1{font-size:clamp(17px,5vw,22px)!important;line-height:1.05!important}
+      .member-profile-panel .member-tier-line{font-size:11px!important}
+      .member-profile-panel .member-member-chip{font-size:8px!important;padding:5px 8px!important}
+      .member-profile-panel [data-action="logout-account"]{font-size:10px!important}
+    }
 </style>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="mM9s-beCe7BwlTn648EgLpj3rj_71D3egCfPcLxS3lE" />
