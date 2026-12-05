@@ -80,6 +80,11 @@ footer{background:transparent!important;border-color:#293449!important;max-width
 @media(max-width:900px){.nt-header-inner{gap:15px}.nt-desktop-nav{gap:13px}.nt-desktop-nav button{font-size:8px;letter-spacing:.1em}.nt-account-link{display:none}}
 @media(max-width:640px){.nt-header-inner{min-height:66px;padding:0 15px;justify-content:space-between}.nt-brand-sigil{width:31px;height:31px;font-size:22px}.nt-brand-copy strong{font-size:18px}.nt-brand-copy small{font-size:7px}.nt-desktop-nav{display:none}.nt-header-tools{gap:5px}.nt-icon-button{width:33px;height:33px}.home-page{width:calc(100% - 26px)!important;padding-top:14px!important;gap:45px!important}.home-hero{min-height:570px!important;justify-content:flex-end;padding:36px 24px!important}.home-hero:before{width:250px;right:-5%;top:4%}.home-hero:after{width:80%;height:43%;right:-10%}.home-hero h1{font-size:clamp(45px,13vw,66px)!important}.home-hero-copy p{font-size:11px!important;line-height:1.85!important}.home-hero-actions{gap:8px}.home-hero-actions button{font-size:8px!important;padding:13px 12px!important}.home-section-heading h2{font-size:30px!important}.editor-novel-carousel{gap:10px!important}.noct-panel{padding:18px!important}.nt-mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);bottom:0;left:0;right:0;z-index:60;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(8,10,16,.96);border-top:1px solid #293449;backdrop-filter:blur(18px)}.nt-mobile-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#75829a;font-size:8px}.nt-mobile-nav button.is-active{color:#b9aaf0}.nt-nav-icon{font-size:19px;line-height:20px}footer{width:calc(100% - 26px)}}
 
+  
+.nt-footer{max-width:1180px;width:calc(100% - 48px);margin:25px auto 0!important;padding:35px 0 100px!important;background:transparent!important;border-top:1px solid #293449!important;color:#8794aa!important}
+.nt-footer-main{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.nt-footer-main strong{font:700 24px 'Cormorant Garamond',serif;letter-spacing:.2em;color:#e5eaf3}.nt-footer-main p{font:11px 'Lora',serif;color:#8794aa;margin:7px 0}.nt-presence{font:8px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#a99be5}.nt-footer-main>button{border:1px solid #45536b;background:#101521;color:#c3b9ed;padding:12px 14px;font-size:8px;letter-spacing:.13em}.nt-footer-links{display:flex;flex-wrap:wrap;gap:20px;margin:25px 0;padding:18px 0;border-top:1px solid #202a3b;border-bottom:1px solid #202a3b}.nt-footer-links button{background:none;border:0;color:#9aa6b9;font-size:9px}.nt-footer-legal{font:8px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#657187}
+@media(max-width:640px){.nt-footer{width:calc(100% - 26px);padding-bottom:105px!important}.nt-footer-main{flex-direction:column}.nt-footer-links{gap:12px 18px}}
+
   </style>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="mM9s-beCe7BwlTn648EgLpj3rj_71D3egCfPcLxS3lE" />
@@ -1931,7 +1936,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       { id: "deep-chronicle", name: "Penafsir Kedalaman", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
       { id: "realm-keeper", name: "Warden Ranah", desc: "Menyimpan 5 Realm ke Ranah Tersimpan.", metric: "saved", goal: 5, mark: "⌑" },
       { id: "first-voice", name: "Suara Pertama", desc: "Mengirim komentar pertama pada chapter.", metric: "comments", goal: 1, mark: "✧" },
-      { id: "gathering-presence", name: "Jejak Marginalia", desc: "Meninggalkan 10 catatan pada kisah yang dibaca.", metric: "comments", goal: 10, mark: "☽" },
+      { id: "marginalia-keeper", name: "Penjaga Marginalia", desc: "Meninggalkan 10 catatan pada kisah yang dibaca.", metric: "comments", goal: 10, mark: "☽" },
       { id: "kindred-response", name: "Gema Sejawat", desc: "Memberikan 5 balasan yang tercatat.", metric: "replies", goal: 5, mark: "❂" }
     ];
     const NOCTERRA_EPITHETS = [
@@ -2858,16 +2863,16 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       state.theme = validTheme;
       // Reuse the two complete, fully styled theme systems as the foundation.
       // Variants then override their palette through CSS variables and targeted surfaces.
-      const isLight = theme.mood === "Light";
+      const isLight = false;
       root.setAttribute("data-theme", isLight ? "crimson-dawn" : "nocterra");
       root.setAttribute("data-theme-variant", validTheme);
       const palettes = {
-        "azure-reverie": { bg:"#E7F0F7", surface:"#F7FBFE", elevated:"#D7E7F2", border:"#B5CAD9", strong:"#7F9FB8", text:"#172B3A", secondary:"#40596B", muted:"#71899A", accent:"#547F9F", soft:"#DDEBF4" },
-        "glass-sanctum": { bg:"#EDF2F4", surface:"#FBFDFE", elevated:"#E1E9EC", border:"#C5D2D8", strong:"#91A6B0", text:"#1C2B31", secondary:"#4D626B", muted:"#82949B", accent:"#607F8C", soft:"#E4EEF1" },
+        "azure-reverie": { bg:"#080F19", surface:"#101D2B", elevated:"#182A3B", border:"#29465B", strong:"#47718A", text:"#E5F0F7", secondary:"#B4CAD8", muted:"#7895A8", accent:"#72B8D2", soft:"#183746" },
+        "glass-sanctum": { bg:"#0C1118", surface:"#151D27", elevated:"#202B38", border:"#344252", strong:"#62778D", text:"#E8EDF3", secondary:"#BCC7D3", muted:"#8997A7", accent:"#A2B8CD", soft:"#243140" },
         "astral-dominion": { bg:"#0D1020", surface:"#171B31", elevated:"#242A49", border:"#343D68", strong:"#777FC0", text:"#F0F0FF", secondary:"#C2C5E3", muted:"#9298C0", accent:"#9B8BFF", soft:"#292747" },
         "verdant-oath": { bg:"#0B1714", surface:"#14251F", elevated:"#20382F", border:"#345647", strong:"#709B83", text:"#EAF3EC", secondary:"#BBD0C0", muted:"#89A596", accent:"#86B99A", soft:"#1E3A2D" },
         "obsidian-veil": { bg:"#100D10", surface:"#1B1519", elevated:"#2A2026", border:"#49343D", strong:"#92717D", text:"#F4EDEF", secondary:"#CDBBC2", muted:"#9B858E", accent:"#C18B9D", soft:"#35242D" },
-        "lunar-eclipse": { bg:"#EAE7F0", surface:"#F9F7FC", elevated:"#DDD7E8", border:"#C7BED7", strong:"#A69BB8", text:"#292338", secondary:"#5C536D", muted:"#81788F", accent:"#81749E", soft:"#E5E0EE" }
+        "lunar-eclipse": { bg:"#0C0D16", surface:"#171827", elevated:"#232438", border:"#3B3C58", strong:"#77789C", text:"#EEEAF8", secondary:"#C9C4DA", muted:"#9690AF", accent:"#B4A5E8", soft:"#302D48" }
       };
       const palette = palettes[validTheme];
       if (palette) {
@@ -3482,50 +3487,9 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     }
 
     function renderFooter() {
-      const currentYear = new Date().getFullYear();
-      const adminOnline = isAdminCurrentlyOnline();
-      return `
-        <footer class="mt-10 pt-7 pb-24 px-4 border-t border-sub bg-sur text-sec">
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="font-literary text-xl font-bold tracking-[0.14em] text-pri">NOCTERRA</span>
-                <span id="admin-presence-badge" title="${adminOnline ? 'Curator / Admin is active' : 'Curator / Admin is offline'}" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-ele border border-sub">
-                  ${adminOnline
-                    ? `<span class="w-2 h-2 rounded-full dot-active" style="background-color: var(--success);"></span><span class="text-pri">Active</span>`
-                    : `<span class="w-2 h-2 rounded-full" style="background-color: var(--text-muted);"></span><span class="text-mut">Offline</span>`
-                  }
-                </span>
-              </div>
-              <p class="text-xs text-mut mt-1">${escapeHtml(state.tagline)}</p>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <button data-action="open-complaint-modal" aria-label="Email Balai Bantuan" title="Email Balai Bantuan" class="p-3.5 rounded-xl border border-sub bg-pri text-pri hover:bg-ele">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="w-7 h-7"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-4 mt-5 text-xs font-medium">
-            <button data-action="nav" data-tab="beranda" class="hover:text-acc">Gerbang Nadir</button>
-            <button data-action="nav" data-tab="katalog" class="hover:text-acc">Arsip Nadir</button>
-            <button data-action="nav" data-tab="codex" class="hover:text-acc">Kitab Sumpah</button>
-            <button data-action="nav" data-tab="lexicon" class="hover:text-acc">Leksikon Nadir</button>
-            <button data-action="nav" data-tab="peringkat" class="hover:text-acc">Takhta Para Saksi</button>
-            <button data-action="nav" data-tab="codex" class="hover:text-acc">Kitab Sumpah</button>
-            <button data-action="nav" data-tab="privacy" class="hover:text-acc">Ikrar Privasi</button>
-            <button data-action="nav" data-tab="terms" class="hover:text-acc">Ketentuan Penggunaan</button>
-            <a href="mailto:nocterrars@gmail.com" class="hover:text-acc">Balai Bantuan</a>
-          </div>
-
-          <div class="border-t border-sub mt-5 pt-4 text-[11px] text-mut space-y-1">
-            <div>© ${currentYear} Nocterra</div>
-            <div class="italic font-reading-serif">Diterjemahkan dengan secangkir teh hangat.</div>
-          </div>
-        </footer>
-      `;
-    }
+ const year=new Date().getFullYear(),online=isAdminCurrentlyOnline();
+ return '<footer class="nt-footer"><div class="nt-footer-main"><div><strong>NOCTERRA</strong><p>'+escapeHtml(state.tagline)+'</p><span class="nt-presence">'+(online?'● PENJAGA HADIR':'○ PENJAGA BERPISAH')+'</span></div><button data-action="open-complaint-modal">HUBUNGI PENGELOLA ↗</button></div><div class="nt-footer-links"><button data-action="nav" data-tab="beranda">Gerbang Nadir</button><button data-action="nav" data-tab="katalog">Arsip</button><button data-action="nav" data-tab="codex">Mitologi</button><button data-action="nav" data-tab="lexicon">Leksikon</button><button data-action="nav" data-tab="privacy">Ikrar Privasi</button><button data-action="nav" data-tab="terms">Ketentuan</button></div><div class="nt-footer-legal">© '+year+' NOCTERRA · SETIAP KISAH ADALAH KESAKSIAN</div></footer>';
+}
 
     function isUploadedNovel(novel) {
       return !!novel && !!novel.id;
@@ -4331,7 +4295,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
 
     function getChatChannel(category) {
       const legacy = {
-        "Umum":"The Commons", "Request":"Realm Discussions", "Saran":"Realm Discussions", "Koreksi":"Realm Discussions", "Report an Issue":"The Commons",
+        "Umum":"Serambi Lama", "Request":"Catatan Antar-Kisah", "Saran":"Realm Discussions", "Koreksi":"Realm Discussions", "Report an Issue":"The Commons",
         "The Grand Hall":"The Commons", "The Crimson Tavern":"The Commons", "The Scribe's Desk":"Realm Discussions", "The Lost Scrolls":"Realm Discussions"
       };
       return legacy[category] || category || "The Commons";
@@ -4340,78 +4304,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     ui.chatCategory = getChatChannel(ui.chatCategory);
     if (ui.chatFilterCategory !== "All") ui.chatFilterCategory = getChatChannel(ui.chatFilterCategory);
 
-    function renderPercakapan() {
-      const channels = [
-        { id: "The Commons", slug: "commons", icon: "M3 10.5 12 3l9 7.5V21H3Z M9 21v-7h6v7", title: "The Commons", desc: "Ruang obrolan santai, perkenalan, dan percakapan antar-Para Penempuh." },
-        { id: "Realm Discussions", slug: "realm-discussions", icon: "M4 5h16v14H4z M8 9h8 M8 13h5", title: "Realm Discussions", desc: "Diskusi tentang kisah, karakter, chapter, dan proyek Realm di Nocterra." },
-        { id: "The Notice Board", slug: "notice-board", icon: "M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h4", title: "The Notice Board", desc: "Pengumuman resmi dan informasi penting dari pengelola Nocterra." }
-      ];
-      const activeChannel = channels.find(c => c.id === ui.chatFilterCategory) || null;
-      const sortedMessages = [...state.chatMessages]
-        .filter(msg => !activeChannel || getChatChannel(msg.category) === activeChannel.id)
-        .sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
-
-      return `
-        <main class="chat-scroll-area px-3 pt-4 pb-44 space-y-4 flex-1">
-          <section class="space-y-1">
-            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-acc">BALAI RUNG ABU · A PLACE BEYOND THE REALMS</span>
-            <h1 class="font-literary text-3xl font-bold text-acc">Majelis Nadir</h1>
-            <p class="text-xs text-sec">Tempat persinggahan para Para Penempuh untuk berbagi cerita, berdiskusi, dan mengikuti kabar Nocterra.</p>
-            <button data-action="nav" data-tab="peringkat" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-str text-acc text-[11px] font-bold">PARA PENJAGA · VIEW ASCENDANTS →</button>
-          </section>
-          <section class="chat-room space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div><div class="text-xs font-bold">Serambi Percakapan</div><div class="text-[10px] text-mut">Pilih ruang sesuai tujuan percakapan.</div></div>
-              <span class="text-[10px] text-mut">${state.chatMessages.length} pesan</span>
-            </div>
-            <button type="button" data-action="set-chat-filter" data-cat="All" class="w-full text-left rounded-lg border px-3 py-2 ${!activeChannel ? 'btn-accent' : 'border-sub bg-sur text-sec'}">
-              <span class="block text-[11px] font-bold">Seluruh Serambi</span><span class="block text-[10px] opacity-80">Lihat percakapan dari seluruh ruang komunitas.</span>
-            </button>
-            <div class="grid grid-cols-1 gap-1.5">
-              ${channels.map(ch => {
-                const count = state.chatMessages.filter(m => getChatChannel(m.category) === ch.id).length;
-                const active = ui.chatFilterCategory === ch.id;
-                return `<button type="button" data-action="set-chat-filter" data-cat="${ch.id}" aria-pressed="${active}" class="w-full flex items-start gap-2.5 text-left rounded-lg border px-3 py-2.5 transition-colors ${active ? 'btn-accent' : 'border-sub bg-sur text-sec'}"><span class="w-7 h-7 shrink-0 rounded-md border border-current/20 flex items-center justify-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-4 h-4"><path d="${ch.icon}" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="min-w-0 flex-1"><span class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold"># ${ch.title}</span><span class="text-[9px] opacity-75">${count}</span></span><span class="block text-[10px] leading-snug opacity-80 mt-0.5">${ch.desc}</span></span></button>`;
-              }).join("")}
-            </div>
-          </section>
-          ${activeChannel ? `<section class="px-1 py-1"><div class="text-[10px] font-bold uppercase tracking-wider text-acc">SEDANG MEMASUKI</div><div class="font-literary text-xl font-bold"># ${activeChannel.title}</div><p class="text-[11px] text-sec">${activeChannel.desc}</p></section>` : `<section class="px-1 py-1"><div class="font-literary text-xl font-bold">Balairung Para Penempuh</div><p class="text-[11px] text-sec">Percakapan dari seluruh ruang ditampilkan di sini.</p></section>`}
-          <section class="space-y-2.5 pb-2">
-            ${sortedMessages.length ? sortedMessages.map(msg => {
-              const mine = state.user.isRegistered && msg.authorName === state.user.penName;
-              return `
-                <div class="chat-message-row ${mine ? 'mine' : ''}">
-                  ${!mine ? `<div class="w-7 h-7 rounded-full border border-sub bg-ele p-1.5 text-acc shrink-0">${getEmblemSvg(msg.authorEmblem)}</div>` : ""}
-                  <div class="min-w-0 flex flex-col ${mine ? 'items-end' : 'items-start'}">
-                    <div class="flex items-center gap-1.5 px-1 mb-0.5 ${mine ? 'flex-row-reverse' : ''}">
-                      <span class="text-[10px] font-bold">${mine ? 'Anda' : escapeHtml(msg.authorName)}</span>
-                      <span class="text-[9px] text-mut">${TIERS[Math.max(0,Math.min(9,Number(msg.authorTier)||0))]?.name || "Unmarked Penempuh"}</span>
-                      ${msg.isPinned ? `<span class="text-[9px] text-acc" aria-label="Pinned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3 h-3"><path d="m16 3 5 5-4 1-4 4-1 5-2-2-4 5 1-7-2-2 5-1 4-4z"/></svg></span>` : ""}
-                    </div>
-                    <div class="chat-bubble">
-                      ${msg.replyTo ? `<div class="mb-1.5 px-2 py-1 rounded-md bg-ele border-l-2 text-[9px] text-sec" style="border-left-color:var(--accent-primary)"><b class="text-acc">Replying to @${escapeHtml(msg.replyTo.authorName)}</b><div class="line-clamp-1">${escapeHtml(msg.replyTo.text)}</div></div>` : ""}
-                      <p>${formatTextWithMentions(msg.text)}</p>
-                      <div class="flex items-center justify-between gap-3 mt-1.5">
-                        <span data-live-ts="${msg.createdAt || ''}" data-live-mode="chat" class="text-[9px] text-mut">${escapeHtml(formatChatTimestamp(msg.createdAt, msg.timestamp))}</span>
-                        <button data-action="reply-chat" data-msg-id="${msg.id}" class="text-[9px] font-semibold text-acc">Balas</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join("") : `<div class="p-5 text-center rounded-xl surface"><div class="font-literary text-base font-bold">Belum Ada Bisikan</div><p class="text-[11px] text-mut mt-1">Belum ada pesan di ruang ini. Jadilah yang pertama membuka percakapan.</p></div>`}
-          </section>
-        </main>
-        <div class="chat-composer-bar fixed bottom-[58px] left-1/2 -translate-x-1/2 w-full z-30 border-t border-sub bg-sur px-3 py-2 space-y-1.5 transition-[bottom] duration-150">
-          ${ui.chatReplyTo ? `<div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-ele text-[10px]"><span class="truncate">Replying to <strong>@${escapeHtml(ui.chatReplyTo.authorName)}</strong>: "${escapeHtml(ui.chatReplyTo.text)}"</span><button data-action="cancel-chat-reply" class="ml-2 font-bold text-mut">✕</button></div>` : ""}
-          <div class="flex items-center justify-between gap-2 px-1"><span class="text-[10px] text-mut">Sending to <strong class="text-acc"># ${escapeHtml(ui.chatCategory)}</strong></span><span class="text-[9px] text-mut">Pilih kanal di atas untuk berpindah</span></div>
-          <form id="chat-form" class="flex items-center gap-2">
-            <input type="text" id="chat-input" placeholder="${state.user.isRegistered ? `Tulis pesan sebagai ${state.user.penName}...` : 'Tulis pesan (daftar nama pena di Character Record)...'}" class="flex-1 min-w-0 py-2.5 px-3 rounded-full border border-str bg-pri text-xs focus:outline-none" required />
-            <button type="submit" class="py-2.5 px-4 rounded-full btn-accent text-xs font-semibold shrink-0">Send</button>
-          </form>
-        </div>
-      `;
-    }
+    
 
     function renderLeaderboard() {
       const baseBoard = getCombinedLeaderboard();
