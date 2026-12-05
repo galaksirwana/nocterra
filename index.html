@@ -3411,7 +3411,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
  const nav=[['beranda','Gerbang'],['katalog','Arsip'],['codex','Mitologi'],['lexicon','Leksikon'],['peringkat','Para Saksi']];
  return '<header id="main-app-header" class="nt-header"><div class="nt-header-inner">'+
  '<div id="nocterra-logo-trigger" role="button" tabindex="0" aria-label="NOCTERRA. Tahan selama 5 detik untuk masuk Ruang Admin." title="Tahan 5 detik untuk masuk Ruang Admin" class="nt-brand"><span class="nt-brand-sigil">✧</span><span class="nt-brand-copy"><strong>NOCTERRA</strong><small>THE SUNKEN THRONE</small></span></div>'+
- '<nav class="nt-desktop-nav" aria-label="Navigasi utama">'+nav.map(x=>'<button data-action="nav" data-tab="'+x[0]+'" class="'+(state.activeTab===x[0]?'is-active':'')+'">'+x[1]+'</button>').join('')+'</nav>'+
+ '<nav class="nt-desktop-nav" aria-label="Navigasi utama">'+nav.map(x=>'<button data-action="nav" data-tab="'+x[0]+'" class="'+(state.activeTab===x[0]||(x[0]==='katalog'&&state.activeTab==='detail')?'is-active':'')+'">'+x[1]+'</button>').join('')+'</nav>'+
  '<div class="nt-header-tools"><button data-action="toggle-notifications" class="nt-icon-button" aria-label="Pemberitahuan">♧'+(unread?'<i class="nt-unread-dot"></i>':'')+'</button><button data-action="toggle-theme-picker" class="nt-icon-button" aria-label="Ubah rona">◐</button><button data-action="nav" data-tab="akun" class="nt-account-link">JATI DIRI ↗</button></div></div></header>'+
  (ui.showNotifications?renderNotificationsDropdown():'')+(ui.showThemePicker?renderThemeDropdown():'');
 }
