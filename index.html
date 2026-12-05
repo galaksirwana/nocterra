@@ -5434,7 +5434,7 @@ footer { background:transparent !important; }
           ` : ""}
           ${children.length ? `
             <button type="button" data-action="toggle-replies-collapse" data-comment-id="${c.id}" data-reply-path="${escapeHtml(replyPath)}" class="text-[10px] font-semibold text-acc px-2 py-0.5 rounded bg-pri border border-sub">${isCollapsed ? '▸' : '▾'} ${isCollapsed ? 'Show' : 'Hide'} ${children.length} replies</button>
-            ${!isCollapsed ? `<div class="border-l border-str pl-2 space-y-2">${children.map(child => renderCommentReply(c, child, ${replyPath}.${child.id}, depth + 1)).join("")}</div>` : ""}
+            ${!isCollapsed ? `<div class="border-l border-str pl-2 space-y-2">${children.map(child => renderCommentReply(c, child, `${replyPath}.${child.id}`, depth + 1)).join("")}</div>` : ""}
           ` : ""}
         </div>
       `;
@@ -5445,7 +5445,7 @@ footer { background:transparent !important; }
       const commentRelTime = c.createdAt ? formatRelativeTime(c.createdAt, c.timestamp) : c.timestamp;
       const replies = Array.isArray(c.replies) ? c.replies : [];
       const isRepliesCollapsed = !!ui.collapsedCommentReplies[c.id];
-      const isEditingMain = !!ui.editingCommentTargets?.[`comment:${c.id}] || (ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && !ui.editingCommentTarget.replyId);
+      const isEditingMain = !!ui.editingCommentTargets?.[`comment:${c.id}`] || (ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && !ui.editingCommentTarget.replyId);
       const canModifyMain = state.isAdminUnlocked || (state.user.isRegistered && c.authorName === state.user.penName);
       return `
         <div class="p-3.5 rounded-xl surface space-y-2.5">
