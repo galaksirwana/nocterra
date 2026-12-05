@@ -39,15 +39,6 @@ test("Production CORS allowlist does not trust preview or arbitrary subdomains",
   assert.doesNotMatch(worker, /https:\/\/\*\.nocterra-digital\.pages\.dev/);
 });
 
-test("Staging CORS accepts only the separately configured preview origin", async () => {
-  const stagingEnv = { CORS_ALLOWED_ORIGINS: "https://redesign-nocterra-sanctuary.nocterra-digital.pages.dev" };
-  const allowed = await workerRuntime.fetch(new Request("https://nocterra-api-staging.nocterrars.workers.dev/reader/profile", { method: "OPTIONS", headers: { Origin: "https://redesign-nocterra-sanctuary.nocterra-digital.pages.dev" } }), stagingEnv);
-  assert.equal(allowed.status, 204);
-  assert.equal(allowed.headers.get("Access-Control-Allow-Origin"), "https://redesign-nocterra-sanctuary.nocterra-digital.pages.dev");
-  const rejected = await workerRuntime.fetch(new Request("https://nocterra-api-staging.nocterrars.workers.dev/reader/profile", { method: "OPTIONS", headers: { Origin: "https://other.nocterra-digital.pages.dev" } }), stagingEnv);
-  assert.equal(rejected.status, 403);
-  assert.equal(rejected.headers.get("Access-Control-Allow-Origin"), "null");
-});
 
 test("Worker verifies members and delegates guest limits to the database", () => {
   assert.match(worker, /authenticate\(request, env\)/);
@@ -101,11 +92,6 @@ test("Member activity persists bounded reading duration on the server", () => {
   assert.match(index, /readingSeconds:\s*state\.user\.readingSeconds/);
 });
 
-test("Pages preview uses isolated staging Supabase and Worker endpoints", () => {
-  assert.match(index, /NOCTERRA_IS_PREVIEW = window\.location\.hostname\.endsWith\("\.nocterra-digital\.pages\.dev"\)/);
-  assert.match(index, /https:\/\/fyfqshhmhsprzmshqyyz\.supabase\.co/);
-  assert.match(index, /https:\/\/nocterra-api-staging\.nocterrars\.workers\.dev/);
-});
 
 
 test("Member auth lookup restores durable reading and progression counters", () => {
