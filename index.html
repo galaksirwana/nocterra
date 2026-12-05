@@ -1643,6 +1643,60 @@ footer { background:transparent !important; }
   .admin-menu-footer button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:10px 7px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-elevated);font-size:10px;font-weight:700;color:var(--text-secondary)}
   .admin-menu-footer button:last-child{color:var(--danger)}
   @media(min-width:640px){.admin-menu-panel{width:340px}}
+
+</style>
+
+<style id="nocterra-admin-editor-refresh">
+/* Chapter Editor: workspace layout */
+#admin-editor-novel-list{
+  display:flex!important;flex-direction:row!important;gap:8px!important;
+  max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:2px 2px 8px!important;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+}
+#admin-editor-novel-list>button{
+  flex:0 0 min(72vw,230px);width:auto!important;min-height:48px;
+  display:flex;align-items:center;scroll-snap-align:start;
+  border-radius:11px!important;padding:10px 12px!important;
+}
+#editor-chapter-list-search{min-height:44px;font-size:13px!important}
+#chapter-rte-canvas{
+  min-height:55vh!important;max-height:72vh;overflow-y:auto!important;
+  padding:18px!important;font-size:16px!important;line-height:1.85!important;
+  overflow-wrap:anywhere;overscroll-behavior:contain;
+}
+#chapter-rte-canvas:focus{border-color:var(--accent-primary)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-primary) 15%,transparent)}
+#chapter-rte-canvas p,#chapter-rte-canvas div{margin-bottom:.8em}
+#chapter-rte-canvas img{max-width:100%;height:auto}
+#editor-tn-note{font-size:14px!important;line-height:1.6;min-height:76px}
+#editor-chap-number,#editor-chap-title{min-height:46px;font-size:14px!important}
+#editor-chap-number{font-variant-numeric:tabular-nums}
+#editor-chap-title{min-width:0}
+#chapter-rte-canvas+*{min-width:0}
+#admin-editor-novel-list~.border-t{padding-top:12px}
+#admin-editor-novel-list~.border-t>div:first-child{align-items:center}
+#admin-editor-novel-list~.border-t [data-action="editor-new-chapter"]{min-height:40px}
+#admin-editor-novel-list~.border-t .space-y-1\.5>div{
+  min-height:58px;padding:9px 10px!important;
+}
+#admin-editor-novel-list~.border-t .space-y-1\.5>div button{min-height:38px}
+#chapter-rte-canvas{scroll-margin-top:90px}
+@media(max-width:639px){
+  #admin-editor-novel-list>button{flex-basis:78vw;max-width:260px}
+  #admin-editor-novel-list~.border-t .space-y-1\.5{max-height:300px;overflow-y:auto;padding-right:2px}
+  #admin-editor-novel-list~.border-t .space-y-1\.5>div{gap:6px!important}
+  #admin-editor-novel-list~.border-t .space-y-1\.5>div button{padding-left:10px;padding-right:10px}
+  #chapter-rte-canvas{min-height:58vh!important;max-height:68vh;padding:15px!important}
+  #chapter-rte-canvas+*{margin-top:0}
+  #chapter-rte-canvas~*{min-width:0}
+  #editor-chap-number,#editor-chap-title{width:100%;box-sizing:border-box}
+  #editor-tn-note{min-height:88px}
+  [data-action="admin-save-chapter"]{min-height:46px;font-size:12px!important}
+}
+@media(min-width:768px){
+  #admin-editor-novel-list>button{flex-basis:210px}
+  #chapter-rte-canvas{min-height:620px!important;max-height:78vh;font-size:17px!important;padding:24px!important}
+}
 </style>
 
 <style id="nocterra-admin-identity-card">
