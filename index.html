@@ -2205,6 +2205,91 @@ button:hover{filter:brightness(1.08)}
 }
 </style>
 
+
+<style id="noct-unified-cosmic-theme">
+/* One consistent high-contrast cosmic-blue palette across every theme setting. */
+:root,
+[data-theme],
+[data-theme="gelap"],
+[data-theme="midnight-teal"],
+[data-theme="velvet-plum"],
+[data-theme="forest-moss"] {
+  color-scheme: dark;
+  --bg-primary:#080F1D;
+  --bg-surface:#0D1A2D;
+  --bg-elevated:#142641;
+  --border-subtle:#294365;
+  --border-strong:#42658F;
+  --text-primary:#F4F7FF;
+  --text-secondary:#C7D6EC;
+  --text-muted:#9FB3D0;
+  --accent-primary:#72B3FF;
+  --accent-secondary:#4C91E8;
+  --accent-contrast:#071323;
+  --accent-soft:#163252;
+  --danger:#FF858C;
+  --success:#62D9A0;
+  --txt-merah:#FF858C;
+  --txt-abu:#B7C5D9;
+  --txt-biru:#8CC5FF;
+  --txt-dongker:#B7D7FF;
+  --hl-kuning-bg:#FDE68A;
+  --hl-kuning-fg:#172033;
+  --hl-merah-bg:#FECACA;
+  --hl-merah-fg:#7F1D1D;
+  --hl-biru-bg:#BAE6FD;
+  --hl-biru-fg:#0C3A57;
+}
+html,body,#app,.app-shell {
+  background-color:var(--bg-primary)!important;
+  color:var(--text-primary);
+  color-scheme:dark;
+}
+body { accent-color:var(--accent-primary); }
+a:not([class*="text-"]) { color:var(--accent-primary); }
+::selection { background:#28558A; color:#FFFFFF; }
+:where(input,textarea,select) {
+  color:var(--text-primary);
+  background-color:var(--bg-surface);
+  border-color:var(--border-strong);
+}
+:where(input,textarea,select)::placeholder { color:var(--text-muted); opacity:1; }
+:where(button):focus-visible,:where(a):focus-visible,
+:where(input,textarea,select):focus-visible {
+  outline:2px solid var(--accent-primary);
+  outline-offset:3px;
+}
+.surface,.elevated {
+  background-color:var(--bg-surface);
+  border-color:var(--border-subtle);
+}
+.elevated { background-color:var(--bg-elevated); }
+.btn-accent {
+  background:var(--accent-primary);
+  border-color:var(--accent-primary);
+  color:var(--accent-contrast);
+}
+.text-pri { color:var(--text-primary)!important; }
+.text-sec { color:var(--text-secondary)!important; }
+.text-mut { color:var(--text-muted)!important; }
+.text-acc { color:var(--accent-primary)!important; }
+.bg-pri { background-color:var(--bg-primary)!important; }
+.bg-sur { background-color:var(--bg-surface)!important; }
+.bg-ele { background-color:var(--bg-elevated)!important; }
+.bg-acc-soft { background-color:var(--accent-soft)!important; }
+.border-sub { border-color:var(--border-subtle)!important; }
+.border-str { border-color:var(--border-strong)!important; }
+/* Keep the editorial homepage and every other screen on the same palette. */
+.noct-home-cosmic,.noct-home-cosmic .home-hero {
+  color:var(--text-primary);
+}
+.noct-home-cosmic :where(p,.home-hero-copy,.home-section-kicker) {
+  color:var(--text-secondary);
+}
+.noct-home-cosmic :where(h1,h2,h3,strong) { color:var(--text-primary); }
+.noct-home-cosmic :where(a,.text-acc) { color:var(--accent-primary); }
+</style>
+
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
