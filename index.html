@@ -4196,9 +4196,10 @@ footer { background:transparent !important; }
         `;
       }
 
-      const readCount = state.user.readChapterIds.length;
-      const tier = getTierForCount(readCount);
-      const nextTier = getNextTier(tier.tier);
+      const isAdminAccount = currentServerIsAdmin === true;
+      const readCount = isAdminAccount ? 0 : state.user.readChapterIds.length;
+      const tier = isAdminAccount ? TIERS.find(item => item.tier === 9) : getTierForCount(readCount);
+      const nextTier = isAdminAccount ? null : getNextTier(tier.tier);
       const board = getCombinedLeaderboard();
       const rankPos = board.findIndex(u => u.isCurrentUser) + 1;
       const remainingToNext = nextTier ? Math.max(0, nextTier.min - readCount) : 0;
@@ -4243,24 +4244,24 @@ footer { background:transparent !important; }
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-[58px] h-[58px] rounded-2xl member-sigil p-3 shrink-0">${getEmblemSvg(state.user.emblem)}</div>
                 <div class="min-w-0">
-                  <div class="member-eyebrow text-[10px] uppercase tracking-[.22em] font-bold">THE WANDERER\'S SANCTUM</div>
+                  <div class="member-eyebrow text-[10px] uppercase tracking-[.22em] font-bold">${isAdminAccount ? "THE ARCHIVIST'S SANCTUM" : "THE WANDERER'S SANCTUM"}</div>
                   <h1 class="font-literary text-2xl sm:text-3xl font-bold truncate mt-1">${escapeHtml(state.user.penName || "Wanderer")}</h1>
-                  <div class="member-tier-line text-sm font-semibold mt-1">Tier ${tier.tier} · ${escapeHtml(tier.name)}</div>
+                  <div class="member-tier-line text-sm font-semibold mt-1">${isAdminAccount ? "Tier 9 · Eternal Witness" : `Tier ${tier.tier} · ${escapeHtml(tier.name)}`}</div>
                 </div>
               </div>
               <div class="shrink-0 flex flex-col items-end gap-2">
-                <span class="member-member-chip rounded-full px-3 py-1.5 text-[10px] uppercase tracking-widest font-bold">✦ WANDERER</span>
+                <span class="member-member-chip rounded-full px-3 py-1.5 text-[10px] uppercase tracking-widest font-bold">${isAdminAccount ? "♛ ADMINISTRATOR" : "✦ WANDERER"}</span>
                 <button type="button" data-action="logout-account" class="text-xs text-sec underline underline-offset-4">Sign Out</button>
               </div>
             </div>
-            <div class="relative z-10 pt-3 border-t border-sub">
+            ${isAdminAccount ? `<div class="relative z-10 pt-3 border-t border-sub text-xs text-sec">Administrative identity · Exempt from Wanderer progression and reader rankings.</div>` : `            <div class="relative z-10 pt-3 border-t border-sub">
               <div class="flex items-center justify-between gap-3 text-sm mb-2"><span class="font-semibold text-acc">Resonance</span><span class="text-sec">${getReaderProgress(readCount).xp.toLocaleString("id-ID")} Points</span></div>
               <div class="h-3 rounded-full overflow-hidden bg-ele border border-sub"><div class="h-full rounded-full" style="width:${pctToNext}%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-secondary,var(--accent-primary)))"></div></div>
-            </div>
+            </div>`}
           </section>
 
           <section class="grid grid-cols-2 sm:grid-cols-4 gap-2 member-stat-grid" aria-label="Wanderer statistics">
-            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Resonance</div><div class="font-literary text-2xl font-bold text-acc mt-1">${getReaderProgress(readCount).xp.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Points</div></div>
+            ${isAdminAccount ? "" : `            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Resonance</div><div class="font-literary text-2xl font-bold text-acc mt-1">${getReaderProgress(readCount).xp.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Points</div></div>`}
             <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Chapters Read</div><div class="font-literary text-2xl font-bold mt-1">${readCount.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Chapters</div></div>
             <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Realms</div><div class="font-literary text-2xl font-bold mt-1">${state.user.bookmarks.filter(nid => isUploadedNovel(state.novels.find(n => n.id === nid))).length.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Saved</div></div>
             <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Reading Time</div><div class="font-literary text-xl font-bold mt-1">${formatMemberReadingDuration(getMemberReadingDurationSeconds())}</div><div class="text-[10px] text-mut mt-1">Read Time</div></div>
@@ -4282,7 +4283,7 @@ footer { background:transparent !important; }
           </nav>
 
           ${accountSubTab === "hierarchy" ? `<section class="member-section member-detail-panel space-y-4">
-            <div><h2 class="font-literary text-2xl font-bold text-acc">Hierarchy of the Wanderers</h2><p class="text-sm text-sec mt-1">Perjalanan dan perkembangan setiap Wanderer di NOCTERRA.</p></div>
+            ${isAdminAccount ? `<div class="p-4 rounded-xl border border-str bg-ele space-y-2"><div class="text-[10px] uppercase tracking-widest text-acc font-bold">ADMINISTRATIVE STATUS</div><h2 class="font-literary text-2xl font-bold text-pri">Tier 9 · Eternal Witness ♛</h2><p class="text-sm text-sec">Identitas kehormatan tetap untuk akun pengelola. Akun admin tidak memperoleh Resonance, tidak mengumpulkan XP, dan tidak masuk ke Hierarchy leaderboard Wanderer.</p></div>` : `<div><h2 class="font-literary text-2xl font-bold text-acc">Hierarchy of the Wanderers</h2><p class="text-sm text-sec mt-1">Perjalanan dan perkembangan setiap Wanderer di NOCTERRA.</p></div>`}
             <div class="member-hierarchy-block space-y-3">
               <div><h3 class="font-literary font-bold text-acc">Wanderer Tiers</h3><p>Sepuluh tier berdasarkan jumlah chapter yang telah dibaca.</p></div>
               <div class="member-tier-grid">
