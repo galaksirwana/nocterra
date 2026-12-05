@@ -4808,6 +4808,83 @@
       html[data-theme][data-theme-variant] .noct-colophon-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
       html[data-theme][data-theme-variant] .noct-colophon-bottom { flex-direction:column; align-items:flex-start; }
     }
+
+    /* COMPACT NOCTERRA COLOPHON */
+    html[data-theme][data-theme-variant] .noct-colophon {
+      margin-top:24px !important;
+      padding:13px 15px calc(76px + env(safe-area-inset-bottom,0px)) !important;
+      border-top:1px solid var(--border-subtle) !important;
+      background:var(--bg-elevated) !important;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon::before { display:none !important; }
+    html[data-theme][data-theme-variant] .noct-colophon-masthead {
+      gap:9px;
+      align-items:center;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-sigil {
+      flex-basis:30px;
+      width:30px;
+      height:30px;
+      font-size:17px;
+      box-shadow:none;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-overline,
+    html[data-theme][data-theme-variant] .noct-colophon-tagline { display:none !important; }
+    html[data-theme][data-theme-variant] .noct-colophon-brand strong {
+      font-size:16px;
+      letter-spacing:.13em;
+    }
+    html[data-theme][data-theme-variant] .noct-curator-presence {
+      padding:4px 7px;
+      font-size:8px;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-rule { display:none !important; }
+    html[data-theme][data-theme-variant] .noct-colophon-grid {
+      display:block;
+      margin-top:9px;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-note { display:none !important; }
+    html[data-theme][data-theme-variant] .noct-colophon-links > .noct-colophon-heading { display:none !important; }
+    html[data-theme][data-theme-variant] .noct-colophon-links nav {
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px 16px;
+      margin:0;
+      padding:8px 0;
+      border-top:1px solid var(--border-subtle);
+      border-bottom:1px solid var(--border-subtle);
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-links nav button {
+      width:auto;
+      min-height:26px;
+      padding:3px 0 !important;
+      border:0;
+      border-radius:0;
+      background:transparent;
+      font-size:10px !important;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-bottom {
+      display:flex;
+      flex-direction:row;
+      align-items:center;
+      justify-content:space-between;
+      gap:6px 10px;
+      margin-top:8px;
+      padding-top:0;
+      border:0;
+      font-size:8px;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-bottom span:nth-child(2) { display:none; }
+    html[data-theme][data-theme-variant] .noct-colophon-bottom button {
+      font-size:8px !important;
+      padding:3px 0 !important;
+    }
+    @media(max-width:480px) {
+      html[data-theme][data-theme-variant] .noct-colophon { padding:12px 13px calc(76px + env(safe-area-inset-bottom,0px)) !important; }
+      html[data-theme][data-theme-variant] .noct-colophon-brand strong { font-size:15px; }
+      html[data-theme][data-theme-variant] .noct-colophon-links nav { gap:4px 13px; }
+      html[data-theme][data-theme-variant] .noct-colophon-links nav button { font-size:9px !important; }
+    }
   </style>
 
           ${publishedNovels.length >= 2 ? `
