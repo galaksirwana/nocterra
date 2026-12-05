@@ -1335,10 +1335,7 @@ footer { background:transparent !important; }
   #main-app-header { padding-inline:clamp(22px,4vw,54px) !important; }
   .bottom-nav-bar { max-width:1120px !important; left:50% !important; }
 }
-@media (prefers-reduced-motion:no-preference) {
-  .home-hero { animation:nexus-arrival .8s ease both; }
-  @keyframes nexus-arrival { from {opacity:.65;transform:translateY(8px)} to {opacity:1;transform:translateY(0)} }
-}
+/* Home hero entrance animation removed for a steady, distraction-free landing page. */
 </style>
 
 
@@ -2514,7 +2511,7 @@ footer { background:transparent !important; }
     }
 
     const DEFAULT_STATE = {
-      theme: "astral-dominion",
+      theme: "nocterra",
       activeTab: "beranda",
       previousTab: "beranda",
       selectedNovelId: null,
@@ -2770,29 +2767,18 @@ footer { background:transparent !important; }
 
     const THEMES = [
       { id: "crimson-dawn", name: "Crimson Dawn", mood: "Light", swatch: "#F7F5F6", border: "#A51F3D" },
-      { id: "astral-dominion", name: "Astral Dominion", mood: "Dark", swatch: "#111426", border: "#777FC0" },
+      { id: "nocterra", name: "Nocterra Archive", mood: "Dark", swatch: "#101115", border: "#C7A45D" },
     ];
 
     function applyTheme(themeId) {
-      const validTheme = THEMES.some(theme => theme.id === themeId) ? themeId : "astral-dominion";
-      const theme = THEMES.find(item => item.id === validTheme) || THEMES[0];
+      const validTheme = THEMES.some(theme => theme.id === themeId) ? themeId : "nocterra";
+      const theme = THEMES.find(item => item.id === validTheme) || THEMES[1];
       const root = document.documentElement;
       state.theme = validTheme;
-      // Reuse the two complete, fully styled theme systems as the foundation.
-      // Variants then override their palette through CSS variables and targeted surfaces.
       const isLight = theme.mood === "Light";
       root.setAttribute("data-theme", isLight ? "crimson-dawn" : "nocterra");
       root.setAttribute("data-theme-variant", validTheme);
-      const palettes = {
-        "astral-dominion": { bg:"#0D1020", surface:"#171B31", elevated:"#242A49", border:"#343D68", strong:"#777FC0", text:"#F0F0FF", secondary:"#C2C5E3", muted:"#9298C0", accent:"#9B8BFF", soft:"#292747" },
-      };
-      const palette = palettes[validTheme];
-      if (palette) {
-        const vars = { "--bg-primary":palette.bg, "--bg-surface":palette.surface, "--bg-elevated":palette.elevated, "--border-subtle":palette.border, "--border-strong":palette.strong, "--text-primary":palette.text, "--text-secondary":palette.secondary, "--text-muted":palette.muted, "--accent-primary":palette.accent, "--accent-soft":palette.soft };
-        Object.entries(vars).forEach(([key,value]) => root.style.setProperty(key,value,"important"));
-      } else {
-        ["--bg-primary","--bg-surface","--bg-elevated","--border-subtle","--border-strong","--text-primary","--text-secondary","--text-muted","--accent-primary","--accent-soft"].forEach(key => root.style.removeProperty(key));
-      }
+      ["--bg-primary","--bg-surface","--bg-elevated","--border-subtle","--border-strong","--text-primary","--text-secondary","--text-muted","--accent-primary","--accent-soft"].forEach(key => root.style.removeProperty(key));
       saveState();
     }
 
