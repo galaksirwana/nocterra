@@ -2571,14 +2571,6 @@
       return Math.floor(maxNum) + 1;
     }
 
-    function getDisplayChapterNumber(novelId, chapterNumber) {
-      const numericNumber = Number(chapterNumber);
-      if (!Number.isFinite(numericNumber)) return String(chapterNumber ?? "");
-      return Number.isInteger(numericNumber)
-        ? String(numericNumber)
-        : String(numericNumber);
-    }
-
     const SEED_BASE_TS = Date.now();
     const HOUR_MS = 3600 * 1000;
     const DAY_MS = 24 * HOUR_MS;
