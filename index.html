@@ -5583,8 +5583,9 @@ footer { background:transparent !important; }
           georgia: "Georgia, 'Times New Roman', serif",
           "plus-jakarta": "var(--font-sans)"
         };
-        const currentFont = fontFamilies[state.readerSettings.fontFamily] || fontFamilies.serif;
-        const fontSize = state.readerSettings.fontSize;
+        const currentFont = fontFamilies[state.readerSettings.fontFamily] || fontFamilies.lora;
+        const fontSize = Math.min(24, Math.max(12, Number(state.readerSettings.fontSize) || 15));
+        const paragraphSpacing = Math.min(28, Math.max(8, Number(state.readerSettings.paragraphSpacing) || 12));
 
         html += `
           <div class="fixed inset-0 z-[70] bg-pri overflow-y-auto flex flex-col">
@@ -5608,7 +5609,8 @@ footer { background:transparent !important; }
               ${renderUnifiedChapterBody(lp.paragraphs, {
                 mode: "preview",
                 fontFamilyCss: currentFont,
-                fontSizePx: fontSize
+                fontSizePx: fontSize,
+                paragraphSpacingPx: paragraphSpacing
               })}
 
               ${lp.translatorNote ? `
@@ -6609,7 +6611,8 @@ footer { background:transparent !important; }
             return;
           case "reader-font-size": {
             const delta = Number(actionEl.getAttribute("data-delta"));
-            const nextSize = Math.min(24, Math.max(12, state.readerSettings.fontSize + delta));
+            const currentSize = Number(state.readerSettings.fontSize) || 15;
+            const nextSize = Math.min(24, Math.max(12, currentSize + delta));
             state.readerSettings.fontSize = nextSize;
             saveState();
             render();
