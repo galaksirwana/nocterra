@@ -1423,7 +1423,7 @@ export default {
         return json({ success: true }, 200, headers);
       } catch (error) {
         return json({
-          error: "Failed to delete chapter",
+          error: "Gagal menghapus chapter.",
           detail: String(error.message || "")
         }, 502, headers);
       }
@@ -1478,7 +1478,7 @@ export default {
         const records = await readRows(env, "member_honours", `select=honour_type,honour_id,earned_at&user_id=eq.${encodeURIComponent(auth.user.id)}&order=earned_at.asc&limit=100`);
         return json({ success: true, metrics, honours: records }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load member honours", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal memuat penghargaan Wanderer.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1505,11 +1505,11 @@ export default {
         if (Object.hasOwn(body || {}, "readingSeconds")) {
           const seconds = Number(body.readingSeconds);
           if (!Number.isFinite(seconds) || seconds < 0) {
-            return json({ error: "Invalid reading duration." }, 400, headers);
+            return json({ error: "Durasi membaca tidak valid." }, 400, headers);
           }
           row.reading_seconds = Math.min(Math.floor(seconds), 2147483647);
         }
-        if (!Object.keys(row).length) return json({ error: "No activity was sent." }, 400, headers);
+        if (!Object.keys(row).length) return json({ error: "Tidak ada aktivitas yang dikirim." }, 400, headers);
         const saved = await supabaseRequest(env, `/rest/v1/members?id=eq.${encodeURIComponent(auth.member.id)}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json", Prefer: "return=representation" },
@@ -1520,7 +1520,7 @@ export default {
         const rows = raw ? JSON.parse(raw) : [];
         return json({ success: true, member: rows[0] || null }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to save member activity", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal menyimpan aktivitas member.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1535,7 +1535,7 @@ export default {
         );
         return json({ history: rows }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load reading history", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal memuat riwayat membaca.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1558,7 +1558,7 @@ export default {
         if (!response.ok) throw new Error(`reading_history_delete_${response.status}: ${(await response.text()).slice(0, 300)}`);
         return json({ success: true }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to delete reading history", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal menghapus riwayat membaca.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1588,7 +1588,7 @@ export default {
         };
         if (Object.hasOwn(body || {}, "paragraphId")) {
           const paragraphId = body.paragraphId == null ? "" : String(body.paragraphId).trim();
-          if (paragraphId.length > 200) return json({ error: "Invalid paragraph ID." }, 400, headers);
+          if (paragraphId.length > 200) return json({ error: "ID paragraf tidak valid." }, 400, headers);
           if (paragraphId) row.paragraph_id = paragraphId;
         }
 
@@ -1609,7 +1609,7 @@ export default {
         const saved = raw ? JSON.parse(raw) : [];
         return json({ success: true, history: saved[0] || null }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to save reading history", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal menyimpan riwayat membaca.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1622,7 +1622,7 @@ export default {
         const viewer = token ? await authenticate(request, env) : null;
         return json({ comments: rows.map(row => mapReaderComment(row, viewer?.id || null)) }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load comments", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal memuat komentar.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1631,12 +1631,12 @@ export default {
         const body = await request.json().catch(() => null);
         const text = String(body?.text || "").trim();
         const chapterId = String(body?.chapterId || "").trim();
-        if (!text || text.length > 3000 || !chapterId) return json({ error: "Chapter and comment (max 3000 characters) are required." }, 400, headers);
+        if (!text || text.length > 3000 || !chapterId) return json({ error: "Chapter dan komentar wajib diisi (maksimal 3.000 karakter)." }, 400, headers);
         let user = null, member = null, admin = false;
         const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
         if (token) {
           user = await authenticate(request, env);
-          if (!user) return json({ error: "Invalid login session." }, 401, headers);
+          if (!user) return json({ error: "Sesi login tidak valid." }, 401, headers);
           admin = await isAdmin(env, user.id);
           if (!admin) member = await findMember(env, user.id);
         }
@@ -1687,7 +1687,7 @@ export default {
 
         return json({ comment: mapReaderComment(saved[0] || row, user?.id || null) }, 201, headers);
       } catch (error) {
-        return json({ error: "Failed to save comment", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal menyimpan komentar.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1701,12 +1701,12 @@ export default {
         const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
         if (token) {
           user = await authenticate(request, env);
-          if (!user) return json({ error: "Invalid login session." }, 401, headers);
+          if (!user) return json({ error: "Sesi login tidak valid." }, 401, headers);
           admin = await isAdmin(env, user.id);
           if (!admin) member = await findMember(env, user.id);
         }
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
-        if (!rows.length) return json({ error: "Comment not found." }, 404, headers);
+        if (!rows.length) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
         const replies = Array.isArray(rows[0].replies) ? rows[0].replies : [];
         const memberReadCount = Number(member?.read_count ?? (Array.isArray(member?.read_chapter_ids) ? member.read_chapter_ids.length : 0));
         replies.push({
@@ -1750,7 +1750,7 @@ export default {
 
         return json({ comment: mapReaderComment(JSON.parse(raw)[0], user?.id || null) }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to send reply", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal mengirim balasan.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1761,7 +1761,7 @@ export default {
       const commentId = decodeURIComponent(path.slice("/reader/comments/".length, -"/like".length));
       try {
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
-        if (!rows.length) return json({ error: "Comment not found." }, 404, headers);
+        if (!rows.length) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
         const likes = Array.isArray(rows[0].likes) ? rows[0].likes : [];
         const liked = likes.includes(auth.user.id);
         const nextLikes = liked ? likes.filter(id => id !== auth.user.id) : [...likes, auth.user.id];
@@ -1769,7 +1769,7 @@ export default {
         const raw = await updated.text();
         if (!updated.ok) throw new Error(`comment_like_${updated.status}: ${raw.slice(0, 250)}`);
         return json({ comment: mapReaderComment(JSON.parse(raw)[0], auth.user.id), liked: !liked }, 200, headers);
-      } catch (error) { return json({ error: "Failed to update comment like.", detail: String(error.message || "") }, 502, headers); }
+      } catch (error) { return json({ error: "Gagal memperbarui apresiasi komentar.", detail: String(error.message || "") }, 502, headers); }
     }
 
     const replyActionMatch = path.match(/^\/reader\/comments\/([^/]+)\/replies\/([^/+]+)(?:\/(like))?$/);
@@ -1787,18 +1787,18 @@ export default {
       const replyId = decodeURIComponent(replyActionMatch[2]);
       try {
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
-        if (!rows.length) return json({ error: "Parent comment not found." }, 404, headers);
+        if (!rows.length) return json({ error: "Komentar utama tidak ditemukan." }, 404, headers);
         const replies = Array.isArray(rows[0].replies) ? rows[0].replies : [];
         const index = replies.findIndex(reply => String(reply.id) === replyId);
-        if (index < 0) return json({ error: "Reply not found." }, 404, headers);
+        if (index < 0) return json({ error: "Balasan tidak ditemukan." }, 404, headers);
         const reply = replies[index];
-        if (replyActionMatch[3] === "like" && request.method !== "POST") return json({ error: "Metode permintaan tidak diizinkan.." }, 405, headers);
+        if (replyActionMatch[3] === "like" && request.method !== "POST") return json({ error: "Metode permintaan tidak diizinkan." }, 405, headers);
         if (replyActionMatch[3] === "like" && request.method === "POST") {
           const likes = Array.isArray(reply.likes) ? reply.likes : [];
           const liked = likes.includes(auth.user.id);
           replies[index] = { ...reply, authorUserId: reply.authorUserId || reply.author_user_id || null, likes: liked ? likes.filter(id => id !== auth.user.id) : [...likes, auth.user.id] };
         } else {
-          if ((reply.authorUserId || reply.author_user_id || null) !== auth.user.id) return json({ error: "You can only edit your own replies." }, 403, headers);
+          if ((reply.authorUserId || reply.author_user_id || null) !== auth.user.id) return json({ error: "Kamu hanya dapat mengubah balasan milikmu sendiri." }, 403, headers);
           if (request.method === "PATCH") {
             const body = await request.json().catch(() => null);
             const next = { ...reply, authorUserId: auth.user.id };
@@ -1811,7 +1811,7 @@ export default {
             replies[index] = next;
           } else if (request.method === "DELETE") {
             replies.splice(index, 1);
-          } else return json({ error: "Metode permintaan tidak diizinkan.." }, 405, headers);
+          } else return json({ error: "Metode permintaan tidak diizinkan." }, 405, headers);
         }
         const updated = await supabaseRequest(env, `/rest/v1/reader_comments?id=eq.${encodeURIComponent(commentId)}`, { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify({ replies }) });
         const raw = await updated.text();
@@ -1827,13 +1827,13 @@ export default {
       try {
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
         if (!rows.length) return json({ error: "Comment not found" }, 404, headers);
-        if (rows[0].author_user_id !== auth.user.id) return json({ error: "You can only edit your own comments." }, 403, headers);
+        if (rows[0].author_user_id !== auth.user.id) return json({ error: "Kamu hanya dapat mengubah komentar milikmu sendiri." }, 403, headers);
         if (request.method === "PATCH") {
           const body = await request.json().catch(() => null);
           const patch = {};
           if (Object.prototype.hasOwnProperty.call(body || {}, "text")) {
             const text = String(body?.text || "").trim();
-            if (!text || text.length > 3000) return json({ error: "Comment is required (max 3000 characters)." }, 400, headers);
+            if (!text || text.length > 3000) return json({ error: "Komentar wajib diisi (maksimal 3.000 karakter)." }, 400, headers);
             patch.text = text;
           }
           if (Object.prototype.hasOwnProperty.call(body || {}, "isSpoiler")) patch.is_spoiler = body.isSpoiler === true;
@@ -1883,7 +1883,7 @@ export default {
         const rows = await readRows(env, "reader_notifications", "select=*&order=created_at.desc&limit=1000");
         return json({ notifications: rows.map(mapReaderNotification) }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load admin notifications." }, 502, headers);
+        return json({ error: "Gagal memuat notifikasi admin." }, 502, headers);
       }
     }
 
@@ -1895,7 +1895,7 @@ export default {
         const rows = await readRows(env, "reader_announcement_reads", `user_id=eq.${encodeURIComponent(user.id)}&select=announcement_id,novel_id&limit=5000`);
         return json({ reads: rows.map(row => ({ announcementId: String(row.announcement_id), novelId: String(row.novel_id) })) }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load announcement read status.", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal memuat status baca pengumuman.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1906,10 +1906,10 @@ export default {
         const body = await request.json().catch(() => null);
         const novelId = String(body?.novelId || "").trim();
         const announcementId = String(body?.announcementId || "").trim();
-        if (!novelId || !announcementId) return json({ error: "Novel ID and announcement are required." }, 400, headers);
+        if (!novelId || !announcementId) return json({ error: "ID novel dan pengumuman wajib diisi." }, 400, headers);
         const novels = await readRows(env, "novels", `id=eq.${encodeURIComponent(novelId)}&select=id,announcements&limit=1`);
         if (!novels.length || !(Array.isArray(novels[0].announcements) && novels[0].announcements.some(item => String(item?.id) === announcementId))) {
-          return json({ error: "Announcement not found." }, 404, headers);
+          return json({ error: "Pengumuman tidak ditemukan." }, 404, headers);
         }
         const response = await supabaseRequest(env, "/rest/v1/reader_announcement_reads?on_conflict=user_id,announcement_id", {
           method: "POST",
@@ -1919,7 +1919,7 @@ export default {
         if (!response.ok) throw new Error(`announcement_read_${response.status}: ${(await response.text()).slice(0, 300)}`);
         return json({ success: true }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to save announcement read status.", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal menyimpan status baca pengumuman.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1929,7 +1929,7 @@ export default {
         let user = null;
         if (token) {
           user = await authenticate(request, env);
-          if (!user) return json({ error: "Invalid login session." }, 401, headers);
+          if (!user) return json({ error: "Sesi login tidak valid." }, 401, headers);
         }
         const visibility = user
           ? `&or=(recipient_user_id.is.null,recipient_user_id.eq.${encodeURIComponent(user.id)})`
@@ -1942,7 +1942,7 @@ export default {
         }
         return json({ notifications: rows.map(row => ({ ...mapReaderNotification(row), unread: user ? !readIds.has(String(row.id)) : true })) }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load notifications." }, 502, headers);
+        return json({ error: "Gagal memuat notifikasi." }, 502, headers);
       }
     }
 
@@ -1953,7 +1953,7 @@ export default {
       try {
         const rows = await readRows(env, "reader_notifications", `id=eq.${encodeURIComponent(id)}&select=id,recipient_user_id&limit=1`);
         if (!rows.length || (rows[0].recipient_user_id && rows[0].recipient_user_id !== user.id)) {
-          return json({ error: "Notification not found." }, 404, headers);
+          return json({ error: "Notifikasi tidak ditemukan." }, 404, headers);
         }
         const response = await supabaseRequest(env, "/rest/v1/reader_notification_reads?on_conflict=user_id,notification_id", {
           method: "POST",
@@ -1963,7 +1963,7 @@ export default {
         if (!response.ok) throw new Error(`notification_read_${response.status}`);
         return json({ success: true }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to save read status." }, 502, headers);
+        return json({ error: "Gagal menyimpan status baca." }, 502, headers);
       }
     }
 
@@ -1983,7 +1983,7 @@ export default {
         }
         return json({ success: true }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to mark notification." }, 502, headers);
+        return json({ error: "Gagal menandai notifikasi." }, 502, headers);
       }
     }
 
@@ -1996,7 +1996,7 @@ export default {
         if (!res.ok) throw new Error(`notif_delete_${res.status}`);
         return json({ success: true }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to delete notification." }, 502, headers);
+        return json({ error: "Gagal menghapus notifikasi." }, 502, headers);
       }
     }
 
@@ -2007,7 +2007,7 @@ export default {
         const rows = await readRows(env, "chapter_appreciations", `member_id=eq.${encodeURIComponent(auth.member.id)}&select=chapter_id`);
         return json({ chapterIds: rows.map(r => r.chapter_id) }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load member appreciation", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal memuat apresiasi Wanderer.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -2037,7 +2037,7 @@ export default {
         const countRows = await readRows(env, "chapters", `id=eq.${encodeURIComponent(chapterId)}&select=appreciations&limit=1`);
         return json({ success: true, appreciations: Number(countRows[0]?.appreciations || 0) }, 201, headers);
       } catch (error) {
-        return json({ error: "Failed to save appreciation", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal menyimpan apresiasi.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -2048,7 +2048,7 @@ export default {
         const rows = await readRows(env, "reader_comments", "select=*&order=created_at.desc&limit=500");
         return json({ comments: rows.map(mapReaderComment) }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load admin comments", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal memuat komentar untuk admin.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
