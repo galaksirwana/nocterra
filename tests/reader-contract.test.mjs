@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import workerRuntime from "../worker.js";
 
-const [worker, index] = await Promise.all([
+const [worker, index, readerTypographyCss] = await Promise.all([
   readFile(new URL("../worker.js", import.meta.url), "utf8"),
-  readFile(new URL("../index.html", import.meta.url), "utf8")
+  readFile(new URL("../index.html", import.meta.url), "utf8"),
+  readFile(new URL("../reader-typography.css", import.meta.url), "utf8")
 ]);
 
 test("Worker exposes a dedicated protected chapter-content route", () => {
@@ -239,4 +240,12 @@ test("Admin chapter editor fetches protected full chapter content before populat
   assert.match(editorHandler, /Array\.isArray\(result\.chapter\.paragraphs\)/);
   assert.match(editorHandler, /paragraphsToEditorHtml\(chapterForEditor\.paragraphs\)/);
   assert.match(editorHandler, /contentLoaded: true/);
+});
+
+test("Reader typography rules live in a dedicated stylesheet loaded after the page styles", () => {
+  assert.match(index, /href="\/reader-typography\.css\?v=1"/);
+  assert.match(readerTypographyCss, /--reader-paragraph-gap/);
+  assert.match(readerTypographyCss, /\.story-empty-line\[data-explicit-empty="true"\]/);
+  assert.match(readerTypographyCss, /margin: 0 0 var\(--reader-paragraph-gap, 16px\) 0 !important/);
+  assert.match(readerTypographyCss, /\.story-block-item\.has-explicit-empty-line/);
 });
