@@ -1286,7 +1286,53 @@ footer { background:transparent !important; }
     #reader-wrapper { background:var(--bg-primary); }
     #reader-top-header,#reader-floating-bar { backdrop-filter:blur(16px); }
     @media(min-width:900px) { .home-hero { padding:clamp(2rem,5vw,4.5rem); min-height:320px; display:flex; flex-direction:column; justify-content:center; } }
-    @media(prefers-reduced-motion:reduce) { .home-novel-card,.editor-novel-slide,.surface { transition:none; } }
+    
+/* Mobile refinement: open canvas, compact masthead, no stacked panels */
+@media(max-width:760px){
+ .home-page{padding:18px 18px 112px!important;gap:34px!important}
+ .home-hero{
+   display:grid!important;grid-template-columns:1fr 72px!important;
+   grid-template-rows:auto auto auto!important;gap:8px 12px!important;
+   min-height:0!important;padding:18px 2px 22px!important;
+   border:0!important;border-radius:0!important;background:transparent!important;
+ }
+ .home-hero:before,.home-hero:after{display:none!important}
+ .home-kicker{grid-column:1/-1!important;grid-row:1!important;font-size:7px!important;letter-spacing:.22em!important}
+ .home-hero-copy{grid-column:1!important;grid-row:2!important;align-self:center!important}
+ .home-hero-copy h1{font-size:clamp(43px,11.5vw,62px)!important;line-height:.88!important;margin:14px 0 12px!important;letter-spacing:-.045em!important}
+ .home-hero-copy p{font-size:11px!important;line-height:1.65!important;max-width:34em!important}
+ .home-hero-sigil{grid-column:2!important;grid-row:2!important;width:68px!important;align-self:center!important;opacity:.65!important}
+ .home-hero-actions{grid-column:1/-1!important;grid-row:3!important;margin-top:10px!important;gap:8px!important}
+ .home-hero-actions button{flex:0 1 auto!important;padding:11px 13px!important;font-size:8px!important}
+ .home-page section:not(.home-hero){margin:0!important;padding:0!important}
+ .home-section-heading{padding-bottom:12px!important}
+ .home-section-heading h2{font-size:29px!important}
+ .home-page .surface,.home-page .rounded-xl,.home-page .rounded-2xl,
+ main .surface,main .rounded-xl,main .rounded-2xl,
+ .realm-detail-page .surface,.realm-detail-page .rounded-xl,.realm-detail-page .rounded-2xl{
+   border-radius:0!important;box-shadow:none!important
+ }
+ .home-page .surface,main .surface,.realm-detail-page .surface{
+   background:transparent!important;border:0!important
+ }
+ .home-page .p-4.rounded-xl.surface{padding:0!important}
+ .home-page .rounded-xl.border,.home-page .rounded-2xl.border,
+ main .rounded-xl.border,main .rounded-2xl.border{border-color:transparent!important}
+ .home-page .editor-novel-carousel,.home-page .home-novel-grid{gap:14px!important}
+ main:not(.home-page):not(.realm-detail-page):not(#reader-wrapper){padding:22px 18px 116px!important}
+ .realm-detail-page{padding:16px 18px 116px!important}
+ .realm-detail-hero{padding:0!important;background:transparent!important;border:0!important}
+ .realm-detail-cover{box-shadow:12px 12px 0 color-mix(in srgb,var(--accent-primary) 10%,transparent)!important}
+ .realm-detail-page section{border-radius:0!important}
+ .bottom-nav-bar{border:1px solid var(--border-subtle)!important;box-shadow:0 8px 28px rgba(0,0,0,.16)!important}
+}
+@media(max-width:420px){
+ .home-hero{grid-template-columns:1fr 54px!important}
+ .home-hero-sigil{width:52px!important}
+ .home-hero-copy h1{font-size:43px!important}
+ .home-hero-actions button{padding:10px 9px!important;font-size:7px!important}
+}
+@media(prefers-reduced-motion:reduce) { .home-novel-card,.editor-novel-slide,.surface { transition:none; } }
   </style>
 
 
