@@ -3956,6 +3956,7 @@ footer { background:transparent !important; }
     function updateEditorSelectionCarousel(advance = false) {
       const carousel = document.querySelector("[data-editor-carousel]");
       if (!carousel) return;
+      if (advance && (carousel.matches(":hover") || carousel.contains(document.activeElement))) return;
       const slides = Array.from(carousel.querySelectorAll("[data-editor-slide]"));
       if (!slides.length) return;
       let active = Math.max(0, Math.min(slides.length - 1, Number(carousel.dataset.activeIndex) || 0));
@@ -6147,6 +6148,7 @@ footer { background:transparent !important; }
 
       content += renderModals();
       app.innerHTML = content;
+      updateEditorSelectionCarousel(false);
       attachDynamicListeners();
       if (isReader && state.selectedChapterId) ensureReaderChapterContent(state.selectedChapterId);
       syncViewportComposer();
