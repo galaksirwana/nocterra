@@ -1,0 +1,454 @@
+/* NOCTERRA — editorial refinement
+   Layered over the existing UI so the current application logic stays untouched. */
+
+:root {
+  --nt-radius-card: 14px;
+  --nt-radius-control: 9px;
+  --nt-content-gutter: clamp(16px, 3.2vw, 30px);
+  --nt-shadow-card: 0 10px 28px rgba(0, 0, 0, .16);
+}
+
+/* Give the home page a calmer editorial rhythm. */
+.noct-home {
+  padding-inline: var(--nt-content-gutter);
+  padding-bottom: 56px;
+}
+
+.noct-home > section + section {
+  margin-top: clamp(28px, 4vw, 42px);
+}
+
+.noct-home .home-hero {
+  border-radius: 16px;
+  padding: clamp(26px, 5vw, 54px);
+  border-color: color-mix(in srgb, var(--border-strong) 72%, var(--accent-primary));
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .13);
+}
+
+.noct-home .home-hero h1 {
+  max-width: 12ch;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.noct-home .home-hero p {
+  max-width: 42rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.noct-home .home-kicker {
+  letter-spacing: .2em;
+  line-height: 1.5;
+}
+
+.noct-home .home-section-heading {
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.noct-home .home-section-heading h2 {
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.noct-home .home-novel-grid {
+  gap: 20px 14px;
+}
+
+.noct-home .home-novel-card {
+  min-width: 0;
+}
+
+.noct-home .home-novel-card .cover-wrap {
+  border-radius: 11px;
+  border-color: var(--border-subtle);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.noct-home .home-novel-card h3 {
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 9px;
+  color: var(--text-primary);
+}
+
+.noct-home .home-novel-card p {
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
+.noct-home .surface,
+.noct-home .elevated {
+  border-radius: var(--nt-radius-card);
+}
+
+.noct-home button,
+.noct-home [role="button"] {
+  border-radius: var(--nt-radius-control);
+}
+
+/* Keep the featured shelf tactile without making it visually louder. */
+.noct-home .featured-dominions-section {
+  padding-block: 8px 12px;
+}
+
+.noct-home .featured-dominions-section .editor-novel-carousel {
+  padding-top: 18px;
+  padding-bottom: 26px;
+}
+
+/* Consistent controls and keyboard feedback across themes. */
+#main-app-header {
+  backdrop-filter: saturate(125%) blur(16px);
+  -webkit-backdrop-filter: saturate(125%) blur(16px);
+}
+
+#main-app-header button,
+.bottom-nav-bar button {
+  transition: color .18s ease, background-color .18s ease, opacity .18s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+input,
+textarea,
+select {
+  border-radius: var(--nt-radius-control);
+}
+
+.bottom-nav-bar {
+  padding-top: 7px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.bottom-nav-bar button {
+  min-height: 46px;
+}
+
+/* Reading remains the quietest surface in the product. Do not override the
+   reader's live font-size control; only improve rhythm and text rendering. */
+#reader-story-article .chapter-reading-column {
+  max-width: min(100%, 680px);
+}
+
+#reader-story-article .story-flow-identical {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.82 !important;
+}
+
+#reader-story-article .story-flow-identical > p,
+#reader-story-article .story-flow-identical > div,
+#reader-story-article .story-flow-identical > .story-block-item {
+  line-height: 1.82 !important;
+}
+
+#reader-story-article .reader-chapter-meta {
+  gap: 10px;
+}
+
+#reader-story-article .reader-appreciation-card {
+  border-radius: 14px;
+}
+
+/* Avoid hover-only affordances on touch screens. */
+@media (hover: hover) and (pointer: fine) {
+  .noct-home .home-novel-card:hover .cover-wrap {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .24);
+  }
+}
+
+@media (max-width: 640px) {
+  .noct-home {
+    padding-inline: 16px;
+    padding-bottom: 42px;
+  }
+
+  .noct-home > section + section {
+    margin-top: 28px;
+  }
+
+  .noct-home .home-hero {
+    padding: 25px 20px;
+    border-radius: 14px;
+  }
+
+  .noct-home .home-hero h1 {
+    max-width: 11ch;
+    font-size: clamp(2rem, 8.5vw, 2.65rem);
+  }
+
+  .noct-home .home-section-heading {
+    margin-bottom: 14px;
+  }
+
+  .noct-home .home-novel-grid {
+    gap: 18px 11px;
+  }
+
+  .noct-home .home-novel-card h3 {
+    font-size: 12px;
+  }
+
+  #reader-story-article .story-flow-identical {
+    line-height: 1.8 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noct-home *,
+  #main-app-header *,
+  .bottom-nav-bar * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Pass 2 — catalogue clarity and reader controls. */
+.reliquary-page {
+  max-width: 1080px;
+  padding-inline: clamp(16px, 3vw, 28px);
+  gap: 18px;
+}
+
+.reliquary-heading {
+  padding: clamp(20px, 3.4vw, 30px);
+  border-radius: 15px;
+}
+
+.reliquary-heading h1 {
+  margin-top: 7px;
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.reliquary-heading p {
+  max-width: 54ch;
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.reliquary-search-wrap {
+  min-height: 52px;
+  border-radius: 11px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.reliquary-search-wrap:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+}
+
+.reliquary-search-wrap input {
+  min-height: 48px;
+  font-size: 13px;
+}
+
+.reliquary-filter-row {
+  gap: 12px;
+}
+
+.reliquary-filter-row label > span,
+.reliquary-sort > span {
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+.reliquary-filter-row select,
+.reliquary-sort select {
+  min-height: 44px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.reliquary-toolbar {
+  flex-wrap: wrap;
+  row-gap: 10px;
+  padding-bottom: 12px;
+}
+
+.reliquary-result-count {
+  font-size: 11px;
+}
+
+.reliquary-result-count strong {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.reliquary-toolbar-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.reliquary-sort select {
+  min-height: 38px;
+  font-size: 11px;
+}
+
+.reliquary-view-toggle {
+  padding: 3px;
+  border-radius: 9px;
+}
+
+.reliquary-view-toggle button {
+  width: 34px;
+  height: 32px;
+}
+
+.reliquary-reset {
+  min-height: 36px;
+  padding-inline: 8px;
+  border-radius: 7px;
+}
+
+.reliquary-card {
+  border-radius: 12px;
+}
+
+.reliquary-card-copy {
+  padding: 12px;
+}
+
+.reliquary-card-copy h2 {
+  line-height: 1.38;
+  text-wrap: balance;
+}
+
+.reliquary-author {
+  line-height: 1.5;
+}
+
+.reliquary-tags {
+  gap: 5px;
+}
+
+.reliquary-tags span {
+  line-height: 1.4;
+}
+
+.reliquary-stats {
+  font-variant-numeric: tabular-nums;
+}
+
+.reliquary-empty {
+  padding: 38px 20px;
+  border-radius: 13px;
+}
+
+.reliquary-empty p {
+  max-width: 42ch;
+  margin-inline: auto;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* Reader preferences: clearer grouping and larger touch targets. */
+.reader-settings-panel {
+  padding: 18px !important;
+  border-radius: 15px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .28) !important;
+}
+
+.reader-settings-panel > div {
+  min-width: 0;
+}
+
+.reader-settings-panel button {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 9px;
+}
+
+.reader-settings-panel button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .reliquary-collection.is-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .reliquary-grid-card .reliquary-cover-wrap {
+    aspect-ratio: 2 / 3;
+  }
+
+  .reliquary-grid-card .reliquary-cover-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 480px) {
+  .reliquary-page {
+    padding-inline: 14px;
+    gap: 15px;
+  }
+
+  .reliquary-heading {
+    padding: 20px 17px;
+  }
+
+  .reliquary-heading h1 {
+    font-size: clamp(1.7rem, 8vw, 2.1rem);
+  }
+
+  .reliquary-heading p {
+    font-size: 12px;
+  }
+
+  .reliquary-filter-row {
+    gap: 8px;
+  }
+
+  .reliquary-filter-row select {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+
+  .reliquary-toolbar-actions {
+    gap: 6px;
+  }
+
+  .reliquary-sort select {
+    max-width: 112px;
+  }
+
+  .reader-settings-panel {
+    padding: 14px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reliquary-search-wrap,
+  .reliquary-card,
+  .reliquary-cover-wrap img {
+    transition: none !important;
+  }
+}
