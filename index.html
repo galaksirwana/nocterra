@@ -2299,7 +2299,7 @@ footer { background:transparent !important; }
       editorChapterListQuery: "",
       readerSettings: {
         fontSize: 15,
-        fontFamily: "serif",
+        fontFamily: "lora",
         paragraphSpacing: 12
       },
       user: {
@@ -5645,7 +5645,7 @@ footer { background:transparent !important; }
                       ["lora", "Lora (Literary)", "reader-font-lora"],
                       ["georgia", "Georgia (Classic)", "reader-font-georgia"],
                       ["plus-jakarta", "Plus Jakarta Sans (Modern)", "reader-font-plus-jakarta"]
-                    ].map(([id, label, cls]) => `<button data-action="reader-font-family" data-family="${id}" class="py-2.5 px-3 rounded-lg border text-xs text-left flex items-center justify-between ${cls} ${state.readerSettings.fontFamily === id ? 'btn-accent font-semibold' : 'border-sub bg-pri text-sec'}"><span>${label}</span><span class="text-[11px] opacity-80">Aa Bb</span></button>`).join("")}}
+                    ].map(([id, label, cls]) => `<button data-action="reader-font-family" data-family="${id}" class="py-2.5 px-3 rounded-lg border text-xs text-left flex items-center justify-between ${cls} ${state.readerSettings.fontFamily === id ? 'btn-accent font-semibold' : 'border-sub bg-pri text-sec'}"><span>${label}</span><span class="text-[11px] opacity-80">Aa Bb</span></button>`).join("")}
                   </div>
                 </div>
               </div>
