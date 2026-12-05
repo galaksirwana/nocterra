@@ -1972,6 +1972,35 @@ button:hover{filter:brightness(1.08)}
  .realm-detail-hero,.realm-detail-info{width:100%!important;max-width:100%!important;min-width:0!important;position:static!important;transform:none!important}
  .bottom-nav-bar{max-width:calc(100vw - 24px)!important}
 }
+    /* Shared Celestial treatment for every application surface. */
+    .noct-entry,.noct-search,.noct-hero-mark { border-color:var(--border-subtle) !important; background:var(--bg-surface) !important; color:var(--text-primary) !important; }
+    .noct-entry strong,.noct-hero-mark,.noct-eyebrow { color:var(--accent-primary) !important; }
+    .noct-entry p,.noct-search::placeholder { color:var(--text-secondary) !important; }
+    .noct-entry,.realm-detail-page .surface,.realm-detail-page .realm-detail-hero { box-shadow:0 10px 28px rgba(0,0,0,.10); }
+    .elevated { background:var(--bg-elevated) !important; border-color:var(--border-subtle) !important; }
+    input:not([type="checkbox"]):not([type="radio"]),select,textarea { background-color:var(--bg-surface); color:var(--text-primary); border-color:var(--border-strong); }
+    input::placeholder,textarea::placeholder { color:var(--text-muted); opacity:1; }
+    input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible { outline:2px solid color-mix(in srgb,var(--accent-primary) 76%,transparent); outline-offset:2px; }
+    button:not(.btn-accent):not([data-action="open-reader"]):not(.admin-tab-button) { border-color:var(--border-subtle); }
+    .admin-tab-grid { background:var(--bg-surface) !important; border-color:var(--border-subtle) !important; }
+    .admin-tab-button { color:var(--text-secondary); }
+    .admin-tab-button.btn-accent,.admin-tab-button[aria-selected="true"] { color:var(--accent-contrast); }
+    #reader-story-article { color:var(--text-primary); }
+    #reader-story-article .story-block-item.has-comments { background:transparent; }
+    #reader-story-article blockquote,#reader-story-article .kotak-biasa { background:var(--bg-surface) !important; border-color:var(--border-strong) !important; color:var(--text-primary) !important; }
+    #reader-story-article .kotak-sistem { background:var(--bg-elevated) !important; border-color:var(--border-strong) !important; color:var(--text-primary) !important; }
+    .reader-floating-bar,.reader-toolbar,.reader-settings-panel { background:var(--bg-surface) !important; border-color:var(--border-subtle) !important; color:var(--text-primary); }
+    .profile-avatar,.podium-person,.podium-step,.chat-bubble { border-color:var(--border-subtle) !important; }
+    .podium-person,.chat-bubble { background:var(--bg-surface) !important; color:var(--text-primary); }
+    .podium-step { background:var(--bg-elevated) !important; }
+    .chat-message-row.mine .chat-bubble { background:var(--accent-soft) !important; }
+    .realm-tag,.realm-folio-label { border-color:var(--border-subtle) !important; color:var(--text-secondary) !important; background:var(--bg-elevated) !important; }
+    .realm-primary-action { background:linear-gradient(110deg,var(--accent-primary),color-mix(in srgb,var(--accent-primary) 72%,#B9C8D9)) !important; color:var(--accent-contrast) !important; }
+    .realm-save-action { background:var(--bg-elevated) !important; border-color:var(--border-strong) !important; color:var(--text-primary) !important; }
+    .realm-save-action.is-saved { color:var(--accent-primary) !important; background:var(--accent-soft) !important; }
+    .announcement-richtext,.surface p { overflow-wrap:anywhere; }
+    .surface a:not(.btn-accent),.noct-panel a:not(.btn-accent) { color:var(--accent-primary); }
+    @media (hover:hover) { .surface,.noct-panel,.home-novel-card .cover-wrap,.bookmark-card .bookmark-cover { transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease; } .home-novel-card:hover .cover-wrap,.bookmark-card:hover .bookmark-cover { border-color:var(--accent-primary); box-shadow:0 10px 28px color-mix(in srgb,var(--accent-primary) 14%,transparent); } }
 </style>
 </head>
 <body>
