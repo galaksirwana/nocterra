@@ -21,10 +21,10 @@
     .realm-detail-author { font-size:clamp(13px,1.7vw,17px)!important; }
     .realm-detail-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:4px; }
     .realm-tag { font-size:clamp(11px,1.35vw,14px); line-height:1.2; padding:7px 12px; border-radius:999px; border:1px solid var(--border-strong); color:var(--text-secondary); background:transparent; }
-    .realm-detail-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 9px; color:var(--text-secondary); font-size:clamp(11px,1.35vw,14px); font-weight:550; }
-    .realm-detail-meta-dot { color:var(--accent-primary); }
-    .realm-primary-action { color: var(--accent-contrast); background: linear-gradient(110deg,var(--accent-primary),var(--accent-secondary,var(--accent-primary))); border: 1px solid var(--border-strong); min-height:46px; font-size:clamp(13px,1.45vw,15px)!important; }
-    .realm-save-action { min-height:42px; border: 1px solid var(--accent-primary); color: var(--accent-primary); background: transparent; font-size:clamp(13px,1.4vw,15px)!important; }
+    .realm-detail-meta { display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; gap:0 8px; margin-top:13px; color:var(--text-secondary); font-size:clamp(10px,1.15vw,12px); font-weight:550; white-space:nowrap; }
+    .realm-detail-meta-dot { color:var(--accent-primary); flex:0 0 auto; }
+    .realm-primary-action { color: var(--accent-contrast); background: linear-gradient(110deg,var(--accent-primary),var(--accent-secondary,var(--accent-primary))); border: 1px solid var(--border-strong); min-height:38px; font-size:13px!important; }
+    .realm-save-action { min-height:36px; border: 1px solid var(--accent-primary); color: var(--accent-primary); background: transparent; font-size:13px!important; }
     .realm-save-action.is-saved { color: var(--accent-primary); background: var(--accent-soft); }
     .realm-section-divider { display:flex; align-items:center; gap:9px; color:var(--accent-primary); font-size:9px; letter-spacing:.22em; font-weight:800; justify-content:center; }
     @media(max-width:560px) {
@@ -32,6 +32,7 @@
       .realm-detail-hero { padding:12px!important; border-radius:20px!important; }
       .realm-detail-cover { width:min(38vw,142px)!important; }
       .realm-detail-info { gap:10px; }
+      .realm-detail-meta { margin-top:10px; gap:0 6px; font-size:9px; }
       .realm-detail-title { font-size:clamp(18px,5vw,24px)!important; }
       .realm-tag { padding:6px 9px; font-size:10px; }
     }
@@ -4458,12 +4459,13 @@ footer { background:transparent !important; }
                   <p class="realm-detail-author text-sec">by <span class="font-semibold text-pri">${escapeHtml(novel.author || "Unknown Author")}</span></p>
                 </div>
                 ${tags.length ? `<div class="realm-detail-tags">${tags.map(tag => `<span class="realm-tag">${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
-                <div class="realm-detail-meta">
-                  <span>${escapeHtml(statusLabel)}</span><span class="realm-detail-meta-dot">•</span>
-                  <span>${allChaps.length.toLocaleString("id-ID")} Chapters</span><span class="realm-detail-meta-dot">•</span>
-                  <span>${Number(state.novelReaderCounts?.[String(novel.id)] || 0).toLocaleString("id-ID")} Readers</span>
-                </div>
+
               </div>
+            </div>
+            <div class="realm-detail-meta">
+              <span>${escapeHtml(statusLabel)}</span><span class="realm-detail-meta-dot">•</span>
+              <span>${allChaps.length.toLocaleString("id-ID")} Chapters</span><span class="realm-detail-meta-dot">•</span>
+              <span>${Number(state.novelReaderCounts?.[String(novel.id)] || 0).toLocaleString("id-ID")} Readers</span>
             </div>
           </section>
 
