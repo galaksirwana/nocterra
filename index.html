@@ -1873,7 +1873,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       { id: "deep-chronicle", name: "Deep Chronicle", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
       { id: "realm-keeper", name: "Penjaga Ranah", desc: "Menyimpan 5 Realm ke Ranah Tersimpan.", metric: "saved", goal: 5, mark: "⌑" },
       { id: "first-voice", name: "First Voice", desc: "Mengirim komentar pertama pada chapter.", metric: "comments", goal: 1, mark: "✧" },
-      { id: "gathering-presence", name: "Balairung Presence", desc: "Mengirim 10 komentar yang tercatat.", metric: "comments", goal: 10, mark: "☽" },
+      { id: "gathering-presence", name: "Jejak di Balairung", desc: "Mengirim 10 komentar yang tercatat.", metric: "comments", goal: 10, mark: "☽" },
       { id: "kindred-response", name: "Kindred Response", desc: "Memberikan 5 balasan yang tercatat.", metric: "replies", goal: 5, mark: "❂" }
     ];
     const NOCTERRA_EPITHETS = [
@@ -1881,7 +1881,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       { id: "realm-walker", name: "The Penjelajah Ranah", desc: "Diberikan setelah menyimpan 10 Realm.", metric: "saved", goal: 10 },
       { id: "archive-voice", name: "The Archive Voice", desc: "Diberikan setelah menulis 25 komentar.", metric: "comments", goal: 25 },
       { id: "steadfast-witness", name: "The Steadfast Witness", desc: "Diberikan setelah membaca 1.000 chapter.", metric: "chapters", goal: 1000 },
-      { id: "gathering-pillar", name: "Pillar of the Balairung", desc: "Diberikan setelah menulis 50 komentar dan balasan.", metric: "community", goal: 50 }
+      { id: "gathering-pillar", name: "Tiang Penjaga Balairung", desc: "Diberikan setelah menulis 50 komentar dan balasan.", metric: "community", goal: 50 }
     ];
     function getMemberDeedProgress(metrics) {
       return NOCTERRA_DEEDS.map(deed => ({ ...deed, value: metrics[deed.metric] || 0, earned: (metrics[deed.metric] || 0) >= deed.goal }));
@@ -3431,11 +3431,11 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
 
     function renderBottomNav() {
       const items = [
-        { id: "beranda", label: "Realm", icon: `<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>` },
-        { id: "katalog", label: "Archive", icon: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>` },
+        { id: "beranda", label: "Ambang", icon: `<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>` },
+        { id: "katalog", label: "Rak", icon: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>` },
         { id: "codex", label: "Kitab", icon: `<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 6h16M8 8.5h8M8 12h8"/>` },
-        { id: "peringkat", label: "Ranking", icon: `<path d="M8 21h8M12 17v4M7 4h10l-1 8H8L7 4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/><path d="M9 4V2h6v2"/>` },
-        { id: "akun", label: "Sanctum", icon: `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>` }
+        { id: "peringkat", label: "Silsilah", icon: `<path d="M8 21h8M12 17v4M7 4h10l-1 8H8L7 4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/><path d="M9 4V2h6v2"/>` },
+        { id: "akun", label: "Ruang Diri", icon: `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>` }
       ];
       return `
         <nav class="bottom-nav-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-40 border-t border-sub bg-pri px-1 py-1.5 grid grid-cols-5">
@@ -4385,10 +4385,10 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       return `
         <main class="chat-scroll-area px-3 pt-4 pb-44 space-y-4 flex-1">
           <section class="space-y-1">
-            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-acc">BALAIUNG ABU · A PLACE BEYOND THE REALMS</span>
+            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-acc">BALairung ABU · A PLACE BEYOND THE REALMS</span>
             <h1 class="font-literary text-3xl font-bold text-acc">Balairung Abu</h1>
             <p class="text-xs text-sec">Tempat persinggahan para Para Pengelana untuk berbagi cerita, berdiskusi, dan mengikuti kabar Nocterra.</p>
-            <button data-action="nav" data-tab="peringkat" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-str text-acc text-[11px] font-bold">THE ASCENDANTS · VIEW ASCENDANTS →</button>
+            <button data-action="nav" data-tab="peringkat" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-str text-acc text-[11px] font-bold">PARA PENJAGA · VIEW ASCENDANTS →</button>
           </section>
           <section class="chat-room space-y-2.5">
             <div class="flex items-center justify-between gap-2">
