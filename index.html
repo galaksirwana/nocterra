@@ -1701,12 +1701,15 @@ footer { background:transparent !important; }
         const chapter = state.chapters.find(ch => ch.id === latest.chapterId);
         const novel = chapter && state.novels.find(n => n.id === chapter.novelId);
         if (chapter && novel) {
-          const siblings = getSortedChaptersForNovel(novel.id, false);
-          const idx = siblings.findIndex(ch => ch.id === chapter.id);
+          const paragraphList = Array.isArray(chapter.paragraphs) ? chapter.paragraphs : [];
+          const paragraphIndex = paragraphList.findIndex(item => String(item?.id || "") === String(latest.paragraphId || ""));
+          const restoredProgress = paragraphIndex >= 0 && paragraphList.length
+            ? Math.round(((paragraphIndex + 1) / paragraphList.length) * 100)
+            : 0;
           state.user.lastRead = {
             novelId: novel.id, chapterId: chapter.id,
             paragraphId: latest.paragraphId || null,
-            progress: siblings.length ? Math.round(((idx + 1) / siblings.length) * 100) : 100,
+            progress: restoredProgress,
             updatedAtTs: latest.readAt, updatedAt: formatRelativeTime(latest.readAt)
           };
         }
@@ -2468,9 +2471,8 @@ footer { background:transparent !important; }
       const novel = state.novels.find(n => n.id === chap.novelId);
       if (!novel) return;
 
-      const siblingChaps = getSortedChaptersForNovel(novel.id, false);
-      const idx = siblingChaps.findIndex(c => c.id === chap.id);
-      const pct = siblingChaps.length > 0 ? Math.round(((idx + 1) / siblingChaps.length) * 100) : 100;
+      // Opening a chapter starts its reading progress at zero; scroll position updates it.
+      const pct = 0;
       const nowTs = Date.now();
 
       const existingPosition = state.user.readingHistory.find(h => h.chapterId === chap.id)?.paragraphId || null;
@@ -2505,28 +2507,38 @@ footer { background:transparent !important; }
 
     function persistCurrentReadingPosition() {
       if (state.activeTab !== "reader" || !state.selectedChapterId) return;
-      const visibleParagraph = Array.from(document.querySelectorAll("[data-para-block]"))
+      const article = document.getElementById("reader-story-article");
+      if (!article) return;
+      const articleRect = article.getBoundingClientRect();
+      const articleTop = articleRect.top + window.scrollY;
+      const readingLine = window.scrollY + Math.min(window.innerHeight * 0.42, window.innerHeight - 120);
+      const scrollableHeight = Math.max(1, article.scrollHeight);
+      const progress = Math.max(0, Math.min(100, Math.round(((readingLine - articleTop) / scrollableHeight) * 100)));
+      const visibleParagraph = Array.from(article.querySelectorAll("[data-para-block]"))
         .find(node => {
           const rect = node.getBoundingClientRect();
-          return rect.bottom > 112 && rect.top < window.innerHeight;
+          return rect.bottom > 112 && rect.top < window.innerHeight * 0.72;
         });
-      if (!visibleParagraph) return;
-
-      const paragraphId = visibleParagraph.getAttribute("data-para-block");
-      if (!paragraphId) return;
       const chapterId = state.selectedChapterId;
+      const paragraphId = visibleParagraph?.getAttribute("data-para-block")
+        || state.user.lastRead?.paragraphId
+        || null;
+      const nowTs = Date.now();
+
       if (state.user.lastRead?.chapterId === chapterId) {
-        state.user.lastRead.paragraphId = paragraphId;
-        state.user.lastRead.updatedAtTs = Date.now();
-        state.user.lastRead.updatedAt = formatRelativeTime(state.user.lastRead.updatedAtTs);
+        state.user.lastRead.progress = progress;
+        if (paragraphId) state.user.lastRead.paragraphId = paragraphId;
+        state.user.lastRead.updatedAtTs = nowTs;
+        state.user.lastRead.updatedAt = formatRelativeTime(nowTs);
       }
       state.user.readingHistory = [
         { novelId: state.chapters.find(ch => ch.id === chapterId)?.novelId || state.selectedNovelId,
-          chapterId, paragraphId, readAt: Date.now(), timestamp: formatRelativeTime(Date.now()) },
+          chapterId, paragraphId, progress, readAt: nowTs, timestamp: formatRelativeTime(nowTs) },
         ...state.user.readingHistory.filter(item => item.chapterId !== chapterId)
       ].slice(0, 25);
       saveState();
 
+      if (!paragraphId) return;
       if (readingPositionSaveTimer) clearTimeout(readingPositionSaveTimer);
       readingPositionSaveTimer = setTimeout(() => {
         if (!state.user.isRegistered || !currentAuthSession?.access_token) return;
