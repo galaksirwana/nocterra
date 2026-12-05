@@ -2413,6 +2413,7 @@ footer { background:transparent !important; }
 
     let synopsisExpanded = false;
     let selectedRegEmblem = "quill";
+    let registrationPenNameDraft = "";
     let selectedProfileeEmblem = null;
     let accountSubTab = "bookmarks";
     let accountCommentTab = "comments";
@@ -4224,6 +4225,7 @@ footer { background:transparent !important; }
                 <input
                   type="text"
                   id="reg-pen-name"
+                  value="${escapeHtml(registrationPenNameDraft)}"
                   placeholder="contoh: Kirana Senja"
                   maxlength="24"
                   class="w-full py-2.5 px-3.5 rounded-xl border border-str bg-pri text-xs focus:outline-none"
@@ -5862,6 +5864,8 @@ footer { background:transparent !important; }
       if (catalogSortSelect) catalogSortSelect.addEventListener("change", (e) => { state.catalogSort = e.target.value; saveState(); render(); });
 
       const regForm = document.getElementById("register-member-form");
+      const regPenNameInput = document.getElementById("reg-pen-name");
+      if (regPenNameInput) regPenNameInput.addEventListener("input", (e) => { registrationPenNameDraft = e.target.value; });
       if (regForm) {
         regForm.addEventListener("submit", async (e) => {
           e.preventDefault();
@@ -5877,6 +5881,7 @@ footer { background:transparent !important; }
             const result = await response.json().catch(() => ({}));
             if (!response.ok || !result.member) { showToast(result.error || "Pendaftaran member gagal."); return; }
             currentServerMember = result.member;
+            registrationPenNameDraft = "";
             state.user.isRegistered = true; state.user.penName = result.member.pen_name; state.user.emblem = result.member.emblem || selectedRegEmblem;
             state.user.bookmarks = Array.isArray(result.member.bookmarks) ? result.member.bookmarks : [];
             state.user.readChapterIds = Array.isArray(result.member.read_chapter_ids) ? result.member.read_chapter_ids : [];
