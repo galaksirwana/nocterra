@@ -2509,16 +2509,15 @@ footer { background:transparent !important; }
       if (state.activeTab !== "reader" || !state.selectedChapterId) return;
       const article = document.getElementById("reader-story-article");
       if (!article) return;
-      const articleRect = article.getBoundingClientRect();
-      const articleTop = articleRect.top + window.scrollY;
-      const readingLine = window.scrollY + Math.min(window.innerHeight * 0.42, window.innerHeight - 120);
-      const scrollableHeight = Math.max(1, article.scrollHeight);
-      const progress = Math.max(0, Math.min(100, Math.round(((readingLine - articleTop) / scrollableHeight) * 100)));
-      const visibleParagraph = Array.from(article.querySelectorAll("[data-para-block]"))
-        .find(node => {
-          const rect = node.getBoundingClientRect();
-          return rect.bottom > 112 && rect.top < window.innerHeight * 0.72;
-        });
+      const paragraphNodes = Array.from(article.querySelectorAll("[data-para-block]"));
+      const visibleParagraph = paragraphNodes.find(node => {
+        const rect = node.getBoundingClientRect();
+        return rect.bottom > 112 && rect.top < window.innerHeight * 0.72;
+      });
+      const paragraphIndex = visibleParagraph ? paragraphNodes.indexOf(visibleParagraph) : -1;
+      const progress = paragraphNodes.length > 0 && paragraphIndex >= 0
+        ? Math.max(0, Math.min(100, Math.round(((paragraphIndex + 1) / paragraphNodes.length) * 100)))
+        : 0;
       const chapterId = state.selectedChapterId;
       const paragraphId = visibleParagraph?.getAttribute("data-para-block")
         || state.user.lastRead?.paragraphId
@@ -7720,9 +7719,10 @@ footer { background:transparent !important; }
       }
     });
 
-    window.addEventListener("scroll", () => {
+    // Capture scroll events from the window and any nested reader scroll container.
+    document.addEventListener("scroll", () => {
       if (state.activeTab === "reader") persistCurrentReadingPosition();
-    }, { passive: true });
+    }, { passive: true, capture: true });
 
     setInterval(() => {
       const durationNow = Date.now();
