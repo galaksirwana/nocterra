@@ -52,6 +52,34 @@
 
     
 
+  
+/* NOCTERRA / NIGHT ARCHIVE DESIGN SYSTEM */
+:root,[data-theme]{color-scheme:dark;--bg-primary:#080a10!important;--bg-surface:#101521!important;--bg-elevated:#171f2e!important;--border-subtle:#293449!important;--border-strong:#45536b!important;--text-primary:#e5eaf3!important;--text-secondary:#aab6c9!important;--text-muted:#77849a!important;--accent-primary:#a99ae5!important;--accent-contrast:#080a10!important;--accent-soft:#26233e!important}
+html,body{background:#080a10!important;color:#e5eaf3!important}
+body{background-image:radial-gradient(ellipse at 50% -20%,rgba(79,67,132,.2),transparent 55%),linear-gradient(180deg,#080a10,#0a0e17 55%,#080a10)!important}
+.app-shell{background:transparent!important}
+.surface,.elevated{background:#101521!important;border-color:#293449!important}
+.text-pri{color:#e5eaf3!important}.text-sec{color:#aab6c9!important}.text-mut{color:#77849a!important}.text-acc{color:#b5a6ef!important}
+.bg-pri{background:#080a10!important}.bg-sur{background:#101521!important}.bg-ele{background:#171f2e!important}
+.border-sub{border-color:#293449!important}.border-str{border-color:#45536b!important}
+.btn-accent{background:linear-gradient(120deg,#b4a3ee,#7465b5)!important;color:#090b12!important;border:1px solid #c8baf7!important}
+.nt-header{position:sticky;top:0;z-index:50;background:rgba(8,10,16,.9);border-bottom:1px solid rgba(119,132,154,.2);backdrop-filter:blur(22px)}
+.nt-header-inner{max-width:1440px;margin:auto;min-height:78px;padding:0 clamp(18px,4vw,64px);display:flex;align-items:center;gap:35px}
+.nt-brand{display:flex;align-items:center;gap:12px;cursor:pointer;flex-shrink:0}.nt-brand-sigil{width:38px;height:38px;display:grid;place-items:center;border:1px solid #5a527e;color:#b9aaf0;font-size:27px;transform:rotate(45deg)}.nt-brand-copy{display:flex;flex-direction:column;gap:4px}.nt-brand-copy strong{font:700 21px 'Cormorant Garamond',serif;letter-spacing:.24em;color:#f0f2fa}.nt-brand-copy small{font-size:8px;letter-spacing:.25em;color:#7f8ba2}
+.nt-desktop-nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);flex:1}.nt-desktop-nav button{border:0;background:none;color:#8390a7;font-size:9px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;padding:12px 0;position:relative}.nt-desktop-nav button:hover,.nt-desktop-nav button.is-active{color:#e6e0ff}.nt-desktop-nav button.is-active:after{content:"";position:absolute;bottom:2px;left:0;right:0;height:1px;background:#a99ae5;box-shadow:0 0 12px #8f7bd6}
+.nt-header-tools{display:flex;align-items:center;gap:8px}.nt-icon-button{width:36px;height:36px;border:1px solid #293449;background:#101521;color:#aab6c9;border-radius:50%;display:grid;place-items:center;position:relative}.nt-unread-dot{position:absolute;right:7px;top:7px;width:6px;height:6px;border-radius:50%;background:#d47b91}.nt-account-link{border:1px solid #45536b;background:#171f2e;color:#d7d1f6;padding:10px 13px;font-size:8px;letter-spacing:.13em;border-radius:2px}
+.nt-mobile-nav{display:none}
+.home-page{max-width:1180px!important;width:calc(100% - 48px)!important;padding-top:38px!important;padding-bottom:100px!important;gap:64px!important}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:590px!important;padding:clamp(38px,7vw,88px)!important;border:1px solid #303a50!important;border-radius:2px!important;background:linear-gradient(90deg,rgba(7,9,15,.98),rgba(7,9,15,.82) 48%,rgba(7,9,15,.18)),radial-gradient(ellipse at 78% 36%,#39315f,#171b30 35%,#0a0d17 70%)!important;display:flex;flex-direction:column;justify-content:center}
+.home-hero:before{content:"";position:absolute;z-index:-1;width:clamp(230px,33vw,390px);aspect-ratio:1;border-radius:50%;right:11%;top:8%;background:radial-gradient(circle at 45% 45%,#101522 0 47%,#b9a9f0 48% 49%,#62588e 50%,rgba(105,87,164,.12) 55%,transparent 68%);filter:drop-shadow(0 0 55px rgba(148,124,218,.22))}
+.home-hero:after{content:"";position:absolute;z-index:-1;right:0;bottom:0;width:54%;height:48%;opacity:.55;background:linear-gradient(0deg,#080a10 0 15%,transparent 15%),linear-gradient(90deg,transparent 0 10%,#101522 10% 13%,transparent 13% 21%,#101522 21% 25%,transparent 25% 35%,#101522 35% 39%,transparent 39% 48%,#101522 48% 53%,transparent 53% 62%,#101522 62% 66%,transparent 66%);clip-path:polygon(0 100%,0 38%,9% 38%,9% 22%,15% 22%,15% 0,22% 0,22% 28%,31% 28%,31% 9%,38% 9%,38% 35%,48% 35%,48% 5%,55% 5%,55% 30%,66% 30%,66% 15%,72% 15%,72% 42%,100% 42%,100% 100%)}
+.home-kicker{font-size:9px!important;letter-spacing:.25em!important;color:#a99be5!important;font-weight:800!important}.home-hero h1{font:600 clamp(48px,7vw,84px)/.94 'Cormorant Garamond',serif!important;letter-spacing:-.03em!important;color:#f0f1f8!important;max-width:700px}.home-hero-copy p{font:400 13px/2 'Lora',serif!important;color:#aeb8c9!important;max-width:480px!important}.home-hero-actions{margin-top:14px}.home-hero-actions button{border-radius:1px!important;padding:15px 19px!important;font-size:9px!important;letter-spacing:.13em!important}
+.home-section-heading h2{font:600 36px 'Cormorant Garamond',serif!important;color:#e8eaf3!important}.home-novel-grid,.editor-novel-carousel{gap:18px!important}.home-novel-card{background:#101521!important;border:1px solid #293449!important;border-radius:2px!important;padding:10px!important}.home-novel-card h3{font:600 21px 'Cormorant Garamond',serif!important;color:#e5eaf3!important}.home-novel-card p{color:#8794aa!important}
+.noct-panel{background:#101521!important;border:1px solid #293449!important;border-radius:2px!important;padding:24px!important}.realm-detail-page,.home-page>section{scroll-margin-top:90px}
+footer{background:transparent!important;border-color:#293449!important;max-width:1180px;margin:20px auto 0!important;width:calc(100% - 48px)}
+@media(max-width:900px){.nt-header-inner{gap:15px}.nt-desktop-nav{gap:13px}.nt-desktop-nav button{font-size:8px;letter-spacing:.1em}.nt-account-link{display:none}}
+@media(max-width:640px){.nt-header-inner{min-height:66px;padding:0 15px;justify-content:space-between}.nt-brand-sigil{width:31px;height:31px;font-size:22px}.nt-brand-copy strong{font-size:18px}.nt-brand-copy small{font-size:7px}.nt-desktop-nav{display:none}.nt-header-tools{gap:5px}.nt-icon-button{width:33px;height:33px}.home-page{width:calc(100% - 26px)!important;padding-top:14px!important;gap:45px!important}.home-hero{min-height:570px!important;justify-content:flex-end;padding:36px 24px!important}.home-hero:before{width:250px;right:-5%;top:4%}.home-hero:after{width:80%;height:43%;right:-10%}.home-hero h1{font-size:clamp(45px,13vw,66px)!important}.home-hero-copy p{font-size:11px!important;line-height:1.85!important}.home-hero-actions{gap:8px}.home-hero-actions button{font-size:8px!important;padding:13px 12px!important}.home-section-heading h2{font-size:30px!important}.editor-novel-carousel{gap:10px!important}.noct-panel{padding:18px!important}.nt-mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);bottom:0;left:0;right:0;z-index:60;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(8,10,16,.96);border-top:1px solid #293449;backdrop-filter:blur(18px)}.nt-mobile-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#75829a;font-size:8px}.nt-mobile-nav button.is-active{color:#b9aaf0}.nt-nav-icon{font-size:19px;line-height:20px}footer{width:calc(100% - 26px)}}
+
   </style>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="mM9s-beCe7BwlTn648EgLpj3rj_71D3egCfPcLxS3lE" />
@@ -3374,32 +3402,14 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     }
 
     function renderHeader() {
-      const unreadNotifs = state.notifications.filter(n => n.unread).length;
-      return `
-        <header id="main-app-header" class="sticky top-0 z-40 px-4 py-3 border-b border-sub bg-pri/95 backdrop-blur-md flex items-center justify-between">
-          <div id="nocterra-logo-trigger" role="button" tabindex="0" aria-label="NOCTERRA. Tahan selama 5 detik untuk masuk Ruang Admin." class="flex items-center gap-2.5 select-none cursor-pointer" title="Tahan 5 detik untuk masuk Ruang Admin">
-            <div class="w-8 h-8 rounded-lg border border-str bg-sur flex items-center justify-center text-acc">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v7l3-2"/></svg>
-            </div>
-            <div><div class="font-literary text-xl font-bold tracking-[0.14em] leading-none">NOCTERRA</div><div class="text-[9px] tracking-[.22em] uppercase text-mut mt-0.5">THE ARCHIVE AT THE EDGE OF SLEEP</div></div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button data-action="toggle-notifications" aria-label="Notifications" title="Notifications" class="relative p-2.5 rounded-lg border border-sub bg-sur hover:bg-ele transition-colors">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              ${unreadNotifs > 0 ? `<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style="background-color:var(--danger);"></span>` : ""}
-            </button>
-            <a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" aria-label="Support NOCTERRA" title="Support NOCTERRA" class="p-2.5 rounded-lg border border-sub bg-sur hover:bg-ele transition-colors text-acc">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>
-            </a>
-            <button data-action="toggle-theme-picker" aria-label="Change Theme" title="Change Theme" class="p-2.5 rounded-lg border border-sub bg-sur hover:bg-ele transition-colors text-acc">
-              ${['crimson-dawn','rose-veil','ruby-bloom'].includes(state.theme) ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41"/></svg>'}
-            </button>
-          </div>
-        </header>
-        ${ui.showNotifications ? renderNotificationsDropdown() : ""}
-        ${ui.showThemePicker ? renderThemeDropdown() : ""}
-      `;
-    }
+ const unread=state.notifications.filter(n=>n.unread).length;
+ const nav=[['beranda','Gerbang'],['katalog','Arsip'],['codex','Mitologi'],['lexicon','Leksikon'],['peringkat','Para Saksi']];
+ return '<header id="main-app-header" class="nt-header"><div class="nt-header-inner">'+
+ '<div id="nocterra-logo-trigger" role="button" tabindex="0" aria-label="NOCTERRA. Tahan selama 5 detik untuk masuk Ruang Admin." title="Tahan 5 detik untuk masuk Ruang Admin" class="nt-brand"><span class="nt-brand-sigil">✧</span><span class="nt-brand-copy"><strong>NOCTERRA</strong><small>THE SUNKEN THRONE</small></span></div>'+
+ '<nav class="nt-desktop-nav" aria-label="Navigasi utama">'+nav.map(x=>'<button data-action="nav" data-tab="'+x[0]+'" class="'+(state.activeTab===x[0]?'is-active':'')+'">'+x[1]+'</button>').join('')+'</nav>'+
+ '<div class="nt-header-tools"><button data-action="toggle-notifications" class="nt-icon-button" aria-label="Pemberitahuan">♧'+(unread?'<i class="nt-unread-dot"></i>':'')+'</button><button data-action="toggle-theme-picker" class="nt-icon-button" aria-label="Ubah rona">◐</button><button data-action="nav" data-tab="akun" class="nt-account-link">JATI DIRI ↗</button></div></div></header>'+
+ (ui.showNotifications?renderNotificationsDropdown():'')+(ui.showThemePicker?renderThemeDropdown():'');
+}
 
     function renderNotificationsDropdown() {
       return `
@@ -3459,29 +3469,9 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     }
 
     function renderBottomNav() {
-      const items = [
-        { id: "beranda", label: "Ambang", icon: `<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>` },
-        { id: "katalog", label: "Arsip", icon: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>` },
-        { id: "codex", label: "Sumpah", icon: `<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 6h16M8 8.5h8M8 12h8"/>` },
-        { id: "peringkat", label: "Takhta", icon: `<path d="M8 21h8M12 17v4M7 4h10l-1 8H8L7 4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/><path d="M9 4V2h6v2"/>` },
-        { id: "akun", label: "Jati Diri", icon: `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>` }
-      ];
-      return `
-        <nav class="bottom-nav-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-40 border-t border-sub bg-pri px-1 py-1.5 grid grid-cols-5">
-          ${items.map(item => {
-            const isActive = state.activeTab === item.id || (item.id === "katalog" && state.activeTab === "detail") || (item.id === "akun" && state.activeTab === "lexicon");
-            return `
-              <button data-action="nav" data-tab="${item.id}" class="flex flex-col items-center justify-center py-1 rounded-lg transition-colors ${isActive ? 'text-acc font-semibold' : 'text-mut'}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${isActive ? '2.2' : '1.7'}" class="w-[18px] h-[18px] mb-0.5">
-                  ${item.icon}
-                </svg>
-                <span class="text-[9px] sm:text-[10px] tracking-tight">${item.label}</span>
-              </button>
-            `;
-          }).join("")}
-        </nav>
-      `;
-    }
+ const items=[['beranda','Gerbang','⌂'],['katalog','Arsip','▤'],['codex','Mitologi','◇'],['lexicon','Leksikon','⌕'],['akun','Diri','◉']];
+ return '<nav class="nt-mobile-nav" aria-label="Navigasi utama">'+items.map(x=>'<button data-action="nav" data-tab="'+x[0]+'" class="'+(state.activeTab===x[0]?'is-active':'')+'"><span class="nt-nav-icon">'+x[2]+'</span><span>'+x[1]+'</span></button>').join('')+'</nav>';
+}
 
     function renderAnnouncementContent(rawContent) {
       const raw = String(rawContent || "");
@@ -6115,46 +6105,27 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     }
 
     function render() {
-      const app = document.getElementById("app");
-      if (!app) return;
-
-      const previousScrollY = window.scrollY;
-      const isReader = state.activeTab === "reader";
-
-      let content = "";
-      if (isReader) {
-        content = renderReader();
-      } else {
-        content += renderHeader();
-        switch (state.activeTab) {
-          case "beranda": content += renderHome(); break;
-          case "katalog": content += renderCatalog(); break;
-          case "detail": content += renderNovelDetail(); break;
-          case "percakapan": content += renderHome(); break;
-          case "peringkat": content += renderLeaderboard(); break;
-          case "codex": content += renderCodex(); break;
-          case "lexicon": content += renderLexicon(); break;
-          case "akun": content += renderAccount(); break;
-          case "releases": content += renderAllReleasesPage(); break;
-          case "privacy": content += renderPrivacyPage(); break;
-          case "terms": content += renderTermsPage(); break;
-          default: content += renderHome();
-        }
-        content += renderBottomNav();
-      }
-
-      content += renderModals();
-      app.innerHTML = content;
-      attachDynamicListeners();
-      if (state.activeTab === "detail" && state.selectedNovelId && !ui.realmMetrics[state.selectedNovelId]) {
-        loadRealmMetrics(state.selectedNovelId, { silent: true });
-      }
-      if (isReader && state.selectedChapterId) ensureReaderChapterContent(state.selectedChapterId);
-      syncViewportComposer();
-      if (state.activeTab === "akun" && state.isAdminUnlocked && state.adminSubTab === "editor") {
-        requestAnimationFrame(() => window.scrollTo({ top: previousScrollY, behavior: "instant" }));
-      }
-    }
+ const app=document.getElementById("app");if(!app)return;
+ const previousScrollY=window.scrollY;
+ const isReader=state.activeTab==="reader";
+ if(state.activeTab==="percakapan")state.activeTab="beranda";
+ let content="";
+ if(isReader)content=renderReader();
+ else{
+  content+=renderHeader();
+  switch(state.activeTab){
+   case "beranda":content+=renderHome();break;case "katalog":content+=renderCatalog();break;case "detail":content+=renderNovelDetail();break;
+   case "peringkat":content+=renderLeaderboard();break;case "codex":content+=renderCodex();break;case "lexicon":content+=renderLexicon();break;
+   case "akun":content+=renderAccount();break;case "releases":content+=renderAllReleasesPage();break;case "privacy":content+=renderPrivacyPage();break;case "terms":content+=renderTermsPage();break;default:content+=renderHome();
+  }
+  content+=renderBottomNav();
+ }
+ content+=renderModals();app.innerHTML=content;attachDynamicListeners();
+ if(state.activeTab==="detail"&&state.selectedNovelId&&!ui.realmMetrics[state.selectedNovelId])loadRealmMetrics(state.selectedNovelId,{silent:true});
+ if(isReader&&state.selectedChapterId)ensureReaderChapterContent(state.selectedChapterId);
+ syncViewportComposer();
+ if(state.activeTab==="akun"&&state.isAdminUnlocked&&state.adminSubTab==="editor")requestAnimationFrame(()=>window.scrollTo({top:previousScrollY,behavior:"instant"}));
+}
 
     let adminHoldTimer = null;
 
