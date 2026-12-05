@@ -4050,7 +4050,7 @@ footer { background:transparent !important; }
             <div class="home-kicker">THE ENDLESS NEXUS · A CONVERGENCE OF REALMS</div>
             <div class="home-hero-copy">
               <h1 class="font-literary font-bold">Beyond the<br/>Written Word.</h1>
-              <p class="text-xs text-sec leading-relaxed">Countless realities converge here. Enter independent Realms, uncover their stories, and follow the traces they leave within the Endless Nexus.</p>
+              <p class="text-xs text-sec leading-relaxed">Berbagai realitas bertemu di sini. Masuki Realm yang berdiri sendiri, temukan kisahnya, dan ikuti jejak yang tertinggal di Endless Nexus.</p>
             </div>
             <div class="home-hero-actions flex flex-wrap items-center gap-2">
               <button data-action="nav" data-tab="katalog" class="px-4 py-2.5 rounded-lg btn-accent text-xs font-bold">ENTER THE GRAND ARCHIVE <span class="ml-1">→</span></button><button data-action="nav" data-tab="codex" class="px-4 py-2.5 rounded-lg border border-str bg-pri/70 text-acc text-xs font-bold">THE CHRONICLES</button>
@@ -5795,7 +5795,7 @@ footer { background:transparent !important; }
 
             ${chap.translatorNote ? `
               <aside class="chapter-reading-column p-4 rounded-xl bg-ele border border-str space-y-1.5">
-                <div class="text-[10px] font-bold uppercase tracking-widest text-acc">Catatan Penerjemah (TN)</div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-acc">TRANSLATOR'S NOTE (TN)</div>
                 <p class="text-xs text-sec leading-relaxed font-reading-serif">${escapeHtml(chap.translatorNote)}</p>
               </aside>
             ` : ""}
@@ -5848,7 +5848,7 @@ footer { background:transparent !important; }
           </article>
 
           <div id="reader-floating-bar" class="reader-floating-bar fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] z-30 p-2 rounded-xl surface border-str shadow-xl flex items-center justify-between gap-1.5">
-            <button ${prevChap ? `data-action="open-reader" data-chapter-id="${prevChap.id}"` : 'disabled'} class="px-3 py-2 rounded-lg border border-sub bg-pri text-xs font-semibold disabled:opacity-35">‹ Sebelumnya</button>
+            <button ${prevChap ? `data-action="open-reader" data-chapter-id="${prevChap.id}"` : 'disabled'} class="px-3 py-2 rounded-lg border border-sub bg-pri text-xs font-semibold disabled:opacity-35">‹ Previous</button>
             <button data-action="toggle-reader-chapters" class="px-3 py-2 rounded-lg border border-sub bg-pri text-xs font-semibold flex-1 truncate">Chapter List</button>
             <button data-action="toggle-reader-typo" class="px-3 py-2 rounded-lg border border-sub bg-pri text-xs font-bold">Aa</button>
             <button ${nextChap ? `data-action="open-reader" data-chapter-id="${nextChap.id}"` : 'disabled'} class="px-3 py-2 rounded-lg btn-accent text-xs font-semibold disabled:opacity-35">Next ›</button>
@@ -6097,7 +6097,7 @@ footer { background:transparent !important; }
 
               ${lp.translatorNote ? `
                 <aside class="chapter-reading-column p-4 rounded-xl bg-ele border border-str space-y-1.5">
-                  <div class="text-[10px] font-bold uppercase tracking-widest text-acc">Catatan Penerjemah (TN)</div>
+                  <div class="text-[10px] font-bold uppercase tracking-widest text-acc">TRANSLATOR'S NOTE (TN)</div>
                   <p class="text-xs text-sec leading-relaxed font-reading-serif">${escapeHtml(lp.translatorNote)}</p>
                 </aside>
               ` : ""}
