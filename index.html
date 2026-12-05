@@ -5391,35 +5391,76 @@ footer { background:transparent !important; }
       `;
     }
 
+    function renderCommentReply(c, r, replyPath, depth = 1) {
+      const children = Array.isArray(r.replies) ? r.replies : [];
+      const key = ${c.id}:${replyPath};
+      const isEditing = !!ui.editingCommentTargets?.[`reply:${key}];
+      const canModify = state.isAdminUnlocked || (state.user.isRegistered && r.authorName === state.user.penName);
+      const isCollapsed = !!ui.collapsedCommentReplies[key];
+      const relTime = r.createdAt ? formatRelativeTime(r.createdAt, r.timestamp) : r.timestamp;
+      const replying = !!ui.replyingCommentIds?.[key];
+      return `
+        <div class="p-2 rounded-lg bg-ele text-xs space-y-1.5" style="margin-left:${Math.min(depth, 5) * 8}px">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <div class="w-5 h-5 rounded-full border border-sub bg-pri p-0.5 text-acc shrink-0">${getEmblemSvg(r.authorEmblem)}</div>
+              <button type="button" data-action="open-member-profile" data-pen-name="${escapeHtml(r.authorName)}" class="font-bold text-acc text-left truncate">${escapeHtml(r.authorName)}</button>
+              <span class="text-[9px] text-sec shrink-0">Tier ${r.authorTier || 0}</span>
+            </div>
+            <span data-live-ts="${r.createdAt || ''}" data-live-mode="relative" class="text-[9px] text-mut shrink-0">${escapeHtml(relTime)}</span>
+          </div>
+          ${isEditing ? `
+            <form class="edit-comment-form space-y-1.5 pt-1" data-comment-id="${c.id}" data-reply-path="${escapeHtml(replyPath)}">
+              <input type="text" name="text" value="${escapeHtml(r.text)}" class="w-full py-1.5 px-2 rounded border border-str bg-pri text-xs" required />
+              <div class="flex justify-end gap-1.5">
+                <button type="button" data-action="cancel-edit-comment" data-comment-id="${c.id}" data-reply-path="${escapeHtml(replyPath)}" class="px-2 py-0.5 rounded border border-sub text-[10px] text-sec">Cancel</button>
+                <button type="submit" class="px-2.5 py-0.5 rounded btn-accent text-[10px] font-semibold">Save</button>
+              </div>
+            </form>
+          ` : `<p class="text-sec leading-relaxed whitespace-pre-wrap break-words">${formatTextWithMentions(r.text)}</p>`}
+          <div class="flex items-center flex-wrap gap-2">
+            <button type="button" data-action="toggle-reply-like" data-comment-id="${c.id}" data-reply-path="${escapeHtml(replyPath)}" class="text-[10px] font-semibold px-2 py-0.5 rounded border border-sub ${r.isLiked ? 'text-acc' : 'text-sec'}">${r.isLiked ? '♥' : '♡'} ${Number(r.likesCount || 0)}</button>
+            <button type="button" data-action="toggle-reply-reply" data-comment-id="${c.id}" data-reply-path="${escapeHtml(replyPath)}" class="text-[10px] font-semibold px-2 py-0.5 rounded border border-sub text-acc">Reply</button>
+            ${canModify ? `
+              <button type="button" data-action="start-edit-comment" data-comment-id="${c.id}" data-reply-path="${escapeHtml(replyPath)}" class="text-[10px] font-semibold text-sec">Edit</button>
+              <button type="button" data-action="delete-comment" data-comment-id="${c.id}" data-reply-path="${escapeHtml(replyPath)}" class="text-[10px] font-semibold" style="color:var(--danger);">Delete</button>
+            ` : ""}
+          </div>
+          ${replying ? `
+            <form class="comment-reply-form flex items-center gap-2 pt-1" data-comment-id="${c.id}" data-parent-reply-path="${escapeHtml(replyPath)}">
+              <input type="text" placeholder="Reply to ${escapeHtml(r.authorName)}..." class="min-w-0 flex-1 py-1.5 px-2 rounded-lg border border-str bg-pri text-xs" required />
+              <button type="submit" class="px-2.5 py-1.5 rounded-lg btn-accent text-[10px] font-semibold">Submit</button>
+            </form>
+          ` : ""}
+          ${children.length ? `
+            <button type="button" data-action="toggle-replies-collapse" data-comment-id="${c.id}" data-reply-path="${escapeHtml(replyPath)}" class="text-[10px] font-semibold text-acc px-2 py-0.5 rounded bg-pri border border-sub">${isCollapsed ? '▸' : '▾'} ${isCollapsed ? 'Show' : 'Hide'} ${children.length} replies</button>
+            ${!isCollapsed ? `<div class="border-l border-str pl-2 space-y-2">${children.map(child => renderCommentReply(c, child, ${replyPath}.${child.id}, depth + 1)).join("")}</div>` : ""}
+          ` : ""}
+        </div>
+      `;
+    }
+
     function renderCommentCard(c) {
       const isRevealed = !c.isSpoiler || revealedSpoilerIds[c.id];
       const commentRelTime = c.createdAt ? formatRelativeTime(c.createdAt, c.timestamp) : c.timestamp;
       const replies = Array.isArray(c.replies) ? c.replies : [];
       const isRepliesCollapsed = !!ui.collapsedCommentReplies[c.id];
-      const isEditingMain = !!ui.editingCommentTargets?.[`comment:${c.id}`] || (ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && !ui.editingCommentTarget.replyId);
+      const isEditingMain = !!ui.editingCommentTargets?.[`comment:${c.id}] || (ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && !ui.editingCommentTarget.replyId);
       const canModifyMain = state.isAdminUnlocked || (state.user.isRegistered && c.authorName === state.user.penName);
       return `
         <div class="p-3.5 rounded-xl surface space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <div class="w-7 h-7 rounded-full border border-sub bg-ele p-1 text-acc shrink-0">
-                ${getEmblemSvg(c.authorEmblem)}
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-full border border-sub bg-ele p-1 text-acc shrink-0">${getEmblemSvg(c.authorEmblem)}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="open-member-profile" data-pen-name="${escapeHtml(c.authorName)}" class="text-xs font-bold truncate text-left">${escapeHtml(c.authorName)}</button>
+                <span class="px-1.5 py-0.2 rounded bg-ele border border-sub text-[9px] text-sec shrink-0">Tier ${currentServerIsAdmin === true && c.authorName === state.user.penName ? 9 : c.authorTier}</span>
               </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <button type="button" data-action="open-member-profile" data-pen-name="${escapeHtml(c.authorName)}" class="text-xs font-bold truncate text-left">${escapeHtml(c.authorName)}</button>
-                  <span class="px-1.5 py-0.2 rounded bg-ele border border-sub text-[9px] text-sec shrink-0">Tier ${currentServerIsAdmin === true && c.authorName === state.user.penName ? 9 : c.authorTier}</span>
-                </div>
-                <div data-live-ts="${c.createdAt || ''}" data-live-mode="relative" class="text-[10px] text-mut">${escapeHtml(commentRelTime)}</div>
-              </div>
+              <div data-live-ts="${c.createdAt || ''}" data-live-mode="relative" class="text-[10px] text-mut">${escapeHtml(commentRelTime)}</div>
             </div>
-
           </div>
-
           ${c.isSpoiler && !isRevealed ? `
-            <div data-action="reveal-spoiler" data-comment-id="${c.id}" class="p-2.5 rounded-lg bg-ele border border-str text-center cursor-pointer">
-              <span class="text-[11px] font-semibold text-acc">⚠ Spoiler — Ketuk untuk melihat</span>
-            </div>
+            <div data-action="reveal-spoiler" data-comment-id="${c.id}" class="p-2.5 rounded-lg bg-ele border border-str text-center cursor-pointer"><span class="text-[11px] font-semibold text-acc">⚠ Spoiler — Ketuk untuk melihat</span></div>
           ` : isEditingMain ? `
             <form class="edit-comment-form space-y-2" data-comment-id="${c.id}">
               <textarea name="text" rows="2" class="w-full py-2 px-2.5 rounded-lg border border-str bg-pri text-xs" required>${escapeHtml(c.text)}</textarea>
@@ -5431,74 +5472,24 @@ footer { background:transparent !important; }
                 </div>
               </div>
             </form>
-          ` : `
-            <p class="text-xs text-pri leading-relaxed">${escapeHtml(c.text)}</p>
-          `}
+          ` : `<p class="text-xs text-pri leading-relaxed whitespace-pre-wrap break-words">${formatTextWithMentions(c.text)}</p>`}
           <div class="flex items-center flex-wrap gap-2 border-t border-sub pt-2">
-            <button type="button" data-action="toggle-comment-like" data-comment-id="${c.id}" class="text-[11px] font-semibold px-2 py-1 rounded border border-sub ${c.isLiked ? 'text-acc bg-ele' : 'text-sec bg-pri'}" aria-label="Sukai komentar">
-              ${c.isLiked ? '♥' : '♡'} ${Number(c.likesCount || 0)}
-            </button>
+            <button type="button" data-action="toggle-comment-like" data-comment-id="${c.id}" class="text-[11px] font-semibold px-2 py-1 rounded border border-sub ${c.isLiked ? 'text-acc bg-ele' : 'text-sec bg-pri'}">${c.isLiked ? '♥' : '♡'} ${Number(c.likesCount || 0)}</button>
             <button type="button" data-action="toggle-comment-reply" data-comment-id="${c.id}" class="text-[11px] font-semibold px-2 py-1 rounded border border-sub text-acc bg-pri">Reply</button>
             ${canModifyMain ? `
               <button type="button" data-action="start-edit-comment" data-comment-id="${c.id}" class="text-[11px] font-semibold px-2 py-1 rounded border border-sub text-sec bg-pri">Edit</button>
               <button type="button" data-action="delete-comment" data-comment-id="${c.id}" class="text-[11px] font-semibold px-2 py-1 rounded border border-sub bg-pri" style="color:var(--danger);">Delete</button>
             ` : ""}
           </div>
-
           ${(ui.replyingCommentIds?.[c.id] || ui.commentReplyToId === c.id) ? `
-            <form class="comment-reply-form flex items-center gap-2 pt-1" data-comment-id="${c.id}">
-              <input type="text" placeholder="Write a reply to ${escapeHtml(c.authorName)}..." class="flex-1 py-1.5 px-2.5 rounded-lg border border-str bg-pri text-xs" required />
+            <form class="comment-reply-form flex items-center gap-2 pt-1" data-comment-id="${c.id}" data-parent-reply-path="">
+              <input type="text" placeholder="Write a reply to ${escapeHtml(c.authorName)}..." class="min-w-0 flex-1 py-1.5 px-2.5 rounded-lg border border-str bg-pri text-xs" required />
               <button type="submit" class="px-3 py-1.5 rounded-lg btn-accent text-xs font-semibold">Submit</button>
             </form>
           ` : ""}
-
-          ${replies.length > 0 ? `
-            <div class="pt-1">
-              <button type="button" data-action="toggle-replies-collapse" data-comment-id="${c.id}" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-acc px-2 py-0.5 rounded bg-ele border border-sub">
-                <span>${isRepliesCollapsed ? "▸" : "▾"}</span>
-                <span>${isRepliesCollapsed ? `Show ${replies.length} replies` : `Hide replies (${replies.length})`}</span>
-              </button>
-            </div>
-          ` : ""}
-
-          ${replies.length > 0 && !isRepliesCollapsed ? `
-            <div class="pl-3 border-l-2 border-str space-y-2 pt-1">
-              ${replies.map(r => {
-                const replyRelTime = r.createdAt ? formatRelativeTime(r.createdAt, r.timestamp) : r.timestamp;
-                const isEditingReply = !!ui.editingCommentTargets?.[`reply:${c.id}:${r.id}`] || (ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && ui.editingCommentTarget.replyId === r.id);
-                const canModifyReply = state.isAdminUnlocked || (state.user.isRegistered && r.authorName === state.user.penName);
-                return `
-                  <div class="p-2 rounded-lg bg-ele text-xs space-y-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <button type="button" data-action="open-member-profile" data-pen-name="${escapeHtml(r.authorName)}" class="font-bold text-acc text-left">${escapeHtml(r.authorName)}</button>
-                      <div class="flex items-center gap-1.5">
-                        <span data-live-ts="${r.createdAt || ''}" data-live-mode="relative" class="text-[9px] text-mut">${escapeHtml(replyRelTime)}</span>
-                        ${canModifyReply ? `
-                          <button type="button" data-action="start-edit-comment" data-comment-id="${c.id}" data-reply-id="${r.id}" class="text-[10px] font-semibold text-sec">Edit</button>
-                          <button type="button" data-action="delete-comment" data-comment-id="${c.id}" data-reply-id="${r.id}" class="text-[10px] font-semibold" style="color:var(--danger);">Delete</button>
-                        ` : ""}
-                      </div>
-                    </div>
-                    ${isEditingReply ? `
-                      <form class="edit-comment-form space-y-1.5 pt-1" data-comment-id="${c.id}" data-reply-id="${r.id}">
-                        <input type="text" name="text" value="${escapeHtml(r.text)}" class="w-full py-1.5 px-2 rounded border border-str bg-pri text-xs" required />
-                        <div class="flex justify-end gap-1.5">
-                          <button type="button" data-action="cancel-edit-comment" data-comment-id="${c.id}" data-reply-id="${r.id}" class="px-2 py-0.5 rounded border border-sub text-[10px] text-sec">Cancel</button>
-                          <button type="submit" class="px-2.5 py-0.5 rounded btn-accent text-[10px] font-semibold">Save</button>
-                        </div>
-                      </form>
-                    ` : `
-                      <p class="text-sec leading-relaxed">${formatTextWithMentions(r.text)}</p>
-                    `}
-                    <div class="flex items-center gap-2">
-                      <button type="button" data-action="toggle-reply-like" data-comment-id="${c.id}" data-reply-id="${r.id}" class="text-[10px] font-semibold px-2 py-0.5 rounded border border-sub ${r.isLiked ? 'text-acc' : 'text-sec'}" aria-label="Sukai balasan">
-                        ${r.isLiked ? '♥' : '♡'} ${Number(r.likesCount || 0)}
-                      </button>
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
+          ${replies.length ? `
+            <button type="button" data-action="toggle-replies-collapse" data-comment-id="${c.id}" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-acc px-2 py-0.5 rounded bg-ele border border-sub">${isRepliesCollapsed ? '▸ Show' : '▾ Hide'} ${replies.length} replies</button>
+            ${!isRepliesCollapsed ? `<div class="pl-3 border-l-2 border-str space-y-2 pt-1">${replies.map(reply => renderCommentReply(c, reply, reply.id, 1)).join("")}</div>` : ""}
           ` : ""}
         </div>
       `;
@@ -5985,32 +5976,19 @@ footer { background:transparent !important; }
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
           const commentId = form.getAttribute("data-comment-id");
-          const input = form.querySelector("input");
-          const text = input?.value.trim();
+          const parentReplyPath = form.getAttribute("data-parent-reply-path") || "";
+          const text = form.querySelector("input")?.value.trim();
           if (!text) return;
-          if (!state.user.isRegistered || !currentAuthSession?.access_token) {
-            showToast("Silakan masuk sebagai member melalui tab Account sebelum membalas komentar.");
-            return;
-          }
-          const targetComment = state.chapterComments.find(c => c.id === commentId);
-          if (!targetComment) return;
+          if (!state.user.isRegistered || !currentAuthSession?.access_token) { showToast("Silakan masuk sebagai member melalui tab Account sebelum membalas komentar."); return; }
+          if (!state.chapterComments.some(c => c.id === commentId)) return;
           try {
-            const result = await readerApi(`/reader/comments/${encodeURIComponent(commentId)}/reply`, {
-              method: "POST",
-              body: JSON.stringify({ text })
-            });
-            if (result.comment) {
-              state.chapterComments = state.chapterComments.map(item => item.id === commentId ? result.comment : item);
-            }
+            const endpoint = parentReplyPath ? `/reader/comments/${encodeURIComponent(commentId)}/replies/${encodeURIComponent(parentReplyPath)}/reply` : `/reader/comments/${encodeURIComponent(commentId)}/reply`;
+            const result = await readerApi(endpoint, { method: "POST", body: JSON.stringify({ text }) });
+            if (result.comment) state.chapterComments = state.chapterComments.map(item => item.id === commentId ? result.comment : item);
             ui.replyingCommentIds = ui.replyingCommentIds || {};
-            delete ui.replyingCommentIds[commentId];
-            ui.commentReplyToId = null;
-            saveState();
-            render();
-            showToast("Balasan komentar berhasil dikirim.");
-          } catch (error) {
-            showToast(error.message || "Balasan komentar gagal dikirim.");
-          }
+            delete ui.replyingCommentIds[parentReplyPath ? `${commentId}:${parentReplyPath}` : commentId];
+            ui.commentReplyToId = null; saveState(); render(); showToast("Balasan berhasil dikirim.");
+          } catch (error) { showToast(error.message || "Balasan komentar gagal dikirim."); }
         });
       });
 
@@ -6018,26 +5996,26 @@ footer { background:transparent !important; }
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
           const commentId = form.getAttribute("data-comment-id");
-          const replyId = form.getAttribute("data-reply-id");
+          const replyPath = form.getAttribute("data-reply-path") || form.getAttribute("data-reply-id");
           const textField = form.querySelector("[name='text']");
           const spoilerField = form.querySelector("[name='isSpoiler']");
           const text = textField?.value.trim();
           if (!text || !commentId) return;
           try {
-            const endpoint = replyId
-              ? `/reader/comments/${encodeURIComponent(commentId)}/replies/${encodeURIComponent(replyId)}`
+            const endpoint = replyPath
+              ? `/reader/comments/${encodeURIComponent(commentId)}/replies/${encodeURIComponent(replyPath)}`
               : `/reader/comments/${encodeURIComponent(commentId)}`;
-            const payload = replyId ? { text } : { text, isSpoiler: Boolean(spoilerField?.checked) };
+            const payload = replyPath ? { text } : { text, isSpoiler: Boolean(spoilerField?.checked) };
             const result = await readerApi(endpoint, { method: "PATCH", body: JSON.stringify(payload) });
             if (result.comment) {
               state.chapterComments = state.chapterComments.map(item => item.id === commentId ? result.comment : item);
             }
             ui.editingCommentTargets = ui.editingCommentTargets || {};
-            delete ui.editingCommentTargets[replyId ? `reply:${commentId}:${replyId}` : `comment:${commentId}`];
+            delete ui.editingCommentTargets[replyPath ? `reply:${commentId}:${replyPath}` : `comment:${commentId}`];
             ui.editingCommentTarget = null;
             saveState();
             render();
-            showToast(replyId ? "Balasan berhasil diperbarui." : "Komentar berhasil diperbarui.");
+            showToast(replyPath ? "Balasan berhasil diperbarui." : "Komentar berhasil diperbarui.");
           } catch (error) {
             showToast(error.message || "Failed to update comment.");
           }
@@ -6726,12 +6704,11 @@ footer { background:transparent !important; }
           case "toggle-reply-like": {
             if (!currentAuthSession?.access_token) { showToast("Google sign-in is required to like a reply."); return; }
             const cid = actionEl.getAttribute("data-comment-id");
-            const rid = actionEl.getAttribute("data-reply-id");
+            const replyPath = actionEl.getAttribute("data-reply-path") || actionEl.getAttribute("data-reply-id");
             try {
-              const result = await readerApi(`/reader/comments/${encodeURIComponent(cid)}/replies/${encodeURIComponent(rid)}/like`, { method: "POST" });
+              const result = await readerApi(`/reader/comments/${encodeURIComponent(cid)}/replies/${encodeURIComponent(replyPath)}/like`, { method: "POST" });
               if (result.comment) state.chapterComments = state.chapterComments.map(item => item.id === cid ? result.comment : item);
-              saveState();
-              render();
+              saveState(); render();
             } catch (error) { showToast(error.message || "Failed to like reply."); }
             return;
           }
@@ -6744,61 +6721,47 @@ footer { background:transparent !important; }
           case "toggle-comment-reply": {
             const cid = actionEl.getAttribute("data-comment-id");
             ui.replyingCommentIds = ui.replyingCommentIds || {};
-            ui.replyingCommentIds[cid] = !ui.replyingCommentIds[cid];
-            render();
-            return;
+            ui.replyingCommentIds[cid] = !ui.replyingCommentIds[cid]; render(); return;
+          }
+          case "toggle-reply-reply": {
+            const cid = actionEl.getAttribute("data-comment-id"), path = actionEl.getAttribute("data-reply-path");
+            const key = `${cid}:${path}`;
+            ui.replyingCommentIds = ui.replyingCommentIds || {};
+            ui.replyingCommentIds[key] = !ui.replyingCommentIds[key]; render(); return;
           }
           case "toggle-replies-collapse": {
-            const cid = actionEl.getAttribute("data-comment-id");
+            const cid = actionEl.getAttribute("data-comment-id"), path = actionEl.getAttribute("data-reply-path");
             if (!cid) return;
-            ui.collapsedCommentReplies[cid] = !ui.collapsedCommentReplies[cid];
-            render();
-            return;
+            const key = path ? `${cid}:${path}` : cid;
+            ui.collapsedCommentReplies[key] = !ui.collapsedCommentReplies[key]; render(); return;
           }
           case "start-edit-comment": {
             const commentId = actionEl.getAttribute("data-comment-id");
-            const replyId = actionEl.getAttribute("data-reply-id") || null;
+            const replyPath = actionEl.getAttribute("data-reply-path") || actionEl.getAttribute("data-reply-id") || null;
             if (!commentId) return;
             ui.editingCommentTargets = ui.editingCommentTargets || {};
-            ui.editingCommentTargets[replyId ? `reply:${commentId}:${replyId}` : `comment:${commentId}`] = true;
-            render();
-            return;
+            ui.editingCommentTargets[replyPath ? `reply:${commentId}:${replyPath}` : `comment:${commentId}`] = true;
+            render(); return;
           }
           case "cancel-edit-comment": {
             const commentId = actionEl.getAttribute("data-comment-id");
-            const replyId = actionEl.getAttribute("data-reply-id");
-            if (commentId) { ui.editingCommentTargets = ui.editingCommentTargets || {}; delete ui.editingCommentTargets[replyId ? `reply:${commentId}:${replyId}` : `comment:${commentId}`]; }
-            ui.editingCommentTarget = null;
-            render();
-            return;
+            const replyPath = actionEl.getAttribute("data-reply-path") || actionEl.getAttribute("data-reply-id");
+            if (commentId) { ui.editingCommentTargets = ui.editingCommentTargets || {}; delete ui.editingCommentTargets[replyPath ? `reply:${commentId}:${replyPath}` : `comment:${commentId}`]; }
+            ui.editingCommentTarget = null; render(); return;
           }
           case "delete-comment": {
             const commentId = actionEl.getAttribute("data-comment-id");
-            const replyId = actionEl.getAttribute("data-reply-id") || null;
+            const replyPath = actionEl.getAttribute("data-reply-path") || actionEl.getAttribute("data-reply-id") || null;
             if (!commentId) return;
-            const confirmMsg = replyId ? "Delete this reply permanently?" : "Delete this comment and its replies?";
-            if (!window.confirm(confirmMsg)) return;
+            if (!window.confirm(replyPath ? "Delete this reply and its nested replies permanently?" : "Delete this comment and its replies?")) return;
             try {
-              const endpoint = replyId
-                ? `/reader/comments/${encodeURIComponent(commentId)}/replies/${encodeURIComponent(replyId)}`
-                : (state.isAdminUnlocked
-                  ? `/admin/reader/comments/${encodeURIComponent(commentId)}`
-                  : `/reader/comments/${encodeURIComponent(commentId)}`);
+              const endpoint = replyPath ? `/reader/comments/${encodeURIComponent(commentId)}/replies/${encodeURIComponent(replyPath)}` : (state.isAdminUnlocked ? `/admin/reader/comments/${encodeURIComponent(commentId)}` : `/reader/comments/${encodeURIComponent(commentId)}`);
               const result = await readerApi(endpoint, { method: "DELETE" });
-              if (replyId && result.comment) {
-                state.chapterComments = state.chapterComments.map(item => item.id === commentId ? result.comment : item);
-              } else {
-                state.chapterComments = state.chapterComments.filter(item => item.id !== commentId);
-              }
-              if (ui.editingCommentTarget && ui.editingCommentTarget.commentId === commentId) {
-                ui.editingCommentTarget = null;
-              }
-              saveState();
-              render();
-              showToast(replyId ? "Replies dihapus." : "Comment deleted.");
-            } catch (error) {
-              showToast(error.message || "Failed to delete comment.");
-            }
+              if (replyPath && result.comment) state.chapterComments = state.chapterComments.map(item => item.id === commentId ? result.comment : item);
+              else state.chapterComments = state.chapterComments.filter(item => item.id !== commentId);
+              ui.editingCommentTarget = null; saveState(); render();
+              showToast(replyPath ? "Reply deleted." : "Comment deleted.");
+            } catch (error) { showToast(error.message || "Failed to delete comment."); }
             return;
           }
           case "open-complaint-modal":
