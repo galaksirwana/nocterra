@@ -1992,6 +1992,11 @@ button:hover{filter:brightness(1.08)}
   .noct-home-cosmic .home-hero-sigil svg { width:100%; height:100%; fill:none; stroke:#8FB8F2; stroke-width:1; filter:drop-shadow(0 0 18px rgba(98,155,225,.35)); }
   .noct-home-cosmic .home-hero-sigil .sigil-core { fill:#B8D6FF; }
   .noct-home-cosmic .home-curated-section { order:3; }
+  .noct-home-cosmic .home-curated-section + section { order:4; }
+  .noct-home-cosmic { background:var(--noct-void); }
+  .noct-home-cosmic .upcoming-realm-card,.noct-home-cosmic .upcoming-realm-empty { border:0!important; border-radius:0!important; background:transparent!important; }
+  .noct-home-cosmic .upcoming-realm-banner { background:transparent!important; border-bottom:1px solid var(--border-subtle); }
+  .noct-home-cosmic .upcoming-realm-body { background:transparent!important; }
   .noct-home-cosmic .home-support-section { order:10; padding:0!important; background:transparent!important; border:0!important; }
   .noct-home-cosmic .home-support-inner { padding:24px 0!important; border:0!important; border-top:1px solid var(--border-strong)!important; border-bottom:1px solid var(--border-strong)!important; border-radius:0!important; background:transparent!important; }
   .noct-home-cosmic .home-support-inner a { border-radius:2px!important; }
@@ -4087,7 +4092,7 @@ button:hover{filter:brightness(1.08)}
 
           <section class="home-support-section p-4 rounded-xl surface space-y-3">
             <div class="home-support-inner rounded-xl border border-sub bg-pri p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest text-acc">SUPPORT THE SANCTUARY</div><h3 class="font-literary text-lg font-bold mt-1">Keep the Nexus Alive.</h3><p class="text-[11px] text-sec mt-1">Dukungan kecil darimu membantu kami menjaga ruang sastra dan alih bahasa ini tetap berjalan.</p></div>
+              <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest text-acc">SUPPORT THE SANCTUARY</div><h3 class="font-literary text-lg font-bold mt-1">Keep the Nexus Alive.</h3><p class="text-[11px] text-sec mt-1">Dukungan kecil darimu membantu Nocterra menjaga ruang sastra dan alih bahasa ini tetap berjalan secara independen.</p></div>
               <a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg btn-accent text-xs font-bold shrink-0">Support NOCTERRA ↗</a>
             </div>
           </section>
@@ -4200,7 +4205,7 @@ button:hover{filter:brightness(1.08)}
                 `;
               }).join("")}
             </div>
-          </section>` : `<section class="noct-panel space-y-2">
+          </section>` : `<section class="noct-panel home-recent-section space-y-2">
             <div class="home-kicker">RECENTLY RECORDED IN THE GRAND ARCHIVE</div>
             <h2 class="font-literary text-xl font-bold">Newly Unsealed Chronicles</h2>
             <div class="upcoming-realm-empty rounded-xl border border-sub bg-pri p-4 text-center space-y-2">
@@ -4210,7 +4215,7 @@ button:hover{filter:brightness(1.08)}
             </div>
           </section>`}
           <section class="noct-mobile-grid home-reference-section">
-            <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">The Chronicles</div><p class="text-xs text-sec leading-relaxed">Sejarah kerajaan, relik, zaman, dan rahasia yang membentuk Nocterra.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
+            <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">The Chronicles</div><p class="text-xs text-sec leading-relaxed">Mitologi, prinsip, simbol, dan catatan yang membentuk identitas sanctuary.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
             <button data-action="nav" data-tab="lexicon" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">WORDS HAVE MEANING</div><div class="font-literary text-2xl font-bold text-acc">The Lexicon</div><p class="text-xs text-sec leading-relaxed">Glosarium istilah dan catatan makna untuk membantu memahami setiap kisah.</p><span class="text-[10px] font-bold text-acc tracking-widest">FIND A MEANING →</span></button>
           </section>
         </main>
