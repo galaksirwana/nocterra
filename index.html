@@ -1476,6 +1476,16 @@ footer { background:transparent !important; }
       .editor-novel-slide { transition:none; }
     }
   </style>
+  <style id="nocterra-new-release-cards">
+    .new-release-card { min-height:154px; border:1px solid var(--border-subtle,rgba(130,110,90,.18)); }
+    .new-release-cover { width:76px; height:112px; border-radius:10px; overflow:hidden; background:var(--surface-elevated,#171416); box-shadow:0 5px 16px rgba(0,0,0,.18); }
+    .new-release-cover .cover-wrap { width:100%; height:100%; border:0; border-radius:0; }
+    .new-release-cover .cover-wrap img { display:block; width:100%; height:100%; object-fit:cover; }
+    .new-release-description { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .new-release-badge { display:inline-flex; align-items:center; padding:3px 8px; border-radius:7px; background:var(--accent-primary); color:#fff; font-size:10px; font-weight:800; letter-spacing:.06em; }
+    .new-release-cta { display:inline-flex; align-items:center; gap:8px; padding:6px 11px; border-radius:9px; border:1px solid var(--accent-primary); color:var(--accent-primary); font-size:11px; font-weight:700; }
+    @media(min-width:520px) { .new-release-cover { width:96px; height:136px; } .new-release-card { min-height:164px; } }
+  </style>
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
@@ -3983,8 +3993,15 @@ footer { background:transparent !important; }
       // Tampilkan bab yang benar-benar sudah diterbitkan dari novel yang tersedia di arsip.
       const publishedChapters = state.chapters
         .filter(chap => !chap.isDraft && publishedNovels.some(novel => String(novel.id) === String(chap.novelId)))
-        .sort((a, b) => (Number(b.publishedAt) || Date.parse(b.publishDate || "") || 0) - (Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0))
-        .slice(0, 4);
+        .sort((a, b) => (Number(b.publishedAt) || Date.parse(b.publishDate || "") || 0) - (Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0));
+      const latestChapterByNovel = [];
+      const seenReleaseNovels = new Set();
+      publishedChapters.forEach(chap => {
+        const novelKey = String(chap.novelId);
+        if (seenReleaseNovels.has(novelKey)) return;
+        seenReleaseNovels.add(novelKey);
+        latestChapterByNovel.push(chap);
+      });
       const lastRead = state.user.lastRead;
       const lastNovel = lastRead ? publishedNovels.find(n => n.id === lastRead.novelId) : null;
       const lastChapter = lastRead ? state.chapters.find(c => c.id === lastRead.chapterId) : null;
@@ -4047,42 +4064,43 @@ footer { background:transparent !important; }
             </section>
           ` : ""}
 
-          ${publishedChapters.length ? `<section>
+          ${latestChapterByNovel.length ? `<section class="newly-unsealed-section">
             <div class="flex items-center justify-between mb-3">
               <div>
                 <div class="home-kicker">RECENTLY RECORDED IN THE GRAND ARCHIVE</div>
-                <h2 class="font-literary text-xl font-bold">Newly Unsealed Chronicles</h2>
-                <p class="text-[11px] text-mut">Chapter terbaru yang telah dibuka untuk para Wanderers.</p>
+                <h2 class="font-literary text-xl font-bold">Newly Unsealed</h2>
+                <p class="text-[11px] text-mut">The latest chapter from every realm in the archive.</p>
               </div>
               <button data-action="nav" data-tab="releases" class="text-xs font-semibold text-acc px-2.5 py-1.5 rounded-lg border border-sub bg-sur shrink-0 self-start">View All →</button>
             </div>
-            <div class="space-y-2.5">
-              ${publishedChapters.slice(0, 4).map(chap => {
-                const novel = state.novels.find(n => n.id === chap.novelId);
+            <div class="space-y-3">
+              ${latestChapterByNovel.map(chap => {
+                const novel = publishedNovels.find(n => String(n.id) === String(chap.novelId));
                 if (!novel) return "";
-                const isRead = state.user.readChapterIds.includes(chap.id);
                 const relTime = chap.publishedAt ? formatRelativeTime(chap.publishedAt, chap.publishDate) : chap.publishDate;
+                const chapterLabel = chap.number != null && chap.number !== "" ? `Chapter ${escapeHtml(String(chap.number))}` : escapeHtml(chap.title || "Latest Chapter");
+                const description = novel.synopsis || novel.description || novel.summary || "";
                 return `
-                  <div data-action="open-reader" data-chapter-id="${chap.id}" class="p-3 rounded-xl surface flex items-center gap-3 cursor-pointer hover:bg-ele transition-colors">
-                    ${renderNovelCover(novel, "w-12 h-16")}
-                    <div class="min-w-0 flex-1">
-                      <div class="realm-novel-mark mb-0.5">${escapeHtml(getNovelRealmMark(novel))}</div>
-                      <span class="text-[10px] font-semibold text-acc uppercase tracking-wider truncate block">${escapeHtml(novel.title)}</span>
-                      <h3 class="text-xs font-bold mt-0.5 line-clamp-1">${escapeHtml(chap.title)}</h3>
-                      <div class="flex items-center gap-2 mt-1 text-[11px] text-mut">
-                        <span data-live-ts="${chap.publishedAt || ''}" data-live-mode="relative">${escapeHtml(relTime)}</span>
-                        <span>•</span>
-                        <span>♥ ${Number(chap.appreciations) || 0}</span>
-                        ${isRead ? `<span class="text-acc font-semibold">• READ</span>` : `<span class="text-acc font-semibold">• UNREAD</span>`}
+                  <article data-action="open-reader" data-chapter-id="${chap.id}" class="new-release-card group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl surface cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg">
+                    <div class="new-release-cover shrink-0">${renderNovelCover(novel, "w-full h-full")}</div>
+                    <div class="min-w-0 flex-1 self-stretch flex flex-col justify-center">
+                      <h3 class="font-semibold text-base sm:text-lg leading-tight line-clamp-2">${escapeHtml(novel.title)}</h3>
+                      <p class="text-xs sm:text-sm text-sec mt-1 line-clamp-1">${escapeHtml((novel.categories || []).slice(0,2).join(" · ") || getNovelRealmMark(novel))}</p>
+                      ${description ? `<p class="new-release-description text-xs sm:text-sm text-mut mt-1.5 line-clamp-2">${escapeHtml(description)}</p>` : ""}
+                      <div class="flex flex-wrap items-center gap-2 mt-2.5 text-[11px] sm:text-xs text-mut">
+                        <span class="new-release-badge">NEW</span>
+                        <span>${chapterLabel}</span>
+                        ${relTime ? `<span>· ${escapeHtml(relTime)}</span>` : ""}
                       </div>
+                      <span class="new-release-cta mt-2.5 self-start">Continue / Read <span aria-hidden="true">→</span></span>
                     </div>
-                  </div>
+                  </article>
                 `;
               }).join("")}
             </div>
           </section>` : `<section class="noct-panel space-y-2">
             <div class="home-kicker">RECENTLY RECORDED IN THE GRAND ARCHIVE</div>
-            <h2 class="font-literary text-xl font-bold">Newly Unsealed Chronicles</h2>
+            <h2 class="font-literary text-xl font-bold">Newly Unsealed</h2>
             <div class="upcoming-realm-empty rounded-xl border border-sub bg-pri p-4 text-center space-y-2">
               <div class="text-2xl text-acc" aria-hidden="true">✦</div>
               <p class="text-xs font-semibold">The Archive Awaits Its Next Record</p>
