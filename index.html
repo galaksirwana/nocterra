@@ -1922,6 +1922,30 @@ button:hover{filter:brightness(1.08)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 
+
+<style id="nocterra-mobile-overflow-fix">
+@media(max-width:760px){
+ html,body,#app,.app-shell{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+ #app{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+ .home-page{display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:20px 20px 110px!important;gap:34px!important;overflow:hidden!important}
+ .home-hero{display:block!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;padding:18px 0 24px!important;overflow:visible!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;transform:none!important}
+ .home-hero:before,.home-hero:after{display:none!important;content:none!important}
+ .home-kicker{display:block!important;position:static!important;width:100%!important;margin:0 0 18px!important;font-size:8px!important;letter-spacing:.2em!important}
+ .home-hero-copy{display:block!important;position:static!important;inset:auto!important;float:none!important;transform:none!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;grid-column:auto!important;grid-row:auto!important}
+ .home-hero-copy h1{display:block!important;position:static!important;width:100%!important;max-width:100%!important;margin:0 0 14px!important;font-size:clamp(40px,11vw,60px)!important;line-height:.96!important;letter-spacing:-.04em!important;overflow-wrap:normal!important;word-break:normal!important}
+ .home-hero-copy p{display:block!important;width:100%!important;max-width:34em!important;margin:0!important;font-size:12px!important;line-height:1.7!important}
+ .home-hero-sigil{display:none!important}
+ .home-hero-actions{display:flex!important;position:static!important;inset:auto!important;transform:none!important;flex-wrap:wrap!important;gap:9px!important;width:100%!important;max-width:100%!important;margin:22px 0 0!important;padding:0!important}
+ .home-hero-actions button{flex:0 1 auto!important;min-width:0!important;max-width:100%!important}
+ .home-page section:not(.home-hero){width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+ .home-page .home-section-heading{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:12px!important}
+ .home-page .home-novel-grid,.home-page .editor-novel-carousel{min-width:0!important;max-width:100%!important}
+ main:not(.home-page):not(.realm-detail-page):not(#reader-wrapper){width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:22px 20px 112px!important;overflow-x:hidden!important}
+ .realm-detail-page{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:18px 20px 112px!important;overflow-x:hidden!important}
+ .realm-detail-hero,.realm-detail-info{width:100%!important;max-width:100%!important;min-width:0!important;position:static!important;transform:none!important}
+ .bottom-nav-bar{max-width:calc(100vw - 24px)!important}
+}
+</style>
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
