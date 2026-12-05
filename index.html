@@ -1771,6 +1771,111 @@ footer { background:transparent !important; }
     @media(prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important; } }
   </style>
 
+
+<style id="nocterra-visual-rebuild">
+/* NOCTERRA / visual direction: observatory archive */
+:root{
+ --bg-primary:#080d17;--bg-surface:#101a2a;--bg-elevated:#17263a;
+ --border-subtle:rgba(155,190,220,.17);--border-strong:rgba(166,207,239,.38);
+ --text-primary:#edf5ff;--text-secondary:#b5c7da;--text-muted:#8298b0;
+ --accent-primary:#a8d8f0;--accent-contrast:#07111d;--accent-soft:#19364a;
+ --font-serif:'Cormorant Garamond',Georgia,serif;
+ --font-body-serif:'Lora',Georgia,serif;
+ --font-sans:'Plus Jakarta Sans',sans-serif;
+}
+[data-theme="crimson-dawn"],[data-theme="nocterra"],[data-theme="gelap"]{
+ --bg-primary:#080d17;--bg-surface:#101a2a;--bg-elevated:#17263a;
+ --border-subtle:rgba(155,190,220,.17);--border-strong:rgba(166,207,239,.38);
+ --text-primary:#edf5ff;--text-secondary:#b5c7da;--text-muted:#8298b0;
+ --accent-primary:#a8d8f0;--accent-contrast:#07111d;--accent-soft:#19364a;
+}
+[data-theme="lunar-frost"]{
+ --bg-primary:#edf4fa;--bg-surface:#f8fbff;--bg-elevated:#e1edf7;
+ --border-subtle:rgba(40,78,112,.16);--border-strong:rgba(40,95,140,.32);
+ --text-primary:#10263b;--text-secondary:#38556e;--text-muted:#688198;
+ --accent-primary:#28658e;--accent-contrast:#f7fbff;--accent-soft:#d9eaf5;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg-primary)!important;background-image:radial-gradient(ellipse at 78% 4%,color-mix(in srgb,var(--accent-primary) 10%,transparent),transparent 34%),linear-gradient(115deg,transparent 0 70%,color-mix(in srgb,var(--accent-primary) 3%,transparent) 70% 70.2%,transparent 70.2%)!important}
+.app-shell{background:transparent!important}
+#main-app-header{position:relative!important;top:auto!important;min-height:88px;padding:22px clamp(20px,5vw,76px)!important;border:0!important;border-bottom:1px solid var(--border-subtle)!important;background:color-mix(in srgb,var(--bg-primary) 88%,transparent)!important;backdrop-filter:blur(22px)!important}
+#nocterra-logo-trigger>div:first-child{width:48px!important;height:48px!important;border-radius:50%!important;background:var(--accent-soft)!important;border:1px solid var(--border-strong)!important}
+#nocterra-logo-trigger .font-literary{font-family:var(--font-sans)!important;font-size:15px!important;letter-spacing:.34em!important;font-weight:700!important}
+#nocterra-logo-trigger .text-\[9px\]{font-size:8px!important;letter-spacing:.3em!important}
+.bottom-nav-bar{position:fixed!important;left:50%!important;bottom:22px!important;transform:translateX(-50%)!important;width:min(560px,calc(100% - 28px))!important;padding:8px!important;display:flex!important;justify-content:space-around!important;grid-template-columns:none!important;border:1px solid var(--border-strong)!important;border-radius:999px!important;background:color-mix(in srgb,var(--bg-surface) 88%,transparent)!important;backdrop-filter:blur(24px)!important;box-shadow:0 18px 60px rgba(0,0,0,.22)!important}
+.bottom-nav-bar button{min-width:84px!important;padding:10px 14px!important;border-radius:999px!important;gap:3px!important}
+.bottom-nav-bar button svg{width:17px!important;height:17px!important}
+.bottom-nav-bar button span{font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.home-page{max-width:1440px!important;padding:clamp(28px,5vw,76px) clamp(20px,6vw,96px) 150px!important;gap:clamp(44px,7vw,100px)!important}
+.home-hero{position:relative!important;min-height:590px!important;display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr)!important;grid-template-rows:auto 1fr auto!important;align-items:center!important;column-gap:4vw!important;padding:clamp(30px,6vw,88px)!important;overflow:hidden!important;border:1px solid var(--border-subtle)!important;border-radius:4px!important;background:linear-gradient(125deg,color-mix(in srgb,var(--bg-surface) 97%,transparent),color-mix(in srgb,var(--bg-primary) 70%,transparent))!important}
+.home-hero:before{content:"";position:absolute;inset:14px;border:1px solid var(--border-subtle);pointer-events:none}
+.home-hero:after{content:"";position:absolute;width:52vw;height:52vw;max-width:720px;max-height:720px;right:-14%;top:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent-primary) 12%,transparent),transparent 66%);pointer-events:none}
+.home-kicker{grid-column:1/-1;position:relative;z-index:2;font:600 9px var(--font-sans)!important;letter-spacing:.32em!important;color:var(--accent-primary)!important}
+.home-hero-sigil{grid-column:2;grid-row:2/4;align-self:center;justify-self:center;width:min(100%,470px)!important;aspect-ratio:1;display:grid;place-items:center;position:relative;z-index:1;opacity:.9}
+.home-hero-sigil svg{width:100%!important;height:auto!important;overflow:visible}
+.home-hero-sigil svg circle:first-child{stroke:var(--accent-primary)!important;stroke-width:.6!important;fill:none}
+.home-hero-sigil svg circle:nth-child(2){stroke:var(--accent-primary)!important;opacity:.45}
+.home-hero-sigil svg path{stroke:var(--accent-primary)!important;stroke-width:.65!important;fill:none}
+.home-hero-sigil .sigil-core{fill:var(--accent-primary)!important}
+.home-hero-copy{grid-column:1;grid-row:2;position:relative;z-index:2;max-width:700px!important}
+.home-hero-copy h1{font:500 clamp(64px,8.4vw,126px)/.82 var(--font-serif)!important;letter-spacing:-.055em!important;color:var(--text-primary)!important;margin:30px 0!important}
+.home-hero-copy h1 em{color:var(--accent-primary)!important;font-weight:500!important}
+.home-hero-copy p{max-width:420px!important;font-size:13px!important;line-height:2!important;color:var(--text-secondary)!important}
+.home-hero-actions{grid-column:1;grid-row:3;position:relative;z-index:3;margin-top:28px!important}
+.home-hero-actions button{border-radius:0!important;padding:16px 22px!important;font-size:9px!important;letter-spacing:.17em!important;text-transform:uppercase!important}
+.home-page section:not(.home-hero){border-radius:0!important}
+.home-section-heading{border-bottom:1px solid var(--border-subtle)!important;padding-bottom:18px!important}
+.home-section-heading h2{font-size:clamp(30px,4vw,48px)!important;font-weight:500!important;line-height:1!important}
+.home-novel-grid,.editor-novel-carousel{gap:18px!important}
+.home-page .surface,.home-page .rounded-xl,.home-page .rounded-2xl{border-radius:2px!important}
+.home-page .surface{background:transparent!important;border-color:var(--border-subtle)!important}
+.home-page .p-4.rounded-xl.surface{padding:26px!important}
+.home-page .home-hero-actions .btn-accent{background:var(--accent-primary)!important}
+main:not(.home-page):not(.realm-detail-page):not(#reader-wrapper){max-width:1440px!important;margin-inline:auto!important;padding:clamp(28px,5vw,76px) clamp(20px,6vw,96px) 150px!important}
+main h1.font-literary{font-size:clamp(42px,6vw,72px)!important;line-height:.95!important;font-weight:500!important;letter-spacing:-.035em!important}
+main .surface,main .rounded-xl,main .rounded-2xl{border-radius:3px!important}
+main .surface{background:color-mix(in srgb,var(--bg-surface) 88%,transparent)!important;border-color:var(--border-subtle)!important}
+#catalog-search-input,main input,main select,main textarea{border-radius:2px!important;background:var(--bg-surface)!important;border-color:var(--border-strong)!important;min-height:46px!important}
+.realm-detail-page{max-width:1280px!important;padding:clamp(24px,5vw,72px)!important;gap:28px!important}
+.realm-detail-hero{padding:clamp(24px,5vw,64px)!important;border-radius:3px!important;background:linear-gradient(110deg,var(--bg-surface),transparent)!important}
+.realm-detail-hero>div:first-child{gap:clamp(24px,5vw,72px)!important}
+.realm-detail-cover{width:clamp(190px,25vw,330px)!important;border-radius:2px!important;box-shadow:24px 24px 0 color-mix(in srgb,var(--accent-primary) 12%,transparent)!important}
+.realm-detail-title{font-size:clamp(34px,5.2vw,68px)!important;line-height:.94!important;font-weight:500!important}
+.realm-detail-author{font-size:13px!important}
+.realm-detail-page .surface,.realm-detail-page .rounded-xl,.realm-detail-page .rounded-2xl{border-radius:3px!important}
+.realm-detail-page button{border-radius:2px!important}
+#reader-wrapper{background:var(--bg-primary)!important}
+#reader-top-header{border-bottom:1px solid var(--border-subtle)!important;background:var(--bg-primary)!important}
+#reader-top-header button{border-radius:2px!important}
+.chapter-reading-column{max-width:740px!important}
+.story-flow-identical{font-size:18px!important;line-height:2!important;letter-spacing:.005em!important}
+.story-flow-identical>div,.story-flow-identical>p,.story-flow-identical>.story-block-item{margin-bottom:1.25em!important;line-height:2!important}
+footer{background:transparent!important;border-color:var(--border-subtle)!important}
+button,a,input,select,textarea{transition:background-color .2s ease,border-color .2s ease,transform .2s ease,opacity .2s ease}
+button:hover{filter:brightness(1.08)}
+@media(max-width:760px){
+ #main-app-header{min-height:72px;padding:14px 18px!important}
+ .home-page{padding:26px 16px 130px!important;gap:48px!important}
+ .home-hero{min-height:unset;grid-template-columns:1fr!important;grid-template-rows:auto auto auto auto!important;padding:30px 24px!important;gap:18px!important}
+ .home-kicker{grid-column:1;grid-row:1;font-size:8px!important;line-height:1.8}
+ .home-hero-copy{grid-column:1;grid-row:2}
+ .home-hero-copy h1{font-size:clamp(58px,15vw,88px)!important;margin:22px 0!important}
+ .home-hero-sigil{grid-column:1;grid-row:3;width:min(72vw,290px)!important;margin:0 auto}
+ .home-hero-actions{grid-column:1;grid-row:4;margin-top:8px!important}
+ .home-hero-actions button{flex:1;min-width:0;padding:13px 10px!important;font-size:8px!important}
+ main:not(.home-page):not(.realm-detail-page):not(#reader-wrapper){padding:28px 16px 130px!important}
+ .realm-detail-page{padding:18px 14px 130px!important}
+ .realm-detail-hero>div:first-child{align-items:flex-start!important;flex-direction:column!important}
+ .realm-detail-cover{width:min(54vw,220px)!important;align-self:center!important}
+ .realm-detail-info{width:100%!important}
+ .realm-detail-title{font-size:42px!important}
+ .bottom-nav-bar{bottom:12px!important;width:calc(100% - 20px)!important}
+ .bottom-nav-bar button{min-width:0!important;flex:1!important;padding:9px 6px!important}
+ .story-flow-identical{font-size:16px!important;line-height:1.9!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
