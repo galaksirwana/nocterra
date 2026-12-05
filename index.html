@@ -5393,8 +5393,8 @@ footer { background:transparent !important; }
 
     function renderCommentReply(c, r, replyPath, depth = 1) {
       const children = Array.isArray(r.replies) ? r.replies : [];
-      const key = ${c.id}:${replyPath};
-      const isEditing = !!ui.editingCommentTargets?.[`reply:${key}];
+      const key = `${c.id}:${replyPath}`;
+      const isEditing = !!ui.editingCommentTargets?.[`reply:${key}`];
       const canModify = state.isAdminUnlocked || (state.user.isRegistered && r.authorName === state.user.penName);
       const isCollapsed = !!ui.collapsedCommentReplies[key];
       const relTime = r.createdAt ? formatRelativeTime(r.createdAt, r.timestamp) : r.timestamp;
