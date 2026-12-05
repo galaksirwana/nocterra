@@ -3899,19 +3899,6 @@
       return "RELIC " + number + " — " + epithet;
     }
 
-    function renderNovelMiniCard(novel, label = "") {
-      if (!isUploadedNovel(novel)) return "";
-      return `
-        <article class="home-novel-card" data-action="open-novel" data-novel-id="${novel.id}">
-          <div class="cover-wrap">${renderNovelCover(novel, "w-full h-full rounded-lg")}</div>
-          <div class="realm-novel-mark">${escapeHtml(getNovelRealmMark(novel))}</div>
-          
-          <h3>${escapeHtml(novel.title)}</h3>
-          <p>${escapeHtml(label || novel.author || "Koleksi NOCTERRA")}</p>
-        </article>
-      `;
-    }
-
     const NOCTERRA_LORE_ENTRIES = [
       { title:"The Nature of Nocterra", tag:"THE SANCTUARY", body:"Nocterra adalah tempat perlindungan bagi karya, pengetahuan, bahasa, dan peninggalan yang masih menyimpan jejak penciptanya. Ia bukan pemilik dari segala yang tersimpan; ia hanyalah penjaga.", detail:"Setiap karya memiliki hak untuk dikenang, sekalipun dunia telah berpaling darinya." },
       { title:"The Genesis", tag:"THE FIRST KEEPER", body:"Menurut catatan tertua, Nocterra bermula ketika sosok yang dikenal sebagai The First Keeper menemukan sebuah naskah tanpa nama. Naskah itu tidak lengkap, tetapi tetap dibaca—dan dari sana lahir tekad untuk menyelamatkan kisah-kisah yang ditinggalkan.", detail:"Nama, asal-usul, dan kehidupan The First Keeper sebelum pendirian Sanctuary tidak diketahui." },
