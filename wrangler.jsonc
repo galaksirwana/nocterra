@@ -13,21 +13,8 @@
       }
     }
   ],
-  "previews": {
-    "ratelimits": [
-      {
-        "name": "NOCTERRA_RATE_LIMITER",
-        "namespace_id": "2026113002",
-        "simple": {
-          "limit": 8,
-          "period": 60
-        }
-      }
-    ]
-  },
   "workers_dev": true,
   "vars": {
-    "SUPABASE_URL": "https://ksjsfxlmmvpnfuunzsrs.supabase.co",
-    "CORS_ALLOWED_ORIGINS": "https://nocterra.pages.dev,https://nocterra-digital.pages.dev"
+    "SUPABASE_URL": "https://ksjsfxlmmvpnfuunzsrs.supabase.co"
   }
 }
