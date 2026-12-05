@@ -1210,7 +1210,9 @@ footer { background:transparent !important; }
         return;
       }
       applyRouteFromUrl();
+      const savedRouteScroll = getSavedPageScroll();
       render();
+      restorePageScroll(savedRouteScroll);
     });
 
     function formatShortDate(ts) {
