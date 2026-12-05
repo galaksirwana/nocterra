@@ -4079,7 +4079,7 @@ footer { background:transparent !important; }
                 const novel = publishedNovels.find(n => String(n.id) === String(chap.novelId));
                 if (!novel) return "";
                 const relTime = chap.publishedAt ? formatRelativeTime(chap.publishedAt, chap.publishDate) : chap.publishDate;
-                const chapterLabel = chap.number != null && chap.number !== "" ? `Chapter ${escapeHtml(String(chap.number))}` : escapeHtml(chap.title || "Latest Chapter");
+                const chapterLabel = chap.title ? escapeHtml(String(chap.title)) : (chap.number != null && chap.number !== "" ? `Chapter ${escapeHtml(String(chap.number))}` : "Latest Chapter");
                 const description = novel.synopsis || novel.description || novel.summary || "";
                 return `
                   <article data-action="open-reader" data-chapter-id="${chap.id}" class="new-release-card group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl surface cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg">
@@ -6972,6 +6972,25 @@ footer { background:transparent !important; }
               navigateTo("detail", { novelId: state.selectedNovelId });
             }
             return;
+          case "set-detail-tab": {
+            const nextTab = actionEl.getAttribute("data-subtab");
+            if (nextTab === "bab" || nextTab === "informasi") {
+              state.detailSubTab = nextTab;
+              if (nextTab === "bab") state.chapterSearchQuery = "";
+              saveState();
+              render();
+            }
+            return;
+          }
+          case "set-detail-chapter-sort": {
+            const nextSort = actionEl.getAttribute("data-sort");
+            if (nextSort === "terbaru" || nextSort === "terlama") {
+              state.detailChapterSort = nextSort;
+              saveState();
+              render();
+            }
+            return;
+          }
           case "back-grand-archive":
             navigateTo("katalog");
             return;
