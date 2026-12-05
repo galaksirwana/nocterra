@@ -1986,6 +1986,13 @@ footer { background:transparent !important; }
         .replace(/"/g, "&quot;");
     }
 
+    // Render @mentions safely without treating user-written text as HTML.
+    function formatTextWithMentions(value) {
+      const escaped = escapeHtml(value);
+      return escaped.replace(/(^|\\s)(@([a-zA-Z0-9_.-]{1,32}))/g,
+        (match, prefix, mention) => `${prefix}<span class="text-acc font-semibold">${mention}</span>`);
+    }
+
     let isPageVisible = !document.hidden;
     let lastReadingDurationTick = Date.now();
     let adminPresenceChannel = null;
