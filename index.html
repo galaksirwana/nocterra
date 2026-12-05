@@ -4168,6 +4168,89 @@
       html[data-theme][data-theme-variant] :is(main h1,.noct-title) { font-size:clamp(1.55rem,7vw,2rem); }
       html[data-theme][data-theme-variant] :is(main h2,.noct-panel h2,.home-section-heading h2) { font-size:1.25rem; }
     }
+
+    /* NOCTERRA MOBILE HEADER + STICKY FOCUS COLLISION FIX */
+    html[data-theme][data-theme-variant] #main-app-header {
+      min-height:64px;
+      align-items:center;
+    }
+    html[data-theme][data-theme-variant] #nocterra-logo-trigger {
+      flex:1 1 auto;
+      min-width:0;
+      max-width:calc(100% - 132px);
+      align-items:center;
+      overflow:hidden;
+    }
+    html[data-theme][data-theme-variant] #nocterra-logo-trigger > div:last-child {
+      flex:1 1 auto;
+      min-width:0;
+      white-space:nowrap;
+      overflow:hidden;
+    }
+    html[data-theme][data-theme-variant] #nocterra-logo-trigger .font-literary {
+      display:block;
+      white-space:nowrap;
+      font-size:clamp(15px,4.2vw,17px) !important;
+      line-height:1.12 !important;
+      letter-spacing:.12em !important;
+    }
+    html[data-theme][data-theme-variant] #nocterra-logo-trigger [class*="text-["] {
+      white-space:nowrap;
+    }
+    html[data-theme][data-theme-variant] #nocterra-logo-trigger .text-\\[9px\\] {
+      display:block;
+      white-space:nowrap;
+      font-size:7px !important;
+      line-height:1.35 !important;
+      letter-spacing:.12em !important;
+      color:var(--text-secondary) !important;
+    }
+    html[data-theme][data-theme-variant] #main-app-header > div:last-child {
+      flex:0 0 auto;
+      gap:6px;
+    }
+    html[data-theme][data-theme-variant] .reliquary-page {
+      scroll-margin-top:calc(76px + env(safe-area-inset-top,0px));
+    }
+    html[data-theme][data-theme-variant] .reliquary-page :is(input,select,button,[tabindex="0"]) {
+      scroll-margin-top:calc(84px + env(safe-area-inset-top,0px));
+    }
+    html[data-theme][data-theme-variant] :is(.reliquary-filter-row label,.reliquary-sort) {
+      min-width:0;
+    }
+    html[data-theme][data-theme-variant] .reliquary-filter-row label span,
+    html[data-theme][data-theme-variant] .reliquary-sort span {
+      display:block;
+      position:relative;
+      z-index:1;
+      color:var(--text-secondary) !important;
+      font-size:10px !important;
+      line-height:1.4 !important;
+      letter-spacing:.1em;
+      margin:0 0 5px;
+    }
+    html[data-theme][data-theme-variant] .reliquary-filter-row select {
+      width:100%;
+      min-width:0;
+      min-height:38px;
+      line-height:1.35 !important;
+    }
+    html[data-theme][data-theme-variant] .noct-home-gateway .noct-gateway-copy > div.flex button[data-tab="codex"] {
+      background:var(--bg-elevated) !important;
+      color:var(--text-primary) !important;
+      border-color:var(--border-strong) !important;
+      box-shadow:none !important;
+    }
+    @media(max-width:480px) {
+      html[data-theme][data-theme-variant] #main-app-header { gap:8px !important; padding:9px 12px !important; }
+      html[data-theme][data-theme-variant] #nocterra-logo-trigger { gap:7px !important; max-width:calc(100% - 126px); }
+      html[data-theme][data-theme-variant] #nocterra-logo-trigger > div:first-child {
+        width:30px !important; height:30px !important; flex:0 0 30px !important;
+      }
+      html[data-theme][data-theme-variant] #main-app-header > div:last-child > :is(button,a) {
+        width:36px !important; height:36px !important; min-width:36px !important;
+      }
+    }
   </style>
 
           ${publishedNovels.length >= 2 ? `
