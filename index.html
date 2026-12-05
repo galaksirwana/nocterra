@@ -3705,33 +3705,42 @@
       const currentYear = new Date().getFullYear();
       const adminOnline = isAdminCurrentlyOnline();
       return `
-        <footer class="noct-colophon mt-8 px-4 pt-5 pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] border-t border-sub bg-sur text-sec">
-          <div class="max-w-5xl mx-auto">
-            <div class="flex items-start justify-between gap-4">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-literary text-xl font-bold tracking-[0.14em] text-pri">NOCTERRA</span>
-                  <span id="admin-presence-badge" title="${adminOnline ? 'Grand Curator sedang menjaga Sanctuary' : 'Grand Curator sedang tidak aktif'}" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-ele border border-sub">
-                    ${adminOnline
-                      ? `<span class="w-2 h-2 rounded-full dot-active" style="background-color: var(--success);"></span><span class="text-pri">Aktif</span>`
-                      : `<span class="w-2 h-2 rounded-full" style="background-color: var(--text-muted);"></span><span class="text-mut">Nonaktif</span>`
-                    }
-                  </span>
-                </div>
-                <p class="text-xs text-mut mt-1">${escapeHtml(state.tagline)} — THE SANCTUARY OF LETTERS</p>
+        <footer class="noct-colophon" aria-label="Nocterra Archive Colophon">
+          <div class="noct-colophon-inner">
+            <section class="noct-colophon-masthead">
+              <div class="noct-colophon-sigil" aria-hidden="true">✦</div>
+              <div class="noct-colophon-brand">
+                <span class="noct-colophon-overline">THE GRAND ARCHIVE</span>
+                <strong>NOCTERRA</strong>
+                <span class="noct-colophon-tagline">THE SANCTUARY OF LETTERS</span>
               </div>
-              <button data-action="open-complaint-modal" aria-label="Contact the Curators" title="Contact the Curators" class="p-3 rounded-xl border border-sub bg-pri text-pri hover:bg-ele shrink-0">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="w-6 h-6"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              </button>
+              <span id="admin-presence-badge" title="${adminOnline ? 'Grand Curator sedang menjaga Sanctuary' : 'Grand Curator sedang tidak aktif'}" class="noct-curator-presence">
+                ${adminOnline
+                  ? `<span class="noct-presence-dot is-online"></span><span>CURATOR PRESENT</span>`
+                  : `<span class="noct-presence-dot"></span><span>CURATOR AWAY</span>`
+                }
+              </span>
+            </section>
+            <div class="noct-colophon-rule"><span>✧</span></div>
+            <div class="noct-colophon-grid">
+              <section class="noct-colophon-note">
+                <span class="noct-colophon-heading">A SANCTUARY FOR STORIES</span>
+                <p>${escapeHtml(state.tagline)}</p>
+                <span class="noct-colophon-motto">Every relic keeps a story. Every folio keeps its echo.</span>
+              </section>
+              <section class="noct-colophon-links">
+                <span class="noct-colophon-heading">ARCHIVE SERVICES</span>
+                <nav aria-label="Archive services">
+                  <button data-action="nav" data-tab="privacy">Privacy Charter</button>
+                  <button data-action="nav" data-tab="terms">Terms of Archive</button>
+                  <button data-action="nav" data-tab="service">Curator's Desk</button>
+                </nav>
+              </section>
             </div>
-            <nav aria-label="Navigasi footer" class="noct-footer-nav mt-3 text-xs font-medium">
-              <button data-action="nav" data-tab="privacy" class="py-2 text-left hover:text-acc">Privacy Policy</button>
-              <button data-action="nav" data-tab="terms" class="py-2 text-left hover:text-acc">Terms of Service</button>
-              <button data-action="nav" data-tab="service" class="py-2 text-left hover:text-acc">Service Desk</button>
-            </nav>
-            <div class="border-t border-sub mt-3 pt-3 text-[10px] text-mut leading-relaxed space-y-1">
-              <div>© ${currentYear} Nocterra • ${escapeHtml(state.tagline)}</div>
-              <div class="italic font-reading-serif">Preserved, interpreted, and inherited with care.</div>
+            <div class="noct-colophon-bottom">
+              <span>© ${currentYear} NOCTERRA ARCHIVE</span>
+              <span> PRESERVED · INTERPRETED · INHERITED </span>
+              <button data-action="open-complaint-modal" aria-label="Contact the Curators">CONTACT THE CURATOR ↗</button>
             </div>
           </div>
         </footer>
@@ -4539,6 +4548,266 @@
       html[data-theme][data-theme-variant] .relic-dossier { padding:14px !important; }
       html[data-theme][data-theme-variant] .noct-colophon { padding-inline:13px !important; }
     }
+
+    /* NOCTERRA FOOTER REDESIGN + RELIC STATUS PLACEMENT + TYPE SCALE */
+    html[data-theme][data-theme-variant] body {
+      font-family:var(--font-sans) !important;
+      font-size:14px !important;
+      line-height:1.55 !important;
+    }
+    html[data-theme][data-theme-variant] :is(button,input,select,textarea) {
+      font-family:var(--font-sans) !important;
+      font-size:13px;
+      line-height:1.4;
+    }
+    html[data-theme][data-theme-variant] :is(p,li,label,dd,dt) {
+      line-height:1.58;
+    }
+    html[data-theme][data-theme-variant] :is(h1,h2,h3,h4,h5,h6,.font-literary) {
+      font-family:var(--font-serif) !important;
+      line-height:1.25;
+      text-wrap:pretty;
+    }
+    html[data-theme][data-theme-variant] :is(.text-\\[8px\\],.text-\\[9px\\],.text-\\[10px\\],.text-\\[11px\\],.text-\\[12px\\]) {
+      font-size:11px !important;
+      line-height:1.45 !important;
+    }
+    html[data-theme][data-theme-variant] .reliquary-card-meta {
+      display:flex;
+      align-items:center;
+      min-height:24px;
+      margin:0 0 5px;
+    }
+    html[data-theme][data-theme-variant] .reliquary-card-copy .reliquary-status {
+      position:static !important;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:max-content;
+      max-width:100%;
+      min-height:23px;
+      overflow:visible;
+      padding:4px 9px !important;
+      border:1px solid var(--border-strong) !important;
+      border-radius:999px !important;
+      background:var(--accent-soft) !important;
+      color:var(--accent-primary) !important;
+      font-size:10px !important;
+      font-weight:800;
+      line-height:1.25 !important;
+      letter-spacing:.035em;
+      text-overflow:clip;
+      white-space:normal;
+      overflow-wrap:anywhere;
+      box-shadow:none !important;
+    }
+    html[data-theme][data-theme-variant] .reliquary-status-inline {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:22px;
+      max-width:100%;
+      padding:4px 9px !important;
+      border:1px solid var(--border-strong) !important;
+      border-radius:999px;
+      background:var(--accent-soft) !important;
+      color:var(--accent-primary) !important;
+      font-size:10px !important;
+      line-height:1.25 !important;
+      white-space:normal;
+      overflow-wrap:anywhere;
+    }
+    html[data-theme][data-theme-variant] .reliquary-card-copy .realm-novel-mark {
+      font-size:10px !important;
+      line-height:1.4 !important;
+      letter-spacing:.035em !important;
+    }
+    html[data-theme][data-theme-variant] .reliquary-card-copy h2 {
+      font-size:clamp(14px,3.6vw,16px) !important;
+      line-height:1.35 !important;
+    }
+    html[data-theme][data-theme-variant] .reliquary-author,
+    html[data-theme][data-theme-variant] .reliquary-tags span,
+    html[data-theme][data-theme-variant] .reliquary-stats {
+      font-size:11px !important;
+      line-height:1.45 !important;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon {
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      margin-top:42px !important;
+      padding:30px 18px calc(84px + env(safe-area-inset-bottom,0px)) !important;
+      border:0 !important;
+      border-top:1px solid var(--border-strong) !important;
+      background:
+        radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent-primary) 12%,transparent),transparent 58%),
+        linear-gradient(180deg,var(--bg-elevated),var(--bg-primary) 68%,var(--bg-surface)) !important;
+      color:var(--text-primary) !important;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon::before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:0;
+      opacity:.16;
+      background-image:radial-gradient(var(--accent-primary) .7px,transparent .7px);
+      background-size:18px 18px;
+      mask-image:linear-gradient(to bottom,black,transparent 70%);
+      pointer-events:none;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-inner {
+      width:100%;
+      max-width:900px;
+      margin:0 auto;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-masthead {
+      display:flex;
+      align-items:center;
+      gap:13px;
+      min-width:0;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-sigil {
+      display:grid;
+      place-items:center;
+      flex:0 0 48px;
+      width:48px;
+      height:48px;
+      border:1px solid var(--border-strong);
+      border-radius:50%;
+      color:var(--accent-primary);
+      font:26px/1 var(--font-serif);
+      box-shadow:inset 0 0 0 4px var(--bg-elevated);
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-brand {
+      display:flex;
+      flex:1;
+      min-width:0;
+      flex-direction:column;
+      gap:2px;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-overline,
+    html[data-theme][data-theme-variant] .noct-colophon-heading {
+      color:var(--accent-primary);
+      font-size:9px;
+      font-weight:800;
+      letter-spacing:.16em;
+      line-height:1.4;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-brand strong {
+      color:var(--text-primary);
+      font:700 22px/1.1 var(--font-serif);
+      letter-spacing:.15em;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-tagline {
+      color:var(--text-secondary);
+      font-size:9px;
+      letter-spacing:.12em;
+      line-height:1.4;
+    }
+    html[data-theme][data-theme-variant] .noct-curator-presence {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      flex:0 0 auto;
+      padding:6px 8px;
+      border:1px solid var(--border-subtle);
+      border-radius:999px;
+      background:var(--bg-surface);
+      color:var(--text-secondary);
+      font-size:8px;
+      font-weight:800;
+      letter-spacing:.05em;
+    }
+    html[data-theme][data-theme-variant] .noct-presence-dot {
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:var(--text-muted);
+    }
+    html[data-theme][data-theme-variant] .noct-presence-dot.is-online { background:var(--success); }
+    html[data-theme][data-theme-variant] .noct-colophon-rule {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:20px 0;
+      color:var(--accent-primary);
+      font-size:13px;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-rule::before,
+    html[data-theme][data-theme-variant] .noct-colophon-rule::after {
+      content:"";
+      height:1px;
+      flex:1;
+      background:var(--border-subtle);
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-grid {
+      display:grid;
+      grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+      gap:22px;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-note p {
+      margin-top:8px;
+      color:var(--text-primary);
+      font:700 16px/1.4 var(--font-serif);
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-motto {
+      display:block;
+      margin-top:8px;
+      color:var(--text-muted);
+      font:italic 11px/1.5 var(--font-serif);
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-links nav {
+      display:grid;
+      gap:7px;
+      margin-top:8px;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-links nav button {
+      width:100%;
+      min-height:34px;
+      padding:7px 9px !important;
+      border:1px solid var(--border-subtle);
+      border-radius:8px;
+      background:var(--bg-surface);
+      color:var(--text-secondary);
+      text-align:left;
+      font-size:11px !important;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-links nav button:hover {
+      border-color:var(--border-strong);
+      background:var(--accent-soft);
+      color:var(--accent-primary);
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-bottom {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:9px 14px;
+      margin-top:22px;
+      padding-top:13px;
+      border-top:1px solid var(--border-subtle);
+      color:var(--text-muted);
+      font-size:9px;
+      letter-spacing:.06em;
+      line-height:1.5;
+    }
+    html[data-theme][data-theme-variant] .noct-colophon-bottom button {
+      padding:5px 0 !important;
+      background:transparent;
+      color:var(--accent-primary);
+      font-size:9px !important;
+      font-weight:800;
+      letter-spacing:.06em;
+    }
+    @media(max-width:480px) {
+      html[data-theme][data-theme-variant] .noct-colophon { padding:25px 15px calc(84px + env(safe-area-inset-bottom,0px)) !important; }
+      html[data-theme][data-theme-variant] .noct-colophon-sigil { flex-basis:42px; width:42px; height:42px; }
+      html[data-theme][data-theme-variant] .noct-colophon-brand strong { font-size:19px; }
+      html[data-theme][data-theme-variant] .noct-curator-presence { font-size:7px; padding:5px 6px; }
+      html[data-theme][data-theme-variant] .noct-colophon-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
+      html[data-theme][data-theme-variant] .noct-colophon-bottom { flex-direction:column; align-items:flex-start; }
+    }
   </style>
 
           ${publishedNovels.length >= 2 ? `
@@ -4869,8 +5138,8 @@
               const tags=(novel.categories||[]).slice(0,2).map(cat=>`<span>${escapeHtml(cat)}</span>`).join("");
               return viewMode==="grid"?`
                 <article data-action="open-novel" data-novel-id="${novel.id}" role="button" tabindex="0" aria-label="Buka ${escapeHtml(novel.title)}" class="reliquary-card reliquary-grid-card">
-                  <div class="reliquary-cover-wrap">${renderNovelCover(novel,"w-full aspect-[2/3]")}<span class="reliquary-status">${escapeHtml(novel.status||"Relic")}</span>${hasUnreadAnn?`<span class="reliquary-unread" title="Info baru"></span>`:""}</div>
-                  <div class="reliquary-card-copy"><div class="realm-novel-mark">${escapeHtml(getNovelRealmMark(novel))}</div><h2 class="font-literary">${escapeHtml(novel.title)}</h2><p class="reliquary-author">${escapeHtml(novel.author||"Unknown Creator")}</p><div class="reliquary-tags">${tags}</div><div class="reliquary-stats"><span>▤ ${chapCount} Folios</span><span>✦ ${popularity.toLocaleString("id-ID")}</span></div></div>
+                  <div class="reliquary-cover-wrap">${renderNovelCover(novel,"w-full aspect-[2/3]")}${hasUnreadAnn?`<span class="reliquary-unread" title="Info baru"></span>`:""}</div>
+                  <div class="reliquary-card-copy"><div class="reliquary-card-meta"><span class="reliquary-status">${escapeHtml(novel.status||"Relic")}</span></div><div class="realm-novel-mark">${escapeHtml(getNovelRealmMark(novel))}</div><h2 class="font-literary">${escapeHtml(novel.title)}</h2><p class="reliquary-author">${escapeHtml(novel.author||"Unknown Creator")}</p><div class="reliquary-tags">${tags}</div><div class="reliquary-stats"><span>▤ ${chapCount} Folios</span><span>✦ ${popularity.toLocaleString("id-ID")}</span></div></div>
                 </article>`:`
                 <article data-action="open-novel" data-novel-id="${novel.id}" role="button" tabindex="0" aria-label="Buka ${escapeHtml(novel.title)}" class="reliquary-card reliquary-list-card">
                   <div class="reliquary-list-cover">${renderNovelCover(novel,"w-full h-full")}</div><div class="reliquary-card-copy"><div class="reliquary-list-top"><span class="reliquary-status-inline">${escapeHtml(novel.status||"Relic")}</span>${hasUnreadAnn?`<span class="reliquary-new-label">Info Baru</span>`:""}</div><div class="realm-novel-mark">${escapeHtml(getNovelRealmMark(novel))}</div><h2 class="font-literary">${escapeHtml(novel.title)}</h2><p class="reliquary-author">by ${escapeHtml(novel.author||"Unknown Creator")}</p><div class="reliquary-tags">${tags}</div><div class="reliquary-stats"><span>▤ ${chapCount} Folios</span><span>✦ ${popularity.toLocaleString("id-ID")} Apresiasi</span></div></div><span class="reliquary-chevron" aria-hidden="true">›</span>
