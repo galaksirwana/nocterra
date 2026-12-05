@@ -236,3 +236,9 @@ test("Reader paragraph spacing preference also controls explicit blank-line sepa
   assert.match(index, /--reader-paragraph-gap:\$\{Math\.max\(4, Math\.min\(48, Number\(paragraphSpacingPx\) \|\| 16\)\)\}px/);
   assert.match(index, /const gapAfter = paragraphSpacingPx/);
 });
+
+test("Reader paragraph spacing preference also controls explicit blank-line separators", () => {
+  assert.match(index, /\.story-empty-line\[data-explicit-empty="true"\][\s\S]*?margin: 0 0 var\(--reader-paragraph-gap, 16px\) 0 !important/);
+  assert.match(index, /--reader-paragraph-gap:\$\{Math\.max\(4, Math\.min\(48, Number\(paragraphSpacingPx\) \|\| 16\)\)\}px/);
+  assert.match(index, /const gapAfter = paragraphSpacingPx/);
+});
