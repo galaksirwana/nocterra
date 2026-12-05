@@ -3907,175 +3907,58 @@ button:hover{filter:brightness(1.08)}
 
     function renderHome() {
       const publishedNovels = state.novels.filter(n => !n.isDraft && isUploadedNovel(n));
-      const uploadedNovelIds = new Set(publishedNovels.map(n => n.id));
-      // Tampilkan bab yang benar-benar sudah diterbitkan dari novel yang tersedia di arsip.
-      const publishedChapters = state.chapters
-        .filter(chap => !chap.isDraft && publishedNovels.some(novel => String(novel.id) === String(chap.novelId)))
-        .sort((a, b) => (Number(b.publishedAt) || Date.parse(b.publishDate || "") || 0) - (Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0))
-        .slice(0, 4);
+      const publishedIds = new Set(publishedNovels.map(n => String(n.id)));
+      const publishedChapters = state.chapters.filter(c => !c.isDraft && publishedIds.has(String(c.novelId))).sort((a,b) => (Number(b.publishedAt)||Date.parse(b.publishDate||"")||0) - (Number(a.publishedAt)||Date.parse(a.publishDate||"")||0)).slice(0,4);
+      const totalChapters = state.chapters.filter(c => !c.isDraft && publishedIds.has(String(c.novelId))).length;
       const lastRead = state.user.lastRead;
-      const lastNovel = lastRead ? publishedNovels.find(n => n.id === lastRead.novelId) : null;
-      const lastChapter = lastRead ? state.chapters.find(c => c.id === lastRead.chapterId) : null;
-      const currentUserTier = getTierForCount(state.user.readChapterIds.length);
-      const topMembers = getCombinedLeaderboard().slice(0, 3);
-
-      return `
-        <main class="home-page px-3 sm:px-4 pt-4 pb-4 space-y-5 flex-1 max-w-4xl mx-auto w-full">
-          <section class="home-hero space-y-4">
-            <div class="home-kicker"><span class="home-hero-star">✧</span> THE SANCTUARY BEYOND TIME <span class="home-hero-edition">A PLACE FOR STORIES THAT ENDURE</span></div><div class="home-hero-sigil" aria-hidden="true"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="104"/><circle cx="120" cy="120" r="88" stroke-dasharray="2 7"/><path d="M120 18 205 67v106l-85 49-85-49V67zM120 43v154M53 81l134 78M187 81 53 159M120 70l30 50-30 50-30-50z"/><circle cx="120" cy="120" r="12"/><circle cx="120" cy="120" r="3" class="sigil-core"/></svg></div>
-            <div class="home-hero-copy">
-              <h1 class="font-literary font-bold">Even the<br/><em>forgotten</em><br/>deserve eternity.</h1>
-              <p class="text-xs text-sec leading-relaxed">Di antara waktu yang terus bergerak, selalu ada kisah yang layak untuk tinggal. Nocterra menaungi dunia-dunia cerita, menjaga nama, ingatan, dan perjalanan agar tetap hidup.</p>
-            </div>
-            <div class="home-hero-actions flex flex-wrap items-center gap-2">
-              <button data-action="nav" data-tab="katalog" class="px-4 py-2.5 rounded-lg btn-accent text-xs font-bold">EXPLORE THE ARCHIVE <span class="ml-1">↗</span></button><button data-action="nav" data-tab="codex" class="px-4 py-2.5 rounded-lg border border-str bg-pri/70 text-acc text-xs font-bold">DISCOVER NOCTERRA</button>
-            </div>
-          </section>
-
-          ${publishedNovels.length >= 2 ? `
-            <section class="space-y-3">
-              <div class="home-section-heading"><div><div class="home-kicker">CURATED RECORDS</div><h2 class="font-literary text-2xl font-bold">Editor's Selection</h2><p class="text-[11px] text-mut mt-1">Kisah pilihan yang mendapat tempat istimewa di dalam arsip.</p></div></div>
-              <div class="editor-novel-carousel">${publishedNovels.map(n => `<div class="editor-novel-slide">${renderNovelMiniCard(n, (n.categories || []).slice(0,2).join(" · "))}</div>`).join("")}</div>
-            </section>
-            ${publishedNovels.length >= 3 ? `<section class="p-4 rounded-xl surface space-y-3">
-              <div class="home-section-heading mb-0"><div><div class="home-kicker">READERS' SELECTION</div><h2 class="font-literary text-xl font-bold">Notable Realms</h2></div></div>
-              <div class="home-novel-grid">${publishedNovels.slice().sort((a,b) => (state.chapters.filter(c=>c.novelId===b.id && !c.isDraft).reduce((t,c)=>t+(Number(c.appreciations)||0),0)) - (state.chapters.filter(c=>c.novelId===a.id && !c.isDraft).reduce((t,c)=>t+(Number(c.appreciations)||0),0))).slice(0,3).map(n => renderNovelMiniCard(n, "Pilihan pembaca")).join("")}</div>
-            </section>` : ""}
-          ` : ""}
-
-          <section class="p-4 rounded-xl surface space-y-3">
-            <div class="rounded-xl border border-sub bg-pri p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest text-acc">SUPPORT THE SANCTUARY</div><h3 class="font-literary text-lg font-bold mt-1">Keep the Nexus Alive.</h3><p class="text-[11px] text-sec mt-1">Dukungan kecil darimu membantu kami menjaga ruang sastra dan alih bahasa ini tetap berjalan.</p></div>
-              <a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg btn-accent text-xs font-bold shrink-0">Support NOCTERRA ↗</a>
-            </div>
-          </section>
-
-          <section>
-            <div class="flex items-center justify-between mb-2.5">
-              <h2 class="font-literary text-xl font-bold">Last Journey</h2>
-              ${lastNovel ? `<span data-live-ts="${lastRead.updatedAtTs || ''}" data-live-mode="relative" class="text-[11px] text-mut">${escapeHtml(formatRelativeTime(lastRead.updatedAtTs, lastRead.updatedAt))}</span>` : ""}
-            </div>
-            ${lastNovel && lastChapter ? `
-              <div class="p-3.5 rounded-xl surface flex items-center gap-3.5">
-                ${renderNovelCover(lastNovel, "w-16 h-24")}
-                <div class="flex-1 min-w-0">
-                  <div class="realm-novel-mark mb-1">${escapeHtml(getNovelRealmMark(lastNovel))}</div><div class="text-[11px] text-acc font-semibold truncate">${escapeHtml(lastNovel.title)}</div>
-                  <div class="text-sm font-semibold truncate mt-0.5">${escapeHtml(lastChapter.title)}</div>
-                  <div class="mt-2.5">
-                    <div class="flex justify-between text-[10px] text-mut mb-1">
-                      <span>Reading Progress</span>
-                      <span>${lastRead.progress}%</span>
-                    </div>
-                    <div class="w-full h-1.5 rounded-full bg-ele overflow-hidden">
-                      <div class="h-full rounded-full" style="width:${lastRead.progress}%; background-color: var(--accent-primary);"></div>
-                    </div>
-                  </div>
-                  <button data-action="open-reader" data-chapter-id="${lastChapter.id}" class="mt-3 px-3.5 py-2 rounded-lg btn-accent text-[11px] font-bold">Continue Reading →</button>
-                </div>
-              </div>
-            ` : `
-              <div class="p-4 rounded-xl surface flex items-center justify-between gap-3">
-                <div>
-                  <div class="text-xs font-semibold">No Reading History Yet</div>
-                  <p class="text-[11px] text-mut mt-0.5">Mulailah menjelajahi katalog kisah pilihan kami.</p>
-                </div>
-                <button data-action="nav" data-tab="katalog" class="px-3 py-2 rounded-lg btn-accent text-xs font-semibold shrink-0">Explore</button>
-              </div>
-            `}
-          </section>
-
-
-
-
-
-          <section class="noct-panel space-y-3" id="upcoming-realms">
-            <div class="home-section-heading mb-0">
-              <div>
-                <div class="home-kicker">BEYOND THE KNOWN DOMINION</div>
-                <h2 class="font-literary text-xl font-bold">Upcoming Realms</h2>
-                <p class="text-[11px] text-mut mt-1">Proyek-proyek baru yang tengah dipersiapkan untuk membuka lembaran berikutnya di Nocterra.</p>
-              </div>
-              <span class="noct-chip shrink-0">FUTURE PROJECTS</span>
-            </div>
-            ${state.upcomingRealms.length ? `
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${state.upcomingRealms.map((realm, index) => `
-                  <article class="upcoming-realm-card rounded-xl border border-sub bg-pri overflow-hidden">
-                    <div class="upcoming-realm-banner flex items-center justify-between gap-2 px-3 py-2">
-                      <span class="text-[9px] font-extrabold tracking-[.18em] text-acc">${escapeHtml(({ "Coming Soon": "Coming Soon", "Planned": "Planned", "In Development": "In Development" })[realm.status || "Coming Soon"] || realm.status || "Coming Soon")}</span>
-                      <span class="text-[9px] text-mut tracking-widest">PROJECT ${String(index + 1).padStart(3, "0")}</span>
-                    </div>
-                    <div class="upcoming-realm-body ${realm.image ? '' : 'upcoming-realm-no-image'}">
-                      ${realm.image ? `<div class="upcoming-realm-art"><img src="${escapeHtml(realm.image)}" alt="Cover ${escapeHtml(realm.title || 'Upcoming Realm')}" loading="lazy"></div>` : ""}
-                      <div class="upcoming-realm-copy">
-                        <h3 class="font-literary font-bold">${escapeHtml(realm.title || "Unnamed Realm")}</h3>
-                        <p class="text-sec">${escapeHtml(realm.description || "A new world is being prepared behind the mist.")}</p>
-                      </div>
-                    </div>
-                  </article>
-                `).join("")}
-              </div>
-            ` : `
-              <div class="upcoming-realm-empty rounded-xl border border-sub bg-pri p-4 text-center space-y-2">
-                <div class="text-2xl text-acc" aria-hidden="true">✦</div>
-                <div class="inline-flex items-center rounded-full border border-sub px-2.5 py-1 text-[9px] font-extrabold tracking-[.18em] text-acc">SEGERA HADIR</div>
-                <h3 class="font-literary text-lg font-bold">Alam Baru Sedang Terbentuk</h3>
-                <p class="text-[11px] text-mut leading-relaxed max-w-sm mx-auto">The next gateway remains sealed. Await the announcement of a new Realm.</p>
-              </div>
-            `}
-          </section>
-
-          ${publishedChapters.length ? `<section>
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <div class="home-kicker">RECENTLY RECORDED IN THE GRAND ARCHIVE</div>
-                <h2 class="font-literary text-xl font-bold">Newly Unsealed Chronicles</h2>
-                <p class="text-[11px] text-mut">Chapter terbaru yang telah dibuka untuk para Wanderers.</p>
-              </div>
-              <button data-action="nav" data-tab="releases" class="text-xs font-semibold text-acc px-2.5 py-1.5 rounded-lg border border-sub bg-sur shrink-0 self-start">View All →</button>
-            </div>
-            <div class="space-y-2.5">
-              ${publishedChapters.slice(0, 4).map(chap => {
-                const novel = state.novels.find(n => n.id === chap.novelId);
-                if (!novel) return "";
-                const isRead = state.user.readChapterIds.includes(chap.id);
-                const relTime = chap.publishedAt ? formatRelativeTime(chap.publishedAt, chap.publishDate) : chap.publishDate;
-                return `
-                  <div data-action="open-reader" data-chapter-id="${chap.id}" class="p-3 rounded-xl surface flex items-center gap-3 cursor-pointer hover:bg-ele transition-colors">
-                    ${renderNovelCover(novel, "w-12 h-16")}
-                    <div class="min-w-0 flex-1">
-                      <div class="realm-novel-mark mb-0.5">${escapeHtml(getNovelRealmMark(novel))}</div>
-                      <span class="text-[10px] font-semibold text-acc uppercase tracking-wider truncate block">${escapeHtml(novel.title)}</span>
-                      <h3 class="text-xs font-bold mt-0.5 line-clamp-1">${escapeHtml(chap.title)}</h3>
-                      <div class="flex items-center gap-2 mt-1 text-[11px] text-mut">
-                        <span data-live-ts="${chap.publishedAt || ''}" data-live-mode="relative">${escapeHtml(relTime)}</span>
-                        <span>•</span>
-                        <span>♥ ${Number(chap.appreciations) || 0}</span>
-                        ${isRead ? `<span class="text-acc font-semibold">• READ</span>` : `<span class="text-acc font-semibold">• UNREAD</span>`}
-                      </div>
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </section>` : `<section class="noct-panel space-y-2">
-            <div class="home-kicker">RECENTLY RECORDED IN THE GRAND ARCHIVE</div>
-            <h2 class="font-literary text-xl font-bold">Newly Unsealed Chronicles</h2>
-            <div class="upcoming-realm-empty rounded-xl border border-sub bg-pri p-4 text-center space-y-2">
-              <div class="text-2xl text-acc" aria-hidden="true">✦</div>
-              <p class="text-xs font-semibold">The Archive Awaits Its Next Record</p>
-              <p class="text-[11px] text-mut">Belum ada chapter yang diterbitkan. Catatan baru akan muncul di sini setelah resmi dibuka.</p>
-            </div>
-          </section>`}
-          <section class="noct-mobile-grid">
-            <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">The Chronicles</div><p class="text-xs text-sec leading-relaxed">Sejarah kerajaan, relik, zaman, dan rahasia yang membentuk Nocterra.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
-            <button data-action="nav" data-tab="lexicon" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">WORDS HAVE MEANING</div><div class="font-literary text-2xl font-bold text-acc">The Lexicon</div><p class="text-xs text-sec leading-relaxed">Glosarium istilah dan catatan makna untuk membantu memahami setiap kisah.</p><span class="text-[10px] font-bold text-acc tracking-widest">FIND A MEANING →</span></button>
-          </section>
-        </main>
-        ${renderFooter()}
-      `;
+      const lastNovel = lastRead ? publishedNovels.find(n => String(n.id) === String(lastRead.novelId)) : null;
+      const lastChapter = lastRead ? state.chapters.find(c => String(c.id) === String(lastRead.chapterId)) : null;
+      const tier = getTierForCount(state.user.readChapterIds.length);
+      const topMembers = getCombinedLeaderboard().slice(0,3);
+      const featured = publishedNovels.slice(0,6);
+      return '<style>
+        .noct-home{width:100%;max-width:1240px;margin:auto;padding:26px clamp(16px,4vw,48px) 124px;display:flex;flex-direction:column;gap:clamp(34px,5vw,64px)}
+        .noct-home .nh-kicker{font:800 9px/1.5 var(--font-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent-primary)}
+        .noct-home .nh-hero{position:relative;isolation:isolate;overflow:hidden;min-height:460px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:clamp(26px,5vw,64px);border:1px solid var(--border-subtle);background:radial-gradient(ellipse at 78% 45%,color-mix(in srgb,var(--accent-primary) 18%,transparent),transparent 38%),linear-gradient(135deg,var(--bg-surface),var(--bg-primary))}
+        .noct-home .nh-hero h1{font:500 clamp(54px,8vw,100px)/.88 "Cormorant Garamond",serif;letter-spacing:-.04em;margin:20px 0;color:var(--text-primary)}
+        .noct-home .nh-hero h1 em{color:var(--accent-primary)}.noct-home .nh-desc{font-size:13px;line-height:1.9;color:var(--text-secondary);max-width:500px}
+        .noct-home .nh-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.noct-home .nh-btn{padding:13px 17px;border:1px solid var(--border-strong);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.noct-home .nh-btn-main{background:var(--accent-primary);color:var(--accent-contrast);border-color:var(--accent-primary)}
+        .noct-home .nh-sigil{width:min(100%,360px);margin:auto;filter:drop-shadow(0 0 30px color-mix(in srgb,var(--accent-primary) 18%,transparent));animation:nh-drift 8s ease-in-out infinite}.noct-home .nh-sigil circle,.noct-home .nh-sigil path{fill:none;stroke:var(--accent-primary);stroke-width:.8}.noct-home .nh-sigil .nh-core{fill:var(--accent-primary);stroke:none}@keyframes nh-drift{50%{transform:translateY(-9px) rotate(2deg)}}
+        .noct-home .nh-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border-subtle);background:var(--bg-surface)}.noct-home .nh-stat{text-align:center;padding:17px 8px}.noct-home .nh-stat+.nh-stat{border-left:1px solid var(--border-subtle)}.noct-home .nh-stat strong{display:block;font:500 32px/1 "Cormorant Garamond",serif;color:var(--accent-primary)}.noct-home .nh-stat span{display:block;margin-top:6px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary)}
+        .noct-home .nh-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px;padding-bottom:13px;border-bottom:1px solid var(--border-subtle)}.noct-home .nh-head h2{font:500 clamp(30px,4vw,46px)/1 "Cormorant Garamond",serif;color:var(--text-primary);margin-top:5px}.noct-home .nh-head p{font-size:12px;line-height:1.7;color:var(--text-secondary);margin-top:6px}.noct-home .nh-link{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-primary);white-space:nowrap}
+        .noct-home .nh-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.noct-home .nh-path{padding:19px;border:1px solid var(--border-subtle);background:var(--bg-surface);text-align:left;display:flex;flex-direction:column;gap:9px;min-height:145px}.noct-home .nh-path b{font:600 22px/1.1 "Cormorant Garamond",serif;color:var(--text-primary)}.noct-home .nh-path span{font-size:11px;line-height:1.7;color:var(--text-secondary)}.noct-home .nh-path i{font-style:normal;font:500 24px/1 "Cormorant Garamond",serif;color:var(--accent-primary)}
+        .noct-home .nh-books{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.noct-home .nh-books .home-novel-card{min-width:0;cursor:pointer}.noct-home .nh-books .cover-wrap{aspect-ratio:2/3;overflow:hidden;border:1px solid var(--border-subtle)}.noct-home .nh-books .cover-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.noct-home .nh-books .home-novel-card:hover img{transform:scale(1.04)}.noct-home .nh-books h3{font:600 17px/1.15 "Cormorant Garamond",serif;margin-top:8px}.noct-home .nh-books p{font-size:10px;color:var(--text-secondary);margin-top:4px}
+        .noct-home .nh-resume{display:grid;grid-template-columns:100px 1fr;gap:20px;padding:20px;border:1px solid var(--border-subtle);background:var(--bg-surface)}.noct-home .nh-resume-cover{width:100px;aspect-ratio:2/3;overflow:hidden}.noct-home .nh-resume-cover img{width:100%;height:100%;object-fit:cover}.noct-home .nh-progress{height:3px;background:var(--bg-elevated);margin-top:12px}.noct-home .nh-progress span{display:block;height:100%;background:var(--accent-primary)}
+        .noct-home .nh-chapter{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:1px solid var(--border-subtle);cursor:pointer}.noct-home .nh-chapter-cover{width:44px;height:62px;flex:none;overflow:hidden}.noct-home .nh-chapter-cover img{width:100%;height:100%;object-fit:cover}
+        .noct-home .nh-rankgrid{display:grid;grid-template-columns:1fr .8fr;gap:14px}.noct-home .nh-panel{padding:21px;border:1px solid var(--border-subtle);background:var(--bg-surface)}.noct-home .nh-rankrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border-subtle)}.noct-home .nh-rankrow:last-child{border:0}.noct-home .nh-rankrow strong{font-size:12px}.noct-home .nh-rankrow small{display:block;font-size:10px;color:var(--text-secondary)}.noct-home .nh-ranknum{font:500 20px "Cormorant Garamond",serif;color:var(--accent-primary)}
+        .noct-home .nh-lore{background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent-primary) 15%,transparent),transparent 60%),var(--bg-surface)}.noct-home .nh-lore h3{font:500 32px/1 "Cormorant Garamond",serif;margin:10px 0}.noct-home .nh-support{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px;border:1px solid var(--border-subtle);background:color-mix(in srgb,var(--accent-primary) 7%,var(--bg-surface))}
+        @media(max-width:850px){.noct-home .nh-books{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.noct-home{padding:14px 14px 112px;gap:36px}.noct-home .nh-hero{grid-template-columns:1fr;min-height:0;padding:27px 21px 18px}.noct-home .nh-hero h1{font-size:clamp(55px,15vw,76px)}.noct-home .nh-sigil{width:210px}.noct-home .nh-paths{grid-template-columns:1fr}.noct-home .nh-path{min-height:0;display:grid;grid-template-columns:32px 1fr}.noct-home .nh-path i{grid-row:span 2}.noct-home .nh-path span{grid-column:2}.noct-home .nh-books{grid-template-columns:repeat(2,1fr);gap:20px 13px}.noct-home .nh-resume{grid-template-columns:76px 1fr;gap:13px;padding:13px}.noct-home .nh-resume-cover{width:76px}.noct-home .nh-rankgrid{grid-template-columns:1fr}.noct-home .nh-support{align-items:flex-start;flex-direction:column}.noct-home .nh-btn{width:100%}.noct-home .nh-actions{display:grid;grid-template-columns:1fr}}
+        @media(prefers-reduced-motion:reduce){.noct-home .nh-sigil{animation:none}}
+      </style>
+      <main class="noct-home flex-1">
+        <section class="nh-hero"><div>
+          <div class="nh-kicker">✧ &nbsp; THE SANCTUARY BEYOND TIME</div>
+          <h1>Even the<br><em>forgotten</em><br>deserve eternity.</h1>
+          <p class="nh-desc">Di luar batas waktu, ada sebuah sanctuary bagi kisah yang nyaris hilang, nama yang tak lagi disebut, dan pengetahuan yang pantas untuk tetap hidup. Di sini, setiap cerita menemukan tempat untuk dikenang.</p>
+          <div class="nh-actions"><button data-action="nav" data-tab="katalog" class="nh-btn nh-btn-main">Enter the Archive ↗</button><button data-action="nav" data-tab="codex" class="nh-btn">Read the Chronicles</button></div>
+        </div><div><svg class="nh-sigil" viewBox="0 0 420 420" role="img" aria-label="Sanctuary Sigil"><circle cx="210" cy="210" r="188"/><circle cx="210" cy="210" r="166" stroke-dasharray="2 9"/><path d="M210 25 370 118v184l-160 93L50 302V118zM210 65v290M82 136l256 148M338 136 82 284M210 112l72 98-72 98-72-98z"/><circle cx="210" cy="210" r="18"/><circle class="nh-core" cx="210" cy="210" r="5"/></svg><div class="nh-kicker text-center mt-2">THE MARK OF REMEMBRANCE</div></div></section>
+        <section class="nh-stats"><div class="nh-stat"><strong>${publishedNovels.length.toLocaleString("id-ID")}</strong><span>Preserved Realms</span></div><div class="nh-stat"><strong>${totalChapters.toLocaleString("id-ID")}</strong><span>Unsealed Chapters</span></div><div class="nh-stat"><strong>${state.user.readChapterIds.length.toLocaleString("id-ID")}</strong><span>Your Readings</span></div></section>
+        <section><div class="nh-head"><div><div class="nh-kicker">A WAY INTO THE SANCTUARY</div><h2>Begin your passage.</h2><p>Setiap bagian memiliki perannya sendiri dalam menjaga perjalanan sebuah cerita.</p></div></div><div class="nh-paths">
+          <button data-action="nav" data-tab="katalog" class="nh-path"><i>Ⅰ</i><b>The Grand Archive</b><span>Temukan Realms independen dan jelajahi kisah yang menunggu untuk dibaca.</span></button>
+          <button data-action="nav" data-tab="codex" class="nh-path"><i>Ⅱ</i><b>The Chronicles</b><span>Kenali prinsip sanctuary, simbol, dan catatan lore resmi NOCTERRA.</span></button>
+          <button data-action="nav" data-tab="lexicon" class="nh-path"><i>Ⅲ</i><b>The Lexicon</b><span>Temukan arti istilah yang digunakan di dalam Sanctuary.</span></button>
+        </div></section>
+        ${featured.length ? `<section><div class="nh-head"><div><div class="nh-kicker">CURATED RECORDS · THE KEEPERS SELECTION</div><h2>Stories worth remembering.</h2><p>Beberapa kisah yang telah memperoleh tempat di dalam Grand Archive.</p></div><button data-action="nav" data-tab="katalog" class="nh-link">View the Archive ↗</button></div><div class="nh-books">${featured.map(n => renderNovelMiniCard(n,(n.categories||[]).slice(0,2).join(" · "))).join("")}</div></section>` : `<section><div class="nh-head"><div><div class="nh-kicker">THE GRAND ARCHIVE</div><h2>A place for unwritten journeys.</h2></div></div><div class="nh-panel nh-lore"><h3>The Archive Awaits.</h3><p class="text-xs text-sec">Belum ada Realm yang dipublikasikan. Gerbang tetap terbuka bagi kisah yang akan datang.</p></div></section>`}
+        <section><div class="nh-head"><div><div class="nh-kicker">A THREAD LEFT UNBROKEN</div><h2>Your last journey.</h2><p>Sanctuary menyimpan jejak bacaan agar kamu dapat kembali ke halaman terakhir.</p></div></div>
+          ${lastNovel && lastChapter ? `<div class="nh-resume"><div class="nh-resume-cover">${renderNovelCover(lastNovel,"w-full h-full")}</div><div class="flex flex-col justify-center"><div class="nh-kicker">${escapeHtml(getNovelRealmMark(lastNovel))}</div><div class="text-[11px] text-acc font-semibold mt-1">${escapeHtml(lastNovel.title)}</div><h3 class="font-literary text-xl mt-1">${escapeHtml(lastChapter.title)}</h3><div class="flex justify-between mt-3 text-[10px] text-mut"><span>Reading progress</span><strong>${Number(lastRead.progress)||0}%</strong></div><div class="nh-progress"><span style="width:${Math.max(0,Math.min(100,Number(lastRead.progress)||0))}%"></span></div><button data-action="open-reader" data-chapter-id="${lastChapter.id}" class="nh-btn nh-btn-main mt-4 self-start">Continue Reading →</button></div></div>` : `<div class="nh-panel nh-lore"><div class="nh-kicker">YOUR MANUSCRIPT IS STILL OPEN</div><h3>The first page awaits.</h3><p class="text-xs text-sec">Perjalanan membaca belum dimulai. Pilih satu Realm dari Archive untuk memulai catatan pertamamu.</p><button data-action="nav" data-tab="katalog" class="nh-link mt-4">Discover a Realm ↗</button></div>`}
+        </section>
+        ${publishedChapters.length ? `<section><div class="nh-head"><div><div class="nh-kicker">RECENTLY PRESERVED IN THE ARCHIVE</div><h2>Newly unsealed.</h2><p>Chapter terbaru yang telah resmi dibuka untuk para Wanderers.</p></div><button data-action="nav" data-tab="releases" class="nh-link">All releases ↗</button></div>${publishedChapters.map(chap=>{const novel=publishedNovels.find(n=>String(n.id)===String(chap.novelId));if(!novel)return "";const isRead=state.user.readChapterIds.includes(chap.id);const relTime=chap.publishedAt?formatRelativeTime(chap.publishedAt,chap.publishDate):chap.publishDate;return `<div data-action="open-reader" data-chapter-id="${chap.id}" class="nh-chapter"><div class="nh-chapter-cover">${renderNovelCover(novel,"w-full h-full")}</div><div class="flex-1 min-w-0"><div class="nh-kicker">${escapeHtml(novel.title)}</div><h3 class="text-sm font-semibold mt-1 truncate">${escapeHtml(chap.title)}</h3><div class="text-[10px] text-mut mt-1">${escapeHtml(relTime||"Recently")} · ♥ ${Number(chap.appreciations)||0} · ${isRead?"READ":"UNREAD"}</div></div><span class="text-acc">↗</span></div>`}).join("")}</section>` : ""}
+        ${state.upcomingRealms.length ? `<section id="upcoming-realms"><div class="nh-head"><div><div class="nh-kicker">BEYOND THE KNOWN DOMINION</div><h2>Realms yet to come.</h2><p>Proyek yang sedang dipersiapkan untuk membuka lembaran berikutnya di NOCTERRA.</p></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${state.upcomingRealms.map((realm,index)=>`<article class="nh-panel flex gap-4">${realm.image?`<img src="${escapeHtml(realm.image)}" alt="Cover ${escapeHtml(realm.title||"Upcoming Realm")}" class="w-20 self-start aspect-[2/3] object-cover" loading="lazy">`:`<div class="w-20 aspect-[2/3] grid place-items-center bg-ele text-acc text-3xl">✧</div>`}<div><div class="nh-kicker">${escapeHtml(realm.status||"Coming Soon")}</div><h3 class="font-literary text-xl mt-2">${escapeHtml(realm.title||"Unnamed Realm")}</h3><p class="text-xs text-sec mt-2 leading-relaxed">${escapeHtml(realm.description||"A new Realm is being prepared beyond the veil.")}</p><div class="nh-kicker mt-3">PROJECT ${String(index+1).padStart(3,"0")}</div></div></article>`).join("")}</div></section>` : ""}
+        <section class="nh-rankgrid"><div class="nh-panel"><div class="nh-kicker">THE RECORD OF THE WANDERERS</div><h2 class="font-literary text-3xl mt-2">Hall of Ascendants</h2><p class="text-xs text-sec mt-2">Jejak perjalanan para pembaca tercatat sebagai Resonance di dalam Sanctuary.</p>${topMembers.length?topMembers.map((member,index)=>`<div class="nh-rankrow"><span class="nh-ranknum">${["I","II","III"][index]}</span><span class="flex-1 min-w-0"><strong class="block truncate">${escapeHtml(member.penName||"Wanderer")}</strong><small>${Number(member.readCount||0).toLocaleString("id-ID")} chapters read</small></span><small>${Number(member.xp||0).toLocaleString("id-ID")} RP</small></div>`).join(""):`<p class="text-xs text-sec mt-4">The first record has yet to be written.</p>`}<button data-action="nav" data-tab="peringkat" class="nh-link mt-4">Enter the Hall ↗</button></div>
+          <div class="nh-panel nh-lore flex flex-col justify-center"><div class="nh-kicker">YOUR PLACE IN THE SANCTUARY</div><h3>${escapeHtml(tier.name)}</h3><p class="text-xs text-sec leading-relaxed">${escapeHtml(tier.desc)}</p><div class="nh-kicker mt-5">THE FOUR REMEMBRANCES</div><p class="text-xs text-sec mt-2">☽ Protection · ◇ Passage · ✧ Knowledge · ▤ Preservation</p><button data-action="nav" data-tab="akun" class="nh-link mt-5 text-left">View your Character Record ↗</button></div></section>
+        <section class="nh-support"><div><div class="nh-kicker">KEEP THE SANCTUARY ALIVE</div><h2 class="font-literary text-3xl mt-2">Every story deserves a keeper.</h2><p class="text-xs text-sec mt-2">Dukunganmu membantu menjaga ruang literasi, penerjemahan, dan pengarsipan NOCTERRA tetap berjalan.</p></div><a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" class="nh-btn nh-btn-main">Support NOCTERRA ↗</a></section>
+      </main>${renderFooter()} ';
     }
-
     function renderAllReleasesPage() {
       const publishedNovelIds = new Set(state.novels.filter(n => !n.isDraft && isUploadedNovel(n)).map(n => String(n.id)));
       const publishedChapters = state.chapters
