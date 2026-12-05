@@ -912,6 +912,11 @@ footer { background:transparent !important; }
 }
 #chapter-rte-canvas:focus{border-color:var(--accent-primary)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-primary) 15%,transparent)}
 #chapter-rte-canvas p,#chapter-rte-canvas div{margin-bottom:.8em}
+#chapter-rte-canvas :is(p,div):empty,
+#chapter-rte-canvas :is(p,div):has(> br:only-child){
+  display:block!important;height:1.2em!important;min-height:1.2em!important;
+  margin:0 0 .6em 0!important;padding:0!important;line-height:1.78!important;
+}
 #chapter-rte-canvas img{max-width:100%;height:auto}
 #editor-tn-note{font-size:14px!important;line-height:1.6;min-height:76px}
 #editor-chap-number,#editor-chap-title{min-height:46px;font-size:14px!important}
