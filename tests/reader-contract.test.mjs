@@ -230,3 +230,13 @@ test("Reader typography is consistent across novels and remains reader-configura
   assert.match(index, /--blank-lines:/);
   assert.match(index, /const gapAfter = paragraphSpacingPx/);
 });
+
+test("Admin chapter editor fetches protected full chapter content before populating the canvas", () => {
+  const editorStart = index.indexOf('case "editor-load-chapter":');
+  const editorEnd = index.indexOf('case "editor-delete-chapter":', editorStart);
+  const editorHandler = index.slice(editorStart, editorEnd);
+  assert.match(editorHandler, /readerApi\(\`\/chapters\/\$\{encodeURIComponent\(ch\.id\)\}\/content\`\)/);
+  assert.match(editorHandler, /Array\.isArray\(result\.chapter\.paragraphs\)/);
+  assert.match(editorHandler, /paragraphsToEditorHtml\(chapterForEditor\.paragraphs\)/);
+  assert.match(editorHandler, /contentLoaded: true/);
+});
