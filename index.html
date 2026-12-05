@@ -3940,11 +3940,6 @@ footer { background:transparent !important; }
 
     function renderHome() {
       const publishedNovels = state.novels.filter(n => !n.isDraft && isUploadedNovel(n));
-      // Chronicles Unfolding hanya memuat novel dengan jadwal rilis yang benar-benar diatur.
-      const scheduledNovels = publishedNovels.filter(novel => {
-        const schedule = String(novel.schedule || "").trim();
-        return schedule !== "" && !["-", "—", "belum diatur", "tidak ada", "none", "null"].includes(schedule.toLowerCase());
-      });
       const uploadedNovelIds = new Set(publishedNovels.map(n => n.id));
       // Tampilkan bab yang benar-benar sudah diterbitkan dari novel yang tersedia di arsip.
       const publishedChapters = state.chapters

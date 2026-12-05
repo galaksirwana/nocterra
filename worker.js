@@ -156,6 +156,7 @@ function mapNovel(row) {
     author: row.author,
     status: row.status || "",
     categories: Array.isArray(row.categories) ? row.categories : [],
+    schedule: row.schedule || "",
     progressPercent: Number(row.progress_percent || 0),
     progressNote: row.progress_note || "",
     customCover: row.custom_cover || "",
@@ -323,6 +324,7 @@ function novelToRow(body) {
     author: String(body.author || "Anonim").trim(),
     status: String(body.status || ""),
     categories: Array.isArray(body.categories) ? body.categories : [],
+    schedule: String(body.schedule || ""),
     progress_percent: Math.max(0, Math.min(100, Number(body.progressPercent || 0))),
     progress_note: String(body.progressNote || ""),
     custom_cover: typeof body.customCover === "string" ? body.customCover : null,
@@ -355,6 +357,7 @@ function novelPatchToRow(body) {
   if (Object.hasOwn(body, "author")) row.author = String(body.author || "Anonim").trim();
   if (Object.hasOwn(body, "status")) row.status = String(body.status || "");
   if (Object.hasOwn(body, "categories")) row.categories = Array.isArray(body.categories) ? body.categories : [];
+  if (Object.hasOwn(body, "schedule")) row.schedule = String(body.schedule || "");
   if (Object.hasOwn(body, "progressPercent")) row.progress_percent = Math.max(0, Math.min(100, Number(body.progressPercent || 0)));
   if (Object.hasOwn(body, "progressNote")) row.progress_note = String(body.progressNote || "");
   if (Object.hasOwn(body, "customCover")) row.custom_cover = typeof body.customCover === "string" ? body.customCover : null;
