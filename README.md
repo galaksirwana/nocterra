@@ -5,8 +5,6 @@ Production:
 - Worker API: https://nocterra-api.galaksirwana.workers.dev/
 - Supabase project ref: `ksjsfxlmmvpnfuunzsrs`
 
-Staging is isolated from production. See [STAGING.md](STAGING.md) before changing staging configuration or deployment workflows.
-
 ## Repository checks
 
 - Worker syntax: `node --experimental-default-type=module --check worker.js`
