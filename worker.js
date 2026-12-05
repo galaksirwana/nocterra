@@ -930,6 +930,81 @@ export default {
     }
 
     // ==========================================
+    // PROTECTED CHAPTER CONTENT
+    // ==========================================
+    const chapterContentMatch = path.match(/^\/chapters\/([^/]+)\/content$/);
+    if (chapterContentMatch && request.method === "GET") {
+      let setCookie = null;
+      try {
+        const chapterId = decodeURIComponent(chapterContentMatch[1]);
+        if (!chapterId || chapterId.length > 200) {
+          return json({ error: "Invalid chapter ID." }, 400, headers);
+        }
+
+        let authorized = false;
+        const authUser = request.headers.get("Authorization") ? await authenticate(request, env) : null;
+        if (authUser) {
+          if (await isAdmin(env, authUser.id)) {
+            authorized = true;
+          } else {
+            const member = await findMember(env, authUser.id);
+            authorized = !!member;
+          }
+        }
+
+        const chapterRows = await readRows(
+          env,
+          "chapters",
+          `id=eq.${encodeURIComponent(chapterId)}&select=id,novel_id,number,title,category,publish_date,published_at,is_draft,appreciations,translator_note,paragraphs&limit=1`
+        );
+        const chapterRow = chapterRows[0];
+        if (!chapterRow || chapterRow.is_draft === true) {
+          return json({ error: "Chapter not found or not yet published." }, 404, headers);
+        }
+
+        let guestCount = null;
+        if (!authorized) {
+          const guest = await getOrCreateGuestIdentity(request, env);
+          setCookie = guest.cookie;
+          const guestHash = await sha256Hex(guest.id);
+          const rpcResponse = await supabaseRequest(env, "/rest/v1/rpc/nocterra_check_guest_chapter", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ p_guest_hash: guestHash, p_chapter_id: chapterId })
+          });
+          const rpcText = await rpcResponse.text();
+          if (!rpcResponse.ok) throw new Error(`guest_access_rpc_${rpcResponse.status}: ${rpcText.slice(0, 300)}`);
+          const rpcData = JSON.parse(rpcText);
+          const decision = Array.isArray(rpcData) ? rpcData[0] : rpcData;
+          guestCount = Number(decision?.read_count || 0);
+          if (decision?.allowed !== true) {
+            const responseHeaders = { ...headers, "Cache-Control": "private, no-store" };
+            if (setCookie) responseHeaders["Set-Cookie"] = setCookie;
+            return json({
+              error: "The 5 free chapters limit has been reached. Sign in or register as a Member to continue reading.",
+              reason: decision?.reason || "guest_limit_reached",
+              readCount: guestCount,
+              limit: 5
+            }, 403, responseHeaders);
+          }
+        }
+
+        const responseHeaders = { ...headers, "Cache-Control": "private, no-store" };
+        if (setCookie) responseHeaders["Set-Cookie"] = setCookie;
+        return json({
+          chapter: mapChapter(chapterRow, true),
+          access: authorized ? "member" : "guest",
+          readCount: guestCount,
+          limit: authorized ? null : 5
+        }, 200, responseHeaders);
+      } catch (error) {
+        const responseHeaders = { ...headers, "Cache-Control": "no-store" };
+        if (setCookie) responseHeaders["Set-Cookie"] = setCookie;
+        return json({ error: "Failed to verify chapter access.", detail: String(error.message || "") }, 502, responseHeaders);
+      }
+    }
+
+    // ==========================================
     // LIBRARY (NOVELS & CHAPTERS)
     // ==========================================
     if (path === "/library" && request.method === "GET") {
