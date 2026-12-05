@@ -2422,8 +2422,47 @@ footer { background:transparent !important; }
     ui.lexiconTypeFilter = "All";
 
     let readerPreviousLocation = null;
+
+    // Simpan posisi scroll per halaman agar refresh, render ulang, dan tombol Back
+    // kembali ke konteks visual yang sama.
+    try { if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual"; } catch (_) {}
+
+    function getPageScrollKey() {
+      return "nocterra_scroll_v1:" + [
+        state.activeTab || "beranda",
+        state.selectedNovelId || "",
+        state.selectedChapterId || ""
+      ].join(":");
+    }
+
+    function saveCurrentPageScroll() {
+      try {
+        sessionStorage.setItem(getPageScrollKey(), String(Math.max(0, window.scrollY || window.pageYOffset || 0)));
+      } catch (_) {}
+    }
+
+    function getSavedPageScroll(key = getPageScrollKey()) {
+      try {
+        const value = sessionStorage.getItem(key);
+        return value === null ? null : Math.max(0, Number(value) || 0);
+      } catch (_) { return null; }
+    }
+
+    function restorePageScroll(position, attempts = 0) {
+      if (position === null || position === undefined || !Number.isFinite(Number(position))) return;
+      requestAnimationFrame(() => {
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const target = Math.min(Math.max(0, Number(position)), maxScroll);
+        window.scrollTo({ top: target, behavior: "instant" });
+        if (attempts < 8 && target < Number(position)) {
+          requestAnimationFrame(() => restorePageScroll(position, attempts + 1));
+        }
+      });
+    }
+
     function navigateTo(tab, extra = {}) {
       if (tab === "reader" && extra.chapterId && !canOpenChapterAsVisitor(extra.chapterId)) return;
+      saveCurrentPageScroll();
       if (tab === "reader" && state.activeTab !== "reader") {
         readerPreviousLocation = { tab: state.activeTab || state.previousTab || "beranda", novelId: state.selectedNovelId, chapterId: state.selectedChapterId, detailSubTab: state.detailSubTab };
       }
@@ -2454,6 +2493,7 @@ footer { background:transparent !important; }
 
       saveState();
       syncUrlAndSeo({ push: true });
+      const targetPageScroll = getSavedPageScroll();
       render();
       if (resumeParagraphId) {
         let attempts = 0;
@@ -2468,6 +2508,8 @@ footer { background:transparent !important; }
           if (attempts < 12) window.requestAnimationFrame(scrollToParagraph);
         };
         window.requestAnimationFrame(scrollToParagraph);
+      } else if (targetPageScroll !== null) {
+        restorePageScroll(targetPageScroll);
       } else {
         window.scrollTo({ top: 0, behavior: "instant" });
       }
@@ -5736,9 +5778,8 @@ footer { background:transparent !important; }
       attachDynamicListeners();
       if (isReader && state.selectedChapterId) ensureReaderChapterContent(state.selectedChapterId);
       syncViewportComposer();
-      if (state.activeTab === "akun" && state.isAdminUnlocked && state.adminSubTab === "editor") {
-        requestAnimationFrame(() => window.scrollTo({ top: previousScrollY, behavior: "instant" }));
-      }
+      // Seluruh render ulang pada halaman yang sama harus mempertahankan posisi.
+      requestAnimationFrame(() => window.scrollTo({ top: previousScrollY, behavior: "instant" }));
     }
 
     let adminHoldTimer = null;
@@ -7694,10 +7735,14 @@ footer { background:transparent !important; }
       }
     });
 
-    // Capture scroll events from the window and any nested reader scroll container.
+    // Simpan posisi untuk semua halaman, bukan hanya Reader.
     document.addEventListener("scroll", () => {
+      saveCurrentPageScroll();
       if (state.activeTab === "reader") persistCurrentReadingPosition();
     }, { passive: true, capture: true });
+
+    window.addEventListener("pagehide", saveCurrentPageScroll);
+    window.addEventListener("beforeunload", saveCurrentPageScroll);
 
     setInterval(() => {
       const durationNow = Date.now();
@@ -7796,6 +7841,8 @@ footer { background:transparent !important; }
         await loadLeaderboardFromServer();
         render();
       } catch (error) { console.warn("NOCTERRA leaderboard load:", error); }
+      // Pulihkan setelah data halaman selesai dimuat agar tinggi konten sudah stabil.
+      restorePageScroll(getSavedPageScroll());
     })();
   </script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
