@@ -35,8 +35,6 @@
     .realm-cover-frame { position:relative; flex:0 0 auto; }
     .realm-detail-info { min-height:100%; display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
     .realm-detail-action { margin-top:auto; padding-top:8px; }
-    .realm-status-badge { position:absolute; left:6px; right:6px; bottom:7px; z-index:2; text-align:center; border:1px solid rgba(214,177,94,.6); border-radius:6px; padding:4px 5px; background:rgba(15,17,22,.88); color:#E5C16C; font-size:8px; line-height:1.2; font-weight:800; letter-spacing:.12em; text-transform:uppercase; backdrop-filter:blur(6px); }
-    .realm-review-card { border:1px solid var(--border-subtle); background:var(--bg-surface); border-radius:12px; padding:12px; }
     .realm-tag { font-size: 9px; line-height: 1.2; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); background: var(--bg-elevated); }
     .realm-primary-action { color: var(--accent-contrast); background: linear-gradient(110deg,var(--accent-primary),var(--accent-secondary,var(--accent-primary))); border: 1px solid var(--border-strong); }
     .realm-save-action { border: 1px solid var(--accent-primary); color: var(--text-primary); background: var(--bg-elevated); }
@@ -45,9 +43,7 @@
     .realm-section-divider:before,.realm-section-divider:after { content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--border-strong)); }
     .realm-section-divider:after { transform:scaleX(-1); }
     .realm-small-kicker { color:var(--accent-primary); font-size:8px; letter-spacing:.17em; font-weight:800; }
-    .realm-rating-star { font-size:24px; line-height:1; color:var(--text-muted); padding:2px; background:transparent; border:0; }
-    .realm-rating-star.is-selected { color:var(--accent-primary); text-shadow:0 0 12px color-mix(in srgb,var(--accent-primary) 35%,transparent); }
-    @media(max-width:420px) { .realm-detail-page { padding-left:10px!important; padding-right:10px!important; gap:12px!important; } .realm-detail-hero { padding:12px!important; border-radius:20px!important; } .realm-detail-cover { width:min(38vw,142px)!important; } .realm-rating-star { font-size:24px; } }
+    @media(max-width:420px) { .realm-detail-page { padding-left:10px!important; padding-right:10px!important; gap:12px!important; } .realm-detail-hero { padding:12px!important; border-radius:20px!important; } .realm-detail-cover { width:min(38vw,142px)!important; } }
 
 
     
@@ -1569,9 +1565,6 @@ footer { background:transparent !important; }
         pageTitle = "The Grand Archive — NOCTERRA";
       } else if (state.activeTab === "peringkat") {
         pageTitle = "Hall of Ascendants — NOCTERRA";
-      } else if (state.activeTab === "percakapan") {
-        pageTitle = "The Gathering — NOCTERRA";
-        pageDesc = "A community space for Wanderers to chat and share knowledge.";
       } else if (state.activeTab === "codex") {
         pageTitle = "The Chronicles — Lore of NOCTERRA";
         pageDesc = "NOCTERRA platform mythology, Nexus principles, and the ten-volume Codex.";
@@ -1783,15 +1776,13 @@ footer { background:transparent !important; }
       { id: "deep-chronicle", name: "Deep Chronicle", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
       { id: "realm-keeper", name: "Realm Keeper", desc: "Menyimpan 5 Realm ke Saved Realms.", metric: "saved", goal: 5, mark: "⌑" },
       { id: "first-voice", name: "First Voice", desc: "Mengirim komentar pertama pada chapter.", metric: "comments", goal: 1, mark: "✧" },
-      { id: "gathering-presence", name: "Gathering Presence", desc: "Mengirim 10 komentar yang tercatat.", metric: "comments", goal: 10, mark: "☽" },
       { id: "kindred-response", name: "Kindred Response", desc: "Memberikan 5 balasan yang tercatat.", metric: "replies", goal: 5, mark: "❂" }
     ];
     const NOCTERRA_EPITHETS = [
       { id: "page-turner", name: "The Page-Turner", desc: "Diberikan setelah membaca 100 chapter.", metric: "chapters", goal: 100 },
       { id: "realm-walker", name: "The Realm-Walker", desc: "Diberikan setelah menyimpan 10 Realm.", metric: "saved", goal: 10 },
       { id: "archive-voice", name: "The Archive Voice", desc: "Diberikan setelah menulis 25 komentar.", metric: "comments", goal: 25 },
-      { id: "steadfast-witness", name: "The Steadfast Witness", desc: "Diberikan setelah membaca 1.000 chapter.", metric: "chapters", goal: 1000 },
-      { id: "gathering-pillar", name: "Pillar of the Gathering", desc: "Diberikan setelah menulis 50 komentar dan balasan.", metric: "community", goal: 50 }
+      { id: "steadfast-witness", name: "The Steadfast Witness", desc: "Diberikan setelah membaca 1.000 chapter.", metric: "chapters", goal: 1000 }
     ];
     function getMemberDeedProgress(metrics) {
       return NOCTERRA_DEEDS.map(deed => ({ ...deed, value: metrics[deed.metric] || 0, earned: (metrics[deed.metric] || 0) >= deed.goal }));
@@ -2076,15 +2067,6 @@ footer { background:transparent !important; }
       return result;
     }
 
-    async function chatApi(path, options = {}) {
-      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
-      if (currentAuthSession?.access_token) headers.Authorization = `Bearer ${currentAuthSession.access_token}`;
-      const response = await fetch(`${NOCTERRA_API_URL}${path}`, { ...options, headers });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || `Permintaan chat gagal (${response.status}).`);
-      return result;
-    }
-
     async function readerApi(path, options = {}) {
       const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
       if (currentAuthSession?.access_token) headers.Authorization = `Bearer ${currentAuthSession.access_token}`;
@@ -2228,15 +2210,6 @@ footer { background:transparent !important; }
       return { commentResult, notifResult };
     }
 
-    window.setInterval(() => {
-      if (state.activeTab === "detail" && state.selectedNovelId) {
-        const cached = ui.realmMetrics[state.selectedNovelId];
-        if (!cached || Date.now() - Number(cached.updatedAt || 0) >= 18000) {
-          loadRealmMetrics(state.selectedNovelId, { silent: true });
-        }
-      }
-    }, 20000);
-
     async function persistMemberActivity() {
       if (!state.user.isRegistered || !currentAuthSession?.access_token) return;
       const result = await readerApi("/members/activity", {
@@ -2246,13 +2219,6 @@ footer { background:transparent !important; }
       if (result.member) currentServerMember = result.member;
     }
 
-    async function loadChatFromServer() {
-      const result = await chatApi("/chat");
-      state.chatMessages = Array.isArray(result.messages) ? result.messages : [];
-      saveState();
-      return result;
-    }
-
     async function loadLibraryFromServer() {
       const result = await libraryApi("/library");
       state.novels = Array.isArray(result.novels) ? result.novels : [];
@@ -2260,119 +2226,6 @@ footer { background:transparent !important; }
       state.upcomingRealms = Array.isArray(result.upcomingRealms) ? result.upcomingRealms : [];
       saveState();
       return result;
-    }
-
-    async function loadRealmMetrics(novelId, { silent = false } = {}) {
-      if (!novelId || ui.realmMetricsLoading[novelId]) return;
-      ui.realmMetricsLoading[novelId] = true;
-      try {
-        const result = await readerApi(`/realms/${encodeURIComponent(novelId)}/metrics`);
-        ui.realmMetrics[novelId] = {
-          ratingAverage: Number(result.metrics?.ratingAverage || 0),
-          ratingCount: Number(result.metrics?.ratingCount || 0),
-          readerCount: Number(result.metrics?.readerCount || 0),
-          appreciationCount: Number(result.metrics?.appreciationCount || 0),
-          chapterCount: Number(result.metrics?.chapterCount || 0),
-          myRating: Number(result.myRating || 0),
-          updatedAt: Date.now()
-        };
-        if (!Object.hasOwn(ui.realmRatingDrafts, novelId)) ui.realmRatingDrafts[novelId] = ui.realmMetrics[novelId].myRating;
-        if (state.activeTab === "detail" && String(state.selectedNovelId) === String(novelId)) updateRealmMetricsUI(novelId);
-      } catch (error) {
-        if (!silent) console.warn("NOCTERRA Realm metrics:", error);
-      } finally {
-        ui.realmMetricsLoading[novelId] = false;
-      }
-    }
-
-    async function loadRealmReviews(novelId, { silent = false } = {}) {
-      if (!novelId || ui.realmReviewLoading[novelId]) return;
-      ui.realmReviewLoading[novelId] = true;
-      if (!silent && state.activeTab === "detail" && state.detailSubTab === "review") render();
-      try {
-        const result = await readerApi(`/realms/${encodeURIComponent(novelId)}/reviews`);
-        ui.realmReviews[novelId] = { items: Array.isArray(result.reviews) ? result.reviews : [], mine: result.mine || null };
-        if (!Object.hasOwn(ui.realmReviewDrafts, novelId)) ui.realmReviewDrafts[novelId] = result.mine?.reviewText || "";
-      } catch (error) {
-        if (!silent) showToast(error.message || "Gagal memuat ulasan.");
-      } finally {
-        ui.realmReviewLoading[novelId] = false;
-        if (state.activeTab === "detail" && String(state.selectedNovelId) === String(novelId) && state.detailSubTab === "review") render();
-      }
-    }
-
-    async function submitRealmReview(novelId) {
-      if (!state.user.isRegistered || !currentAuthSession?.access_token) { showToast("Masuk sebagai Wanderer untuk menulis ulasan."); return; }
-      const field = document.getElementById("realm-review-text");
-      const reviewText = String(field?.value || "").trim();
-      if (reviewText.length < 10) { showToast("Ulasan minimal 10 karakter."); return; }
-      if (reviewText.length > 3000) { showToast("Ulasan maksimal 3.000 karakter."); return; }
-      try {
-        const result = await readerApi(`/realms/${encodeURIComponent(novelId)}/reviews`, { method: "POST", body: JSON.stringify({ reviewText }) });
-        ui.realmReviews[novelId] = { items: Array.isArray(result.reviews) ? result.reviews : [], mine: result.mine || null };
-        ui.realmReviewDrafts[novelId] = result.mine?.reviewText || reviewText;
-        render(); showToast(result.updated ? "Ulasan berhasil diperbarui." : "Ulasan berhasil diterbitkan.");
-      } catch (error) { showToast(error.message || "Gagal menyimpan ulasan."); }
-    }
-
-    async function deleteRealmReview(novelId) {
-      if (!window.confirm("Hapus ulasanmu untuk Realm ini?")) return;
-      try {
-        const result = await readerApi(`/realms/${encodeURIComponent(novelId)}/reviews`, { method: "DELETE" });
-        ui.realmReviews[novelId] = { items: Array.isArray(result.reviews) ? result.reviews : [], mine: null };
-        ui.realmReviewDrafts[novelId] = "";
-        render(); showToast("Ulasan berhasil dihapus.");
-      } catch (error) { showToast(error.message || "Gagal menghapus ulasan."); }
-    }
-
-    function updateRealmMetricsUI(novelId) {
-      const metrics = ui.realmMetrics[novelId];
-      if (!metrics || String(state.selectedNovelId) !== String(novelId)) return;
-      const setText = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = String(value); };
-      setText("realm-rating-average", metrics.ratingCount ? Number(metrics.ratingAverage).toFixed(1) : "—");
-      setText("realm-rating-count", `${Number(metrics.ratingCount || 0).toLocaleString("id-ID")} ratings`);
-      setText("realm-reader-count", Number(metrics.readerCount || 0).toLocaleString("id-ID"));
-      setText("realm-appreciation-count", Number(metrics.appreciationCount || 0).toLocaleString("id-ID"));
-      setText("realm-chapter-count", Number(metrics.chapterCount || 0).toLocaleString("id-ID"));
-      setText("realm-my-rating", metrics.myRating ? `Rating kamu: ${metrics.myRating}/5` : "Belum memberi rating");
-      document.querySelectorAll(".realm-rating-star[data-novel-id]").forEach(button => {
-        const value = Number(button.getAttribute("data-rating"));
-        const selected = value <= Number(ui.realmRatingDrafts[novelId] || metrics.myRating || 0);
-        button.classList.toggle("is-selected", selected);
-        button.setAttribute("aria-pressed", selected ? "true" : "false");
-      });
-    }
-
-    async function submitRealmRating(novelId) {
-      if (!state.user.isRegistered || !currentAuthSession?.access_token) {
-        showToast("Masuk sebagai Wanderer untuk memberi Reader Rating.");
-        return;
-      }
-      const rating = Number(ui.realmRatingDrafts[novelId] || 0);
-      if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-        showToast("Pilih rating dari 1 sampai 5 bintang.");
-        return;
-      }
-      try {
-        const result = await readerApi(`/realms/${encodeURIComponent(novelId)}/rating`, {
-          method: "POST",
-          body: JSON.stringify({ rating })
-        });
-        ui.realmMetrics[novelId] = {
-          ratingAverage: Number(result.metrics?.ratingAverage || 0),
-          ratingCount: Number(result.metrics?.ratingCount || 0),
-          readerCount: Number(result.metrics?.readerCount || 0),
-          appreciationCount: Number(result.metrics?.appreciationCount || 0),
-          chapterCount: Number(result.metrics?.chapterCount || 0),
-          myRating: Number(result.myRating || rating),
-          updatedAt: Date.now()
-        };
-        ui.realmRatingDrafts[novelId] = Number(result.myRating || rating);
-        updateRealmMetricsUI(novelId);
-        showToast("Reader Rating berhasil disimpan.");
-      } catch (error) {
-        showToast(error.message || "Reader Rating gagal disimpan.");
-      }
     }
 
     // Sinkronkan kronologi rilisan ketika tabel chapters menerima publikasi/perubahan baru.
@@ -2494,7 +2347,6 @@ footer { background:transparent !important; }
       novels: [],
       chapters: [],
       chapterComments: [],
-      chatMessages: [],
       leaderboardSeed: [],
       complaintMessages: []
     };
@@ -2861,9 +2713,6 @@ footer { background:transparent !important; }
       showReaderChapterDrawer: false,
       activeFootnoteText: null,
       activeParagraphId: null,
-      chatCategory: "The Grand Hall",
-      chatFilterCategory: "All",
-      chatReplyTo: null,
       commentReplyToId: null,
       collapsedCommentReplies: {},
       editingCommentTarget: null,
@@ -2872,12 +2721,6 @@ footer { background:transparent !important; }
       confirmDeleteModal: null,
       adminReplyModal: null,
       editingNotificationId: null,
-      realmMetrics: {},
-      realmRatingDrafts: {},
-      realmMetricsLoading: {},
-      realmReviews: {},
-      realmReviewLoading: {},
-      realmReviewDrafts: {},
       leaderboardPeriod: "realtime",
       periodicLeaderboards: {}
     };
@@ -3094,7 +2937,6 @@ footer { background:transparent !important; }
       saveState();
       syncUrlAndSeo({ push: true });
       render();
-      if (tab === "detail" && extra.novelId) loadRealmMetrics(extra.novelId, { silent: true });
       if (resumeParagraphId) {
         let attempts = 0;
         const scrollToParagraph = () => {
@@ -3343,12 +3185,11 @@ footer { background:transparent !important; }
       const items = [
         { id: "beranda", label: "Realm", icon: `<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>` },
         { id: "katalog", label: "Archive", icon: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>` },
-        { id: "percakapan", label: "Gathering", icon: `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>` },
         { id: "peringkat", label: "Ranking", icon: `<path d="M8 21h8M12 17v4M7 4h10l-1 8H8L7 4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/><path d="M9 4V2h6v2"/>` },
         { id: "akun", label: "Sanctum", icon: `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>` }
       ];
       return `
-        <nav class="bottom-nav-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-40 border-t border-sub bg-pri px-1 py-1.5 grid grid-cols-5">
+        <nav class="bottom-nav-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-40 border-t border-sub bg-pri px-1 py-1.5 grid grid-cols-4">
           ${items.map(item => {
             const isActive = state.activeTab === item.id || (item.id === "katalog" && state.activeTab === "detail") || (item.id === "akun" && state.activeTab === "lexicon");
             return `
@@ -3404,7 +3245,6 @@ footer { background:transparent !important; }
             <button data-action="nav" data-tab="codex" class="hover:text-acc">The Chronicles</button>
             <button data-action="nav" data-tab="lexicon" class="hover:text-acc">The Lexicon</button>
             <button data-action="nav" data-tab="peringkat" class="hover:text-acc">Hall of Ascendants</button>
-            <button data-action="nav" data-tab="percakapan" class="hover:text-acc">The Gathering</button>
             <button data-action="nav" data-tab="privacy" class="hover:text-acc">Privacy Policy</button>
             <button data-action="nav" data-tab="terms" class="hover:text-acc">Terms of Service</button>
             <a href="mailto:nocterrars@gmail.com" class="hover:text-acc">Service Desk</a>
@@ -3773,16 +3613,12 @@ footer { background:transparent !important; }
             "title": "The Hidden Orders",
             "tag": "COMMUNITY AND PARTICIPATION",
             "summary": "Wanderers adalah komunitas pembaca NOCTERRA. Mereka menjelajahi karya, mengikuti perkembangan Realm, dan berinteraksi tanpa harus menjadi bagian dari kanon fiksi.",
-            "record": "The Gathering adalah ruang komunitas untuk percakapan, berbagi wawasan, dan membangun hubungan antarpembaca. Aturan komunitas berlaku sebagai tata kelola platform. Character Record adalah profil anggota yang menampilkan identitas akun, pen name, emblem, dan rekam aktivitas yang diizinkan.",
+            "record": "Character Record adalah profil anggota yang menampilkan identitas akun, pen name, emblem, dan rekam aktivitas yang diizinkan.",
             "principle": "Diskusi harus menghormati penulis, pembaca, perbedaan interpretasi, dan batas antara teori penggemar dengan informasi resmi.",
             "sections": [
                   {
                         "heading": "The Wanderers",
                         "body": "Wanderers adalah komunitas pembaca NOCTERRA. Mereka menjelajahi karya, mengikuti perkembangan Realm, dan berinteraksi tanpa harus menjadi bagian dari kanon fiksi."
-                  },
-                  {
-                        "heading": "The Gathering",
-                        "body": "The Gathering adalah ruang komunitas untuk percakapan, berbagi wawasan, dan membangun hubungan antarpembaca. Aturan komunitas berlaku sebagai tata kelola platform."
                   },
                   {
                         "heading": "Character Record",
@@ -4117,9 +3953,7 @@ footer { background:transparent !important; }
       { term:"The Grand Archive", type:"Feature", meaning:"Katalog utama yang memuat proyek novel beserta chapter yang telah diterbitkan.", note:"Gunakan bagian ini untuk menemukan karya. Fungsinya berbeda dari The Chronicles dan The Lexicon." },
       { term:"The Manuscript", type:"Feature", meaning:"Antarmuka membaca yang menampilkan chapter dari suatu Realm.", note:"Teks chapter dan format penulisannya merupakan bagian dari karya, sehingga tidak boleh diubah akibat pembaruan lore platform." },
       { term:"The Chronicles", type:"Reference", meaning:"Ensiklopedia yang memuat mitologi platform, prinsip, catatan, dan lore NOCTERRA yang telah ditetapkan.", note:"Bagian ini mencatat Nexus dan kanon platform. Isinya tidak boleh menggantikan kanon novel yang berdiri sendiri." },
-      { term:"The Lexicon", type:"Reference", meaning:"Glosarium yang memuat istilah resmi, nama, label fitur, beserta maknanya.", note:"Bagian ini menjaga konsistensi istilah, bukan menyajikan sejarah naratif atau katalog novel." },
-      { term:"The Gathering", type:"Community", meaning:"Ruang komunitas tempat para Wanderers berdiskusi tentang cerita dan berinteraksi.", note:"Aktivitas komunitas terpisah dari peristiwa fiksi di dalam setiap Realm." },
-      { term:"Wanderer", type:"Community", meaning:"Anggota atau pembaca NOCTERRA yang menjelajahi karya-karya di The Grand Archive.", note:"Identitas dalam platform, bukan kelas karakter yang diterapkan kepada tokoh novel." },
+      { term:"The Lexicon", type:"Reference", meaning:"Glosarium yang memuat istilah resmi, nama, label fitur, beserta maknanya.", note:"Bagian ini menjaga konsistensi istilah, bukan menyajikan sejarah naratif atau katalog novel." },      { term:"Wanderer", type:"Community", meaning:"Anggota atau pembaca NOCTERRA yang menjelajahi karya-karya di The Grand Archive.", note:"Identitas dalam platform, bukan kelas karakter yang diterapkan kepada tokoh novel." },
       { term:"Character Record", type:"Feature", meaning:"Profil anggota yang memuat identitas, progres membaca, karya tersimpan, dan catatan partisipasi.", note:"Ini adalah profil platform, bukan lembar karakter dari semesta fiksi sebuah novel." },
       { term:"Hierarchy", type:"Progression", meaning:"Sistem tingkatan anggota yang mencerminkan akumulasi partisipasi di platform.", note:"Batas setiap tier dan catatan anggota tetap dipertahankan saat nama tampilan diperbarui." },
       { term:"Resonance", type:"Progression", meaning:"Nilai reputasi atau partisipasi yang diperoleh dari aktivitas anggota.", note:"Sistem ini sebaiknya menghargai aktivitas yang bermakna, bukan sekadar klik atau tindakan berulang yang bersifat spam." },
@@ -4272,35 +4106,6 @@ footer { background:transparent !important; }
                 <button data-action="nav" data-tab="katalog" class="px-3 py-2 rounded-lg btn-accent text-xs font-semibold shrink-0">Explore</button>
               </div>
             `}
-          </section>
-
-          <section class="p-3.5 sm:p-4 rounded-xl surface space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h2 class="font-literary text-lg sm:text-xl font-bold">Member Honors</h2>
-                <p class="text-[11px] text-mut">Tiga Wanderer dengan jejak perjalanan membaca tertinggi.</p>
-              </div>
-              <button data-action="nav" data-tab="peringkat" class="text-xs font-semibold text-acc px-2.5 py-1.5 rounded-lg border border-sub bg-pri shrink-0">View Ascendants →</button>
-            </div>
-            ${(() => {
-              const slots = [
-                { member: topMembers[1] || null, rank: 2, height: 72, cls: "second" },
-                { member: topMembers[0] || null, rank: 1, height: 104, cls: "first" },
-                { member: topMembers[2] || null, rank: 3, height: 58, cls: "third" }
-              ];
-              return `<div class="podium-grid">${slots.map(slot => {
-                const member = slot.member;
-                const tier = member ? getTierForCount(member.readCount) : null;
-                return `<div class="podium-slot ${slot.cls}">
-                  <div ${member ? `data-action="open-member-profile" data-pen-name="${escapeHtml(member.penName)}"` : ""} class="podium-person ${member ? "cursor-pointer hover:bg-ele" : "opacity-70"}">
-                    <div class="podium-avatar">${member ? getEmblemSvg(member.emblem) : "<span>✦</span>"}</div>
-                    <div class="text-[11px] font-bold truncate">${member ? `${escapeHtml(member.penName)}${member.isCurrentUser ? " (You)" : ""}` : "Awaiting Wanderer"}</div>
-                    <div class="text-[9px] text-mut truncate mt-0.5">${member ? `${tier.name} · ${member.xp.toLocaleString("id-ID")} Resonance Points` : "Menanti Wanderer berikutnya"}</div>
-                  </div>
-                  <div class="podium-step" style="height:${slot.height}px">${slot.rank}</div>
-                </div>`;
-              }).join("")}</div>`;
-            })()}
           </section>
 
           ${scheduledNovels.length > 0 ? `<section>
@@ -4635,15 +4440,8 @@ footer { background:transparent !important; }
       const q = state.chapterSearchQuery.trim().toLowerCase();
       const filteredChaps = q ? allChaps.filter(c => String(c.title || "").toLowerCase().includes(q) || String(c.number).includes(q)) : allChaps;
       const hasUnreadInfo = announcements.some(a => a.unread);
-      const metrics = ui.realmMetrics[novel.id] || { ratingAverage: 0, ratingCount: 0, readerCount: 0, appreciationCount: allChaps.reduce((sum, c) => sum + (Number(c.appreciations) || 0), 0), chapterCount: allChaps.length, myRating: 0 };
-      const draftRating = Number(ui.realmRatingDrafts[novel.id] || metrics.myRating || 0);
       const statusLabel = String(novel.status || "Ongoing");
       const tags = Array.isArray(novel.categories) ? novel.categories : [];
-      const ratingStars = Array.from({ length: 5 }, (_, index) => {
-        const value = index + 1;
-        return `<button type="button" data-action="set-realm-rating" data-rating="${value}" data-novel-id="${novel.id}" aria-label="Beri ${value} bintang" aria-pressed="${draftRating === value}" class="realm-rating-star ${draftRating >= value ? 'is-selected' : ''}">★</button>`;
-      }).join("");
-
       return `
         <main class="realm-detail-page px-3 sm:px-4 pt-3 pb-5 space-y-4 flex-1">
           <div class="flex items-center justify-between gap-2">
@@ -4655,7 +4453,6 @@ footer { background:transparent !important; }
             <div class="flex items-stretch gap-3.5 sm:gap-4">
               <div class="realm-cover-frame">
                 ${renderNovelCover(novel, "realm-detail-cover w-[min(38vw,150px)] aspect-[2/3] object-cover rounded-[14px]")}
-                <span class="realm-status-badge">${escapeHtml(statusLabel)}</span>
               </div>
               <div class="realm-detail-info min-w-0 flex-1 text-left pt-0.5">
                 <div class="min-w-0">
@@ -4668,14 +4465,7 @@ footer { background:transparent !important; }
                 </div>
               </div>
             </div>
-            <div class="mt-3 pt-3 border-t border-sub space-y-2.5">
-              <div class="realm-section-divider"><span>✦ ARCHIVE METRICS ✦</span></div>
-              <div class="grid grid-cols-3 gap-1 rounded-xl border border-str bg-sur p-2">
-                <div class="text-center min-w-0 px-0.5"><div class="text-[8px] uppercase tracking-wider text-sec">Reader Rating</div><div id="realm-rating-average" class="font-literary text-lg font-bold text-acc mt-1">${metrics.ratingCount ? Number(metrics.ratingAverage).toFixed(1) : "—"}</div><div id="realm-rating-count" class="text-[8px] text-mut">${Number(metrics.ratingCount || 0).toLocaleString("id-ID")} ratings</div></div>
-                <div class="text-center min-w-0 px-0.5 border-x border-sub"><div class="text-[8px] uppercase tracking-wider text-sec">Wanderers</div><div id="realm-reader-count" class="font-literary text-lg font-bold mt-1">${Number(metrics.readerCount || 0).toLocaleString("id-ID")}</div><div class="text-[8px] text-mut">Unique readers</div></div>
-                <div class="text-center min-w-0 px-0.5"><div class="text-[8px] uppercase tracking-wider text-sec">Appreciations</div><div id="realm-appreciation-count" class="font-literary text-lg font-bold text-acc mt-1">${Number(metrics.appreciationCount || 0).toLocaleString("id-ID")}</div><div class="text-[8px] text-mut">Total</div></div>
-              </div>
-            </div>
+
           </section>
 
           <section class="surface rounded-2xl border border-sub p-3.5 space-y-2.5">
@@ -4694,10 +4484,9 @@ footer { background:transparent !important; }
           })()}
 
           <section class="surface rounded-2xl border border-sub p-3.5 space-y-3">
-            <div class="grid ${['completed','complete','finished','tamat','selesai'].includes(String(statusLabel).toLowerCase()) ? 'grid-cols-2' : 'grid-cols-3'} p-1 rounded-xl border border-sub bg-sur gap-1">
+            <div class="grid ${['completed','complete','finished','tamat','selesai'].includes(String(statusLabel).toLowerCase()) ? 'grid-cols-1' : 'grid-cols-2'} p-1 rounded-xl border border-sub bg-sur gap-1">
               <button data-action="set-detail-tab" data-subtab="bab" class="py-2 rounded-lg text-[10px] font-semibold ${state.detailSubTab === 'bab' ? 'btn-accent' : 'text-sec'}">Chapter List</button>
               ${['completed','complete','finished','tamat','selesai'].includes(String(statusLabel).toLowerCase()) ? '' : `<button data-action="set-detail-tab" data-subtab="informasi" class="py-2 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 ${state.detailSubTab === 'informasi' ? 'btn-accent' : 'text-sec'}"><span>Notice</span>${hasUnreadInfo ? `<span class="w-1.5 h-1.5 rounded-full" style="background:var(--danger)"></span>` : ""}</button>`}
-              <button data-action="set-detail-tab" data-subtab="review" class="py-2 rounded-lg text-[10px] font-semibold ${state.detailSubTab === 'review' ? 'btn-accent' : 'text-sec'}">Review</button>
             </div>
             ${state.detailSubTab === "bab" ? `
               <div class="space-y-2.5">
@@ -4705,101 +4494,10 @@ footer { background:transparent !important; }
                 <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-semibold">${allChaps.length} Chapters ${q ? `· ${filteredChaps.length} results` : ''}</span><div class="inline-flex rounded-lg border border-sub bg-sur p-0.5"><button type="button" data-action="set-detail-chapter-sort" data-sort="terbaru" class="px-2 py-1 rounded-md text-[9px] font-semibold ${chapterSort === 'terbaru' ? 'btn-accent' : 'text-sec'}">Latest</button><button type="button" data-action="set-detail-chapter-sort" data-sort="terlama" class="px-2 py-1 rounded-md text-[9px] font-semibold ${chapterSort === 'terlama' ? 'btn-accent' : 'text-sec'}">Oldest</button></div></div>
                 <div class="divide-y divide-[var(--border-subtle)]">${filteredChaps.length ? filteredChaps.map(chap => { const isRead = state.user.readChapterIds.includes(chap.id); const displayDate = chap.publishedAt ? formatChapterListTime(chap.publishedAt, chap.publishDate) : chap.publishDate; return `<div data-action="open-reader" data-chapter-id="${chap.id}" class="py-3 px-1 flex items-center justify-between gap-2 cursor-pointer active:opacity-70"><div class="min-w-0 flex-1"><div class="flex items-center gap-2">${!isRead ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:var(--accent-primary)"></span>` : ''}<h3 class="text-[12px] leading-snug break-words ${isRead ? 'font-normal text-mut' : 'font-semibold'}">${escapeHtml(chap.title)}</h3></div><div class="text-[10px] mt-1 text-mut">${escapeHtml(displayDate || '')}</div></div><span class="text-[9px] text-mut shrink-0">${isRead ? 'Read' : 'Unread'} →</span></div>`; }).join('') : `<div class="p-5 text-center text-[11px] text-mut">Tidak ada chapter yang sesuai.</div>`}</div>
               </div>
-            ` : state.detailSubTab === "review" ? (() => { const reviewState = ui.realmReviews[novel.id] || { items: [], mine: null }; const mine = reviewState.mine; const reviewDraft = ui.realmReviewDrafts[novel.id] || mine?.reviewText || ""; return `<div class="space-y-4">
-              <div class="space-y-1"><div class="realm-small-kicker">WANDERERS’ VOICE</div><h3 class="font-literary text-base font-bold text-acc">Reader Rating</h3><p class="text-[11px] text-sec">Satu Wanderer memiliki satu rating dan satu ulasan untuk setiap Realm. Keduanya dapat diperbarui.</p></div>
-              <div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-1 realm-rating-control">${ratingStars}</div><span id="realm-my-rating" class="text-[10px] text-mut">${metrics.myRating ? `Rating kamu: ${metrics.myRating}/5` : 'Belum memberi rating'}</span></div>
-              ${state.user.isRegistered ? `<button data-action="submit-realm-rating" data-novel-id="${novel.id}" class="realm-primary-action rounded-lg px-4 py-2 text-[10px] font-bold w-full">${metrics.myRating ? 'Update Rating' : 'Submit Rating'}</button>` : `<p class="text-[10px] text-mut">Masuk sebagai Wanderer untuk memberikan rating dan ulasan.</p>`}
-              <div class="border-t border-sub pt-3 space-y-2.5"><div><h3 class="font-literary text-base font-bold text-acc">Realm Reviews</h3><p class="text-[10px] text-sec">Setiap Wanderer hanya dapat menerbitkan satu ulasan untuk Realm ini.</p></div>
-                ${state.user.isRegistered ? `<div class="space-y-2"><textarea id="realm-review-text" rows="4" maxlength="3000" placeholder="Tuliskan ulasanmu tentang cerita, karakter, dan dunia Realm ini..." class="w-full rounded-xl border border-str bg-sur p-3 text-xs leading-relaxed focus:outline-none">${escapeHtml(reviewDraft)}</textarea><div class="flex items-center justify-between gap-2"><span class="text-[9px] text-mut">${mine ? 'Mengedit ulasan milikmu' : 'Ulasan akan tampil sebagai entri independen'}</span><button data-action="submit-realm-review" data-novel-id="${novel.id}" class="realm-primary-action rounded-lg px-3 py-2 text-[10px] font-bold">${mine ? 'Update Review' : 'Publish Review'}</button></div></div>` : `<p class="text-[10px] text-mut">Masuk sebagai Wanderer untuk menulis ulasan.</p>`}
-                ${ui.realmReviewLoading[novel.id] ? `<p class="text-[10px] text-mut text-center py-3">Memuat ulasan...</p>` : (reviewState.items || []).length ? `<div class="space-y-2">${reviewState.items.map(item => `<article class="realm-review-card space-y-1.5"><div class="flex items-center justify-between gap-2"><strong class="text-[11px]">${escapeHtml(item.penName || 'Wanderer')}</strong><time class="text-[9px] text-mut">${escapeHtml(item.createdAt ? new Date(item.createdAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "") }</time></div><p class="text-[11px] leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.reviewText)}</p>${String(item.memberId) === String(mine?.memberId || '') ? `<div class="flex justify-end"><button data-action="delete-realm-review" data-novel-id="${novel.id}" class="text-[9px] text-danger font-semibold">Delete Review</button></div>` : ''}</article>`).join('')}</div>` : `<div class="rounded-xl border border-dashed border-sub p-5 text-center text-[10px] text-mut">Belum ada ulasan untuk Realm ini.</div>`}
-              </div></div>`; })() : `<div class="space-y-2.5">${announcements.length ? announcements.map(ann => { const annDate = ann.createdAt ? formatShortDate(ann.createdAt) : ann.date; return `<div data-action="read-announcement" data-novel-id="${novel.id}" data-ann-id="${ann.id}" class="p-3 rounded-xl surface cursor-pointer space-y-1.5 ${ann.unread ? 'border-str bg-ele' : ''}"><div class="flex items-center justify-between gap-2"><h3 class="text-[11px] font-bold">${escapeHtml(ann.title)}</h3><span class="text-[9px] text-mut">${escapeHtml(annDate || '')}</span></div><div class="text-[11px] text-sec leading-relaxed">${renderAnnouncementContent(ann.content)}</div>${ann.unread ? `<div class="text-[9px] font-semibold text-acc">Tap to mark as read</div>` : ''}</div>`; }).join('') : `<div class="p-5 text-center text-[11px] text-mut">Belum ada Realm Notices.</div>`}</div>`}
+            ` : `<div class="space-y-2.5">${announcements.length ? announcements.map(ann => { const annDate = ann.createdAt ? formatShortDate(ann.createdAt) : ann.date; return `<div data-action="read-announcement" data-novel-id="${novel.id}" data-ann-id="${ann.id}" class="p-3 rounded-xl surface cursor-pointer space-y-1.5 ${ann.unread ? 'border-str bg-ele' : ''}"><div class="flex items-center justify-between gap-2"><h3 class="text-[11px] font-bold">${escapeHtml(ann.title)}</h3><span class="text-[9px] text-mut">${escapeHtml(annDate || '')}</span></div><div class="text-[11px] text-sec leading-relaxed">${renderAnnouncementContent(ann.content)}</div>${ann.unread ? `<div class="text-[9px] font-semibold text-acc">Tap to mark as read</div>` : ''}</div>`; }).join('') : `<div class="p-5 text-center text-[11px] text-mut">Belum ada Realm Notices.</div>`}</div>`}
           </section>
         </main>
         ${renderFooter()}
-      `;
-    }
-
-    function getChatChannel(category) {
-      const legacy = {
-        "Umum":"The Commons", "Request":"Realm Discussions", "Saran":"Realm Discussions", "Koreksi":"Realm Discussions", "Report an Issue":"The Commons",
-        "The Grand Hall":"The Commons", "The Crimson Tavern":"The Commons", "The Scribe's Desk":"Realm Discussions", "The Lost Scrolls":"Realm Discussions"
-      };
-      return legacy[category] || category || "The Commons";
-    }
-
-    ui.chatCategory = getChatChannel(ui.chatCategory);
-    if (ui.chatFilterCategory !== "All") ui.chatFilterCategory = getChatChannel(ui.chatFilterCategory);
-
-    function renderPercakapan() {
-      const channels = [
-        { id: "The Commons", slug: "commons", icon: "M3 10.5 12 3l9 7.5V21H3Z M9 21v-7h6v7", title: "The Commons", desc: "Ruang obrolan santai, perkenalan, dan percakapan antar-Wanderers." },
-        { id: "Realm Discussions", slug: "realm-discussions", icon: "M4 5h16v14H4z M8 9h8 M8 13h5", title: "Realm Discussions", desc: "Diskusi tentang kisah, karakter, chapter, dan proyek Realm di Nocterra." },
-        { id: "The Notice Board", slug: "notice-board", icon: "M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h4", title: "The Notice Board", desc: "Pengumuman resmi dan informasi penting dari pengelola Nocterra." }
-      ];
-      const activeChannel = channels.find(c => c.id === ui.chatFilterCategory) || null;
-      const sortedMessages = [...state.chatMessages]
-        .filter(msg => !activeChannel || getChatChannel(msg.category) === activeChannel.id)
-        .sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
-
-      return `
-        <main class="chat-scroll-area px-3 pt-4 pb-44 space-y-4 flex-1">
-          <section class="space-y-1">
-            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-acc">THE GATHERING · A PLACE BEYOND THE REALMS</span>
-            <h1 class="font-literary text-3xl font-bold text-acc">The Gathering</h1>
-            <p class="text-xs text-sec">Tempat persinggahan para Wanderers untuk berbagi cerita, berdiskusi, dan mengikuti kabar Nocterra.</p>
-            <button data-action="nav" data-tab="peringkat" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-str text-acc text-[11px] font-bold">THE ASCENDANTS · VIEW ASCENDANTS →</button>
-          </section>
-          <section class="chat-room space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div><div class="text-xs font-bold">Gathering Chambers</div><div class="text-[10px] text-mut">Pilih ruang sesuai tujuan percakapan.</div></div>
-              <span class="text-[10px] text-mut">${state.chatMessages.length} pesan</span>
-            </div>
-            <button type="button" data-action="set-chat-filter" data-cat="All" class="w-full text-left rounded-lg border px-3 py-2 ${!activeChannel ? 'btn-accent' : 'border-sub bg-sur text-sec'}">
-              <span class="block text-[11px] font-bold">All Chambers</span><span class="block text-[10px] opacity-80">Lihat percakapan dari seluruh ruang komunitas.</span>
-            </button>
-            <div class="grid grid-cols-1 gap-1.5">
-              ${channels.map(ch => {
-                const count = state.chatMessages.filter(m => getChatChannel(m.category) === ch.id).length;
-                const active = ui.chatFilterCategory === ch.id;
-                return `<button type="button" data-action="set-chat-filter" data-cat="${ch.id}" aria-pressed="${active}" class="w-full flex items-start gap-2.5 text-left rounded-lg border px-3 py-2.5 transition-colors ${active ? 'btn-accent' : 'border-sub bg-sur text-sec'}"><span class="w-7 h-7 shrink-0 rounded-md border border-current/20 flex items-center justify-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="w-4 h-4"><path d="${ch.icon}" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="min-w-0 flex-1"><span class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold"># ${ch.title}</span><span class="text-[9px] opacity-75">${count}</span></span><span class="block text-[10px] leading-snug opacity-80 mt-0.5">${ch.desc}</span></span></button>`;
-              }).join("")}
-            </div>
-          </section>
-          ${activeChannel ? `<section class="px-1 py-1"><div class="text-[10px] font-bold uppercase tracking-wider text-acc">SEDANG MEMASUKI</div><div class="font-literary text-xl font-bold"># ${activeChannel.title}</div><p class="text-[11px] text-sec">${activeChannel.desc}</p></section>` : `<section class="px-1 py-1"><div class="font-literary text-xl font-bold">The Gathering Hall</div><p class="text-[11px] text-sec">Percakapan dari seluruh ruang ditampilkan di sini.</p></section>`}
-          <section class="space-y-2.5 pb-2">
-            ${sortedMessages.length ? sortedMessages.map(msg => {
-              const mine = state.user.isRegistered && msg.authorName === state.user.penName;
-              return `
-                <div class="chat-message-row ${mine ? 'mine' : ''}">
-                  ${!mine ? `<div class="w-7 h-7 rounded-full border border-sub bg-ele p-1.5 text-acc shrink-0">${getEmblemSvg(msg.authorEmblem)}</div>` : ""}
-                  <div class="min-w-0 flex flex-col ${mine ? 'items-end' : 'items-start'}">
-                    <div class="flex items-center gap-1.5 px-1 mb-0.5 ${mine ? 'flex-row-reverse' : ''}">
-                      <span class="text-[10px] font-bold">${mine ? 'Anda' : escapeHtml(msg.authorName)}</span>
-                      <span class="text-[9px] text-mut">${TIERS[Math.max(0,Math.min(9,Number(msg.authorTier)||0))]?.name || "Unmarked Wanderer"}</span>
-                      ${msg.isPinned ? `<span class="text-[9px] text-acc" aria-label="Pinned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3 h-3"><path d="m16 3 5 5-4 1-4 4-1 5-2-2-4 5 1-7-2-2 5-1 4-4z"/></svg></span>` : ""}
-                    </div>
-                    <div class="chat-bubble">
-                      ${msg.replyTo ? `<div class="mb-1.5 px-2 py-1 rounded-md bg-ele border-l-2 text-[9px] text-sec" style="border-left-color:var(--accent-primary)"><b class="text-acc">Replying to @${escapeHtml(msg.replyTo.authorName)}</b><div class="line-clamp-1">${escapeHtml(msg.replyTo.text)}</div></div>` : ""}
-                      <p>${formatTextWithMentions(msg.text)}</p>
-                      <div class="flex items-center justify-between gap-3 mt-1.5">
-                        <span data-live-ts="${msg.createdAt || ''}" data-live-mode="chat" class="text-[9px] text-mut">${escapeHtml(formatChatTimestamp(msg.createdAt, msg.timestamp))}</span>
-                        <button data-action="reply-chat" data-msg-id="${msg.id}" class="text-[9px] font-semibold text-acc">Balas</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join("") : `<div class="p-5 text-center rounded-xl surface"><div class="font-literary text-base font-bold">Belum Ada Bisikan</div><p class="text-[11px] text-mut mt-1">Belum ada pesan di ruang ini. Jadilah yang pertama membuka percakapan.</p></div>`}
-          </section>
-        </main>
-        <div class="chat-composer-bar fixed bottom-[58px] left-1/2 -translate-x-1/2 w-full z-30 border-t border-sub bg-sur px-3 py-2 space-y-1.5 transition-[bottom] duration-150">
-          ${ui.chatReplyTo ? `<div class="flex items-center justify-between px-2.5 py-1 rounded-lg bg-ele text-[10px]"><span class="truncate">Replying to <strong>@${escapeHtml(ui.chatReplyTo.authorName)}</strong>: "${escapeHtml(ui.chatReplyTo.text)}"</span><button data-action="cancel-chat-reply" class="ml-2 font-bold text-mut">✕</button></div>` : ""}
-          <div class="flex items-center justify-between gap-2 px-1"><span class="text-[10px] text-mut">Sending to <strong class="text-acc"># ${escapeHtml(ui.chatCategory)}</strong></span><span class="text-[9px] text-mut">Pilih kanal di atas untuk berpindah</span></div>
-          <form id="chat-form" class="flex items-center gap-2">
-            <input type="text" id="chat-input" placeholder="${state.user.isRegistered ? `Tulis pesan sebagai ${state.user.penName}...` : 'Tulis pesan (daftar nama pena di Character Record)...'}" class="flex-1 min-w-0 py-2.5 px-3 rounded-full border border-str bg-pri text-xs focus:outline-none" required />
-            <button type="submit" class="py-2.5 px-4 rounded-full btn-accent text-xs font-semibold shrink-0">Send</button>
-          </form>
-        </div>
       `;
     }
 
@@ -5845,22 +5543,7 @@ footer { background:transparent !important; }
           </div>
 
           <div class="p-4 rounded-xl surface space-y-3">
-            <h3 class="font-literary text-lg font-bold">Moderasi Comments dan Obrolan</h3>
-            <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
-              <div class="text-[11px] font-semibold text-mut">Gathering Messages (${state.chatMessages.length})</div>
-              ${state.chatMessages.map(m => `
-                <div class="p-2 rounded-lg border border-sub bg-pri flex items-center justify-between gap-2 text-xs">
-                  <div class="min-w-0">
-                    <span class="font-bold">${escapeHtml(m.authorName)}:</span>
-                    <span class="text-sec">${escapeHtml(m.text)}</span>
-                  </div>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <button type="button" data-action="admin-pin-chat" data-msg-id="${m.id}" class="px-2 py-1 rounded border border-str text-[10px]">${m.isPinned ? 'Lepas Pin' : 'Pin'}</button>
-                    <button type="button" data-action="admin-del-chat" data-msg-id="${m.id}" class="px-2 py-1 rounded border border-sub text-[10px]" style="color:var(--danger);">Delete</button>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
+            <h3 class="font-literary text-lg font-bold">Moderasi Comments</h3>
 
             <div class="space-y-2 max-h-64 overflow-y-auto pt-3 border-t border-sub pr-1">
               <div class="text-[11px] font-semibold text-mut">Comments Chapter dan Paragraf (${state.chapterComments.length})</div>
@@ -6510,7 +6193,6 @@ footer { background:transparent !important; }
           case "beranda": content += renderHome(); break;
           case "katalog": content += renderCatalog(); break;
           case "detail": content += renderNovelDetail(); break;
-          case "percakapan": content += renderPercakapan(); break;
           case "peringkat": content += renderLeaderboard(); break;
           case "codex": content += renderCodex(); break;
           case "lexicon": content += renderLexicon(); break;
@@ -6526,9 +6208,6 @@ footer { background:transparent !important; }
       content += renderModals();
       app.innerHTML = content;
       attachDynamicListeners();
-      if (state.activeTab === "detail" && state.selectedNovelId && !ui.realmMetrics[state.selectedNovelId]) {
-        loadRealmMetrics(state.selectedNovelId, { silent: true });
-      }
       if (isReader && state.selectedChapterId) ensureReaderChapterContent(state.selectedChapterId);
       syncViewportComposer();
       if (state.activeTab === "akun" && state.isAdminUnlocked && state.adminSubTab === "editor") {
@@ -6699,32 +6378,6 @@ footer { background:transparent !important; }
 
       document.getElementById("google-member-login")?.addEventListener("click", () => startGoogleLogin("member"));
       document.getElementById("google-admin-login")?.addEventListener("click", () => startGoogleLogin("admin"));
-
-      const chatForm = document.getElementById("chat-form");
-      if (chatForm) {
-        chatForm.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          if (!state.user.isRegistered) { showToast("Please register a pen name in the Account tab before sending a message."); return; }
-          const input = document.getElementById("chat-input");
-          const text = input?.value.trim();
-          if (!text) return;
-          const submitButton = chatForm.querySelector("button[type='submit']");
-          if (submitButton) submitButton.disabled = true;
-          try {
-            const result = await chatApi("/chat", { method: "POST", body: JSON.stringify({ category: ui.chatCategory, text, replyTo: ui.chatReplyTo || null }) });
-            if (result.message) {
-              state.chatMessages = [...state.chatMessages.filter(m => m.id !== result.message.id), result.message];
-              saveState();
-            }
-            ui.chatReplyTo = null;
-            render();
-          } catch (error) {
-            showToast(error.message || "Pesan gagal dikirim.");
-          } finally {
-            if (submitButton) submitButton.disabled = false;
-          }
-        });
-      }
 
       const chapCommentForm = document.getElementById("chapter-comment-form");
       if (chapCommentForm) {
@@ -7163,10 +6816,6 @@ footer { background:transparent !important; }
       updateFloatingSelectionToolbars();
     }
 
-    document.addEventListener("input", (e) => {
-      if (e.target?.id === "realm-review-text" && state.selectedNovelId) ui.realmReviewDrafts[state.selectedNovelId] = e.target.value;
-    });
-
     document.addEventListener("click", async (e) => {
       const fnBtn = e.target.closest(".footnote-ref");
       if (fnBtn && state.activeTab === "reader") {
@@ -7352,16 +7001,6 @@ footer { background:transparent !important; }
               navigateTo("detail", { novelId: state.selectedNovelId });
             }
             return;
-          case "set-realm-rating": {
-            const novelId = actionEl.getAttribute("data-novel-id");
-            if (!state.user.isRegistered || !currentAuthSession?.access_token) { showToast("Masuk sebagai Wanderer untuk memberi Reader Rating."); return; }
-            ui.realmRatingDrafts[novelId] = Math.max(1, Math.min(5, Number(actionEl.getAttribute("data-rating")) || 0));
-            render();
-            return;
-          }
-          case "submit-realm-rating":
-            await submitRealmRating(actionEl.getAttribute("data-novel-id"));
-            return;
           case "toggle-bookmark":
             toggleBookmarks(actionEl.getAttribute("data-novel-id"));
             return;
@@ -7404,16 +7043,9 @@ footer { background:transparent !important; }
             state.detailSubTab = actionEl.getAttribute("data-subtab");
             saveState();
             render();
-            if (state.detailSubTab === "review") loadRealmReviews(state.selectedNovelId);
             return;
           case "back-grand-archive":
             navigateTo("katalog");
-            return;
-          case "submit-realm-review":
-            await submitRealmReview(actionEl.getAttribute("data-novel-id"));
-            return;
-          case "delete-realm-review":
-            await deleteRealmReview(actionEl.getAttribute("data-novel-id"));
             return;
           case "read-announcement": {
             const novId = actionEl.getAttribute("data-novel-id");
@@ -7430,29 +7062,6 @@ footer { background:transparent !important; }
           }
           case "set-leaderboard-period":
             loadLeaderboardPeriod(actionEl.getAttribute("data-period") || "realtime");
-            return;
-          case "set-chat-cat":
-            ui.chatCategory = actionEl.getAttribute("data-cat");
-            render();
-            return;
-          case "set-chat-filter":
-            ui.chatFilterCategory = actionEl.getAttribute("data-cat") || "All";
-            if (ui.chatFilterCategory !== "All") ui.chatCategory = ui.chatFilterCategory;
-            render();
-            return;
-          case "reply-chat": {
-            const msgId = actionEl.getAttribute("data-msg-id");
-            const msg = state.chatMessages.find(m => m.id === msgId);
-            if (msg) {
-              ui.chatReplyTo = { id: msg.id, authorName: msg.authorName, text: msg.text.slice(0, 60) };
-              render();
-              document.getElementById("chat-input")?.focus();
-            }
-            return;
-          }
-          case "cancel-chat-reply":
-            ui.chatReplyTo = null;
-            render();
             return;
           case "select-reg-emblem":
             selectedRegEmblem = actionEl.getAttribute("data-emblem-id");
@@ -8505,32 +8114,6 @@ footer { background:transparent !important; }
             }
             return;
           }
-          case "admin-pin-chat": {
-            const mid = actionEl.getAttribute("data-msg-id");
-            const msg = state.chatMessages.find(m => m.id === mid);
-            if (msg) {
-              try {
-                const result = await chatApi(`/admin/chat/${encodeURIComponent(mid)}`, { method: "PATCH", body: JSON.stringify({ isPinned: !msg.isPinned }) });
-                if (result.message) {
-                  state.chatMessages = state.chatMessages.map(m => m.id === mid ? result.message : m);
-                  saveState();
-                  render();
-                }
-              } catch (error) { showToast(error.message || "Failed to change chat pin."); }
-            }
-            return;
-          }
-          case "admin-del-chat": {
-            const mid = actionEl.getAttribute("data-msg-id");
-            try {
-              await chatApi(`/admin/chat/${encodeURIComponent(mid)}`, { method: "DELETE" });
-              state.chatMessages = state.chatMessages.filter(m => m.id !== mid);
-              saveState();
-              render();
-              showToast("Pesan chat dihapus.");
-            } catch (error) { showToast(error.message || "Failed to delete chat message."); }
-            return;
-          }
           case "admin-reply-comment-prompt": {
             const cid = actionEl.getAttribute("data-comment-id");
             const targetComment = state.chapterComments.find(c => c.id === cid);
@@ -8680,10 +8263,6 @@ footer { background:transparent !important; }
         applyRouteFromUrl();
         render();
       } catch (error) { console.warn("NOCTERRA library load:", error); }
-      try {
-        await loadChatFromServer();
-        render();
-      } catch (error) { console.warn("NOCTERRA chat load:", error); }
       try {
         await loadReaderDataFromServer();
         if (state.user.isRegistered) await loadReadingHistoryFromServer();
