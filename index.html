@@ -927,6 +927,19 @@
       padding: 0 !important;
       line-height: 0 !important;
     }
+    #reader-story-article .story-empty-line[data-explicit-empty="true"] {
+      display: block !important;
+      flex: 0 0 1.05em !important;
+      width: 100% !important;
+      height: 1.05em !important;
+      min-height: 1.05em !important;
+      margin: 0 0 0.65em 0 !important;
+      padding: 0 !important;
+      line-height: 1.05em !important;
+    }
+    .story-flow-identical > .story-block-item.has-explicit-empty-line {
+      margin-bottom: 0 !important;
+    }
     #reader-story-article .kotak-sistem, #reader-story-article .kotak-biasa { margin:1.15em 0; padding:1em 1.05em; border-radius:10px; }
     @media (min-width:640px) { .home-novel-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; } }
     #reader-top-header { position:fixed; top:0; left:0; right:0; z-index:60; min-height:54px; width:100%; }
@@ -2320,70 +2333,115 @@
       }).join("");
     }
 
+    const EDITOR_BLOCK_TAGS = new Set([
+      "DIV", "P", "BLOCKQUOTE", "PRE",
+      "UL", "OL", "H1", "H2", "H3", "H4"
+    ]);
+
     function serializeEditorCanvasToParagraphs(canvasEl) {
       const paragraphs = [];
       if (!canvasEl) return paragraphs;
 
       const clone = canvasEl.cloneNode(true);
-      clone.querySelectorAll(".selected-editor-img").forEach(el => el.classList.remove("selected-editor-img"));
+      clone.querySelectorAll(".selected-editor-img")
+        .forEach(el => el.classList.remove("selected-editor-img"));
       clone.querySelectorAll("img.story-inline-img").forEach(img => {
         const width = getImgWidthPercent(img);
         img.setAttribute("data-img-width", String(width));
-        img.style.width = `${width}%`;
+        img.style.width = \`\${width}%\`;
       });
 
       let index = 0;
-      const seenIds = new Set();
+      const seenParagraphIds = new Set();
+
       for (const node of clone.childNodes) {
         if (node.nodeType === Node.ELEMENT_NODE) {
           const tag = node.tagName.toUpperCase();
-          let id = String(node.getAttribute("data-para-id") || createEditorParagraphId(index)).slice(0, 120);
-          if (!id || seenIds.has(id)) id = createEditorParagraphId(index);
-          seenIds.add(id);
+          let id = String(
+            node.getAttribute("data-para-id") ||
+            createEditorParagraphId(index)
+          ).slice(0, 120);
+
+          if (!id || seenParagraphIds.has(id)) {
+            id = createEditorParagraphId(index);
+            while (seenParagraphIds.has(id)) {
+              id = createEditorParagraphId(index);
+            }
+          }
+          seenParagraphIds.add(id);
 
           let format = {};
           try {
-            format = sanitizeParagraphFormat(JSON.parse(node.getAttribute("data-para-format") || "{}"));
+            format = sanitizeParagraphFormat(
+              JSON.parse(node.getAttribute("data-para-format") || "{}")
+            );
           } catch (_) {}
+
           node.removeAttribute("data-para-id");
           node.removeAttribute("data-para-format");
 
           if (tag === "BR") {
-            paragraphs.push({ id, html: "", ...(Object.keys(format).length ? { format } : {}) });
+            paragraphs.push({
+              id,
+              html: "",
+              ...(Object.keys(format).length ? { format } : {})
+            });
             index++;
             continue;
           }
 
-          let blockHtml = "";
-          if (["DIV", "P", "BLOCKQUOTE", "PRE", "UL", "OL", "H1", "H2", "H3", "H4"].includes(tag)) {
+          let html = "";
+          if (EDITOR_BLOCK_TAGS.has(tag)) {
+            const align = node.getAttribute("align");
+            const style = (node.getAttribute("style") || "").trim();
             const classes = (node.getAttribute("class") || "").trim();
             const hasContent = blockHasMeaningfulContent(node.innerHTML);
-            if (classes.includes("kotak-sistem") || classes.includes("kotak-biasa")) {
-              blockHtml = node.outerHTML;
+            const hasNestedMarkup = [...node.children].some(child =>
+              child.tagName !== "BR" || child.attributes.length > 0
+            );
+
+            if (
+              classes.includes("kotak-sistem") ||
+              classes.includes("kotak-biasa")
+            ) {
+              html = node.outerHTML;
             } else if (!hasContent) {
-              blockHtml = (node.getAttribute("style") || classes) ? node.outerHTML : "";
-            } else if (node.getAttribute("style") || classes || node.getAttribute("align")) {
-              blockHtml = node.outerHTML;
+              html = (align || style || classes || hasNestedMarkup)
+                ? node.outerHTML
+                : "";
+            } else if (align || style || classes) {
+              html = node.outerHTML;
             } else {
-              blockHtml = node.innerHTML;
+              html = node.innerHTML;
             }
           } else {
-            blockHtml = node.outerHTML;
+            html = node.outerHTML;
           }
 
-          paragraphs.push({ id, html: blockHtml, ...(Object.keys(format).length ? { format } : {}) });
+          paragraphs.push({
+            id,
+            html,
+            ...(Object.keys(format).length ? { format } : {})
+          });
         } else if (node.nodeType === Node.TEXT_NODE) {
           const rawText = node.textContent;
-          if (rawText.replace(/[\u200B-\u200D\uFEFF]/g, "").trim().length > 0) {
-            paragraphs.push({ id: createEditorParagraphId(index), html: escapeHtml(rawText) });
+          if (
+            rawText.replace(/[\u200B-\u200D\uFEFF]/g, "").trim().length > 0
+          ) {
+            paragraphs.push({
+              id: createEditorParagraphId(index),
+              html: escapeHtml(rawText)
+            });
           }
         }
+
         index++;
       }
 
       if (paragraphs.length === 0) {
         paragraphs.push({ id: createEditorParagraphId(0), html: "" });
       }
+
       return paragraphs;
     }
 
@@ -2400,39 +2458,90 @@
       } = options;
 
       const list = Array.isArray(paragraphs) ? paragraphs : [];
+      const isInteractiveReader = mode === "reader" && Boolean(chapterId);
+      const paragraphCommentCounts = new Map();
+
+      if (isInteractiveReader) {
+        for (const comment of state.chapterComments) {
+          if (comment.chapterId !== chapterId || !comment.paragraphId) continue;
+          paragraphCommentCounts.set(
+            comment.paragraphId,
+            (paragraphCommentCounts.get(comment.paragraphId) || 0) + 1
+          );
+        }
+      }
+
       const blocksHtml = list.map((p, idx) => {
         const htmlContent = typeof p?.html === "string" ? sanitizeHtml(p.html) : "";
         const format = sanitizeParagraphFormat(p?.format);
         const hasContent = blockHasMeaningfulContent(htmlContent);
+
         if (!hasContent) {
-          return `<div class="story-empty-line" aria-hidden="true"></div>`;
+          return \`<div class="story-empty-line" data-explicit-empty="true" aria-hidden="true"></div>\`;
         }
 
-        const pid = p.id || `preview_p_${idx}`;
-        const isInteractiveReader = mode === "reader" && chapterId;
+        const nextParagraph = list[idx + 1];
+        const nextHasContent = nextParagraph && blockHasMeaningfulContent(
+          typeof nextParagraph.html === "string"
+            ? nextParagraph.html
+            : ""
+        );
+        const noTrailingGap = idx < list.length - 1 && !nextHasContent;
+        const pid = p.id || \`preview_p_\${idx}\`;
         const pCommentsCount = isInteractiveReader
-          ? state.chapterComments.filter(c => c.chapterId === chapterId && c.paragraphId === pid).length
+          ? paragraphCommentCounts.get(pid) || 0
           : 0;
         const isSelectedPara = isInteractiveReader && activeParagraphId === pid;
-        const gapAfter = forceParagraphSpacing ? paragraphSpacingPx : (format.spacingAfter || paragraphSpacingPx);
-        const paragraphStyle = [
-          `--paragraph-gap-after:${Math.max(4, Math.min(48, Number(gapAfter) || 16))}px`
-        ].join(";");
+        const gapAfter = forceParagraphSpacing
+          ? paragraphSpacingPx
+          : (format.spacingAfter || paragraphSpacingPx);
+        const paragraphStyle = \`--paragraph-gap-after:\${Math.max(
+          4,
+          Math.min(48, Number(gapAfter) || 16)
+        )}px\`;
+        const lineHeightMatch = htmlContent.match(
+          /line-height\s*:\s*(1(?:\.0|\.15|\.5)?|2(?:\.0)?)(?:\s*;|["'])/i
+        );
+        const lineHeight = format.lineHeight || (lineHeightMatch ? lineHeightMatch[1] : "1.5");
         const contentStyle = [
-          format.lineHeight ? `line-height:${format.lineHeight}` : "",
-          format.align ? `text-align:${format.align}` : "",
-          format.indent !== undefined ? `text-indent:${format.indent}px` : ""
+          \`line-height:\${lineHeight}\`,
+          format.align ? \`text-align:\${format.align}\` : "",
+          format.indent !== undefined ? \`text-indent:\${format.indent}px\` : ""
         ].filter(Boolean).join(";");
 
-        return `<div ${isInteractiveReader ? `data-para-block="${escapeHtml(pid)}"` : ""} class="story-block-item ${pCommentsCount > 0 ? "has-comments" : ""} ${isSelectedPara ? "bg-ele" : ""}" style="${paragraphStyle}"><div class="story-paragraph-content" style="${contentStyle}">${htmlContent}</div>${pCommentsCount > 0 ? `<button type="button" class="reader-para-comment-count" data-action="open-paragraph-comments" data-paragraph-id="${escapeHtml(pid)}" aria-label="${pCommentsCount} Marginalia pada paragraf"><span>${pCommentsCount}</span></button>` : ""}</div>`;
+        return \`
+          <div
+            \${isInteractiveReader ? \`data-para-block="\${escapeHtml(pid)}"\` : ""}
+            class="story-block-item
+              \${noTrailingGap ? "has-explicit-empty-line" : ""}
+              \${pCommentsCount > 0 ? "has-comments" : ""}
+              \${isSelectedPara ? "bg-ele" : ""}"
+            style="\${paragraphStyle}"
+          >
+            <div class="story-paragraph-content" style="\${contentStyle}">
+              \${htmlContent}
+            </div>
+            \${pCommentsCount > 0 ? \`
+              <button
+                type="button"
+                class="reader-para-comment-count"
+                data-action="open-paragraph-comments"
+                data-paragraph-id="\${escapeHtml(pid)}"
+                aria-label="\${pCommentsCount} komentar paragraf"
+              >
+                <span>\${pCommentsCount}</span>
+              </button>
+            \` : ""}
+          </div>
+        \`;
       }).join("");
 
-      return `
-        <div class="story-flow-identical chapter-reading-column ${mode === "reader" ? "protected-story" : ""} ${extraClass}"
-          style="font-family:${fontFamilyCss}; font-size:${fontSizePx}px; --reader-paragraph-gap:${Math.max(4, Math.min(48, Number(paragraphSpacingPx) || 16))}px;">
-          ${blocksHtml}
+      return \`
+        <div class="story-flow-identical chapter-reading-column \${mode === "reader" ? "protected-story" : ""} \${extraClass}"
+          style="font-family:\${fontFamilyCss}; font-size:\${fontSizePx}px; --reader-paragraph-gap:\${Math.max(4, Math.min(48, Number(paragraphSpacingPx) || 16))}px;">
+          \${blocksHtml}
         </div>
-      `;
+      \`;
     }
 
     function getSortedChaptersForNovel(novelId, includeDrafts = false) {
