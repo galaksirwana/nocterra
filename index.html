@@ -64,14 +64,14 @@
   <meta id="og-url" property="og:url" content="https://nocterra.pages.dev/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="NOCTERRA — The Sanctuary Beyond Time" />
-  <meta name="twitter:description" content="Countless Realms. Endless Stories. One Eternal Nexus." />
+  <meta name="twitter:description" content="Even the forgotten deserve eternity. A sanctuary for stories that deserve to be remembered." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "NOCTERRA",
     "url": "https://nocterra.pages.dev/",
-    "description": "A Realm Beyond the Written Word. Countless Realms converge within the Endless Nexus."
+    "description": "The Sanctuary Beyond Time. A sanctuary where stories are preserved, memories endure, and every forgotten world finds a place to remain."
   }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
@@ -805,7 +805,7 @@
     }
 
 
-    /* NOCTERRA: Endless Nexus visual system — obsidian, antique gold, crimson, and dark silver. */
+    /* NOCTERRA: Sanctuary visual system — obsidian, antique gold, crimson, and dark silver. */
     :root {
       color-scheme: dark;
       --bg-primary:#09090D;
@@ -1064,7 +1064,7 @@
     [data-theme-variant="ruby-bloom"] .upcoming-realm-banner { background:linear-gradient(90deg,#FBE2D3,#FFFAF4); }
   
 
-    /* NOCTERRA — Endless Nexus: obsidian, antique gold, crimson, and dark silver visual system. */
+    /* NOCTERRA — Sanctuary: obsidian, antique gold, crimson, and dark silver visual system. */
     [data-theme="nocterra"][data-theme-variant="nocterra"] {
       color-scheme: dark;
       --bg-primary:#0B0809; --bg-surface:#151011; --bg-elevated:#211719;
@@ -1500,7 +1500,7 @@ footer { background:transparent !important; }
     [data-theme-variant="nocterra"] #nocterra-logo-trigger .w-8 { border-radius:12px !important; border-color:#496585 !important; background:linear-gradient(145deg,#1A2A42,#0B1220) !important; color:#A9C4E2 !important; box-shadow:0 0 20px rgba(139,170,203,.12) !important; }
     #nocterra-logo-trigger .font-literary { letter-spacing:.18em !important; }
     [data-theme-variant="nocterra"] #nocterra-logo-trigger .font-literary { color:#E1ECF8 !important; }
-    [data-theme-variant="nocterra"] #nocterra-logo-trigger .text-\\[10px\\] { color:#8BAACB !important; }
+    [data-theme-variant="nocterra"] #nocterra-logo-trigger .text-mut { color:#8BAACB !important; }
     [data-theme-variant="nocterra"] .bottom-nav-bar { background:rgba(11,18,32,.97) !important; border-color:#263D5C !important; box-shadow:0 -8px 28px rgba(0,0,0,.3) !important; }
     [data-theme-variant="nocterra"] .bottom-nav-bar button.text-acc { color:#A9C4E2 !important; }
     [data-theme-variant="nocterra"] .surface,[data-theme-variant="nocterra"] .elevated { background:linear-gradient(145deg,#14243B,#101B2D) !important; border-color:#263D5C !important; box-shadow:0 10px 28px rgba(0,0,0,.18); }
@@ -1536,7 +1536,7 @@ footer { background:transparent !important; }
     [data-theme-variant="lunar-eclipse"] #main-app-header,[data-theme-variant="lunar-eclipse"] .bottom-nav-bar,[data-theme-variant="lunar-eclipse"] footer { background:rgba(255,255,255,.96) !important; border-color:#C6D6E8 !important; }
     [data-theme-variant="lunar-eclipse"] #nocterra-logo-trigger .w-8 { background:linear-gradient(145deg,#FFFFFF,#E1EAF4) !important; border-color:#8BAACB !important; color:#526D8D !important; }
     [data-theme-variant="lunar-eclipse"] #nocterra-logo-trigger .font-literary { color:#243750 !important; }
-    [data-theme-variant="lunar-eclipse"] #nocterra-logo-trigger .text-\\[10px\\] { color:#526D8D !important; }
+    [data-theme-variant="lunar-eclipse"] #nocterra-logo-trigger .text-mut { color:#526D8D !important; }
     [data-theme-variant="lunar-eclipse"] .surface,[data-theme-variant="lunar-eclipse"] .elevated { background:#FFFFFF !important; border-color:#C6D6E8 !important; box-shadow:0 8px 24px rgba(54,83,115,.07) !important; }
     [data-theme-variant="lunar-eclipse"] .home-hero { background:radial-gradient(ellipse at 86% 12%,rgba(139,170,203,.2),transparent 36%),linear-gradient(135deg,#FFFFFF 0%,#F1F5FA 58%,#E1EAF4 100%) !important; border-color:#B7CBE0 !important; box-shadow:0 16px 38px rgba(54,83,115,.1) !important; }
     [data-theme-variant="lunar-eclipse"] .home-hero h1 { color:#243750 !important; text-shadow:none !important; }
@@ -1601,7 +1601,7 @@ footer { background:transparent !important; }
       url.searchParams.delete("chapter");
 
       let pageTitle = "NOCTERRA — A Realm Beyond the Written Word";
-      let pageDesc = "NOCTERRA adalah Endless Nexus: ruang temu bagi Realms independen, kisah, dan pengetahuan yang melampaui batas satu dunia.";
+      let pageDesc = "NOCTERRA adalah Sanctuary: ruang temu bagi Realms independen, kisah, dan pengetahuan yang melampaui batas satu dunia.";
 
       if (state.activeTab === "detail" && state.selectedNovelId) {
         const novel = state.novels.find(n => String(n.id) === String(state.selectedNovelId));
@@ -1790,7 +1790,7 @@ footer { background:transparent !important; }
     }
 
     const TIERS = [
-      { tier: 0, min: 0, max: 49, name: "Unmarked Wanderer", desc: "Wanderer yang baru tercatat dalam jaringan Endless Nexus.", badgeBg: "#4B454F", badgeText: "#F0EDF4", symbol: "✦" },
+      { tier: 0, min: 0, max: 49, name: "Unmarked Wanderer", desc: "Wanderer yang baru tercatat dalam jaringan Sanctuary.", badgeBg: "#4B454F", badgeText: "#F0EDF4", symbol: "✦" },
       { tier: 1, min: 50, max: 149, name: "Nexus Seeker", desc: "Seeker yang mulai menjelajahi berbagai kisah di Grand Archive.", badgeBg: "#77717D", badgeText: "#F5F1F7", symbol: "◈" },
       { tier: 2, min: 150, max: 349, name: "Gilded Wayfarer", desc: "Wayfarer yang mulai membangun jejak Resonance di antara para Wanderers.", badgeBg: "#A98235", badgeText: "#120E08", symbol: "❖" },
       { tier: 3, min: 350, max: 699, name: "Veilbound Wanderer", desc: "Wanderer yang telah menjelajahi banyak kisah dan meninggalkan jejak yang dikenali.", badgeBg: "#66517F", badgeText: "#F5EEFF", symbol: "☽" },
@@ -3406,545 +3406,57 @@ footer { background:transparent !important; }
           <div class="cover-wrap">${renderNovelCover(novel, "w-full h-full rounded-lg")}</div>
           <div class="realm-novel-mark">${escapeHtml(getNovelRealmMark(novel))}</div>
           <h3>${escapeHtml(novel.title)}</h3>
-          <p>${escapeHtml(label || novel.author || "A Realm in the Grand Archive")}</p>
+          <p>${escapeHtml(label || novel.author || "A Realm in the Archive")}</p>
         </article>
       `;
     }
 
     const NOCTERRA_MITOLOGI_ENTRIES = [
-      { title:"The Endless Nexus", tag:"THE CONVERGENCE", body:"Endless Nexus merupakan titik pertemuan misterius tempat berbagai realitas independen dapat dijumpai. Nexus bukan asal mula, penguasa, ataupun pencipta realitas tersebut; ia menjadi jalur perlintasan dan tempat perjumpaan bagi kisah-kisah yang sebelumnya berdiri sendiri.", detail:"Hakikat Nexus baru dipahami sebagian. Asal mula, batas, dan hukum yang mengaturnya belum dapat dipastikan. Belum ada satu catatan pun yang dianggap menjelaskan keseluruhannya." },
-      { title:"The Realms", tag:"INDEPENDENT REALITIES", body:"Setiap novel yang tersimpan di NOCTERRA dicatat sebagai sebuah Realm: realitas tersendiri dengan sejarah, penghuni, hukum, konflik, dan identitas naratifnya masing-masing.", detail:"Sebuah Realm tidak harus berbagi linimasa, kosmologi, geografi, ataupun mitologi dengan Realm lain. Kesamaan nama atau motif tidak serta-merta membuktikan adanya hubungan kanon." },
-      { title:"The Grand Archive", tag:"THE COLLECTION OF STORIES", body:"The Grand Archive merupakan tempat penyimpanan dan katalog karya di NOCTERRA. Setiap entri memuat identitas Realm, atribusi penulis, klasifikasi, status publikasi, serta urutan chapter.", detail:"Archive berfungsi sebagai katalog dan gerbang untuk membaca, bukan otoritas di dalam dunia fiksi yang tercantum di dalamnya. Metadata editorial dapat menjelaskan sebuah karya tanpa mengubah kanonnya." },
-      { title:"The Manuscript", tag:"THE READING EXPERIENCE", body:"The Manuscript merupakan ruang bagi pembaca untuk memasuki karya yang telah diterbitkan. Chapter, susunan paragraf, tipografi, progres membaca, dan anotasi menjadi bagian dari pengalaman membaca Realm tersebut.", detail:"The Manuscript menjaga teks sumber sebagaimana disediakan oleh penerbit atau kurator yang berwenang. Lore platform NOCTERRA tidak boleh disisipkan ke dalam isi chapter novel." },
-      { title:"The Wanderers", tag:"THE COMMUNITY", body:"Wanderers adalah pembaca dan anggota yang menjelajahi The Grand Archive, meninggalkan jejak aktivitas membaca, serta berkumpul untuk membahas karya yang mereka temukan.", detail:"Character Record menyimpan identitas publik dan riwayat membaca anggota. Hierarchy dan Resonance menggambarkan partisipasi di dalam platform, bukan kekuatan atau peringkat dalam dunia fiksi novel mana pun." },
-      { title:"The Unwritten Record", tag:"UNKNOWN · DISPUTED · UNVERIFIED", body:"Tidak semua misteri memiliki jawaban dan tidak semua fragmen dapat dipercaya. The Chronicles membedakan kanon platform yang telah ditetapkan dari rumor, catatan yang diperdebatkan, dan informasi yang belum memiliki kepastian.", detail:"Informasi yang belum diketahui harus tetap ditandai sebagai Unknown sampai ada penetapan yang jelas. Lore baru dapat memperluas pemahaman tentang Nexus tanpa memaksa Realm yang tidak berkaitan masuk ke dalam satu sejarah fiksi bersama." }
+      { title:"The Sanctuary Beyond Time", tag:"THE NATURE OF NOCTERRA", body:"Nocterra dikenal sebagai sanctuary yang berada di luar batas waktu biasa. Ia bukan kerajaan, surga, atau dunia yang menuntut untuk ditaklukkan. Nocterra adalah tempat perlindungan simbolis bagi kisah, nama, ingatan, dan pengetahuan yang layak untuk tetap dikenang.", detail:"Tidak ada catatan yang memastikan kapan Nocterra pertama kali hadir. Berbagai tradisi menyebutnya telah ada sebelum sejarah manusia dimulai, tetapi asal-usulnya tetap dibiarkan tidak terjawab." },
+      { title:"The Forgotten", tag:"THINGS WORTH REMEMBERING", body:"The Forgotten merujuk pada segala hal yang terancam hilang dari ingatan: cerita yang tak lagi dibaca, nama yang tak lagi disebut, pengetahuan yang nyaris lenyap, dan pengalaman yang pernah berarti bagi seseorang.", detail:"Istilah ini bersifat puitis dan tidak menunjuk pada spesies, kelompok, atau tokoh tertentu. Nocterra tidak mengklaim dapat mengembalikan semua yang hilang; ia hanya menjaga agar kehilangan tidak disamakan dengan ketiadaan makna." },
+      { title:"The Realms", tag:"INDEPENDENT WORLDS & STORIES", body:"Setiap novel yang tersedia di Nocterra dapat dipandang sebagai sebuah Realm: dunia atau perjalanan naratif dengan tokoh, sejarah, aturan, dan kanonnya sendiri.", detail:"Realms tidak harus berbagi kosmologi, linimasa, geografi, atau mitologi. Nocterra menaungi karya-karya tersebut tanpa meleburkannya ke dalam satu semesta fiksi bersama." },
+      { title:"The Archive", tag:"THE PRESERVATION OF STORIES", body:"The Archive adalah katalog tempat karya-karya di Nocterra ditemukan, dibaca, dan dipelihara sebagai rekam publikasi.", detail:"Archive merupakan fitur nyata platform, sekaligus simbol penjagaan cerita dalam lore. Metadata, atribusi, status publikasi, dan susunan chapter tetap mengikuti data editorial yang berlaku." },
+      { title:"The Keepers", tag:"THOSE WHO PRESERVE", body:"Keepers adalah sebutan simbolis bagi orang-orang yang merawat perjalanan cerita: penulis, penerjemah, editor, kurator, dan pembaca yang membuat sebuah karya terus menemukan pembacanya.", detail:"Keeper bukan pangkat, kelas, atau sistem kekuatan. Istilah ini menghormati kontribusi tanpa mengubah hak akses, peran akun, maupun sistem keanggotaan platform." },
+      { title:"The Sanctuary Sigil", tag:"THE MARK OF REMEMBRANCE", body:"Sanctuary Sigil adalah lambang geometris Nocterra. Bentuknya tersusun dari batas luar yang melindungi, garis-garis yang bertemu di pusat, dan ruang yang tetap terbuka untuk kisah-kisah baru.", detail:"Sigil adalah identitas visual, bukan simbol pemujaan atau lambang organisasi rahasia. Maknanya berpusat pada perlindungan, pertemuan, dan kesinambungan ingatan." },
+      { title:"The Four Remembrances", tag:"SYMBOLS OF THE SANCTUARY", body:"Bulan melambangkan perlindungan; Gerbang melambangkan peralihan menuju tempat aman; Api Abadi melambangkan pengetahuan yang terus hidup; dan Archive melambangkan tempat cerita dipelihara.", detail:"Keempat simbol ini merupakan bahasa visual dan filosofis Nocterra. Tidak ada dewa utama, nubuat, atau sistem kepercayaan wajib yang ditetapkan oleh lore." }
     ];
 
     const NOCTERRA_CHRONICLES_VOLUMES = [
       {
-            "volume": "I",
-            "title": "The Foundation of Existence",
-            "tag": "THE NEXUS",
-            "summary": "The Endless Nexus dikenal melalui peristiwa perjumpaan: tempat berbagai kisah dan realitas dapat ditemukan oleh para Wanderers. Catatan yang tersedia belum membuktikan apakah Nexus merupakan tempat, fenomena, kesadaran, struktur, atau sesuatu yang melampaui kategori tersebut.",
-            "record": "Keberadaan Nexus dalam mitologi platform berfungsi sebagai landasan metaforis bagi penemuan dan pertemuan cerita. Istilah ini tidak menetapkan bahwa semua dunia berasal dari sumber yang sama. Tidak ada catatan sahih yang menetapkan pencipta, tanggal kelahiran, atau sebab pertama kemunculan Nexus. Setiap teori tentang asal-usulnya harus ditandai sebagai dugaan sampai ada dasar kanonis.",
-            "principle": "Pertanyaan mengenai kehendak, tujuan, pencipta, dan ujung Nexus tetap terbuka. Catatan resmi hanya boleh berkembang ketika ada keputusan lore yang disengaja.",
-            "sections": [
-                  {
-                        "heading": "The First Threshold",
-                        "body": "The Endless Nexus dikenal melalui peristiwa perjumpaan: tempat berbagai kisah dan realitas dapat ditemukan oleh para Wanderers. Catatan yang tersedia belum membuktikan apakah Nexus merupakan tempat, fenomena, kesadaran, struktur, atau sesuatu yang melampaui kategori tersebut."
-                  },
-                  {
-                        "heading": "The Meaning of Existence",
-                        "body": "Keberadaan Nexus dalam mitologi platform berfungsi sebagai landasan metaforis bagi penemuan dan pertemuan cerita. Istilah ini tidak menetapkan bahwa semua dunia berasal dari sumber yang sama."
-                  },
-                  {
-                        "heading": "The Unknown Origin",
-                        "body": "Tidak ada catatan sahih yang menetapkan pencipta, tanggal kelahiran, atau sebab pertama kemunculan Nexus. Setiap teori tentang asal-usulnya harus ditandai sebagai dugaan sampai ada dasar kanonis."
-                  },
-                  {
-                        "heading": "The Nature of Convergence",
-                        "body": "Konvergensi menjelaskan kemungkinan untuk menemukan kisah-kisah yang berjauhan. Ia bukan bukti bahwa batas realitas melebur atau bahwa seluruh dunia berbagi hukum yang sama."
-                  },
-                  {
-                        "heading": "The Boundaries of the Nexus",
-                        "body": "Batas, jangkauan, dan mekanisme Nexus belum diketahui secara menyeluruh. Ketidaktahuan ini dipertahankan sebagai bagian dari misteri, bukan kekosongan yang harus diisi dengan jawaban rekaan."
-                  },
-                  {
-                        "heading": "The Wanderers and Their Passage",
-                        "body": "Wanderers adalah sebutan bagi pembaca dan anggota NOCTERRA. Perjalanan mereka berlangsung melalui penjelajahan karya, bukan kewajiban untuk menjadi tokoh di dalam dunia fiksi yang dibaca."
-                  },
-                  {
-                        "heading": "The First Principle",
-                        "body": "Nexus mempertemukan pengalaman membaca tanpa mengambil alih identitas karya. Setiap Realm tetap berdiri dengan aturan dan sejarahnya sendiri."
-                  },
-                  {
-                        "heading": "The Unanswered Questions",
-                        "body": "Pertanyaan mengenai kehendak, tujuan, pencipta, dan ujung Nexus tetap terbuka. Catatan resmi hanya boleh berkembang ketika ada keputusan lore yang disengaja."
-                  }
-            ]
-      },
-      {
-            "volume": "II",
-            "title": "The Primordial Mythos",
-            "tag": "FOUNDATIONAL MYTHOS",
-            "summary": "Mitos adalah narasi asal-usul atau gambaran simbolis yang dapat muncul di dalam suatu Realm. Mitos milik satu Realm tidak otomatis menjadi sejarah NOCTERRA atau milik Realm lain.",
-            "record": "Istilah Primordial merujuk pada gagasan tentang sesuatu yang dianggap paling awal dalam suatu tradisi. NOCTERRA tidak menetapkan satu peristiwa primordial universal bagi seluruh Realms. Setiap Realm dapat memiliki kisah penciptaan sendiri: pencipta tunggal, banyak entitas, siklus kosmik, evolusi, atau asal-usul yang tidak diketahui. Semua versi tetap lokal pada karya masing-masing.",
-            "principle": "Mitos dapat dicatat dan dibandingkan, tetapi tidak boleh dipaksakan menjadi satu mitologi tunggal. Setiap Realm memiliki kedaulatan naratif.",
-            "sections": [
-                  {
-                        "heading": "Myth and Recorded Truth",
-                        "body": "Mitos adalah narasi asal-usul atau gambaran simbolis yang dapat muncul di dalam suatu Realm. Mitos milik satu Realm tidak otomatis menjadi sejarah NOCTERRA atau milik Realm lain."
-                  },
-                  {
-                        "heading": "The Primordial Unknown",
-                        "body": "Istilah Primordial merujuk pada gagasan tentang sesuatu yang dianggap paling awal dalam suatu tradisi. NOCTERRA tidak menetapkan satu peristiwa primordial universal bagi seluruh Realms."
-                  },
-                  {
-                        "heading": "Creation Narratives",
-                        "body": "Setiap Realm dapat memiliki kisah penciptaan sendiri: pencipta tunggal, banyak entitas, siklus kosmik, evolusi, atau asal-usul yang tidak diketahui. Semua versi tetap lokal pada karya masing-masing."
-                  },
-                  {
-                        "heading": "The First Forces",
-                        "body": "Konsep seperti void, light, darkness, chaos, order, time, dan existence dapat digunakan oleh suatu Realm. Makna dan kekuatannya ditentukan oleh kanon Realm tersebut, bukan oleh daftar universal."
-                  },
-                  {
-                        "heading": "Primordial Beings",
-                        "body": "Entitas primordial hanya diakui dalam konteks karya yang menetapkannya. Gelar seperti Ancient One atau Firstborn tidak menciptakan hubungan lintas-Realm dengan sendirinya."
-                  },
-                  {
-                        "heading": "Symbols and Archetypes",
-                        "body": "Simbol dan pola cerita yang mirip dapat muncul secara terpisah. Kemiripan bukan bukti hubungan sejarah, pengaruh, atau asal-usul bersama."
-                  },
-                  {
-                        "heading": "Conflicting Mythologies",
-                        "body": "Apabila dua kisah asal-usul bertentangan, keduanya dipertahankan dalam konteks masing-masing. The Chronicles tidak menyatukan kontradiksi dengan menghapus salah satu versi."
-                  },
-                  {
-                        "heading": "The Principle of Non-Assimilation",
-                        "body": "Mitos dapat dicatat dan dibandingkan, tetapi tidak boleh dipaksakan menjadi satu mitologi tunggal. Setiap Realm memiliki kedaulatan naratif."
-                  }
-            ]
-      },
-      {
-            "volume": "III",
-            "title": "The Divine Hierarchy",
-            "tag": "DIVINITY AND COSMIC ORDERS",
-            "summary": "Divinity adalah konsep yang didefinisikan oleh masing-masing Realm. Status dewa, kesucian, keabadian, dan otoritas metafisik tidak memiliki ukuran universal di NOCTERRA.",
-            "record": "Suatu Realm dapat memiliki pantheon, keluarga ilahi, dewa tunggal, atau tidak memiliki entitas ilahi sama sekali. Susunan dan relasi mereka mengikuti sumber cerita. Heaven, celestial planes, divine domains, dan istilah sejenis dicatat sebagai bagian dari kosmologi lokal. Nama yang sama di karya berbeda tidak berarti tempat yang sama.",
-            "principle": "The Chronicles mencatat istilah dan prinsip katalog, bukan menetapkan siapa dewa terkuat. Tidak ada hierarki lintas-Realm yang diasumsikan.",
-            "sections": [
-                  {
-                        "heading": "The Meaning of Divinity",
-                        "body": "Divinity adalah konsep yang didefinisikan oleh masing-masing Realm. Status dewa, kesucian, keabadian, dan otoritas metafisik tidak memiliki ukuran universal di NOCTERRA."
-                  },
-                  {
-                        "heading": "Pantheons and Divine Families",
-                        "body": "Suatu Realm dapat memiliki pantheon, keluarga ilahi, dewa tunggal, atau tidak memiliki entitas ilahi sama sekali. Susunan dan relasi mereka mengikuti sumber cerita."
-                  },
-                  {
-                        "heading": "Celestial Realms",
-                        "body": "Heaven, celestial planes, divine domains, dan istilah sejenis dicatat sebagai bagian dari kosmologi lokal. Nama yang sama di karya berbeda tidak berarti tempat yang sama."
-                  },
-                  {
-                        "heading": "Abyssal and Infernal Powers",
-                        "body": "Abyss, underworld, hell, dan ranah gelap dapat memiliki fungsi berbeda: tempat, dimensi, kerajaan, keadaan eksistensi, atau simbol. Definisinya tidak diseragamkan."
-                  },
-                  {
-                        "heading": "Divine Authority",
-                        "body": "Kekuasaan ilahi dapat berasal dari penciptaan, hukum kosmik, penyembahan, warisan, kontrak, atau mekanisme lain yang ditetapkan penulis. NOCTERRA tidak menentukan satu sumber otoritas."
-                  },
-                  {
-                        "heading": "Ranks and Orders",
-                        "body": "Gelar seperti god, high god, primordial deity, archon, seraph, dan demon lord merupakan nomenklatur karya. Peringkatnya tidak dapat dibandingkan lintas-Realm tanpa dasar eksplisit."
-                  },
-                  {
-                        "heading": "Mortals and Transcendence",
-                        "body": "Hubungan manusia, makhluk fana, dan entitas ilahi berbeda di setiap cerita. Kenaikan menuju keilahian, penolakan takdir, atau pencurian otoritas hanya berlaku sesuai aturan Realm."
-                  },
-                  {
-                        "heading": "The Limits of Divine Records",
-                        "body": "The Chronicles mencatat istilah dan prinsip katalog, bukan menetapkan siapa dewa terkuat. Tidak ada hierarki lintas-Realm yang diasumsikan."
-                  }
-            ]
-      },
-      {
-            "volume": "IV",
-            "title": "The Ancient Chronicles",
-            "tag": "RECORDS OF THE REALMS",
-            "summary": "The Chronicles adalah codex lore dan prinsip platform NOCTERRA. Fungsinya menjelaskan identitas Nexus, menjaga konsistensi istilah, serta membedakan fakta, dugaan, dan hal yang belum diketahui.",
-            "record": "The Grand Archive adalah katalog karya. Di dalamnya pembaca menemukan Realm, penulis, sinopsis, kategori, status publikasi, dan daftar chapter. Setiap novel diperlakukan sebagai Realm dalam sistem katalog. Identitas Realm mencakup metadata karya dan tidak mengubah dunia fiksi yang diciptakan penulis.",
-            "principle": "Metadata dapat diperbarui untuk memperjelas katalog, tetapi isi novel dan chapter tidak boleh diubah oleh pembaruan lore platform.",
-            "sections": [
-                  {
-                        "heading": "The Purpose of the Chronicles",
-                        "body": "The Chronicles adalah codex lore dan prinsip platform NOCTERRA. Fungsinya menjelaskan identitas Nexus, menjaga konsistensi istilah, serta membedakan fakta, dugaan, dan hal yang belum diketahui."
-                  },
-                  {
-                        "heading": "The Grand Archive",
-                        "body": "The Grand Archive adalah katalog karya. Di dalamnya pembaca menemukan Realm, penulis, sinopsis, kategori, status publikasi, dan daftar chapter."
-                  },
-                  {
-                        "heading": "Realm Identity",
-                        "body": "Setiap novel diperlakukan sebagai Realm dalam sistem katalog. Identitas Realm mencakup metadata karya dan tidak mengubah dunia fiksi yang diciptakan penulis."
-                  },
-                  {
-                        "heading": "Archive Numbers",
-                        "body": "Nomor Realm adalah pengenal katalog untuk pengurutan dan rujukan. Nomor tersebut bukan usia dunia, tingkat kekuatan, urutan penciptaan, atau posisi dalam kronologi bersama."
-                  },
-                  {
-                        "heading": "The Manuscript",
-                        "body": "The Manuscript adalah ruang membaca chapter. Teks, susunan paragraf, catatan penerjemah, dan struktur chapter merupakan bagian dari karya yang harus dijaga."
-                  },
-                  {
-                        "heading": "The Lexicon",
-                        "body": "The Lexicon adalah glosarium istilah resmi platform. Ia berbeda dari The Chronicles: Lexicon mendefinisikan istilah, sedangkan Chronicles menjelaskan prinsip dan catatan lore."
-                  },
-                  {
-                        "heading": "Record Classification",
-                        "body": "Catatan dapat diberi status Established, Provisional, Disputed, Unverified, atau Unknown. Status menunjukkan tingkat kepastian, bukan kualitas atau popularitas karya."
-                  },
-                  {
-                        "heading": "The Preservation Mandate",
-                        "body": "Metadata dapat diperbarui untuk memperjelas katalog, tetapi isi novel dan chapter tidak boleh diubah oleh pembaruan lore platform."
-                  }
-            ]
-      },
-      {
-            "volume": "V",
-            "title": "The Hidden Orders",
-            "tag": "COMMUNITY AND PARTICIPATION",
-            "summary": "Wanderers adalah komunitas pembaca NOCTERRA. Mereka menjelajahi karya, mengikuti perkembangan Realm, dan berinteraksi tanpa harus menjadi bagian dari kanon fiksi.",
-            "record": "Character Record adalah profil anggota yang menampilkan identitas akun, pen name, emblem, dan rekam aktivitas yang diizinkan.",
-            "principle": "Diskusi harus menghormati penulis, pembaca, perbedaan interpretasi, dan batas antara teori penggemar dengan informasi resmi.",
-            "sections": [
-                  {
-                        "heading": "The Wanderers",
-                        "body": "Wanderers adalah komunitas pembaca NOCTERRA. Mereka menjelajahi karya, mengikuti perkembangan Realm, dan berinteraksi tanpa harus menjadi bagian dari kanon fiksi."
-                  },
-                  {
-                        "heading": "Character Record",
-                        "body": "Character Record adalah profil anggota yang menampilkan identitas akun, pen name, emblem, dan rekam aktivitas yang diizinkan."
-                  },
-                  {
-                        "heading": "Hierarchy and Resonance",
-                        "body": "Hierarchy menamai tingkatan keanggotaan yang ditampilkan platform. Resonance merujuk pada akumulasi reputasi atau pengalaman sesuai mekanisme yang benar-benar diterapkan sistem."
-                  },
-                  {
-                        "heading": "Marks, Deeds, and Epithets",
-                        "body": "Marks adalah lencana, Deeds adalah pencapaian, dan Epithets adalah gelar tampilan. Semua merupakan elemen partisipasi platform, bukan kekuatan karakter dalam suatu Realm."
-                  },
-                  {
-                        "heading": "The Hall of Ascendants",
-                        "body": "Hall of Ascendants menampilkan peringkat anggota berdasarkan metrik yang digunakan sistem. Peringkat tidak menentukan nilai seseorang atau otoritas atas karya."
-                  },
-                  {
-                        "heading": "Stewardship and Moderation",
-                        "body": "Admin dan moderator menjaga keamanan, keteraturan, serta integritas katalog dan komunitas. Hak administratif tidak memberi kewenangan untuk mengubah kanon novel."
-                  },
-                  {
-                        "heading": "The Principle of Respect",
-                        "body": "Diskusi harus menghormati penulis, pembaca, perbedaan interpretasi, dan batas antara teori penggemar dengan informasi resmi."
-                  }
-            ]
-      },
-      {
-            "volume": "VI",
-            "title": "The Occult Principles",
-            "tag": "METAPHYSICAL CONCEPTS",
-            "summary": "Occult dalam codex ini adalah istilah luas bagi pengetahuan tersembunyi, praktik rahasia, dan fenomena metafisik di dalam fiksi. Istilah ini tidak menyatakan ajaran dunia nyata sebagai fakta.",
-            "record": "Hukum realitas ditentukan oleh masing-masing Realm. Sebuah dunia dapat memiliki hukum yang konsisten, pengecualian langka, atau sistem yang sengaja tidak dapat dipahami. Magic, sorcery, ritual, invocation, dan sejenisnya dicatat menurut definisi karya. Komponen, biaya, batas, serta konsekuensinya tidak diseragamkan.",
-            "principle": "Tidak ada sistem metafisika yang otomatis mengikat Realm lain. Perbandingan hanya bersifat deskriptif kecuali hubungan kanonis dinyatakan secara eksplisit.",
-            "sections": [
-                  {
-                        "heading": "The Occult as a Narrative Concept",
-                        "body": "Occult dalam codex ini adalah istilah luas bagi pengetahuan tersembunyi, praktik rahasia, dan fenomena metafisik di dalam fiksi. Istilah ini tidak menyatakan ajaran dunia nyata sebagai fakta."
-                  },
-                  {
-                        "heading": "Laws and Exceptions",
-                        "body": "Hukum realitas ditentukan oleh masing-masing Realm. Sebuah dunia dapat memiliki hukum yang konsisten, pengecualian langka, atau sistem yang sengaja tidak dapat dipahami."
-                  },
-                  {
-                        "heading": "Magic and Ritual",
-                        "body": "Magic, sorcery, ritual, invocation, dan sejenisnya dicatat menurut definisi karya. Komponen, biaya, batas, serta konsekuensinya tidak diseragamkan."
-                  },
-                  {
-                        "heading": "Causality and Fate",
-                        "body": "Takdir, sebab-akibat, kemungkinan, dan waktu dapat bekerja secara berbeda dalam setiap Realm. Perjalanan waktu atau perubahan masa lalu tidak dianggap berlaku universal."
-                  },
-                  {
-                        "heading": "Souls and Afterlife",
-                        "body": "Soul, spirit, reincarnation, resurrection, dan afterlife merupakan konsep lokal. Tidak semua Realm harus memiliki jiwa atau kehidupan setelah kematian."
-                  },
-                  {
-                        "heading": "Knowledge and Forbidden Truth",
-                        "body": "Forbidden knowledge adalah pengetahuan yang dibatasi atau berbahaya menurut konteks cerita. Label ini tidak boleh digunakan untuk mengarang rahasia universal."
-                  },
-                  {
-                        "heading": "Contracts and Sacrifice",
-                        "body": "Kontrak, sumpah, pengorbanan, dan harga kekuatan mengikuti mekanisme yang ditentukan karya. Tidak ada biaya metafisik standar bagi semua Realms."
-                  },
-                  {
-                        "heading": "The Principle of Local Laws",
-                        "body": "Tidak ada sistem metafisika yang otomatis mengikat Realm lain. Perbandingan hanya bersifat deskriptif kecuali hubungan kanonis dinyatakan secara eksplisit."
-                  }
-            ]
-      },
-      {
-            "volume": "VII",
-            "title": "The Power Systems & Paths of Ascension",
-            "tag": "POWER, LIMITS, AND TRANSCENDENCE",
-            "summary": "Power adalah kemampuan untuk menghasilkan perubahan menurut aturan sebuah Realm. Sumber, ukuran, dan konsekuensinya ditentukan oleh karya masing-masing.",
-            "record": "Sumber dapat berupa mana, aura, cultivation, divine authority, technology, spiritual force, bloodline, knowledge, contracts, atau sumber unik lainnya. Daftar ini bersifat contoh, bukan sistem wajib. Sistem kekuatan adalah seperangkat aturan yang menjelaskan bagaimana kemampuan diperoleh, digunakan, dikembangkan, dan dibatasi. Sistem dapat terukur atau sengaja tidak memiliki tingkatan numerik.",
-            "principle": "NOCTERRA tidak menetapkan pemenang universal antar tokoh. Perbandingan lintas-Realm memerlukan aturan bersama yang disepakati dan bukti dari karya, bukan spekulasi.",
-            "sections": [
-                  {
-                        "heading": "The Nature of Power",
-                        "body": "Power adalah kemampuan untuk menghasilkan perubahan menurut aturan sebuah Realm. Sumber, ukuran, dan konsekuensinya ditentukan oleh karya masing-masing."
-                  },
-                  {
-                        "heading": "Sources of Power",
-                        "body": "Sumber dapat berupa mana, aura, cultivation, divine authority, technology, spiritual force, bloodline, knowledge, contracts, atau sumber unik lainnya. Daftar ini bersifat contoh, bukan sistem wajib."
-                  },
-                  {
-                        "heading": "Power Systems",
-                        "body": "Sistem kekuatan adalah seperangkat aturan yang menjelaskan bagaimana kemampuan diperoleh, digunakan, dikembangkan, dan dibatasi. Sistem dapat terukur atau sengaja tidak memiliki tingkatan numerik."
-                  },
-                  {
-                        "heading": "Ranks and Measurement",
-                        "body": "Rank, tier, level, realm stage, dan gelar kekuatan hanya bermakna dalam sistem yang menggunakannya. Tidak ada skala peringkat resmi yang membandingkan seluruh karakter lintas-Realm."
-                  },
-                  {
-                        "heading": "Growth and Advancement",
-                        "body": "Kemajuan dapat terjadi melalui latihan, pengalaman, pengetahuan, transformasi, warisan, atau peristiwa tertentu. Kenaikan tingkat tidak harus linear dan tidak selalu berarti peningkatan moral."
-                  },
-                  {
-                        "heading": "Paths of Ascension",
-                        "body": "Ascension dapat berarti evolusi, pencerahan, keilahian, perubahan eksistensi, atau bentuk transendensi lain. Definisi dan syaratnya mengikuti kanon masing-masing Realm."
-                  },
-                  {
-                        "heading": "Costs, Risks, and Limitations",
-                        "body": "Kekuatan dapat memiliki harga berupa stamina, umur, ingatan, sumber daya, kestabilan, atau konsekuensi lain. Batas dan risikonya harus dicatat sebagaimana ditetapkan cerita."
-                  },
-                  {
-                        "heading": "Abilities and Techniques",
-                        "body": "Abilities, skills, spells, techniques, domains, and transformations adalah kategori deskriptif. Nama serupa tidak membuktikan bahwa dua kemampuan berasal dari sistem yang sama."
-                  },
-                  {
-                        "heading": "Artifacts and External Amplification",
-                        "body": "Peralatan atau relik dapat memperkuat kemampuan jika aturan Realm mengizinkannya. Pengaruhnya tidak boleh diasumsikan melampaui batas dunia asal."
-                  },
-                  {
-                        "heading": "The Principle of Incomparability",
-                        "body": "NOCTERRA tidak menetapkan pemenang universal antar tokoh. Perbandingan lintas-Realm memerlukan aturan bersama yang disepakati dan bukti dari karya, bukan spekulasi."
-                  }
-            ]
-      },
-      {
-            "volume": "VIII",
-            "title": "The Artifacts, Relics & Lost Treasures",
-            "tag": "OBJECTS OF POWER AND MEMORY",
-            "summary": "Artifact adalah benda penting yang memiliki fungsi atau sejarah khusus. Relic biasanya merujuk pada peninggalan bernilai historis, spiritual, atau kekuatan, sesuai definisi karya.",
-            "record": "Benda dapat diklasifikasikan sebagai weapon, tool, key, vessel, seal, manuscript, crown, engine, heirloom, atau kategori lain. Klasifikasi membantu katalog, bukan menetapkan kekuatan. Relik primordial atau ilahi adalah benda yang diberi asal-usul tersebut oleh cerita. Sebutan itu tidak menjadikannya artefak universal di seluruh Nexus.",
-            "principle": "Benda tidak boleh dipindahkan ke kronologi atau dunia lain hanya karena memiliki nama atau bentuk serupa. Riwayatnya melekat pada Realm asal kecuali karya menyatakan sebaliknya.",
-            "sections": [
-                  {
-                        "heading": "Artifact and Relic Definitions",
-                        "body": "Artifact adalah benda penting yang memiliki fungsi atau sejarah khusus. Relic biasanya merujuk pada peninggalan bernilai historis, spiritual, atau kekuatan, sesuai definisi karya."
-                  },
-                  {
-                        "heading": "Classification of Objects",
-                        "body": "Benda dapat diklasifikasikan sebagai weapon, tool, key, vessel, seal, manuscript, crown, engine, heirloom, atau kategori lain. Klasifikasi membantu katalog, bukan menetapkan kekuatan."
-                  },
-                  {
-                        "heading": "Primordial and Divine Relics",
-                        "body": "Relik primordial atau ilahi adalah benda yang diberi asal-usul tersebut oleh cerita. Sebutan itu tidak menjadikannya artefak universal di seluruh Nexus."
-                  },
-                  {
-                        "heading": "Cursed and Sentient Artifacts",
-                        "body": "Benda terkutuk dapat membawa efek merugikan; benda berkesadaran dapat memiliki kehendak atau komunikasi. Sifat-sifat ini hanya dicatat bila didukung oleh kanon."
-                  },
-                  {
-                        "heading": "Lost Treasures",
-                        "body": "Lost treasures mencakup harta, pengetahuan, teknologi, atau peninggalan yang hilang, tersembunyi, atau belum ditemukan. Status kehilangan dapat berubah mengikuti perkembangan cerita."
-                  },
-                  {
-                        "heading": "Creation and Provenance",
-                        "body": "Asal-usul benda mencatat pembuat, bahan, tujuan, pemilik terdahulu, dan jalur perpindahan jika diketahui. Informasi yang tidak tersedia harus tetap ditandai Unknown."
-                  },
-                  {
-                        "heading": "Seals, Containment, and Destruction",
-                        "body": "Metode penyegelan, penyimpanan, pemindahan, atau penghancuran mengikuti aturan Realm. Tidak ada prosedur universal untuk menangani artefak."
-                  },
-                  {
-                        "heading": "The Forbidden Collection",
-                        "body": "Forbidden Collection adalah label kuratorial untuk benda yang berbahaya, terlarang, atau sangat sensitif dalam suatu catatan. Label tersebut bukan gudang fisik yang diklaim ada di semua dunia."
-                  },
-                  {
-                        "heading": "Artifact Registry",
-                        "body": "Entri katalog sebaiknya memuat nama, Realm asal, klasifikasi, deskripsi, status, pemilik yang diketahui, serta rujukan chapter atau sumber."
-                  },
-                  {
-                        "heading": "The Principle of Provenance",
-                        "body": "Benda tidak boleh dipindahkan ke kronologi atau dunia lain hanya karena memiliki nama atau bentuk serupa. Riwayatnya melekat pada Realm asal kecuali karya menyatakan sebaliknya."
-                  }
-            ]
-      },
-      {
-            "volume": "IX",
-            "title": "The Factions, Organizations & Ancient Orders",
-            "tag": "POWERS, ALLIANCES, AND SECRET SOCIETIES",
-            "summary": "Faction adalah kelompok dengan kepentingan atau identitas bersama. Organization memiliki struktur dan tujuan tertentu. Ancient Order adalah organisasi yang digambarkan memiliki usia atau tradisi panjang dalam cerita.",
-            "record": "Kelompok dapat berupa kerajaan, guild, akademi, militer, sekte, perusahaan, jaringan rahasia, ordo keagamaan, atau aliansi. Kategori mengikuti fungsi dalam karya. Ancient Orders dapat menjaga tradisi, pengetahuan, wilayah, garis keturunan, atau sumpah. Usia dan pengaruhnya harus dibuktikan oleh sumber Realm.",
-            "principle": "Tidak ada organisasi yang otomatis menguasai Nexus. Setiap kelompok memiliki jangkauan yang ditentukan oleh cerita asalnya.",
-            "sections": [
-                  {
-                        "heading": "Faction and Organization Definitions",
-                        "body": "Faction adalah kelompok dengan kepentingan atau identitas bersama. Organization memiliki struktur dan tujuan tertentu. Ancient Order adalah organisasi yang digambarkan memiliki usia atau tradisi panjang dalam cerita."
-                  },
-                  {
-                        "heading": "Types of Organizations",
-                        "body": "Kelompok dapat berupa kerajaan, guild, akademi, militer, sekte, perusahaan, jaringan rahasia, ordo keagamaan, atau aliansi. Kategori mengikuti fungsi dalam karya."
-                  },
-                  {
-                        "heading": "Ancient Orders",
-                        "body": "Ancient Orders dapat menjaga tradisi, pengetahuan, wilayah, garis keturunan, atau sumpah. Usia dan pengaruhnya harus dibuktikan oleh sumber Realm."
-                  },
-                  {
-                        "heading": "Secret Societies",
-                        "body": "Secret societies beroperasi secara tersembunyi atau membatasi akses terhadap identitas dan tujuan mereka. Motif, metode, serta struktur internal dicatat jika terungkap."
-                  },
-                  {
-                        "heading": "Celestial Orders",
-                        "body": "Celestial Orders adalah kelompok yang dikaitkan dengan ranah langit atau otoritas ilahi dalam suatu Realm. Nama tersebut tidak menunjukkan afiliasi lintas-Realm."
-                  },
-                  {
-                        "heading": "Abyssal Courts",
-                        "body": "Abyssal Courts merujuk pada struktur kekuasaan atau kelompok yang berhubungan dengan abyss dalam narasi tertentu. Makna abyss harus mengikuti definisi dunia asal."
-                  },
-                  {
-                        "heading": "Divine Pantheons and Their Retinues",
-                        "body": "Pantheon dapat memiliki pengikut, utusan, penjaga, atau faksi internal. Relasi politik dan hierarkinya tidak disamaratakan dengan pantheon dari karya lain."
-                  },
-                  {
-                        "heading": "Independent Factions",
-                        "body": "Kelompok independen dapat menolak kerajaan, agama, atau kekuasaan dominan. Posisi politik dan tujuannya dapat berubah seiring perkembangan cerita."
-                  },
-                  {
-                        "heading": "Leadership and Internal Hierarchy",
-                        "body": "Kepemimpinan dapat berbentuk monarki, dewan, komando, pemilihan, garis keturunan, atau struktur kolektif. Jabatan dicatat sesuai istilah asli karya."
-                  },
-                  {
-                        "heading": "Alliances, Rivalries, and Conflicts",
-                        "body": "Aliansi dan permusuhan dapat bersifat sementara, rahasia, turun-temurun, atau berubah. Hubungan antarkelompok harus memiliki dasar naratif."
-                  },
-                  {
-                        "heading": "Nexus-Facing Institutions",
-                        "body": "Organisasi yang muncul di platform NOCTERRA—seperti pengelola katalog atau moderator komunitas—adalah institusi platform, bukan faksi fiksi di dalam semua Realms."
-                  },
-                  {
-                        "heading": "Faction Registry",
-                        "body": "Entri faksi memuat nama, Realm asal, tujuan, metode, struktur, tokoh terkait, status, dan sumber. Informasi yang belum terungkap tidak boleh direka."
-                  },
-                  {
-                        "heading": "The Principle of Context",
-                        "body": "Faksi dengan nama atau lambang serupa tetap dianggap berbeda kecuali terdapat hubungan kanonis yang jelas."
-                  },
-                  {
-                        "heading": "The Principle of Neutral Record",
-                        "body": "The Chronicles mencatat kelompok tanpa mengubah deskripsi menjadi dukungan atau propaganda. Sudut pandang dan konflik harus dijelaskan secara kontekstual."
-                  },
-                  {
-                        "heading": "Preservation of Organizational History",
-                        "body": "Perubahan pemimpin, perpecahan, kehancuran, dan kebangkitan organisasi dicatat sebagai bagian dari sejarah Realm terkait."
-                  },
-                  {
-                        "heading": "The Final Record",
-                        "body": "Tidak ada organisasi yang otomatis menguasai Nexus. Setiap kelompok memiliki jangkauan yang ditentukan oleh cerita asalnya."
-                  }
-            ]
-      },
-      {
-            "volume": "X",
-            "title": "The History, Ages & Forgotten Civilizations",
-            "tag": "HISTORICAL AND CIVILIZATIONAL REGISTRY",
-            "summary": "History adalah rekaman perubahan yang terjadi dalam suatu Realm. The Chronicles mengelompokkan konsep sejarah sebagai panduan pencatatan, bukan kronologi universal yang memaksa semua novel.",
-            "record": "Sebagai kerangka provisional, catatan dapat menggunakan Primordial Age, Genesis Age, Age of Divinity, Age of Civilizations, Age of Cataclysm, Age of Remnants, dan Unknown Era. Setiap Realm bebas memiliki periodisasi berbeda. Primordial Age dapat digunakan untuk menandai masa paling awal menurut tradisi suatu dunia. Bukti, batas waktu, dan peristiwa pentingnya harus berasal dari sumber Realm.",
-            "principle": "Sejarah harus mencatat apa yang diketahui, menandai apa yang diperdebatkan, dan mengakui apa yang hilang. The Chronicles tidak akan mengorbankan kebenaran sebuah Realm demi mitologi platform yang tampak seragam.",
-            "sections": [
-                  {
-                        "heading": "The Nature of History",
-                        "body": "History adalah rekaman perubahan yang terjadi dalam suatu Realm. The Chronicles mengelompokkan konsep sejarah sebagai panduan pencatatan, bukan kronologi universal yang memaksa semua novel."
-                  },
-                  {
-                        "heading": "The Great Ages",
-                        "body": "Sebagai kerangka provisional, catatan dapat menggunakan Primordial Age, Genesis Age, Age of Divinity, Age of Civilizations, Age of Cataclysm, Age of Remnants, dan Unknown Era. Setiap Realm bebas memiliki periodisasi berbeda."
-                  },
-                  {
-                        "heading": "The Primordial Age",
-                        "body": "Primordial Age dapat digunakan untuk menandai masa paling awal menurut tradisi suatu dunia. Bukti, batas waktu, dan peristiwa pentingnya harus berasal dari sumber Realm."
-                  },
-                  {
-                        "heading": "The Age of Genesis",
-                        "body": "Age of Genesis menggambarkan fase pembentukan dunia, kehidupan, tatanan, atau peradaban. Tidak semua Realm memiliki fase penciptaan yang terpisah."
-                  },
-                  {
-                        "heading": "The Age of Divinity",
-                        "body": "Age of Divinity dapat menandai masa ketika entitas ilahi atau kekuatan transenden memiliki pengaruh besar. Istilah ini tidak menyatakan bahwa seluruh dunia pernah diperintah para dewa."
-                  },
-                  {
-                        "heading": "The Age of Civilizations",
-                        "body": "Age of Civilizations merujuk pada berkembangnya masyarakat, negara, teknologi, budaya, dan institusi. Kemajuan tidak selalu berlangsung serentak atau menuju satu puncak."
-                  },
-                  {
-                        "heading": "The Age of Cataclysm",
-                        "body": "Age of Cataclysm menandai periode kehancuran besar, perang, bencana, atau perubahan mendasar. Penyebab dan dampaknya dicatat secara spesifik, bukan dianggap sebagai satu bencana bersama."
-                  },
-                  {
-                        "heading": "The Age of Remnants",
-                        "body": "Age of Remnants dapat menggambarkan masa setelah keruntuhan, ketika penyintas, peninggalan, dan ingatan menjadi bagian utama sejarah. Sebuah Realm dapat memiliki beberapa masa sisa atau tidak memilikinya."
-                  },
-                  {
-                        "heading": "The Unknown Era",
-                        "body": "Unknown Era digunakan ketika urutan waktu tidak dapat dipastikan. Kekurangan bukti tidak boleh diisi dengan tanggal atau peristiwa buatan."
-                  },
-                  {
-                        "heading": "Lost and Ancient Civilizations",
-                        "body": "Nama seperti Civilization of Aetherion, Kingdom of Vhal’Thar, Astral Dominion, Empire of Eclipsia, dan the Nameless Civilization hanya contoh entri provisional untuk format registri. Mereka bukan fakta universal dan tidak boleh dianggap sebagai bagian dari novel pengguna tanpa sumber eksplisit."
-                  },
-                  {
-                        "heading": "Catastrophes and Great Disasters",
-                        "body": "Kategori bencana dapat mencakup Divine Cataclysm, Abyssal Incursion, Existential Collapse, Causal Collapse, Dimensional Fracture, dan Conceptual Erasure. Setiap nama merupakan klasifikasi contoh sampai ditautkan pada sumber yang sahih."
-                  },
-                  {
-                        "heading": "Wars and Historical Conflicts",
-                        "body": "War of Broken Thrones, Forgotten Crusade, dan Silent War adalah contoh nama arsip provisional. Perang hanya menjadi catatan faktual ketika Realm tertentu menetapkannya beserta pihak, sebab, dan dampaknya."
-                  },
-                  {
-                        "heading": "The Fall of Civilizations",
-                        "body": "Keruntuhan dapat disebabkan perang, bencana, perubahan lingkungan, perebutan kekuasaan, wabah fiksi, hilangnya teknologi, atau faktor lain. Catatan harus membedakan penyebab yang diketahui dari teori."
-                  },
-                  {
-                        "heading": "Forgotten History and Lost Records",
-                        "body": "Sejarah yang terlupakan dapat bertahan melalui artefak, prasasti, kesaksian, tradisi lisan, atau fragmen dokumen. Tiap sumber memiliki batas keandalan dan konteks."
-                  },
-                  {
-                        "heading": "The Chronicles Registry",
-                        "body": "Setiap entri sejarah idealnya mencatat Realm asal, rentang waktu lokal, peristiwa, pihak terkait, bukti, sumber chapter, dan status kepastian. Tanggal yang tidak diketahui tetap Unknown."
-                  },
-                  {
-                        "heading": "Integration with the Grand Archive",
-                        "body": "The Grand Archive menjadi titik penemuan karya; The Chronicles menyediakan kerangka pencatatan lore platform. Hubungan antara keduanya bersifat referensial dan tidak mengubah isi novel."
-                  },
-                  {
-                        "heading": "The Principle of Historical Integrity",
-                        "body": "Tidak ada usia, peradaban, bencana, atau perang yang menjadi kanon universal tanpa sumber yang menetapkannya. Kontradiksi dan celah sejarah dipertahankan secara terbuka."
-                  },
-                  {
-                        "heading": "The Final Historical Oath",
-                        "body": "Sejarah harus mencatat apa yang diketahui, menandai apa yang diperdebatkan, dan mengakui apa yang hilang. The Chronicles tidak akan mengorbankan kebenaran sebuah Realm demi mitologi platform yang tampak seragam."
-                  }
-            ]
+        volume:"I",
+        title:"The Sanctuary Beyond Time",
+        tag:"THE FOUNDING MYTH",
+        summary:"Nocterra dipercaya sebagai sanctuary yang telah ada melampaui pergantian zaman, sebuah tempat untuk menjaga kisah, nama, ingatan, dan pengetahuan agar tidak kehilangan maknanya.",
+        record:"Tidak ada sumber yang dapat memastikan kapan Nocterra bermula atau siapa yang pertama kali menemukannya. Sebagian kisah menyebut sanctuary ini telah ada sebelum manusia mengenal waktu; kisah lain mengatakan ia hadir ketika dunia mulai melupakan hal-hal yang pernah dianggap berharga. Keduanya tetap menjadi tradisi, bukan fakta sejarah yang dapat diverifikasi.",
+        principle:"Nocterra tidak dibangun untuk menguasai dunia. Ia hadir sebagai lambang perlindungan bagi segala sesuatu yang pantas untuk diingat. Misteri asal-usulnya sengaja dibiarkan terbuka.",
+        sections:[
+          {heading:"Before the First Record",body:"Tidak ada kronik yang mencatat hari pertama Nocterra. Ia hadir dalam cerita sebagai tempat yang melampaui penanggalan dan pergantian zaman."},
+          {heading:"The Things Left Behind",body:"Nama, kenangan, pengetahuan, dan cerita dapat memudar ketika dunia bergerak maju. Nocterra menjadi perlambang bahwa sesuatu yang terlupakan tidak serta-merta kehilangan nilainya."},
+          {heading:"A Sanctuary, Not a Kingdom",body:"Nocterra bukan kerajaan, surga, ataupun kekuasaan yang menuntut kesetiaan. Ia adalah tempat perlindungan dalam makna paling mendasar: ruang bagi sesuatu untuk tetap dikenang."},
+          {heading:"The Independent Realms",body:"Setiap Realm memiliki dunia dan kanonnya sendiri. Nocterra menaungi beragam kisah tanpa memaksanya menjadi satu sejarah atau kosmologi bersama."},
+          {heading:"The Keepers' Promise",body:"Penulis, penerjemah, editor, kurator, dan pembaca mengambil bagian dalam menjaga perjalanan sebuah cerita. Mereka disebut Keepers sebagai penghormatan simbolis, bukan sebagai pangkat."},
+          {heading:"The Sanctuary Sigil",body:"Sanctuary Sigil menjadi tanda pengenal Nocterra. Garis-garisnya melambangkan perlindungan, pertemuan, dan kesinambungan; pusatnya tetap terbuka sebagai ruang bagi cerita yang belum ditemukan."},
+          {heading:"The Unwritten Origin",body:"Asal-usul Nocterra, pembangunnya, dan batas keberadaannya tetap tidak diketahui. Tidak ada dewa, nubuat, perang purba, atau silsilah yang ditetapkan sebagai jawaban resmi."}
+        ]
       }
-];
+    ];
 
     const NOCTERRA_GLOSSARY = [
-      { term:"NOCTERRA", type:"Platform", meaning:"Platform dan identitas utama yang menjadi tempat pembaca menemukan serta menjelajahi berbagai Realm fiksi yang berdiri sendiri.", note:"NOCTERRA bukan nama sebuah dunia universal yang menjadi latar bersama seluruh novel." },
-      { term:"The Endless Nexus", type:"Core Lore", meaning:"Titik pertemuan misterius yang memungkinkan perjumpaan dengan berbagai realitas independen.", note:"Asal mula dan hakikatnya secara utuh masih belum diketahui. Keberadaan Nexus tidak menjadikan seluruh Realm bagian dari satu kronologi." },
-      { term:"Realm", type:"Catalogue", meaning:"Sebutan untuk setiap proyek novel atau realitas fiksi yang diwakilinya dalam arsip NOCTERRA.", note:"Setiap Realm memiliki kanon, genre, sejarah, tokoh, dan aturan masing-masing. Nomor Realm merupakan metadata katalog, bukan linimasa di dalam cerita." },
-      { term:"The Grand Archive", type:"Feature", meaning:"Katalog utama yang memuat proyek novel beserta chapter yang telah diterbitkan.", note:"Gunakan bagian ini untuk menemukan karya. Fungsinya berbeda dari The Chronicles dan The Lexicon." },
-      { term:"The Manuscript", type:"Feature", meaning:"Antarmuka membaca yang menampilkan chapter dari suatu Realm.", note:"Teks chapter dan format penulisannya merupakan bagian dari karya, sehingga tidak boleh diubah akibat pembaruan lore platform." },
-      { term:"The Chronicles", type:"Reference", meaning:"Ensiklopedia yang memuat mitologi platform, prinsip, catatan, dan lore NOCTERRA yang telah ditetapkan.", note:"Bagian ini mencatat Nexus dan kanon platform. Isinya tidak boleh menggantikan kanon novel yang berdiri sendiri." },
-      { term:"The Lexicon", type:"Reference", meaning:"Glosarium yang memuat istilah resmi, nama, label fitur, beserta maknanya.", note:"Bagian ini menjaga konsistensi istilah, bukan menyajikan sejarah naratif atau katalog novel." },      { term:"Wanderer", type:"Community", meaning:"Anggota atau pembaca NOCTERRA yang menjelajahi karya-karya di The Grand Archive.", note:"Identitas dalam platform, bukan kelas karakter yang diterapkan kepada tokoh novel." },
-      { term:"Character Record", type:"Feature", meaning:"Profil anggota yang memuat identitas, progres membaca, karya tersimpan, dan catatan partisipasi.", note:"Ini adalah profil platform, bukan lembar karakter dari semesta fiksi sebuah novel." },
-      { term:"Hierarchy", type:"Progression", meaning:"Sistem tingkatan anggota yang mencerminkan akumulasi partisipasi di platform.", note:"Batas setiap tier dan catatan anggota tetap dipertahankan saat nama tampilan diperbarui." },
-      { term:"Resonance", type:"Progression", meaning:"Nilai reputasi atau partisipasi yang diperoleh dari aktivitas anggota.", note:"Sistem ini sebaiknya menghargai aktivitas yang bermakna, bukan sekadar klik atau tindakan berulang yang bersifat spam." },
-      { term:"Marks", type:"Progression", meaning:"Lencana atau tanda penghargaan visual yang ditampilkan pada Character Record anggota.", note:"Marks menandai pencapaian di platform dan tidak memberikan kekuatan di dalam Realm mana pun." },
-      { term:"Deeds", type:"Progression", meaning:"Pencapaian yang tercatat dan diperoleh melalui partisipasi yang bermakna.", note:"Aturan pencapaian harus transparan, terukur, dan tidak mudah dieksploitasi melalui aktivitas berulang." },
-      { term:"Epithets", type:"Progression", meaning:"Gelar kehormatan yang ditampilkan pada profil anggota.", note:"Epithets merupakan gelar komunitas, bukan gelar kanonis di dalam novel." },
-      { term:"Hall of Ascendants", type:"Community", meaning:"Papan peringkat yang menampilkan anggota berdasarkan aturan pemeringkatan platform.", note:"Peringkat dapat menggunakan periode tertentu atau akumulasi sepanjang waktu, bergantung pada tampilan yang tersedia." },
-      { term:"Unknown", type:"Record Status", meaning:"Informasi yang jawabannya belum ditetapkan dalam lore resmi NOCTERRA.", note:"Jangan mengisi kekosongan informasi dengan fakta rekaan. Tandai hal yang belum diketahui secara jelas." },
-      { term:"Disputed", type:"Record Status", meaning:"Informasi yang memiliki beberapa catatan atau versi yang saling bertentangan.", note:"Sajikan pertentangan tersebut tanpa diam-diam menetapkan salah satu versi sebagai kanon." },
-      { term:"Unverified", type:"Record Status", meaning:"Klaim atau fragmen informasi yang belum dikonfirmasi melalui catatan yang berwenang.", note:"Informasi tersebut dapat disimpan sebagai rumor atau petunjuk, tetapi tidak boleh dinyatakan sebagai fakta." }
+      { term:"NOCTERRA", type:"Identity", meaning:"Platform literasi dan sanctuary simbolis yang menaungi berbagai karya serta cerita.", note:"Identitas utamanya adalah The Sanctuary Beyond Time." },
+      { term:"The Sanctuary Beyond Time", type:"Core Lore", meaning:"Nama dan gagasan utama Nocterra sebagai tempat perlindungan bagi kisah, nama, ingatan, dan pengetahuan.", note:"Asal-usulnya sengaja dibiarkan misterius." },
+      { term:"Sanctuary Sigil", type:"Visual Identity", meaning:"Lambang geometris resmi Nocterra yang mewakili perlindungan, pertemuan, dan kesinambungan ingatan.", note:"Merupakan simbol identitas, bukan lambang kepercayaan wajib." },
+      { term:"Realm", type:"Catalogue", meaning:"Sebutan simbolis untuk setiap novel atau dunia cerita independen yang tersedia di Nocterra.", note:"Setiap Realm mempertahankan kanon dan aturan ceritanya sendiri." },
+      { term:"The Archive", type:"Feature & Symbol", meaning:"Katalog utama untuk menemukan, membaca, dan memelihara karya di Nocterra.", note:"Fungsi katalog dan publikasi tetap sama." },
+      { term:"The Keepers", type:"Community", meaning:"Sebutan simbolis bagi penulis, penerjemah, editor, kurator, dan pembaca yang ikut menjaga perjalanan cerita.", note:"Bukan pangkat dan tidak mengubah hak akses akun." },
+      { term:"The Moon", type:"Sanctuary Symbol", meaning:"Melambangkan perlindungan dan ketenangan di tengah kegelapan.", note:"Bagian dari Four Remembrances." },
+      { term:"The Gate", type:"Sanctuary Symbol", meaning:"Melambangkan peralihan dari dunia luar menuju ruang perlindungan.", note:"Bagian dari Four Remembrances." },
+      { term:"The Eternal Flame", type:"Sanctuary Symbol", meaning:"Melambangkan pengetahuan dan cerita yang terus hidup.", note:"Bagian dari Four Remembrances." },
+      { term:"The Archive", type:"Sanctuary Symbol", meaning:"Melambangkan tempat segala kisah dipelihara agar tetap dapat ditemukan.", note:"Bagian dari Four Remembrances." },
+      { term:"The Manuscript", type:"Feature", meaning:"Antarmuka membaca chapter dari suatu Realm.", note:"Teks karya tetap terpisah dari lore platform." },
+      { term:"The Chronicles", type:"Reference", meaning:"Bagian referensi yang mencatat mitologi, prinsip, dan lore resmi Nocterra.", note:"Tidak menggantikan kanon novel individual." },
+      { term:"The Lexicon", type:"Reference", meaning:"Glosarium istilah resmi Nocterra beserta maknanya.", note:"Menjaga konsistensi bahasa dan identitas." },
+      { term:"Character Record", type:"Feature", meaning:"Profil anggota yang memuat identitas, progres membaca, dan aktivitas platform.", note:"Fitur profil tetap berjalan seperti sebelumnya." },
+      { term:"Unknown", type:"Record Status", meaning:"Informasi yang belum ditetapkan dalam lore resmi Nocterra.", note:"Misteri asal-usul sanctuary tetap berada dalam kategori ini." }
     ];
 
     function renderCodex() {
@@ -3953,13 +3465,13 @@ footer { background:transparent !important; }
           <header class="space-y-3">
             <div class="noct-eyebrow">THE UNWRITTEN RECORDS OF THE ENDLESS NEXUS</div>
             <h1 class="noct-title">The Chronicles</h1>
-            <p class="noct-lead">The Chronicles memuat mitologi platform NOCTERRA dan prinsip-prinsip Endless Nexus. Setiap Realm merupakan realitas independen dengan sejarah, hukum, penghuni, genre, dan identitasnya sendiri. Tidak ada hubungan kronologi atau kosmologi yang diasumsikan antarnovel. Catatan yang belum pasti ditandai sebagai Unknown, Disputed, atau Unverified.</p>
+            <p class="noct-lead">The Chronicles memuat mitologi platform NOCTERRA dan prinsip-prinsip Sanctuary. Setiap Realm merupakan realitas independen dengan sejarah, hukum, penghuni, genre, dan identitasnya sendiri. Tidak ada hubungan kronologi atau kosmologi yang diasumsikan antarnovel. Catatan yang belum pasti ditandai sebagai Unknown, Disputed, atau Unverified.</p>
             <div class="flex flex-wrap gap-2"><span class="noct-chip">NEXUS PRINCIPLES</span><span class="noct-chip">REALM RECORDS</span><span class="noct-chip">UNVERIFIED FRAGMENTS</span></div>
           </header>
           <section class="noct-panel space-y-3">
             <div class="noct-eyebrow">THE FIRST KNOWN PRINCIPLE</div>
             <h2 class="text-2xl font-literary">A Convergence Without a Common Origin</h2>
-            <p class="noct-lead">Endless Nexus dikenal melalui perjumpaan yang dimungkinkannya. Asal mula, batas, tujuan, dan hakikatnya masih belum diketahui secara pasti. Belum ada catatan yang membuktikan bahwa setiap Realm diciptakan atau diperintah oleh Nexus, maupun bahwa seluruhnya pernah menjadi bagian dari satu dunia.</p>
+            <p class="noct-lead">Sanctuary dikenal melalui perjumpaan yang dimungkinkannya. Asal mula, batas, tujuan, dan hakikatnya masih belum diketahui secara pasti. Belum ada catatan yang membuktikan bahwa setiap Realm diciptakan atau diperintah oleh Nexus, maupun bahwa seluruhnya pernah menjadi bagian dari satu dunia.</p>
             <div class="noct-rule"></div>
             <p class="text-xs leading-7 text-sec">Nexus menjadi penghubung yang memungkinkan pembaca menemukan berbagai kisah melalui Archive, tetapi tidak menyatukan kanon masing-masing. Setiap Realm dapat memiliki mitos penciptaan, tatanan ilahi, sejarah, dan hukumnya sendiri. Seluruh ketentuan tersebut hanya berlaku bagi Realm terkait, kecuali penulisnya menetapkan hubungan lain.</p>
           </section>
@@ -3968,7 +3480,7 @@ footer { background:transparent !important; }
             <div class="noct-mobile-grid">${NOCTERRA_MITOLOGI_ENTRIES.map((entry,i)=>`<article class="noct-entry space-y-2"><div class="noct-eyebrow">${entry.tag}</div><h3 class="font-literary text-xl font-bold text-acc">${entry.title}</h3><p>${entry.body}</p><p class="text-[11px] text-mut border-t border-sub pt-2">${entry.detail}</p></article>`).join("")}</div>
           </section>
           <section class="space-y-3">
-            <div><div class="noct-eyebrow">THE TEN VOLUMES</div><h2 class="font-literary text-2xl font-bold text-acc">The Codex of the Endless Nexus</h2><p class="text-xs text-sec mt-1">Sepuluh volume yang memuat lore platform NOCTERRA dan prinsip pengarsipan. Seluruhnya menjaga kemandirian setiap Realm tanpa memaksakan satu semesta fiksi bersama.</p></div>
+            <div><div class="noct-eyebrow">THE TEN VOLUMES</div><h2 class="font-literary text-2xl font-bold text-acc">The Codex of the Sanctuary</h2><p class="text-xs text-sec mt-1">Sepuluh volume yang memuat lore platform NOCTERRA dan prinsip pengarsipan. Seluruhnya menjaga kemandirian setiap Realm tanpa memaksakan satu semesta fiksi bersama.</p></div>
             <div class="space-y-3">${NOCTERRA_CHRONICLES_VOLUMES.map(v=>`<details class="noct-entry space-y-2" ${v.volume==='I'?'open':''}><summary class="cursor-pointer list-none"><div class="flex items-center gap-3"><span class="noct-chip">VOL. ${v.volume}</span><div class="min-w-0 flex-1"><div class="noct-eyebrow">${v.tag}</div><h3 class="font-literary text-lg font-bold text-acc">${v.title}</h3></div><span class="text-acc">＋</span></div></summary><div class="pt-3 space-y-4 border-t border-sub"><p class="text-sm leading-7">${v.summary}</p><div class="space-y-4">${v.sections.map((section,index)=>`<article class="space-y-1"><div class="noct-eyebrow">${String(index+1).padStart(2,'0')} · ${v.volume}</div><h4 class="font-literary text-base font-semibold text-acc">${section.heading}</h4><p class="text-sm text-sec leading-7">${section.body}</p></article>`).join("")}</div><p class="text-xs leading-6"><strong class="text-acc">CANON PRINCIPLE</strong><br>${v.principle}</p></div></details>`).join("")}</div>
           </section>
           <section class="noct-panel space-y-3">
@@ -4000,7 +3512,7 @@ footer { background:transparent !important; }
             ${NOCTERRA_GLOSSARY.map((item,i)=>`<article class="noct-entry lexicon-entry" data-lex-type="${item.type}" data-lex-search="${escapeHtml((item.term+' '+item.type+' '+item.meaning+' '+item.note).toLowerCase())}"><div class="flex items-start justify-between gap-3"><div><h2 class="font-literary text-xl font-bold text-acc">${escapeHtml(item.term)}</h2><p>${escapeHtml(item.meaning)}</p></div><span class="noct-chip shrink-0">${item.type}</span></div><div class="mt-2 pt-2 border-t border-sub text-[11px] text-mut">${escapeHtml(item.note)}</div></article>`).join("")}
             <p id="noct-lexicon-empty" class="hidden text-center text-xs text-mut py-8">Tidak ada istilah yang cocok dengan pencarianmu.</p>
           </section>
-          <div class="flex gap-2"><button data-action="nav" data-tab="codex" class="flex-1 py-3 rounded-lg border border-sub text-xs font-semibold text-sec">← THE CHRONICLES</button><button data-action="nav" data-tab="katalog" class="flex-1 py-3 rounded-lg btn-accent text-xs font-semibold">THE GRAND ARCHIVE →</button></div>
+          <div class="flex gap-2"><button data-action="nav" data-tab="codex" class="flex-1 py-3 rounded-lg border border-sub text-xs font-semibold text-sec">← THE SANCTUARY CODEX</button><button data-action="nav" data-tab="katalog" class="flex-1 py-3 rounded-lg btn-accent text-xs font-semibold">THE GRAND ARCHIVE →</button></div>
           ${renderFooter()}
         </main>`;
     }
@@ -4028,24 +3540,24 @@ footer { background:transparent !important; }
               <p class="text-xs text-sec leading-relaxed">A sanctuary for stories that deserve to be remembered. Discover independent Realms, preserve their journeys, and let every story find its place beyond time.</p>
             </div>
             <div class="home-hero-actions flex flex-wrap items-center gap-2">
-              <button data-action="nav" data-tab="katalog" class="px-4 py-2.5 rounded-lg btn-accent text-xs font-bold">ENTER THE GRAND ARCHIVE <span class="ml-1">→</span></button><button data-action="nav" data-tab="codex" class="px-4 py-2.5 rounded-lg border border-str bg-pri/70 text-acc text-xs font-bold">THE CHRONICLES</button>
+              <button data-action="nav" data-tab="katalog" class="px-4 py-2.5 rounded-lg btn-accent text-xs font-bold">ENTER THE ARCHIVE <span class="ml-1">→</span></button><button data-action="nav" data-tab="codex" class="px-4 py-2.5 rounded-lg border border-str bg-pri/70 text-acc text-xs font-bold">THE SANCTUARY CODEX</button>
             </div>
           </section>
 
           ${publishedNovels.length >= 2 ? `
             <section class="space-y-3">
-              <div class="home-section-heading"><div><div class="home-kicker">THE EDITORIAL COVENANT</div><h2 class="font-literary text-2xl font-bold">Editor's Selection</h2><p class="text-[11px] text-mut mt-1">Kisah pilihan yang mendapat tempat istimewa di dalam arsip.</p></div></div>
+              <div class="home-section-heading"><div><div class="home-kicker">CURATED RECORDS</div><h2 class="font-literary text-2xl font-bold">Editor's Selection</h2><p class="text-[11px] text-mut mt-1">Kisah pilihan yang mendapat tempat istimewa di dalam arsip.</p></div></div>
               <div class="editor-novel-carousel">${publishedNovels.map(n => `<div class="editor-novel-slide">${renderNovelMiniCard(n, (n.categories || []).slice(0,2).join(" · "))}</div>`).join("")}</div>
             </section>
             ${publishedNovels.length >= 3 ? `<section class="p-4 rounded-xl surface space-y-3">
-              <div class="home-section-heading mb-0"><div><div class="home-kicker">THE WANDERERS' CHOICE</div><h2 class="font-literary text-xl font-bold">Most Sought Chronicles</h2></div></div>
+              <div class="home-section-heading mb-0"><div><div class="home-kicker">READERS' SELECTION</div><h2 class="font-literary text-xl font-bold">Notable Realms</h2></div></div>
               <div class="home-novel-grid">${publishedNovels.slice().sort((a,b) => (state.chapters.filter(c=>c.novelId===b.id && !c.isDraft).reduce((t,c)=>t+(Number(c.appreciations)||0),0)) - (state.chapters.filter(c=>c.novelId===a.id && !c.isDraft).reduce((t,c)=>t+(Number(c.appreciations)||0),0))).slice(0,3).map(n => renderNovelMiniCard(n, "Pilihan pembaca")).join("")}</div>
             </section>` : ""}
           ` : ""}
 
           <section class="p-4 rounded-xl surface space-y-3">
             <div class="rounded-xl border border-sub bg-pri p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest text-acc">SUPPORT THE NEXUS</div><h3 class="font-literary text-lg font-bold mt-1">Keep the Nexus Alive.</h3><p class="text-[11px] text-sec mt-1">Dukungan kecil darimu membantu kami menjaga ruang sastra dan alih bahasa ini tetap berjalan.</p></div>
+              <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest text-acc">SUPPORT THE SANCTUARY</div><h3 class="font-literary text-lg font-bold mt-1">Keep the Nexus Alive.</h3><p class="text-[11px] text-sec mt-1">Dukungan kecil darimu membantu kami menjaga ruang sastra dan alih bahasa ini tetap berjalan.</p></div>
               <a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg btn-accent text-xs font-bold shrink-0">Support NOCTERRA ↗</a>
             </div>
           </section>
