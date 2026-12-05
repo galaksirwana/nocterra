@@ -3019,7 +3019,7 @@ button:hover{filter:brightness(1.08)}
 
       // Clear stale inline palette values from older theme variants before applying
       // the single canonical palette for the selected appearance.
-      const paletteKeys = ["--bg-primary","--bg-surface","--bg-elevated","--border-subtle","--border-strong","--text-primary","--text-secondary","--text-muted","--accent-primary","--accent-soft"];
+      const paletteKeys = ["--bg-primary","--bg-surface","--bg-elevated","--border-subtle","--border-strong","--text-primary","--text-secondary","--text-muted","--accent-primary","--accent-contrast","--accent-soft"];
       paletteKeys.forEach(key => root.style.removeProperty(key));
       if (theme.id === "lunar-eclipse") {
         const palette = { "--bg-primary":"#E0EAF5", "--bg-surface":"#F5F8FC", "--bg-elevated":"#D2E0EF", "--border-subtle":"#C1D3E6", "--border-strong":"#7898B9", "--text-primary":"#172438", "--text-secondary":"#344F6E", "--text-muted":"#607B99", "--accent-primary":"#397FA8", "--accent-contrast":"#FFFFFF", "--accent-soft":"#C8DDED" };
