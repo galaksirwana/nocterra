@@ -1644,6 +1644,25 @@ footer { background:transparent !important; }
   .admin-menu-footer button:last-child{color:var(--danger)}
   @media(min-width:640px){.admin-menu-panel{width:340px}}
 </style>
+
+<style id="nocterra-admin-identity-card">
+.admin-identity-card{position:relative;display:flex;flex-direction:column;gap:13px;padding:16px!important;overflow:visible;border:1px solid color-mix(in srgb,var(--accent-primary) 38%,var(--border-subtle))!important;border-radius:23px!important;background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--accent-primary) 18%,transparent),transparent 55%),linear-gradient(145deg,color-mix(in srgb,var(--bg-surface) 96%,var(--accent-primary) 4%),var(--bg-primary))!important;box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 28px rgba(0,0,0,.14)}
+.admin-identity-main{display:flex;align-items:center;gap:12px;min-width:0}
+.admin-identity-sigil{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border:1px solid color-mix(in srgb,var(--accent-primary) 60%,transparent);border-radius:17px;background:color-mix(in srgb,var(--accent-primary) 12%,var(--bg-primary));box-shadow:0 7px 20px rgba(0,0,0,.2);color:var(--accent-primary);font-family:var(--font-serif);font-size:32px}
+.admin-identity-copy{flex:1;min-width:0}
+.admin-identity-eyebrow{font-size:8px;letter-spacing:.18em;font-weight:800;color:var(--accent-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-identity-copy h1{margin:3px 0 2px;font-size:clamp(19px,5vw,24px);line-height:1.08;letter-spacing:.06em;font-weight:800;color:var(--text-primary)}
+.admin-identity-role{font-size:9px;letter-spacing:.09em;font-weight:700;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-identity-role span{color:var(--accent-primary);padding:0 3px}
+.admin-identity-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--accent-primary) 22%,var(--border-subtle))}
+.admin-identity-access{font-size:8px;letter-spacing:.16em;font-weight:800;color:var(--accent-primary)}
+.admin-identity-online{display:inline-flex;align-items:center;gap:6px;font-size:8px;letter-spacing:.12em;font-weight:800;color:var(--success)}
+.admin-identity-online i{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 9px color-mix(in srgb,var(--success) 65%,transparent)}
+.admin-identity-card .admin-menu-trigger{padding:9px 10px;border-radius:12px}
+.admin-identity-card .admin-menu-trigger-icon{font-size:18px}
+.admin-identity-card .admin-menu-panel{top:calc(100% + 12px)}
+@media(max-width:420px){.admin-identity-card{padding:13px!important;border-radius:20px!important}.admin-identity-sigil{flex-basis:50px;width:50px;height:50px;font-size:28px;border-radius:15px}.admin-identity-main{gap:9px}.admin-identity-eyebrow{font-size:7px;letter-spacing:.14em}.admin-identity-role{font-size:8px}.admin-identity-card .admin-menu-trigger{padding:8px 9px;font-size:11px}}
+</style>
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
@@ -5189,19 +5208,15 @@ footer { background:transparent !important; }
 
       return `
         <main class="px-4 pt-4 pb-24 space-y-5 flex-1">
-          <div class="admin-control-header p-3.5 rounded-xl surface border-str flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-acc">PRIVATE CONTROL</span>
-                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-ele border border-sub text-[9px] font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full dot-active" style="background-color: var(--success);"></span>
-                  <span>Online</span>
-                </span>
+          <section class="admin-control-header admin-identity-card">
+            <div class="admin-identity-main">
+              <div class="admin-identity-sigil" aria-hidden="true"><span>✧</span></div>
+              <div class="admin-identity-copy">
+                <div class="admin-identity-eyebrow">THE ARCHIVIST'S SANCTUM</div>
+                <h1 class="font-literary">NOCTERRA</h1>
+                <div class="admin-identity-role">CONTROL ROOM <span>•</span> ${({novels:"REALM LIBRARY",editor:"CHAPTER EDITOR",manage:"SITE SETTINGS",realms:"UPCOMING REALMS",stats:"STATISTICS"})[state.adminSubTab] || "REALM LIBRARY"}</div>
               </div>
-              <h1 class="font-literary text-xl font-bold truncate">NOCTERRA Control Room</h1>
-              <p class="text-[10px] text-mut mt-0.5"> ${({novels:"Realm Library",editor:"Chapter Editor",manage:"Site Settings",realms:"Upcoming Realms",stats:"Statistics"})[state.adminSubTab] || "Realm Library"} </p>
-            </div>
-            <details class="admin-menu-drawer shrink-0">
+              <details class="admin-menu-drawer shrink-0">
               <summary class="admin-menu-trigger" aria-label="Open admin navigation"><span class="admin-menu-trigger-icon">☰</span><span>Menu</span></summary>
               <div class="admin-menu-panel">
                 <div class="admin-menu-heading"><div><span>NOCTERRA</span><small>CONTROL NAVIGATION</small></div><span class="admin-menu-online">● ONLINE</span></div>
@@ -5222,7 +5237,12 @@ footer { background:transparent !important; }
                 </div>
               </div>
             </details>
-          </div>
+            </div>
+            <div class="admin-identity-meta">
+              <span class="admin-identity-access">ARCHIVIST ACCESS</span>
+              <span class="admin-identity-online"><i></i> SYSTEM ONLINE</span>
+            </div>
+          </section>
 
           ${state.adminSubTab === "novels" ? renderAdminNovelsModule(editingNovel) : ""}
           ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter, activeEditorNovelId) : ""}
