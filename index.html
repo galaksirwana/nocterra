@@ -2292,58 +2292,75 @@ a:not([class*="text-"]) { color:var(--accent-primary); }
 
 
 <style id="noct-lunar-frost-unified">
-/* Lunar Frost keeps its identity/name but uses the same cosmic-blue system. */
+/* Lunar Frost is the dedicated light appearance: cool, luminous, and blue-accented. */
 html[data-theme-variant="lunar-eclipse"] {
-  color-scheme:dark!important;
-  --bg-primary:#080F1D!important;
-  --bg-surface:#0D1A2D!important;
-  --bg-elevated:#142641!important;
-  --border-subtle:#294365!important;
-  --border-strong:#42658F!important;
-  --text-primary:#F4F7FF!important;
-  --text-secondary:#C7D6EC!important;
-  --text-muted:#9FB3D0!important;
-  --accent-primary:#72B3FF!important;
-  --accent-secondary:#4C91E8!important;
-  --accent-contrast:#071323!important;
-  --accent-soft:#163252!important;
+  color-scheme:light!important;
+  --bg-primary:#F4F7FC!important;
+  --bg-surface:#FFFFFF!important;
+  --bg-elevated:#EAF0F8!important;
+  --border-subtle:#D5E0EE!important;
+  --border-strong:#A9BED8!important;
+  --text-primary:#17263B!important;
+  --text-secondary:#405671!important;
+  --text-muted:#657B97!important;
+  --accent-primary:#477DB8!important;
+  --accent-secondary:#6598CE!important;
+  --accent-contrast:#FFFFFF!important;
+  --accent-soft:#DFEAF7!important;
+  --danger:#C2414B!important;
+  --success:#21845B!important;
 }
 html[data-theme-variant="lunar-eclipse"],
 html[data-theme-variant="lunar-eclipse"] body,
 html[data-theme-variant="lunar-eclipse"] #app,
 html[data-theme-variant="lunar-eclipse"] .app-shell {
-  color-scheme:dark!important;
-  background-color:#080F1D!important;
-  color:#F4F7FF!important;
+  color-scheme:light!important;
+  background-color:#F4F7FC!important;
+  color:#17263B!important;
 }
-[data-theme-variant="lunar-eclipse"] .surface,
-[data-theme-variant="lunar-eclipse"] .elevated,
-[data-theme-variant="lunar-eclipse"] .noct-panel,
-[data-theme-variant="lunar-eclipse"] .noct-entry {
-  background:#0D1A2D!important;
-  border-color:#294365!important;
+html[data-theme-variant="lunar-eclipse"] .surface,
+html[data-theme-variant="lunar-eclipse"] .elevated,
+html[data-theme-variant="lunar-eclipse"] .noct-panel,
+html[data-theme-variant="lunar-eclipse"] .noct-entry {
+  background:#FFFFFF!important;
+  color:#17263B!important;
+  border-color:#D5E0EE!important;
   box-shadow:none!important;
 }
-[data-theme-variant="lunar-eclipse"] #main-app-header,
-[data-theme-variant="lunar-eclipse"] .bottom-nav-bar,
-[data-theme-variant="lunar-eclipse"] footer {
-  background:#080F1D!important;
-  color:#F4F7FF!important;
-  border-color:#294365!important;
+html[data-theme-variant="lunar-eclipse"] .elevated {
+  background:#EAF0F8!important;
 }
-[data-theme-variant="lunar-eclipse"] .home-hero {
-  background:radial-gradient(ellipse at 82% 40%,rgba(114,179,255,.18),transparent 42%),linear-gradient(135deg,#080F1D,#10233D 58%,#080F1D)!important;
-  color:#F4F7FF!important;
-  border-color:#42658F!important;
+html[data-theme-variant="lunar-eclipse"] #main-app-header,
+html[data-theme-variant="lunar-eclipse"] .bottom-nav-bar,
+html[data-theme-variant="lunar-eclipse"] footer {
+  background:#FFFFFF!important;
+  color:#17263B!important;
+  border-color:#D5E0EE!important;
 }
-[data-theme-variant="lunar-eclipse"] .btn-accent {
-  background:#72B3FF!important;
-  color:#071323!important;
-  border-color:#72B3FF!important;
+html[data-theme-variant="lunar-eclipse"] .home-hero {
+  background:radial-gradient(ellipse at 82% 40%,rgba(101,152,206,.18),transparent 44%),linear-gradient(135deg,#FFFFFF,#EAF2FC 58%,#F4F7FC)!important;
+  color:#17263B!important;
+  border-color:#D5E0EE!important;
 }
-[data-theme-variant="lunar-eclipse"] .noct-title,
-[data-theme-variant="lunar-eclipse"] .home-hero h1 {
-  color:#F4F7FF!important;
+html[data-theme-variant="lunar-eclipse"] .home-hero :where(h1,h2,h3,p,strong,span) {
+  color:inherit;
+}
+html[data-theme-variant="lunar-eclipse"] .btn-accent {
+  background:#477DB8!important;
+  color:#FFFFFF!important;
+  border-color:#477DB8!important;
+}
+html[data-theme-variant="lunar-eclipse"] .noct-title,
+html[data-theme-variant="lunar-eclipse"] .home-hero h1 {
+  color:#17263B!important;
+}
+html[data-theme-variant="lunar-eclipse"] :where(input,textarea,select) {
+  color:#17263B!important;
+  background-color:#FFFFFF!important;
+  border-color:#A9BED8!important;
+}
+html[data-theme-variant="lunar-eclipse"] :where(input,textarea,select)::placeholder {
+  color:#657B97!important;
 }
 </style>
 
@@ -3348,7 +3365,7 @@ html[data-theme-variant="lunar-eclipse"] .app-shell {
     // Legacy IDs are normalized so saved preferences from older versions remain compatible.
     const THEMES = [
       { id: "nocterra", name: "Nocturnal Sanctuary", mood: "Dark", swatch: "#0B1220", border: "#8BAACB" },
-      { id: "lunar-eclipse", name: "Lunar Frost", mood: "Dark", swatch: "#080F1D", border: "#42658F" }
+      { id: "lunar-eclipse", name: "Lunar Frost", mood: "Light", swatch: "#F4F7FC", border: "#A9BED8" }
     ];
 
     function applyTheme(themeId) {
