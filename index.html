@@ -565,103 +565,79 @@
 
   </style>
 
-<style id="nocterra-endless-nexus-overhaul">
+<style id="nocterra-core-visual-system">
 :root {
   color-scheme: dark;
-  --bg-primary:#08090D; --bg-surface:#101219; --bg-elevated:#171B25;
-  --border-subtle:#292D39; --border-strong:#80633E;
-  --text-primary:#F2EEE6; --text-secondary:#C3BBAE; --text-muted:#898477;
-  --accent-primary:#D6B36D; --accent-contrast:#100E0A; --accent-soft:#2A2419;
+  --bg-primary:#09090D; --bg-surface:#111117; --bg-elevated:#191720;
+  --border-subtle:#302633; --border-strong:#765A2A;
+  --text-primary:#F0EDF4; --text-secondary:#C4BDCA; --text-muted:#918997;
+  --accent-primary:#D0A843; --accent-contrast:#100D08; --accent-soft:#302514;
   --font-serif:'Cormorant Garamond',Georgia,serif;
   --font-body-serif:'Lora',Georgia,serif;
   --font-sans:'Plus Jakarta Sans',system-ui,sans-serif;
 }
-html,body,.app-shell { background:#08090D !important; }
-body {
-  background-image:
-    radial-gradient(ellipse at 50% -18%,rgba(111,70,37,.17),transparent 42%),
-    radial-gradient(ellipse at 100% 42%,rgba(91,27,38,.10),transparent 36%) !important;
-}
+html,body,.app-shell { background:var(--bg-primary) !important; color:var(--text-primary); }
+body { background-image:none !important; }
 #main-app-header {
-  background:rgba(8,9,13,.94) !important;
-  border-bottom:1px solid rgba(214,179,109,.24) !important;
-  box-shadow:0 10px 36px rgba(0,0,0,.38),0 1px 0 rgba(214,179,109,.06) !important;
-  backdrop-filter:blur(18px) saturate(130%) !important;
+  background:rgba(9,9,13,.96) !important;
+  border-bottom:1px solid rgba(208,168,67,.22) !important;
+  box-shadow:0 8px 28px rgba(0,0,0,.38) !important;
+  backdrop-filter:blur(16px) !important;
 }
 #nocterra-logo-trigger .w-8 {
-  border:1px solid rgba(214,179,109,.7) !important;
+  border:1px solid rgba(208,168,67,.7) !important;
   border-radius:10px !important;
-  background:radial-gradient(circle at 50% 35%,#56352D,#1B1419 68%,#0B0B10) !important;
-  box-shadow:0 0 24px rgba(157,80,50,.2),inset 0 0 12px rgba(214,179,109,.12) !important;
+  background:#15120D !important;
+  box-shadow:0 0 16px rgba(208,168,67,.12) !important;
 }
-#nocterra-logo-trigger .font-literary { color:#E4C783 !important; letter-spacing:.19em !important; }
-#nocterra-logo-trigger .text-\[9px\] { color:#A98A59 !important; letter-spacing:.16em !important; }
+#nocterra-logo-trigger .font-literary { color:#E2BD61 !important; letter-spacing:.19em !important; }
+#nocterra-logo-trigger .text-\\[9px\\] { color:#A88A4D !important; letter-spacing:.16em !important; }
 .surface,.elevated,.noct-panel,.noct-entry {
-  background:linear-gradient(145deg,rgba(23,26,35,.97),rgba(12,14,20,.98)) !important;
-  border-color:rgba(143,119,79,.28) !important;
-  box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.018) !important;
+  background:var(--bg-surface) !important;
+  border-color:var(--border-subtle) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.2) !important;
 }
 .btn-accent {
-  background:linear-gradient(115deg,#E4C987 0%,#C49A55 52%,#91613E 100%) !important;
-  color:#100D09 !important; border:1px solid #E5C987 !important;
-  box-shadow:0 7px 22px rgba(167,117,54,.2) !important;
-  letter-spacing:.075em;
+  background:linear-gradient(115deg,#E4C987 0%,#C49A55 100%) !important;
+  color:#100D09 !important; border:1px solid #D8B76C !important;
+  box-shadow:0 5px 16px rgba(167,117,54,.14) !important;
 }
 .home-hero {
   position:relative; isolation:isolate; overflow:hidden;
-  min-height:360px; padding:clamp(26px,6vw,58px) !important;
-  border:1px solid rgba(192,151,86,.48) !important;
+  min-height:320px; padding:clamp(24px,5vw,48px) !important;
+  border:1px solid var(--border-strong) !important;
   border-radius:22px !important;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(160,48,54,.32),transparent 43%),
-    radial-gradient(ellipse at 90% 85%,rgba(191,145,76,.16),transparent 35%),
-    linear-gradient(140deg,#20151A 0%,#0D0E15 52%,#171017 100%) !important;
-  box-shadow:inset 0 0 90px rgba(0,0,0,.45),0 24px 60px rgba(0,0,0,.3) !important;
+  background:var(--bg-surface) !important;
+  box-shadow:0 18px 48px rgba(0,0,0,.28) !important;
 }
-.home-hero:before {
-  content:"NOCTERRA"; position:absolute; z-index:-1;
-  right:-.04em; bottom:-.26em; font-family:var(--font-serif);
-  font-size:clamp(5rem,19vw,14rem); font-weight:700; letter-spacing:.08em;
-  color:rgba(225,190,122,.055); line-height:1; pointer-events:none;
-}
-.home-hero:after {
-  content:""; position:absolute; inset:12px; z-index:-1; pointer-events:none;
-  border:1px solid rgba(214,179,109,.12); border-radius:14px;
-}
-.home-kicker,.noct-eyebrow {
-  color:#C5A46A !important; letter-spacing:.22em !important;
-}
-.home-hero h1 {
-  color:#F4E9D2 !important; font-size:clamp(3.1rem,9vw,6.4rem) !important;
-  line-height:.88 !important; letter-spacing:-.035em !important;
-  text-shadow:0 5px 34px rgba(0,0,0,.55);
-}
-.home-hero-copy p { max-width:590px; color:#C9C0B3 !important; font-size:clamp(.82rem,2vw,.98rem) !important; line-height:1.85 !important; }
+.home-hero::before,.home-hero::after { content:none !important; display:none !important; }
+.home-hero h1 { color:#F0E6D2 !important; text-shadow:none !important; }
+.home-kicker,.noct-eyebrow { color:#C5A46A !important; letter-spacing:.2em !important; }
+.home-hero-copy p { max-width:590px; color:var(--text-secondary) !important; line-height:1.85 !important; }
 .home-hero-actions button { min-height:44px; }
 .bottom-nav-bar {
-  background:rgba(8,9,13,.97) !important;
-  border-top:1px solid rgba(214,179,109,.22) !important;
-  backdrop-filter:blur(18px) !important;
-  box-shadow:0 -12px 34px rgba(0,0,0,.42) !important;
+  background:rgba(9,9,13,.97) !important;
+  border-top:1px solid rgba(208,168,67,.2) !important;
+  backdrop-filter:blur(16px) !important;
+  box-shadow:0 -8px 26px rgba(0,0,0,.4) !important;
 }
 .bottom-nav-bar button.text-acc { color:#E2C17C !important; }
 .bottom-nav-bar button { transition:color .2s ease,transform .2s ease; }
-.bottom-nav-bar button:active { transform:translateY(-2px); }
+.bottom-nav-bar button:active { transform:translateY(-1px); }
 input,textarea,select,.noct-search {
-  background:#0C0F16 !important; color:var(--text-primary) !important;
-  border-color:#34313A !important;
+  background:#0C0D12 !important; color:var(--text-primary) !important;
+  border-color:var(--border-subtle) !important;
 }
-.noct-chip { border-color:rgba(198,164,104,.35) !important; color:#D5BD8C !important; background:rgba(181,139,73,.07) !important; }
+.noct-chip { border-color:rgba(198,164,104,.3) !important; color:#D5BD8C !important; background:rgba(181,139,73,.06) !important; }
 .noct-title { color:#F0E5D0 !important; }
 a { text-underline-offset:3px; }
 #reader-story-article { color:var(--text-primary); }
 footer { background:transparent !important; }
 @media (min-width:760px) {
-  .app-shell { max-width:1120px !important; margin-inline:auto; border-inline:1px solid rgba(214,179,109,.08); }
+  .app-shell { max-width:1120px !important; margin-inline:auto; border-inline:1px solid rgba(208,168,67,.08); }
   #main-app-header { padding-inline:clamp(22px,4vw,54px) !important; }
   .bottom-nav-bar { max-width:1120px !important; left:50% !important; }
 }
-/* Home hero entrance animation removed for a steady, distraction-free landing page. */
 </style>
 
 
@@ -2357,9 +2333,7 @@ footer { background:transparent !important; }
       ui.showMainHeader = true;
       ui.showReaderHeader = false;
       ui.showNotifications = false;
-      ui.showThemePicker = false;
       ui.showReaderTypoPopover = false;
-      ui.showReaderThemePanel = false;
       ui.showReaderChapterDrawer = false;
       ui.chapterLivePreview = null;
       ui.activeFootnoteText = null;
@@ -6308,7 +6282,7 @@ footer { background:transparent !important; }
         // Klik pada ruang kosong di dalam modal tidak menutup modal;
         // tombol di dalamnya tetap diteruskan ke handler delegasi.
         if ((action === "close-modals" || action === "close-para-drawer") && e.target !== actionEl) return;
-        if (action !== "open-reader" && action !== "appreciate-chapter" && action !== "reader-back" && action !== "toggle-reader-chapters" && action !== "toggle-reader-typo" && action !== "toggle-reader-theme" && action !== "set-theme") {
+        if (action !== "open-reader" && action !== "appreciate-chapter" && action !== "reader-back" && action !== "toggle-reader-chapters" && action !== "toggle-reader-typo") {
           e.stopPropagation();
         }
 
@@ -6395,7 +6369,6 @@ footer { background:transparent !important; }
             return;
           case "close-overlays":
             ui.showNotifications = false;
-            ui.showThemePicker = false;
             render();
             return;
           case "mark-all-notifs-read":
@@ -6554,7 +6527,6 @@ footer { background:transparent !important; }
           case "toggle-reader-chapters":
             ui.showReaderChapterDrawer = !ui.showReaderChapterDrawer;
             ui.showReaderTypoPopover = false;
-            ui.showReaderThemePanel = false;
             render();
             return;
           case "reader-drawer-panel":
