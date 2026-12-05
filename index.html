@@ -2268,7 +2268,7 @@ footer { background:transparent !important; }
     }
 
     const DEFAULT_STATE = {
-      theme: "nocterra",
+      theme: "astral-dominion",
       activeTab: "beranda",
       previousTab: "beranda",
       selectedNovelId: null,
@@ -2518,13 +2518,12 @@ footer { background:transparent !important; }
     }
 
     const THEMES = [
-      { id: "nocterra", name: "Nocterra", mood: "Dark Fantasy", swatch: "#0B0809", border: "#D9AE68" },
       { id: "crimson-dawn", name: "Crimson Dawn", mood: "Light", swatch: "#F7F5F6", border: "#A51F3D" },
       { id: "astral-dominion", name: "Astral Dominion", mood: "Dark", swatch: "#111426", border: "#777FC0" },
     ];
 
     function applyTheme(themeId) {
-      const validTheme = THEMES.some(theme => theme.id === themeId) ? themeId : "nocterra";
+      const validTheme = THEMES.some(theme => theme.id === themeId) ? themeId : "astral-dominion";
       const theme = THEMES.find(item => item.id === validTheme) || THEMES[0];
       const root = document.documentElement;
       state.theme = validTheme;
