@@ -1004,6 +1004,27 @@ export default {
       }
     }
 
+    if (path === "/novel-reader-counts" && request.method === "GET") {
+      try {
+        const [chapters, reads] = await Promise.all([
+          readRows(env, "chapters", "select=id,novel_id,is_draft&is_draft=eq.false&limit=5000"),
+          readRows(env, "member_read_chapters", "select=user_id,chapter_id&limit=50000")
+        ]);
+        const chapterToNovel = new Map(chapters.map(row => [String(row.id), String(row.novel_id)]));
+        const readersByNovel = new Map();
+        for (const row of reads) {
+          const novelId = chapterToNovel.get(String(row.chapter_id));
+          if (!novelId || !row.user_id) continue;
+          if (!readersByNovel.has(novelId)) readersByNovel.set(novelId, new Set());
+          readersByNovel.get(novelId).add(String(row.user_id));
+        }
+        const counts = Object.fromEntries([...readersByNovel.entries()].map(([id, readers]) => [id, readers.size]));
+        return json({ counts }, 200, { ...headers, "Cache-Control": "public, max-age=300" });
+      } catch (error) {
+        return json({ error: "Failed to load novel reader counts.", detail: String(error.message || "") }, 502, headers);
+      }
+    }
+
     // ==========================================
     // LIBRARY (NOVELS & CHAPTERS)
     // ==========================================
