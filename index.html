@@ -1830,7 +1830,7 @@ footer { background:transparent !important; }
     // Deeds and Epithets are platform honours derived from verifiable member activity.
     // They do not alter the canonical ten-step Wanderer Hierarchy.
     const NOCTERRA_DEEDS = [
-      { id: "first-leaf", name: "First Leaf", desc: "Membaca chapter pertama di The Grand Archive.", metric: "chapters", goal: 1, mark: "✦" },
+      { id: "first-leaf", name: "First Leaf", desc: "Membaca chapter pertama di The Archive.", metric: "chapters", goal: 1, mark: "✦" },
       { id: "steady-reader", name: "Steady Reader", desc: "Menyelesaikan 50 chapter berbeda.", metric: "chapters", goal: 50, mark: "◈" },
       { id: "deep-chronicle", name: "Deep Chronicle", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
       { id: "realm-keeper", name: "Realm Keeper", desc: "Menyimpan 5 Realm ke Saved Realms.", metric: "saved", goal: 5, mark: "⌑" },
@@ -2367,7 +2367,7 @@ footer { background:transparent !important; }
       releaseSort: "terbaru",
       detailChapterSort: "terbaru",
       chapterSearchQuery: "",
-      tagline: "A Realm Beyond the Written Word",
+      tagline: "The Sanctuary Beyond Time",
       siteNotice: "Explore stories that survived ruin. Every manuscript is carefully translated and edited.",
       isAdminUnlocked: false,
       accountMode: "admin",
@@ -3222,7 +3222,7 @@ footer { background:transparent !important; }
 
           <div class="flex flex-wrap items-center gap-4 mt-5 text-xs font-medium">
             <button data-action="nav" data-tab="beranda" class="hover:text-acc">The Dominion</button>
-            <button data-action="nav" data-tab="katalog" class="hover:text-acc">The Grand Archive</button>
+            <button data-action="nav" data-tab="katalog" class="hover:text-acc">The Archive</button>
             <button data-action="nav" data-tab="codex" class="hover:text-acc">The Chronicles</button>
             <button data-action="nav" data-tab="lexicon" class="hover:text-acc">The Lexicon</button>
             <button data-action="nav" data-tab="peringkat" class="hover:text-acc">Hall of Ascendants</button>
@@ -3499,7 +3499,7 @@ footer { background:transparent !important; }
           <header class="space-y-3">
             <div class="noct-eyebrow">A REFERENCE FOR EVERY WANDERER</div>
             <h1 class="noct-title">The Lexicon</h1>
-            <p class="noct-lead">Rujukan istilah resmi NOCTERRA. Bagian ini membantu pembaca memahami nama, konsep Nexus, istilah komunitas, dan nama fitur yang digunakan di NOCTERRA. Untuk prinsip dan catatan lore platform, baca The Chronicles. Untuk novel dan chapter, kunjungi The Grand Archive.</p>
+            <p class="noct-lead">Rujukan istilah resmi NOCTERRA. Bagian ini membantu pembaca memahami nama, konsep Nexus, istilah komunitas, dan nama fitur yang digunakan di NOCTERRA. Untuk prinsip dan catatan lore platform, baca The Chronicles. Untuk novel dan chapter, kunjungi The Archive.</p>
             <div class="flex flex-wrap gap-2"><span class="noct-chip">TERMS</span><span class="noct-chip">MEANINGS</span><span class="noct-chip">TRANSLATION NOTES</span></div>
           </header>
           <section class="noct-panel space-y-3">
@@ -3834,8 +3834,8 @@ footer { background:transparent !important; }
       return `
         <main class="px-4 pt-4 space-y-4 flex-1">
           <div>
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-acc">THE ENDLESS NEXUS · CATALOGUE OF REALMS</span>
-            <h1 class="font-literary text-3xl font-bold text-acc">The Grand Archive</h1>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-acc">THE SANCTUARY ARCHIVE · COLLECTION OF REALMS</span>
+            <h1 class="font-literary text-3xl font-bold text-acc">The Archive</h1>
             <p class="text-xs text-sec mt-0.5">Temukan setiap Realm berdasarkan judul, author, klasifikasi, atau status publikasi. Setiap Realm mempertahankan dunia dan kanonnya sendiri.</p>
           </div>
 
@@ -3882,7 +3882,7 @@ footer { background:transparent !important; }
 
     function renderNovelDetail() {
       const novel = state.novels.find(n => String(n.id) === String(state.selectedNovelId)) || state.novels[0];
-      if (!novel) return `<main class="px-4 pt-6 flex-1"><div class="p-6 rounded-xl surface text-center text-xs text-mut">Realm tidak ditemukan di The Grand Archive.</div></main>${renderFooter()}`;
+      if (!novel) return `<main class="px-4 pt-6 flex-1"><div class="p-6 rounded-xl surface text-center text-xs text-mut">Realm tidak ditemukan di The Archive.</div></main>${renderFooter()}`;
       const announcements = Array.isArray(novel.announcements) ? novel.announcements : [];
       const isBookmarked = state.user.bookmarks.includes(novel.id);
       const chapterSort = state.detailChapterSort || "terbaru";
@@ -3899,7 +3899,7 @@ footer { background:transparent !important; }
       return `
         <main class="realm-detail-page px-3 sm:px-4 pt-3 pb-5 space-y-4 flex-1">
           <div class="flex items-center justify-between gap-2">
-            <button data-action="back-grand-archive" class="rounded-xl py-2 px-3 text-[11px] font-semibold border border-sub text-sec">← The Grand Archive</button>
+            <button data-action="back-grand-archive" class="rounded-xl py-2 px-3 text-[11px] font-semibold border border-sub text-sec">← The Archive</button>
             <button data-action="toggle-bookmark" data-novel-id="${novel.id}" class="realm-save-action rounded-xl py-2 px-3 text-[11px] font-bold ${isBookmarked ? 'is-saved' : ''}">${isBookmarked ? '★ Saved Realm' : '☆ Save Realm'}</button>
           </div>
 
