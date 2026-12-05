@@ -1858,16 +1858,16 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     }
 
     const TIERS = [
-      { tier: 0, min: 0, max: 49, name: "Unmarked Penempuh", desc: "Penempuh yang baru tercatat dalam jaringan Takhta di Bawah Gerhana.", badgeBg: "#4B454F", badgeText: "#F0EDF4", symbol: "✦" },
-      { tier: 1, min: 50, max: 149, name: "Nexus Seeker", desc: "Seeker yang mulai menjelajahi berbagai kisah di Arsip Nadir.", badgeBg: "#77717D", badgeText: "#F5F1F7", symbol: "◈" },
-      { tier: 2, min: 150, max: 349, name: "Gilded Wayfarer", desc: "Wayfarer yang mulai membangun jejak Resonance di antara para Para Penempuh.", badgeBg: "#A98235", badgeText: "#120E08", symbol: "❖" },
-      { tier: 3, min: 350, max: 699, name: "Veilbound Penempuh", desc: "Penempuh yang telah menjelajahi banyak kisah dan meninggalkan jejak yang dikenali.", badgeBg: "#66517F", badgeText: "#F5EEFF", symbol: "☽" },
-      { tier: 4, min: 700, max: 1199, name: "Crimson Keeper", desc: "Keeper yang menjaga ruang temu dan menghormati setiap Realm yang dijelajahi.", badgeBg: "#8D1729", badgeText: "#FFF0F2", symbol: "✧" },
-      { tier: 5, min: 1200, max: 1999, name: "Umbral Sentinel", desc: "Sentinel yang konsisten menjaga kehadirannya di tengah luasnya Nexus.", badgeBg: "#344052", badgeText: "#EEF3FA", symbol: "⚔" },
-      { tier: 6, min: 2000, max: 3199, name: "Ember Archivist", desc: "Archivist yang membantu menjaga ingatan dan penemuan dalam perjalanan membaca.", badgeBg: "#8A4B2C", badgeText: "#FFF1E6", symbol: "♨" },
-      { tier: 7, min: 3200, max: 4999, name: "Juru Rawat Catatan", desc: "Juru Rawat Catatan yang telah membangun kontribusi berarti bagi komunitas.", badgeBg: "#4E6177", badgeText: "#F0F5FB", symbol: "⌑" },
-      { tier: 8, min: 5000, max: 7499, name: "Nexus Ascendant", desc: "Ascendant yang memiliki jejak kontribusi dan Resonance yang menonjol.", badgeBg: "#B88B35", badgeText: "#120E08", symbol: "❂" },
-      { tier: 9, min: 7500, max: 1000000000, name: "Eternal Witness", desc: "Eternal Witness, penghormatan tertinggi dalam Hierarchy para Para Penempuh.", badgeBg: "#D5B85F", badgeText: "#17110A", symbol: "♛" }
+      { tier: 0, min: 0, max: 49, name: "Novis Tanpa Segel", desc: "Pendatang yang namanya baru tercatat pada lembar pertama Nocterra.", badgeBg: "#4B454F", badgeText: "#F0EDF4", symbol: "✦" },
+      { tier: 1, min: 50, max: 149, name: "Pencari Tabir", desc: "Mereka yang mulai menyingkap jalan-jalan di Arsip Nadir.", badgeBg: "#77717D", badgeText: "#F5F1F7", symbol: "◈" },
+      { tier: 2, min: 150, max: 349, name: "Pengikat Sumpah", desc: "Mereka yang mulai meninggalkan jejak pada sembilan ikrar.", badgeBg: "#A98235", badgeText: "#120E08", symbol: "❖" },
+      { tier: 3, min: 350, max: 699, name: "Peziarah Kelam", desc: "Mereka yang telah menyeberangi banyak kisah dan dikenal oleh arsip.", badgeBg: "#66517F", badgeText: "#F5EEFF", symbol: "☽" },
+      { tier: 4, min: 700, max: 1199, name: "Warden Darah Tua", desc: "Penjaga yang setia pada naskah dan menghormati kedaulatan setiap Realm.", badgeBg: "#8D1729", badgeText: "#FFF0F2", symbol: "✧" },
+      { tier: 5, min: 1200, max: 1999, name: "Sentinel Nadir", desc: "Saksi yang teguh menjaga jejaknya di antara lorong-lorong gelap.", badgeBg: "#344052", badgeText: "#EEF3FA", symbol: "⚔" },
+      { tier: 6, min: 2000, max: 3199, name: "Pembawa Relik", desc: "Mereka yang mengumpulkan jejak dan menjaga ingatan yang nyaris terhapus.", badgeBg: "#8A4B2C", badgeText: "#FFF1E6", symbol: "♨" },
+      { tier: 7, min: 3200, max: 4999, name: "Pemegang Segel", desc: "Mereka yang telah meninggalkan sumbangsih berarti bagi kelangsungan arsip.", badgeBg: "#4E6177", badgeText: "#F0F5FB", symbol: "⌑" },
+      { tier: 8, min: 5000, max: 7499, name: "Hierofan Gerhana", desc: "Saksi dengan jejak panjang yang menonjol di bawah gerhana.", badgeBg: "#B88B35", badgeText: "#120E08", symbol: "❂" },
+      { tier: 9, min: 7500, max: 1000000000, name: "Saksi Takhta Terakhir", desc: "Gelar tertinggi bagi mereka yang menempuh perjalanan panjang bersama Nocterra.", badgeBg: "#D5B85F", badgeText: "#17110A", symbol: "♛" }
     ];
 
     function getTierForCount(count) {
@@ -1884,33 +1884,33 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     // Nocterra progression: Hierarchy of the Para Penempuh is the sole rank ladder.
     // Resonance is measured as 10 XP per chapter; Marks are separate milestones.
     const WANDERER_MARKS = [
-      { id: "twenty-pages", name: "First Passage", icon: "✦", desc: "Menyelesaikan 20 chapter dan memulai perjalanan di Arsip Nadir.", goal: 20 },
-      { id: "fifty-pages", name: "Murid Ambang", icon: "◈", desc: "Membaca 50 chapter dari Realms di Arsip Nadir.", goal: 50 },
-      { id: "hundred-pages", name: "Gilded Pages", icon: "❖", desc: "Membaca 100 chapter dalam perjalananmu.", goal: 100 },
-      { id: "two-fifty-pages", name: "Crimson Resolve", icon: "✧", desc: "Membaca 250 chapter dan memperluas jejak penjelajahanmu.", goal: 250 },
-      { id: "five-hundred-pages", name: "Penempuh Ranah", icon: "⚔", desc: "Membaca 500 chapter dari berbagai Realm.", goal: 500 },
-      { id: "one-thousand-pages", name: "Archive Keeper", icon: "⌑", desc: "Membaca 1.000 chapter dan menjadi penjelajah berpengalaman.", goal: 1000 },
-      { id: "two-five-thousand-pages", name: "Juru Rawat Catatan", icon: "▤", desc: "Membaca 2.500 chapter dari berbagai Realms.", goal: 2500 },
-      { id: "five-thousand-pages", name: "Ascendant's Mark", icon: "♜", desc: "Membaca 5.000 chapter dan memperoleh pengakuan.", goal: 5000 },
-      { id: "ten-thousand-pages", name: "The Long Witness", icon: "☼", desc: "Membaca 10.000 chapter dan menjadi saksi perjalanan panjang.", goal: 10000 },
-      { id: "fifteen-thousand-pages", name: "Eternal Legacy", icon: "♛", desc: "Membaca 15.000 bab dan meninggalkan warisan abadi.", goal: 15000 }
+      { id: "twenty-pages", name: "Jejak Pertama", icon: "✦", desc: "Menyelesaikan 20 chapter dan memulai perjalanan di Arsip Nadir.", goal: 20 },
+      { id: "fifty-pages", name: "Akolit Nadir", icon: "◈", desc: "Membaca 50 chapter dari Realms di Arsip Nadir.", goal: 50 },
+      { id: "hundred-pages", name: "Lembar Perak", icon: "❖", desc: "Membaca 100 chapter dalam perjalananmu.", goal: 100 },
+      { id: "two-fifty-pages", name: "Sumpah Merah", icon: "✧", desc: "Membaca 250 chapter dan memperluas jejak penjelajahanmu.", goal: 250 },
+      { id: "five-hundred-pages", name: "Peziarah Ranah", icon: "⚔", desc: "Membaca 500 chapter dari berbagai Realm.", goal: 500 },
+      { id: "one-thousand-pages", name: "Penjaga Indeks", icon: "⌑", desc: "Membaca 1.000 chapter dan menjadi penjelajah berpengalaman.", goal: 1000 },
+      { id: "two-five-thousand-pages", name: "Pemegang Segel", icon: "▤", desc: "Membaca 2.500 chapter dari berbagai Realms.", goal: 2500 },
+      { id: "five-thousand-pages", name: "Tanda Hierofan", icon: "♜", desc: "Membaca 5.000 chapter dan memperoleh pengakuan.", goal: 5000 },
+      { id: "ten-thousand-pages", name: "Saksi Berusia Panjang", icon: "☼", desc: "Membaca 10.000 chapter dan menjadi saksi perjalanan panjang.", goal: 10000 },
+      { id: "fifteen-thousand-pages", name: "Warisan Gerhana", icon: "♛", desc: "Membaca 15.000 bab dan meninggalkan warisan abadi.", goal: 15000 }
     ];
     // Deeds and Epithets are platform honours derived from verifiable member activity.
     // They do not alter the canonical ten-step Penempuh Hierarchy.
     const NOCTERRA_DEEDS = [
-      { id: "first-leaf", name: "First Leaf", desc: "Membaca chapter pertama di Arsip Nadir.", metric: "chapters", goal: 1, mark: "✦" },
-      { id: "steady-reader", name: "Steady Reader", desc: "Menyelesaikan 50 chapter berbeda.", metric: "chapters", goal: 50, mark: "◈" },
-      { id: "deep-chronicle", name: "Deep Chronicle", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
-      { id: "realm-keeper", name: "Penjaga Ranah", desc: "Menyimpan 5 Realm ke Ranah Tersimpan.", metric: "saved", goal: 5, mark: "⌑" },
-      { id: "first-voice", name: "First Voice", desc: "Mengirim komentar pertama pada chapter.", metric: "comments", goal: 1, mark: "✧" },
+      { id: "first-leaf", name: "Lembar Pertama", desc: "Membaca chapter pertama di Arsip Nadir.", metric: "chapters", goal: 1, mark: "✦" },
+      { id: "steady-reader", name: "Pembaca Teguh", desc: "Menyelesaikan 50 chapter berbeda.", metric: "chapters", goal: 50, mark: "◈" },
+      { id: "deep-chronicle", name: "Penafsir Kedalaman", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
+      { id: "realm-keeper", name: "Warden Ranah", desc: "Menyimpan 5 Realm ke Ranah Tersimpan.", metric: "saved", goal: 5, mark: "⌑" },
+      { id: "first-voice", name: "Suara Pertama", desc: "Mengirim komentar pertama pada chapter.", metric: "comments", goal: 1, mark: "✧" },
       { id: "gathering-presence", name: "Jejak Marginalia", desc: "Meninggalkan 10 catatan pada kisah yang dibaca.", metric: "comments", goal: 10, mark: "☽" },
-      { id: "kindred-response", name: "Kindred Response", desc: "Memberikan 5 balasan yang tercatat.", metric: "replies", goal: 5, mark: "❂" }
+      { id: "kindred-response", name: "Gema Sejawat", desc: "Memberikan 5 balasan yang tercatat.", metric: "replies", goal: 5, mark: "❂" }
     ];
     const NOCTERRA_EPITHETS = [
-      { id: "page-turner", name: "The Page-Turner", desc: "Diberikan setelah membaca 100 chapter.", metric: "chapters", goal: 100 },
-      { id: "realm-walker", name: "The Penjelajah Ranah", desc: "Diberikan setelah menyimpan 10 Realm.", metric: "saved", goal: 10 },
-      { id: "archive-voice", name: "The Archive Voice", desc: "Diberikan setelah menulis 25 komentar.", metric: "comments", goal: 25 },
-      { id: "steadfast-witness", name: "The Steadfast Witness", desc: "Diberikan setelah membaca 1.000 chapter.", metric: "chapters", goal: 1000 },
+      { id: "page-turner", name: "Sang Pembalik Lembar", desc: "Diberikan setelah membaca 100 chapter.", metric: "chapters", goal: 100 },
+      { id: "realm-walker", name: "Penjelajah Ranah", desc: "Diberikan setelah menyimpan 10 Realm.", metric: "saved", goal: 10 },
+      { id: "archive-voice", name: "Suara Arsip", desc: "Diberikan setelah menulis 25 komentar.", metric: "comments", goal: 25 },
+      { id: "steadfast-witness", name: "Saksi yang Tak Goyah", desc: "Diberikan setelah membaca 1.000 chapter.", metric: "chapters", goal: 1000 },
     ];
     function getMemberDeedProgress(metrics) {
       return NOCTERRA_DEEDS.map(deed => ({ ...deed, value: metrics[deed.metric] || 0, earned: (metrics[deed.metric] || 0) >= deed.goal }));
