@@ -2290,6 +2290,63 @@ a:not([class*="text-"]) { color:var(--accent-primary); }
 .noct-home-cosmic :where(a,.text-acc) { color:var(--accent-primary); }
 </style>
 
+
+<style id="noct-lunar-frost-unified">
+/* Lunar Frost keeps its identity/name but uses the same cosmic-blue system. */
+html[data-theme-variant="lunar-eclipse"] {
+  color-scheme:dark!important;
+  --bg-primary:#080F1D!important;
+  --bg-surface:#0D1A2D!important;
+  --bg-elevated:#142641!important;
+  --border-subtle:#294365!important;
+  --border-strong:#42658F!important;
+  --text-primary:#F4F7FF!important;
+  --text-secondary:#C7D6EC!important;
+  --text-muted:#9FB3D0!important;
+  --accent-primary:#72B3FF!important;
+  --accent-secondary:#4C91E8!important;
+  --accent-contrast:#071323!important;
+  --accent-soft:#163252!important;
+}
+html[data-theme-variant="lunar-eclipse"],
+html[data-theme-variant="lunar-eclipse"] body,
+html[data-theme-variant="lunar-eclipse"] #app,
+html[data-theme-variant="lunar-eclipse"] .app-shell {
+  color-scheme:dark!important;
+  background-color:#080F1D!important;
+  color:#F4F7FF!important;
+}
+[data-theme-variant="lunar-eclipse"] .surface,
+[data-theme-variant="lunar-eclipse"] .elevated,
+[data-theme-variant="lunar-eclipse"] .noct-panel,
+[data-theme-variant="lunar-eclipse"] .noct-entry {
+  background:#0D1A2D!important;
+  border-color:#294365!important;
+  box-shadow:none!important;
+}
+[data-theme-variant="lunar-eclipse"] #main-app-header,
+[data-theme-variant="lunar-eclipse"] .bottom-nav-bar,
+[data-theme-variant="lunar-eclipse"] footer {
+  background:#080F1D!important;
+  color:#F4F7FF!important;
+  border-color:#294365!important;
+}
+[data-theme-variant="lunar-eclipse"] .home-hero {
+  background:radial-gradient(ellipse at 82% 40%,rgba(114,179,255,.18),transparent 42%),linear-gradient(135deg,#080F1D,#10233D 58%,#080F1D)!important;
+  color:#F4F7FF!important;
+  border-color:#42658F!important;
+}
+[data-theme-variant="lunar-eclipse"] .btn-accent {
+  background:#72B3FF!important;
+  color:#071323!important;
+  border-color:#72B3FF!important;
+}
+[data-theme-variant="lunar-eclipse"] .noct-title,
+[data-theme-variant="lunar-eclipse"] .home-hero h1 {
+  color:#F4F7FF!important;
+}
+</style>
+
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
@@ -3291,7 +3348,7 @@ a:not([class*="text-"]) { color:var(--accent-primary); }
     // Legacy IDs are normalized so saved preferences from older versions remain compatible.
     const THEMES = [
       { id: "nocterra", name: "Nocturnal Sanctuary", mood: "Dark", swatch: "#0B1220", border: "#8BAACB" },
-      { id: "lunar-eclipse", name: "Lunar Frost", mood: "Light", swatch: "#F1F5FA", border: "#8BAACB" }
+      { id: "lunar-eclipse", name: "Lunar Frost", mood: "Dark", swatch: "#080F1D", border: "#42658F" }
     ];
 
     function applyTheme(themeId) {
@@ -3309,10 +3366,6 @@ a:not([class*="text-"]) { color:var(--accent-primary); }
       // the single canonical palette for the selected appearance.
       const paletteKeys = ["--bg-primary","--bg-surface","--bg-elevated","--border-subtle","--border-strong","--text-primary","--text-secondary","--text-muted","--accent-primary","--accent-soft"];
       paletteKeys.forEach(key => root.style.removeProperty(key));
-      if (theme.id === "lunar-eclipse") {
-        const palette = { "--bg-primary":"#F1F5FA", "--bg-surface":"#FFFFFF", "--bg-elevated":"#E1EAF4", "--border-subtle":"#C6D6E8", "--border-strong":"#8BAACB", "--text-primary":"#243750", "--text-secondary":"#526D8D", "--text-muted":"#7187A1", "--accent-primary":"#526D8D", "--accent-soft":"#E1EAF4" };
-        Object.entries(palette).forEach(([key,value]) => root.style.setProperty(key,value,"important"));
-      }
       saveState();
     }
 
