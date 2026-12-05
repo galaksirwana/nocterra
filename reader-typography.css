@@ -1,0 +1,39 @@
+/*
+ * NOCTERRA — Reader typography
+ * Single source of truth for reader paragraph and explicit blank-line spacing.
+ * Values are supplied by renderUnifiedChapterBody through CSS custom properties.
+ */
+
+#reader-story-article .story-flow-identical {
+  line-height: var(--reader-line-height, 1.78) !important;
+}
+
+#reader-story-article .story-flow-identical > .story-block-item {
+  margin: 0 0 var(--reader-paragraph-gap, 16px) 0 !important;
+  padding: 0 !important;
+  line-height: var(--reader-line-height, 1.78) !important;
+}
+
+/* A paragraph followed by an authored blank line must not receive a second gap. */
+#reader-story-article .story-flow-identical > .story-block-item.has-explicit-empty-line {
+  margin-bottom: 0 !important;
+}
+
+/* Authored empty paragraphs use the same adjustable spacing as normal paragraphs. */
+#reader-story-article .story-flow-identical > .story-empty-line[data-explicit-empty="true"] {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: calc(var(--reader-blank-line-height, 1.78em) * var(--blank-lines, 1)) !important;
+  min-height: calc(var(--reader-blank-line-height, 1.78em) * var(--blank-lines, 1)) !important;
+  margin: 0 0 var(--reader-paragraph-gap, 16px) 0 !important;
+  padding: 0 !important;
+  line-height: var(--reader-line-height, 1.78) !important;
+}
+
+@media (max-width: 640px) {
+  #reader-story-article .story-flow-identical > .story-block-item,
+  #reader-story-article .story-flow-identical > .story-empty-line[data-explicit-empty="true"] {
+    overflow-wrap: anywhere;
+  }
+}
