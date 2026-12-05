@@ -4004,22 +4004,6 @@ footer { background:transparent !important; }
             </div>
           </section>
 
-          ${publishedNovels.length >= 2 ? `
-            <section class="space-y-3">
-              <div class="home-section-heading"><div><div class="home-kicker">THE EDITORIAL COVENANT</div><h2 class="font-literary text-2xl font-bold">Editor's Selection</h2><p class="text-[11px] text-mut mt-1">Kisah pilihan yang mendapat tempat istimewa di dalam arsip.</p></div></div>
-              <div class="editor-novel-carousel" data-editor-carousel aria-label="Editor Selection">
-                ${publishedNovels.map((n, index) => `<div class="editor-novel-slide" data-editor-slide data-editor-index="${index}">${renderNovelMiniCard(n, (n.categories || []).slice(0,2).join(" · "))}</div>`).join("")}
-              </div>
-            </section>
-          ` : ""}
-
-          <section class="p-4 rounded-xl surface space-y-3">
-            <div class="rounded-xl border border-sub bg-pri p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest text-acc">SUPPORT THE NEXUS</div><h3 class="font-literary text-lg font-bold mt-1">Keep the Nexus Alive.</h3><p class="text-[11px] text-sec mt-1">Dukungan kecil darimu membantu kami menjaga ruang sastra dan alih bahasa ini tetap berjalan.</p></div>
-              <a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg btn-accent text-xs font-bold shrink-0">Support NOCTERRA ↗</a>
-            </div>
-          </section>
-
           <section>
             <div class="flex items-center justify-between mb-2.5">
               <h2 class="font-literary text-xl font-bold">Last Journey</h2>
@@ -4054,75 +4038,14 @@ footer { background:transparent !important; }
             `}
           </section>
 
-          <section class="p-3.5 sm:p-4 rounded-xl surface space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h2 class="font-literary text-lg sm:text-xl font-bold">Member Honors</h2>
-                <p class="text-[11px] text-mut">Tiga Wanderer dengan jejak perjalanan membaca tertinggi.</p>
+          ${publishedNovels.length >= 2 ? `
+            <section class="space-y-3">
+              <div class="home-section-heading"><div><div class="home-kicker">THE EDITORIAL COVENANT</div><h2 class="font-literary text-2xl font-bold">Editor's Selection</h2><p class="text-[11px] text-mut mt-1">Kisah pilihan yang mendapat tempat istimewa di dalam arsip.</p></div></div>
+              <div class="editor-novel-carousel" data-editor-carousel aria-label="Editor Selection">
+                ${publishedNovels.map((n, index) => `<div class="editor-novel-slide" data-editor-slide data-editor-index="${index}">${renderNovelMiniCard(n, (n.categories || []).slice(0,2).join(" · "))}</div>`).join("")}
               </div>
-              <button data-action="nav" data-tab="peringkat" class="text-xs font-semibold text-acc px-2.5 py-1.5 rounded-lg border border-sub bg-pri shrink-0">View Ascendants →</button>
-            </div>
-            ${(() => {
-              const slots = [
-                { member: topMembers[1] || null, rank: 2, height: 72, cls: "second" },
-                { member: topMembers[0] || null, rank: 1, height: 104, cls: "first" },
-                { member: topMembers[2] || null, rank: 3, height: 58, cls: "third" }
-              ];
-              return `<div class="podium-grid">${slots.map(slot => {
-                const member = slot.member;
-                const tier = member ? getTierForCount(member.readCount) : null;
-                return `<div class="podium-slot ${slot.cls}">
-                  <div ${member ? `data-action="open-member-profile" data-pen-name="${escapeHtml(member.penName)}"` : ""} class="podium-person ${member ? "cursor-pointer hover:bg-ele" : "opacity-70"}">
-                    <div class="podium-avatar">${member ? getEmblemSvg(member.emblem) : "<span>✦</span>"}</div>
-                    <div class="text-[11px] font-bold truncate">${member ? `${escapeHtml(member.penName)}${member.isCurrentUser ? " (You)" : ""}` : "Awaiting Wanderer"}</div>
-                    <div class="text-[9px] text-mut truncate mt-0.5">${member ? `${tier.name} · ${member.xp.toLocaleString("id-ID")} Resonance Points` : "Menanti Wanderer berikutnya"}</div>
-                  </div>
-                  <div class="podium-step" style="height:${slot.height}px">${slot.rank}</div>
-                </div>`;
-              }).join("")}</div>`;
-            })()}
-          </section>
-
-
-
-
-
-          <section class="noct-panel space-y-3" id="upcoming-realms">
-            <div class="home-section-heading mb-0">
-              <div>
-                <div class="home-kicker">BEYOND THE KNOWN DOMINION</div>
-                <h2 class="font-literary text-xl font-bold">Upcoming Realms</h2>
-                <p class="text-[11px] text-mut mt-1">Proyek-proyek baru yang tengah dipersiapkan untuk membuka lembaran berikutnya di Nocterra.</p>
-              </div>
-              <span class="noct-chip shrink-0">FUTURE PROJECTS</span>
-            </div>
-            ${state.upcomingRealms.length ? `
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${state.upcomingRealms.map((realm, index) => `
-                  <article class="upcoming-realm-card rounded-xl border border-sub bg-pri overflow-hidden">
-                    <div class="upcoming-realm-banner flex items-center justify-between gap-2 px-3 py-2">
-                      <span class="text-[9px] font-extrabold tracking-[.18em] text-acc">${escapeHtml(({ "Coming Soon": "Coming Soon", "Planned": "Planned", "In Development": "In Development" })[realm.status || "Coming Soon"] || realm.status || "Coming Soon")}</span>
-                      <span class="text-[9px] text-mut tracking-widest">PROJECT ${String(index + 1).padStart(3, "0")}</span>
-                    </div>
-                    <div class="upcoming-realm-body ${realm.image ? '' : 'upcoming-realm-no-image'}">
-                      ${realm.image ? `<div class="upcoming-realm-art"><img src="${escapeHtml(realm.image)}" alt="Cover ${escapeHtml(realm.title || 'Upcoming Realm')}" loading="lazy"></div>` : ""}
-                      <div class="upcoming-realm-copy">
-                        <h3 class="font-literary font-bold">${escapeHtml(realm.title || "Unnamed Realm")}</h3>
-                        <p class="text-sec">${escapeHtml(realm.description || "A new world is being prepared behind the mist.")}</p>
-                      </div>
-                    </div>
-                  </article>
-                `).join("")}
-              </div>
-            ` : `
-              <div class="upcoming-realm-empty rounded-xl border border-sub bg-pri p-4 text-center space-y-2">
-                <div class="text-2xl text-acc" aria-hidden="true">✦</div>
-                <div class="inline-flex items-center rounded-full border border-sub px-2.5 py-1 text-[9px] font-extrabold tracking-[.18em] text-acc">SEGERA HADIR</div>
-                <h3 class="font-literary text-lg font-bold">Alam Baru Sedang Terbentuk</h3>
-                <p class="text-[11px] text-mut leading-relaxed max-w-sm mx-auto">The next gateway remains sealed. Await the announcement of a new Realm.</p>
-              </div>
-            `}
-          </section>
+            </section>
+          ` : ""}
 
           ${publishedChapters.length ? `<section>
             <div class="flex items-center justify-between mb-3">
@@ -4166,6 +4089,83 @@ footer { background:transparent !important; }
               <p class="text-[11px] text-mut">Belum ada chapter yang diterbitkan. Catatan baru akan muncul di sini setelah resmi dibuka.</p>
             </div>
           </section>`}
+          <section class="noct-panel space-y-3" id="upcoming-realms">
+            <div class="home-section-heading mb-0">
+              <div>
+                <div class="home-kicker">BEYOND THE KNOWN DOMINION</div>
+                <h2 class="font-literary text-xl font-bold">Upcoming Realms</h2>
+                <p class="text-[11px] text-mut mt-1">Proyek-proyek baru yang tengah dipersiapkan untuk membuka lembaran berikutnya di Nocterra.</p>
+              </div>
+              <span class="noct-chip shrink-0">FUTURE PROJECTS</span>
+            </div>
+            ${state.upcomingRealms.length ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${state.upcomingRealms.map((realm, index) => `
+                  <article class="upcoming-realm-card rounded-xl border border-sub bg-pri overflow-hidden">
+                    <div class="upcoming-realm-banner flex items-center justify-between gap-2 px-3 py-2">
+                      <span class="text-[9px] font-extrabold tracking-[.18em] text-acc">${escapeHtml(({ "Coming Soon": "Coming Soon", "Planned": "Planned", "In Development": "In Development" })[realm.status || "Coming Soon"] || realm.status || "Coming Soon")}</span>
+                      <span class="text-[9px] text-mut tracking-widest">PROJECT ${String(index + 1).padStart(3, "0")}</span>
+                    </div>
+                    <div class="upcoming-realm-body ${realm.image ? '' : 'upcoming-realm-no-image'}">
+                      ${realm.image ? `<div class="upcoming-realm-art"><img src="${escapeHtml(realm.image)}" alt="Cover ${escapeHtml(realm.title || 'Upcoming Realm')}" loading="lazy"></div>` : ""}
+                      <div class="upcoming-realm-copy">
+                        <h3 class="font-literary font-bold">${escapeHtml(realm.title || "Unnamed Realm")}</h3>
+                        <p class="text-sec">${escapeHtml(realm.description || "A new world is being prepared behind the mist.")}</p>
+                      </div>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            ` : `
+              <div class="upcoming-realm-empty rounded-xl border border-sub bg-pri p-4 text-center space-y-2">
+                <div class="text-2xl text-acc" aria-hidden="true">✦</div>
+                <div class="inline-flex items-center rounded-full border border-sub px-2.5 py-1 text-[9px] font-extrabold tracking-[.18em] text-acc">SEGERA HADIR</div>
+                <h3 class="font-literary text-lg font-bold">Alam Baru Sedang Terbentuk</h3>
+                <p class="text-[11px] text-mut leading-relaxed max-w-sm mx-auto">The next gateway remains sealed. Await the announcement of a new Realm.</p>
+              </div>
+            `}
+          </section>
+
+          <section class="p-3.5 sm:p-4 rounded-xl surface space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-literary text-lg sm:text-xl font-bold">Wanderer Honors</h2>
+                <p class="text-[11px] text-mut">Tiga Wanderer dengan jejak perjalanan membaca tertinggi.</p>
+              </div>
+              <button data-action="nav" data-tab="peringkat" class="text-xs font-semibold text-acc px-2.5 py-1.5 rounded-lg border border-sub bg-pri shrink-0">View Ascendants →</button>
+            </div>
+            ${(() => {
+              const slots = [
+                { member: topMembers[1] || null, rank: 2, height: 72, cls: "second" },
+                { member: topMembers[0] || null, rank: 1, height: 104, cls: "first" },
+                { member: topMembers[2] || null, rank: 3, height: 58, cls: "third" }
+              ];
+              return `<div class="podium-grid">${slots.map(slot => {
+                const member = slot.member;
+                const tier = member ? getTierForCount(member.readCount) : null;
+                return `<div class="podium-slot ${slot.cls}">
+                  <div ${member ? `data-action="open-member-profile" data-pen-name="${escapeHtml(member.penName)}"` : ""} class="podium-person ${member ? "cursor-pointer hover:bg-ele" : "opacity-70"}">
+                    <div class="podium-avatar">${member ? getEmblemSvg(member.emblem) : "<span>✦</span>"}</div>
+                    <div class="text-[11px] font-bold truncate">${member ? `${escapeHtml(member.penName)}${member.isCurrentUser ? " (You)" : ""}` : "Awaiting Wanderer"}</div>
+                    <div class="text-[9px] text-mut truncate mt-0.5">${member ? `${tier.name} · ${member.xp.toLocaleString("id-ID")} Resonance Points` : "Menanti Wanderer berikutnya"}</div>
+                  </div>
+                  <div class="podium-step" style="height:${slot.height}px">${slot.rank}</div>
+                </div>`;
+              }).join("")}</div>`;
+            })()}
+          </section>
+
+
+
+
+
+          <section class="p-4 rounded-xl surface space-y-3">
+            <div class="rounded-xl border border-sub bg-pri p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="min-w-0"><div class="text-[10px] font-bold uppercase tracking-widest text-acc">SUPPORT THE NEXUS</div><h3 class="font-literary text-lg font-bold mt-1">Keep the Nexus Alive.</h3><p class="text-[11px] text-sec mt-1">Dukungan kecil darimu membantu kami menjaga ruang sastra dan alih bahasa ini tetap berjalan.</p></div>
+              <a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg btn-accent text-xs font-bold shrink-0">Support NOCTERRA ↗</a>
+            </div>
+          </section>
+
           <section class="noct-mobile-grid">
             <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">The Chronicles</div><p class="text-xs text-sec leading-relaxed">Sejarah kerajaan, relik, zaman, dan rahasia yang membentuk Nocterra.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
             <button data-action="nav" data-tab="lexicon" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">WORDS HAVE MEANING</div><div class="font-literary text-2xl font-bold text-acc">The Lexicon</div><p class="text-xs text-sec leading-relaxed">Glosarium istilah dan catatan makna untuk membantu memahami setiap kisah.</p><span class="text-[10px] font-bold text-acc tracking-widest">FIND A MEANING →</span></button>
