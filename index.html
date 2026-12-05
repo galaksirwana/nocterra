@@ -1600,8 +1600,8 @@ footer { background:transparent !important; }
       url.searchParams.delete("novel");
       url.searchParams.delete("chapter");
 
-      let pageTitle = "NOCTERRA — A Realm Beyond the Written Word";
-      let pageDesc = "NOCTERRA adalah Sanctuary: ruang temu bagi Realms independen, kisah, dan pengetahuan yang melampaui batas satu dunia.";
+      let pageTitle = "NOCTERRA — The Sanctuary Beyond Time";
+      let pageDesc = "NOCTERRA adalah The Sanctuary Beyond Time: tempat berbagai Realms independen ditemukan, dibaca, dan dikenang.";
 
       if (state.activeTab === "detail" && state.selectedNovelId) {
         const novel = state.novels.find(n => String(n.id) === String(state.selectedNovelId));
@@ -1621,12 +1621,12 @@ footer { background:transparent !important; }
           pageDesc = `Baca ${chapter.title}${novel ? ` dari ${novel.title}` : ""} terjemahan Bahasa Indonesia di NOCTERRA.`;
         }
       } else if (state.activeTab === "katalog") {
-        pageTitle = "The Grand Archive — NOCTERRA";
+        pageTitle = "The Archive — NOCTERRA";
       } else if (state.activeTab === "peringkat") {
         pageTitle = "Hall of Ascendants — NOCTERRA";
       } else if (state.activeTab === "codex") {
-        pageTitle = "The Chronicles — Lore of NOCTERRA";
-        pageDesc = "NOCTERRA platform mythology, Nexus principles, and the ten-volume Codex.";
+        pageTitle = "The Sanctuary Codex — Lore of NOCTERRA";
+        pageDesc = "The mythology of Nocterra: the Sanctuary Beyond Time, its symbols, and the principles of remembrance.";
       } else if (state.activeTab === "lexicon") {
         pageTitle = "The Lexicon — NOCTERRA";
         pageDesc = "Official terminology, names, titles, and platform nomenclature of NOCTERRA.";
@@ -3463,9 +3463,9 @@ footer { background:transparent !important; }
       return `
         <main class="noct-page space-y-5">
           <header class="space-y-3">
-            <div class="noct-eyebrow">THE UNWRITTEN RECORDS OF THE ENDLESS NEXUS</div>
-            <h1 class="noct-title">The Chronicles</h1>
-            <p class="noct-lead">The Chronicles memuat mitologi platform NOCTERRA dan prinsip-prinsip Sanctuary. Setiap Realm merupakan realitas independen dengan sejarah, hukum, penghuni, genre, dan identitasnya sendiri. Tidak ada hubungan kronologi atau kosmologi yang diasumsikan antarnovel. Catatan yang belum pasti ditandai sebagai Unknown, Disputed, atau Unverified.</p>
+            <div class="noct-eyebrow">THE PRESERVED RECORDS OF NOCTERRA</div>
+            <h1 class="noct-title">The Sanctuary Codex</h1>
+            <p class="noct-lead">The Sanctuary Codex memuat mitologi Nocterra dan prinsip-prinsip sanctuary. Setiap Realm merupakan realitas independen dengan sejarah, hukum, penghuni, genre, dan identitasnya sendiri. Tidak ada hubungan kronologi atau kosmologi yang diasumsikan antarnovel. Catatan yang belum pasti ditandai sebagai Unknown, Disputed, atau Unverified.</p>
             <div class="flex flex-wrap gap-2"><span class="noct-chip">NEXUS PRINCIPLES</span><span class="noct-chip">REALM RECORDS</span><span class="noct-chip">UNVERIFIED FRAGMENTS</span></div>
           </header>
           <section class="noct-panel space-y-3">
