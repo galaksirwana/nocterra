@@ -1617,6 +1617,33 @@ footer { background:transparent !important; }
     body h1,body h2,body h3,body h4,body h5,body h6 { font-family:var(--font-serif) !important; }
     .story-flow-identical h1,.story-flow-identical h2,.story-flow-identical h3,.story-flow-identical h4,.story-flow-identical h5,.story-flow-identical h6 { font-family:inherit !important; }
   </style>
+
+<style id="nocterra-admin-hamburger">
+  .admin-control-header{position:relative;z-index:40}
+  .admin-menu-drawer{position:relative}
+  .admin-menu-drawer>summary{list-style:none}
+  .admin-menu-drawer>summary::-webkit-details-marker{display:none}
+  .admin-menu-trigger{display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-elevated);color:var(--accent-primary);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .admin-menu-trigger-icon{font-size:19px;line-height:1}
+  .admin-menu-panel{position:absolute;right:0;top:calc(100% + 12px);width:min( min(86vw,340px), calc(100vw - 42px));padding:14px;border:1px solid var(--border-strong);border-radius:18px;background:var(--bg-surface);box-shadow:0 22px 60px rgba(0,0,0,.48);z-index:100;display:flex;flex-direction:column;gap:13px}
+  .admin-menu-heading{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;border-bottom:1px solid var(--border-subtle)}
+  .admin-menu-heading>div{display:flex;flex-direction:column;gap:3px;color:var(--accent-primary);font-family:var(--font-serif);font-size:17px;letter-spacing:.18em;font-weight:700}
+  .admin-menu-heading small{font-family:inherit;font-size:8px;letter-spacing:.2em;color:var(--text-muted)}
+  .admin-menu-online{font-size:9px;letter-spacing:.08em;color:var(--success)}
+  .admin-menu-group{display:flex;flex-direction:column;gap:5px}
+  .admin-menu-label{padding:0 7px 4px;font-size:9px;letter-spacing:.16em;font-weight:800;color:var(--accent-primary)}
+  .admin-menu-item{display:flex;align-items:center;gap:11px;width:100%;min-width:0;padding:10px 9px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--text-primary);text-align:left}
+  .admin-menu-item.is-active{border-color:var(--border-strong);background:var(--accent-soft);color:var(--accent-primary)}
+  .admin-menu-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-elevated);font-size:17px;color:var(--accent-primary)}
+  .admin-menu-item>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+  .admin-menu-item b{font-size:12px;font-weight:700}
+  .admin-menu-item small{font-size:10px;color:var(--text-muted)}
+  .admin-menu-arrow{font-size:22px;color:var(--text-muted)}
+  .admin-menu-footer{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:11px;border-top:1px solid var(--border-subtle)}
+  .admin-menu-footer button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:10px 7px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-elevated);font-size:10px;font-weight:700;color:var(--text-secondary)}
+  .admin-menu-footer button:last-child{color:var(--danger)}
+  @media(min-width:640px){.admin-menu-panel{width:340px}}
+</style>
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
@@ -5162,8 +5189,8 @@ footer { background:transparent !important; }
 
       return `
         <main class="px-4 pt-4 pb-24 space-y-5 flex-1">
-          <div class="p-3.5 rounded-xl surface border-str flex items-center justify-between">
-            <div>
+          <div class="admin-control-header p-3.5 rounded-xl surface border-str flex items-center justify-between gap-3">
+            <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-[10px] font-bold uppercase tracking-widest text-acc">PRIVATE CONTROL</span>
                 <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-ele border border-sub text-[9px] font-semibold">
@@ -5171,30 +5198,30 @@ footer { background:transparent !important; }
                   <span>Online</span>
                 </span>
               </div>
-              <h1 class="font-literary text-xl font-bold">NOCTERRA Control Room</h1>
+              <h1 class="font-literary text-xl font-bold truncate">NOCTERRA Control Room</h1>
+              <p class="text-[10px] text-mut mt-0.5"> ${({novels:"Realm Library",editor:"Chapter Editor",manage:"Site Settings",realms:"Upcoming Realms",stats:"Statistics"})[state.adminSubTab] || "Realm Library"} </p>
             </div>
-            <div class="flex flex-col items-stretch gap-2 w-32 shrink-0">
-              <button data-action="switch-account-mode" data-mode="reader" class="w-full px-3 py-2 rounded-lg btn-accent text-xs font-semibold">Reader Mode</button>
-              <button data-action="lock-admin" class="w-full px-3 py-2 rounded-lg border border-str text-xs font-semibold text-sec">Keluar</button>
-            </div>
-          </div>
-
-          <div class="admin-tab-grid" aria-label="Admin sections" tabindex="0">
-            <button data-action="set-admin-tab" data-subtab="novels" class="admin-tab-button ${state.adminSubTab === 'novels' ? 'btn-accent' : 'text-sec'}">
-              1. Realm Library
-            </button>
-            <button data-action="set-admin-tab" data-subtab="editor" class="admin-tab-button ${state.adminSubTab === 'editor' ? 'btn-accent' : 'text-sec'}">
-              2. Chapter Editor
-            </button>
-            <button data-action="set-admin-tab" data-subtab="manage" class="admin-tab-button ${state.adminSubTab === 'manage' ? 'btn-accent' : 'text-sec'}">
-              3. Site Settings
-            </button>
-            <button data-action="set-admin-tab" data-subtab="realms" class="admin-tab-button ${state.adminSubTab === 'realms' ? 'btn-accent' : 'text-sec'}">
-              4. Upcoming Realms
-            </button>
-            <button data-action="set-admin-tab" data-subtab="stats" class="admin-tab-button ${state.adminSubTab === 'stats' ? 'btn-accent' : 'text-sec'}">
-              5. Statistics
-            </button>
+            <details class="admin-menu-drawer shrink-0">
+              <summary class="admin-menu-trigger" aria-label="Open admin navigation"><span class="admin-menu-trigger-icon">☰</span><span>Menu</span></summary>
+              <div class="admin-menu-panel">
+                <div class="admin-menu-heading"><div><span>NOCTERRA</span><small>CONTROL NAVIGATION</small></div><span class="admin-menu-online">● ONLINE</span></div>
+                <div class="admin-menu-group">
+                  <div class="admin-menu-label">CONTENT MANAGEMENT</div>
+                  <button data-action="set-admin-tab" data-subtab="novels" class="admin-menu-item ${state.adminSubTab === 'novels' ? 'is-active' : ''}"><span class="admin-menu-icon">▤</span><span><b>Realm Library</b><small>Manage registered novels</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="editor" class="admin-menu-item ${state.adminSubTab === 'editor' ? 'is-active' : ''}"><span class="admin-menu-icon">✎</span><span><b>Chapter Editor</b><small>Write and manage chapters</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="realms" class="admin-menu-item ${state.adminSubTab === 'realms' ? 'is-active' : ''}"><span class="admin-menu-icon">✧</span><span><b>Upcoming Realms</b><small>Manage future projects</small></span><span class="admin-menu-arrow">›</span></button>
+                </div>
+                <div class="admin-menu-group">
+                  <div class="admin-menu-label">SITE OPERATIONS</div>
+                  <button data-action="set-admin-tab" data-subtab="manage" class="admin-menu-item ${state.adminSubTab === 'manage' ? 'is-active' : ''}"><span class="admin-menu-icon">⚙</span><span><b>Site Settings</b><small>Announcements and moderation</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="stats" class="admin-menu-item ${state.adminSubTab === 'stats' ? 'is-active' : ''}"><span class="admin-menu-icon">▥</span><span><b>Statistics</b><small>Members and archive activity</small></span><span class="admin-menu-arrow">›</span></button>
+                </div>
+                <div class="admin-menu-footer">
+                  <button data-action="switch-account-mode" data-mode="reader"><span>◫</span> Reader Mode</button>
+                  <button data-action="lock-admin"><span>⌑</span> Lock Control Room</button>
+                </div>
+              </div>
+            </details>
           </div>
 
           ${state.adminSubTab === "novels" ? renderAdminNovelsModule(editingNovel) : ""}
@@ -7416,6 +7443,7 @@ footer { background:transparent !important; }
             showToast("Admin Room has been locked again.");
             return;
           case "set-admin-tab":
+            actionEl.closest(".admin-menu-drawer")?.removeAttribute("open");
             if (state.adminSubTab === "editor") captureCurrentChapterEditorFields();
             if (state.adminSubTab === "novels") captureCurrentNovelEditorFields();
             clearSelectedEditorImage();
