@@ -213,3 +213,17 @@ test("Published chapter dates and clock labels always render in WIB", () => {
   assert.match(index, /function formatTimeHHMM\(ts\)[\s\S]*?timeZone: "Asia\/Jakarta"/);
   assert.match(index, /function isSameDay\(d1, d2\)[\s\S]*?timeZone: "Asia\/Jakarta"/);
 });
+
+test("Reader typography is consistent across novels and remains reader-configurable", () => {
+  assert.match(index, /paragraphSpacing: 16,/);
+  assert.match(index, /lineHeight: 1\.78/);
+  assert.doesNotMatch(index, /novel\?\.title\?\.trim\(\)\.toLowerCase\(\) === "the laws of the hunt"/);
+  assert.match(index, /Number\(state\.readerSettings\.paragraphSpacing\)/);
+  assert.match(index, /Number\(state\.readerSettings\.lineHeight\)/);
+  assert.match(index, /data-action="reader-paragraph-spacing"/);
+  assert.match(index, /data-action="reader-line-height"/);
+  assert.match(index, /case "reader-line-height"/);
+  assert.match(index, /--reader-line-height/);
+  assert.match(index, /data-explicit-empty="true"/);
+  assert.match(index, /const gapAfter = paragraphSpacingPx/);
+});

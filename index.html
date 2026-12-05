@@ -271,7 +271,7 @@
     .story-flow-identical {
       font-family: var(--font-body-serif);
       font-size: 15px;
-      line-height: 1.78 !important;
+      line-height: var(--reader-line-height, 1.78) !important;
       white-space: pre-wrap;
       color: var(--text-primary);
       overflow-wrap: break-word;
@@ -286,7 +286,7 @@
     .story-flow-identical > .story-block-item {
       margin: 0 0 var(--paragraph-gap-after, var(--reader-paragraph-gap, 16px)) 0 !important;
       padding: 0 !important;
-      line-height: 1.78 !important;
+      line-height: var(--reader-line-height, 1.78) !important;
       min-height: 1.5em;
     }
 
@@ -907,7 +907,7 @@
     .reader-font-lora { font-family:'Lora',Georgia,serif; }
     .reader-font-opensans { font-family:'Open Sans',Arial,sans-serif; }
     .reader-font-roboto { font-family:'Roboto',Arial,sans-serif; }
-    #reader-story-article .story-flow-identical { display:flex !important; flex-direction:column !important; gap:0 !important; line-height:1.78 !important; }
+    #reader-story-article .story-flow-identical { display:flex !important; flex-direction:column !important; gap:0 !important; line-height:var(--reader-line-height, 1.78) !important; }
     #reader-story-article .story-block-item { display:block; position:relative; margin:0 0 var(--paragraph-gap-after, var(--reader-paragraph-gap, 16px)) 0 !important; padding:0 !important; line-height:inherit !important; }
     #reader-story-article .story-empty-line { margin:0 !important; }
     #reader-story-article .story-paragraph-content { line-height:inherit; font-size:inherit !important; }
@@ -929,13 +929,13 @@
     }
     #reader-story-article .story-empty-line[data-explicit-empty="true"] {
       display: block !important;
-      flex: 0 0 1.05em !important;
+      flex: 0 0 auto !important;
       width: 100% !important;
-      height: 1.05em !important;
-      min-height: 1.05em !important;
-      margin: 0 0 0.65em 0 !important;
+      height: var(--reader-blank-line-height, 1.78em) !important;
+      min-height: var(--reader-blank-line-height, 1.78em) !important;
+      margin: 0 0 0.35em 0 !important;
       padding: 0 !important;
-      line-height: 1.05em !important;
+      line-height: var(--reader-line-height, 1.78) !important;
     }
     .story-flow-identical > .story-block-item.has-explicit-empty-line,
     #reader-story-article .story-block-item.has-explicit-empty-line {
@@ -2454,7 +2454,7 @@
         fontFamilyCss = "var(--font-body-serif)",
         fontSizePx = 15,
         paragraphSpacingPx = 16,
-        forceParagraphSpacing = false,
+        readerLineHeight = 1.78,
         extraClass = ""
       } = options;
 
@@ -2493,9 +2493,7 @@
           ? paragraphCommentCounts.get(pid) || 0
           : 0;
         const isSelectedPara = isInteractiveReader && activeParagraphId === pid;
-        const gapAfter = forceParagraphSpacing
-          ? paragraphSpacingPx
-          : (format.spacingAfter || paragraphSpacingPx);
+        const gapAfter = paragraphSpacingPx;
         const paragraphStyle = `--paragraph-gap-after:${Math.max(
           4,
           Math.min(48, Number(gapAfter) || 16)
@@ -2503,7 +2501,9 @@
         const lineHeightMatch = htmlContent.match(
           /line-height\s*:\s*(1(?:\.0|\.15|\.5)?|2(?:\.0)?)(?:\s*;|["'])/i
         );
-        const lineHeight = format.lineHeight || (lineHeightMatch ? lineHeightMatch[1] : "1.5");
+        const lineHeight = mode === "reader"
+          ? readerLineHeight
+          : (format.lineHeight || (lineHeightMatch ? lineHeightMatch[1] : "1.5"));
         const contentStyle = [
           `line-height:${lineHeight}`,
           format.align ? `text-align:${format.align}` : "",
@@ -2539,7 +2539,7 @@
 
       return `
         <div class="story-flow-identical chapter-reading-column ${mode === "reader" ? "protected-story" : ""} ${extraClass}"
-          style="font-family:${fontFamilyCss}; font-size:${fontSizePx}px; --reader-paragraph-gap:${Math.max(4, Math.min(48, Number(paragraphSpacingPx) || 16))}px;">
+          style="font-family:${fontFamilyCss}; font-size:${fontSizePx}px; --reader-paragraph-gap:${Math.max(4, Math.min(48, Number(paragraphSpacingPx) || 16))}px; --reader-line-height:${Math.max(1.5, Math.min(2, Number(readerLineHeight) || 1.78))}; --reader-blank-line-height:${Math.max(1.5, Math.min(2, Number(readerLineHeight) || 1.78))}em;">
           ${blocksHtml}
         </div>
       `;
@@ -2941,7 +2941,8 @@
       readerSettings: {
         fontSize: 15,
         fontFamily: "serif",
-        paragraphSpacing: 16
+        paragraphSpacing: 16,
+        lineHeight: 1.78
       },
       user: {
         authUserId: null,
@@ -6731,9 +6732,13 @@
         sans: "'Open Sans', Arial, sans-serif"
       };
       const currentFont = fontFamilies[state.readerSettings.fontFamily] || fontFamilies.lora;
-      const fontSize = state.readerSettings.fontSize || 15;
-      const forceParagraphSpacing = novel?.title?.trim().toLowerCase() === "the laws of the hunt";
-      const paragraphSpacing = forceParagraphSpacing ? 24 : 16;
+      const fontSize = Math.min(24, Math.max(12, Number(state.readerSettings.fontSize) || 15));
+      const paragraphSpacing = [8, 12, 16, 20, 24, 28].includes(Number(state.readerSettings.paragraphSpacing))
+        ? Number(state.readerSettings.paragraphSpacing)
+        : 16;
+      const readerLineHeight = [1.5, 1.65, 1.78, 1.9, 2].includes(Number(state.readerSettings.lineHeight))
+        ? Number(state.readerSettings.lineHeight)
+        : 1.78;
 
       const commentSort = ["terbaru", "terlama", "terpopuler"].includes(ui.commentSort) ? ui.commentSort : "terbaru";
       const chapComments = state.chapterComments.filter(c => c.chapterId === chap.id && !c.paragraphId).slice().sort((a, b) => {
@@ -6793,7 +6798,18 @@
                     <span class="text-xs text-sec font-medium">Paragraph Spacing</span>
                     <span class="font-code text-xs text-acc">${paragraphSpacing}px</span>
                   </div>
-                  <div class="rounded-lg border border-str bg-ele px-3 py-3 text-xs font-semibold text-acc">${paragraphSpacing}px · Standard spacing</div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    ${[8, 12, 16, 20, 24, 28].map(value => '<button data-action="reader-paragraph-spacing" data-spacing="' + value + '" aria-pressed="' + (paragraphSpacing === value) + '" class="rounded-lg border px-2 py-2 text-xs font-semibold ' + (paragraphSpacing === value ? 'btn-accent' : 'border-sub bg-pri text-sec') + '">' + value + 'px</button>').join("")}
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-sec font-medium">Line Height</span>
+                    <span class="font-code text-xs text-acc">${readerLineHeight}</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    ${[1.5, 1.65, 1.78, 1.9, 2].map(value => '<button data-action="reader-line-height" data-line-height="' + value + '" aria-pressed="' + (readerLineHeight === value) + '" class="rounded-lg border px-2 py-2 text-xs font-semibold ' + (readerLineHeight === value ? 'btn-accent' : 'border-sub bg-pri text-sec') + '">' + value + '</button>').join("")}
+                  </div>
                 </div>
                 <div class="space-y-2">
                   <div class="text-xs text-sec font-medium">Jenis Huruf</div>
@@ -6912,7 +6928,7 @@
               fontFamilyCss: currentFont,
               fontSizePx: fontSize,
               paragraphSpacingPx: paragraphSpacing,
-              forceParagraphSpacing
+              readerLineHeight
             })}
 
             ${chap.translatorNote ? `
@@ -8321,6 +8337,15 @@
             const spacing = Number(actionEl.getAttribute("data-spacing"));
             if ([8, 12, 16, 20, 24, 28].includes(spacing)) {
               state.readerSettings.paragraphSpacing = spacing;
+              saveState();
+              render();
+            }
+            return;
+          }
+          case "reader-line-height": {
+            const lineHeight = Number(actionEl.getAttribute("data-line-height"));
+            if ([1.5, 1.65, 1.78, 1.9, 2].includes(lineHeight)) {
+              state.readerSettings.lineHeight = lineHeight;
               saveState();
               render();
             }
