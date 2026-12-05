@@ -2076,6 +2076,79 @@ main:not(.home-page):not(.realm-detail-page):not(#reader-wrapper):not(#reader-ma
  .realm-detail-hero>div:first-child{align-items:flex-start!important}
  .realm-detail-cover{box-shadow:8px 8px 0 rgba(120,188,224,.09),0 14px 30px rgba(0,0,0,.3)!important}
 }
+
+/* User refinement: monochrome celestial palette, editorial layout, and safe frame sizing. */
+:root,[data-theme],[data-theme-variant]{
+ --accent-primary:#78BCE0!important;--accent-secondary:#A8D8F2!important;
+ --accent-contrast:#07111B!important;--accent-soft:#172F43!important;
+ --hl-merah-bg:#173A55!important;--hl-merah-fg:#D7F0FF!important;
+}
+.text-red-400,.text-red-500,.text-red-600,.text-rose-400,.text-rose-500,.text-rose-600,
+.text-pink-400,.text-pink-500,.text-pink-600{color:#78BCE0!important}
+.bg-red-50,.bg-red-100,.bg-red-500,.bg-red-600,.bg-rose-50,.bg-rose-100,.bg-rose-500,.bg-rose-600,
+.bg-pink-50,.bg-pink-100,.bg-pink-500,.bg-pink-600{background-color:#173A55!important}
+.border-red-200,.border-red-300,.border-red-400,.border-red-500,.border-rose-200,.border-rose-300,.border-rose-400,.border-rose-500,
+.border-pink-200,.border-pink-300,.border-pink-400,.border-pink-500{border-color:#405873!important}
+
+/* Drop the card/box aesthetic: content sits directly on the page with open spacing. */
+.surface,.elevated,.noct-panel,.noct-entry,.home-remembrance-card,
+.home-page .surface,.home-page .rounded-xl,.home-page .rounded-2xl,
+main .surface,main .rounded-xl,main .rounded-2xl,
+.realm-detail-page>section:not(.realm-detail-hero),
+#home-resume,#home-support>div,.upcoming-realm-card,.editor-novel-slide{
+ background:transparent!important;border:0!important;border-color:transparent!important;
+ border-radius:0!important;box-shadow:none!important;
+}
+.home-page .surface,.home-page .rounded-xl,.home-page .rounded-2xl{padding-inline:0!important}
+.home-remembrance-grid{gap:clamp(22px,4vw,54px)!important}
+.home-remembrance-card{padding:14px 0!important;border-bottom:1px solid #26364B!important}
+.home-remembrance-card:hover{transform:none!important;box-shadow:none!important;border-color:#78BCE0!important}
+.home-lore-intro,#home-upcoming,#home-resume,#home-support>div{padding-inline:0!important}
+.noct-entry{padding:18px 0!important;border-bottom:1px solid #26364B!important}
+.realm-detail-hero{border:0!important;border-radius:0!important;box-shadow:none!important}
+.realm-detail-cover{box-shadow:none!important;border:0!important}
+main .surface,main .rounded-xl,main .rounded-2xl{padding-inline:0!important}
+[data-action="open-novel"]{border:0!important;box-shadow:none!important}
+[data-action="open-novel"]:hover{transform:translateY(-2px);box-shadow:none!important}
+.home-hero{border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.home-hero:before{inset:0!important;border:0!important}
+.home-hero:after{width:min(42vw,440px)!important;height:min(42vw,440px)!important;right:2%!important;top:8%!important;max-width:calc(100% - 24px)!important;pointer-events:none}
+.home-hero-sigil{max-width:100%;min-width:0}
+.home-hero-sigil svg{max-width:100%;height:auto}
+.home-hero-actions button{border-radius:0!important}
+#main-app-header,.bottom-nav-bar{border-radius:0!important;box-shadow:none!important}
+footer{border-radius:0!important}
+
+/* Never let page content, headings, controls, or artwork escape the viewport. */
+*,*::before,*::after{box-sizing:border-box}
+html,body,#app,.app-shell,main,.home-page,.realm-detail-page,.noct-page{max-width:100%;min-width:0}
+body{overflow-x:hidden}
+.home-page,main,.realm-detail-page,.noct-page{overflow:visible!important}
+.home-page>* ,main>* ,.realm-detail-page>* ,.noct-page>*{min-width:0;max-width:100%}
+.home-page img,main img,.realm-detail-page img,.noct-page img,
+.home-page svg,main svg,.realm-detail-page svg,.noct-page svg{max-width:100%;height:auto}
+.home-page h1,.home-page h2,.home-page h3,main h1,main h2,main h3,
+.realm-detail-page h1,.realm-detail-page h2,.noct-page h1,.noct-page h2{
+ max-width:100%;overflow-wrap:anywhere;word-break:normal
+}
+.home-hero-copy,.home-hero-copy>* ,.home-lore-layout>*,
+.home-remembrance-grid>*,.realm-detail-hero>*,.noct-entry>*{min-width:0;max-width:100%}
+@media(max-width:760px){
+ .home-page{padding:20px 18px 112px!important;overflow:visible!important}
+ .home-hero{width:100%!important;min-height:0!important;padding:28px 0!important;overflow:visible!important}
+ .home-hero:after{width:min(66vw,250px)!important;height:min(66vw,250px)!important;right:0!important;top:0!important}
+ .home-hero-sigil{width:min(62vw,220px)!important;margin-inline:auto!important}
+ .home-remembrance-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ main:not(.home-page):not(.realm-detail-page):not(#reader-wrapper):not(#reader-main){padding:22px 18px 112px!important}
+ .realm-detail-page,.noct-page{padding:20px 18px 112px!important}
+}
+@media(max-width:420px){
+ .home-remembrance-grid{grid-template-columns:1fr!important}
+ .home-hero-copy h1{font-size:clamp(38px,11vw,54px)!important;overflow-wrap:anywhere}
+ .home-hero-actions{flex-wrap:wrap!important}
+ .home-hero-actions button{max-width:100%;white-space:normal}
+}
+
 </style>
 
 </head>
