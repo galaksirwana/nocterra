@@ -979,8 +979,8 @@
     [data-theme-variant="garnet-night"] #reader-wrapper,[data-theme-variant="ember-keep"] #reader-wrapper { background:var(--bg-primary) !important; color:var(--text-primary) !important; }
     [data-theme-variant="rose-veil"] #reader-wrapper,[data-theme-variant="ruby-bloom"] #reader-wrapper { background:var(--bg-primary) !important; color:var(--text-primary) !important; }
 
-    #register-member-form details[open] > summary span:last-child { transform:rotate(45deg); }
-    #register-member-form details > summary span:last-child { transition:transform .18s ease; }
+    #register-Wanderer-form details[open] > summary span:last-child { transform:rotate(45deg); }
+    #register-Wanderer-form details > summary span:last-child { transition:transform .18s ease; }
     .upcoming-realm-card { min-width:0; max-width:100%; overflow:hidden; box-shadow:inset 0 1px 0 rgba(255,255,255,.025); }
     .upcoming-realm-banner { min-width:0; background:linear-gradient(90deg,color-mix(in srgb,var(--accent-primary) 13%,var(--bg-surface)),var(--bg-surface)); border-bottom:1px solid var(--border-subtle); }
     .upcoming-realm-empty { background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent-primary) 13%,transparent),transparent 68%),var(--bg-primary); }
@@ -1270,93 +1270,93 @@ footer { background:transparent !important; }
     @media(prefers-reduced-motion:reduce) { .home-novel-card,.editor-novel-slide { transition:none; } }
   </style>
 
-  <style id="nocterra-member-reference-layout">
-    .member-archive{max-width:720px;margin-inline:auto;gap:14px!important}
-    .member-profile-panel{background:linear-gradient(145deg,#111217 0%,#17171d 72%,#24131b 100%);border:1px solid rgba(200,165,101,.34);box-shadow:0 14px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)}
-    .member-profile-panel:after{width:190px;height:190px;right:-80px;top:-95px;opacity:.7}
-    .member-stat-grid .member-stat{min-height:104px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(155deg,#17181e,#111217);border-color:rgba(255,255,255,.09);border-radius:20px}
-    .member-chronicle-strip{background:linear-gradient(110deg,#17171d,#121318);border-color:rgba(255,255,255,.09)}
-    .member-section{background:linear-gradient(145deg,#17181e,#111217);border-color:rgba(255,255,255,.1)}
-    @media(max-width:380px){.member-stat-grid{gap:7px}.member-stat-grid .member-stat{padding:9px 5px;min-height:94px}.member-stat-grid .member-stat .font-literary{font-size:1.3rem}}
+  <style id="nocterra-Wanderer-reference-layout">
+    .Wanderer-archive{max-width:720px;margin-inline:auto;gap:14px!important}
+    .Wanderer-profile-panel{background:linear-gradient(145deg,#111217 0%,#17171d 72%,#24131b 100%);border:1px solid rgba(200,165,101,.34);box-shadow:0 14px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)}
+    .Wanderer-profile-panel:after{width:190px;height:190px;right:-80px;top:-95px;opacity:.7}
+    .Wanderer-stat-grid .Wanderer-stat{min-height:104px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(155deg,#17181e,#111217);border-color:rgba(255,255,255,.09);border-radius:20px}
+    .Wanderer-chronicle-strip{background:linear-gradient(110deg,#17171d,#121318);border-color:rgba(255,255,255,.09)}
+    .Wanderer-section{background:linear-gradient(145deg,#17181e,#111217);border-color:rgba(255,255,255,.1)}
+    @media(max-width:380px){.Wanderer-stat-grid{gap:7px}.Wanderer-stat-grid .Wanderer-stat{padding:9px 5px;min-height:94px}.Wanderer-stat-grid .Wanderer-stat .font-literary{font-size:1.3rem}}
   </style>
-  <style id="nocterra-member-archive-design">
-    .member-archive { max-width:900px; margin-inline:auto; }
-    .member-hero { position:relative; isolation:isolate; overflow:hidden; border:1px solid rgba(200,165,101,.38); background:linear-gradient(132deg,#090b10 0%,#17151b 56%,#3a1725 100%); box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.05); }
-    .member-hero:after { content:""; position:absolute; z-index:-1; width:230px;height:230px;right:-90px;top:-120px;border:1px solid rgba(200,165,101,.28);border-radius:50%;box-shadow:0 0 0 22px rgba(200,165,101,.035),0 0 0 50px rgba(200,165,101,.02);pointer-events:none; }
-    .member-sigil { display:grid;place-items:center;background:linear-gradient(145deg,rgba(200,165,101,.16),rgba(146,40,60,.18));border:1px solid rgba(200,165,101,.58);box-shadow:0 0 28px rgba(200,165,101,.12),inset 0 0 18px rgba(146,40,60,.12); }
-    .member-stat { min-width:0;border:1px solid var(--border-subtle);background:var(--bg-primary);border-radius:13px;padding:12px; }
-    .member-tabbar { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-surface); }
-    .member-tab { min-width:0;padding:10px 5px;border-radius:10px;font-size:10px;font-weight:700;line-height:1.25; }
-    .member-tab[aria-current="page"] { color:var(--accent-text,var(--text-primary));background:var(--accent-primary); }
-    .member-section { border:1px solid var(--border-subtle);border-radius:16px;background:var(--bg-surface);padding:15px; }
-    .member-setting-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-subtle); }
-    .member-setting-row:last-child { border-bottom:0;padding-bottom:0; }
-    @media(min-width:640px){.member-tabbar{grid-template-columns:repeat(6,minmax(0,1fr));}.member-tab{font-size:11px;}}
+  <style id="nocterra-Wanderer-archive-design">
+    .Wanderer-archive { max-width:900px; margin-inline:auto; }
+    .Wanderer-hero { position:relative; isolation:isolate; overflow:hidden; border:1px solid rgba(200,165,101,.38); background:linear-gradient(132deg,#090b10 0%,#17151b 56%,#3a1725 100%); box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.05); }
+    .Wanderer-hero:after { content:""; position:absolute; z-index:-1; width:230px;height:230px;right:-90px;top:-120px;border:1px solid rgba(200,165,101,.28);border-radius:50%;box-shadow:0 0 0 22px rgba(200,165,101,.035),0 0 0 50px rgba(200,165,101,.02);pointer-events:none; }
+    .Wanderer-sigil { display:grid;place-items:center;background:linear-gradient(145deg,rgba(200,165,101,.16),rgba(146,40,60,.18));border:1px solid rgba(200,165,101,.58);box-shadow:0 0 28px rgba(200,165,101,.12),inset 0 0 18px rgba(146,40,60,.12); }
+    .Wanderer-stat { min-width:0;border:1px solid var(--border-subtle);background:var(--bg-primary);border-radius:13px;padding:12px; }
+    .Wanderer-tabbar { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-surface); }
+    .Wanderer-tab { min-width:0;padding:10px 5px;border-radius:10px;font-size:10px;font-weight:700;line-height:1.25; }
+    .Wanderer-tab[aria-current="page"] { color:var(--accent-text,var(--text-primary));background:var(--accent-primary); }
+    .Wanderer-section { border:1px solid var(--border-subtle);border-radius:16px;background:var(--bg-surface);padding:15px; }
+    .Wanderer-setting-row { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-subtle); }
+    .Wanderer-setting-row:last-child { border-bottom:0;padding-bottom:0; }
+    @media(min-width:640px){.Wanderer-tabbar{grid-template-columns:repeat(6,minmax(0,1fr));}.Wanderer-tab{font-size:11px;}}
   </style>
 
 
-  <style id="nocterra-member-record-theme-and-scale">
-    .member-archive{font-size:15px;gap:18px!important}
-    .member-profile-panel h1{color:var(--text-primary)!important;text-shadow:none!important}
-    .member-profile-panel{background:linear-gradient(135deg,color-mix(in srgb,var(--bg-surface) 94%,var(--accent-primary) 6%),var(--bg-primary));border:1px solid var(--border-subtle);box-shadow:0 14px 38px rgba(0,0,0,.16)}
-    .member-profile-panel:after{border-color:color-mix(in srgb,var(--accent-primary) 35%,transparent);box-shadow:0 0 0 22px color-mix(in srgb,var(--accent-primary) 5%,transparent),0 0 0 50px color-mix(in srgb,var(--accent-primary) 3%,transparent)}
-    .member-sigil{background:color-mix(in srgb,var(--accent-primary) 12%,var(--bg-surface));border:1px solid var(--border-subtle);box-shadow:inset 0 0 18px color-mix(in srgb,var(--accent-primary) 9%,transparent)}
-    .member-eyebrow,.member-tier-line{color:var(--accent-primary)}
-    .member-member-chip{border:1px solid var(--border-subtle);color:var(--accent-primary);background:var(--bg-surface)}
-    .member-stat-grid .member-stat{min-height:112px;padding:12px 7px;background:var(--bg-surface);border-color:var(--border-subtle);border-radius:17px}
-    .member-stat-grid .member-stat .font-literary{font-size:clamp(1.1rem,4.4vw,1.55rem)}
-    .member-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;border:0;background:transparent}
-    .member-menu-grid .member-tab{min-height:46px;padding:9px 4px;border:1px solid var(--border-subtle);border-radius:11px;background:var(--bg-surface);font-size:12px;line-height:1.2;color:var(--text-primary)}
-    .member-menu-grid .member-tab[aria-current="page"]{background:var(--accent-primary);color:var(--accent-text,var(--bg-primary));border-color:var(--accent-primary)}
-    .member-detail-panel{background:var(--bg-surface);border-color:var(--border-subtle);padding:14px!important}
-    .member-detail-panel h2{font-size:clamp(19px,5vw,22px)!important}
-    .member-hierarchy-block{gap:10px!important}
-    @media(max-width:480px){.member-detail-panel{padding:12px!important}.member-detail-panel.space-y-4>*+*{margin-top:13px!important}.member-hierarchy-block{padding-top:11px}}
-    .member-tier-card,.member-honour-card,.member-honour-row{background:var(--bg-primary)}
-    .member-tier-card.is-current{border-color:var(--accent-primary);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-primary) 25%,transparent)}
-    .member-current-tag{color:var(--accent-primary)}
-    .member-comment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px;padding:5px;border:1px solid var(--border-subtle);border-radius:13px;background:var(--bg-primary)}
-    .member-comment-grid button{padding:12px 8px;border-radius:9px;font-size:14px;font-weight:700;color:var(--text-secondary)}
-    .member-comment-grid button[aria-current="page"]{background:var(--accent-primary);color:var(--accent-text,var(--bg-primary))}
-    .member-featured-honour{background:color-mix(in srgb,var(--accent-primary) 7%,var(--bg-primary))}
-    .member-three-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .member-tier-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
-    .member-three-grid>*{min-width:0}
-    .member-tier-card,.member-honour-card{padding:10px!important;border-radius:12px!important;min-width:0}
-    .member-tier-grid .member-tier-card{display:block;min-width:0}
-    .member-tier-grid .member-tier-card>.flex{display:flex;align-items:center;gap:9px;min-width:0}
-    .member-tier-grid .member-tier-symbol{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center}
-    .member-tier-grid .tier-name{display:block;flex:1 1 auto;min-width:0;font-size:13px;line-height:1.3;overflow-wrap:break-word;word-break:normal}
-    .member-tier-grid .tier-range{margin-top:5px}
-    .member-tier-grid .tier-desc{margin-top:4px;overflow-wrap:break-word;word-break:normal}
-    .member-tier-card .member-tier-symbol{padding:5px 7px!important;font-size:14px!important}
-    .member-tier-card .tier-name{font-size:12px;line-height:1.3;font-weight:750;overflow-wrap:break-word;word-break:normal;min-width:0}
-    .member-tier-card .tier-range{font-size:10px;line-height:1.35;color:var(--accent-primary);margin-top:5px}
-    .member-tier-card .tier-desc,.member-honour-card .honour-desc{font-size:11px;line-height:1.4;color:var(--text-secondary);margin-top:6px;overflow-wrap:anywhere}
-    .member-honour-card .honour-title{font-size:12px;line-height:1.3;font-weight:750;overflow-wrap:anywhere}
-    .member-honour-card .honour-status{font-size:10px;line-height:1.35;color:var(--text-secondary);margin-top:6px}
-    .member-hierarchy-block{padding-top:14px;border-top:1px solid var(--border-subtle);}
-    .member-hierarchy-block h3{font-size:17px;line-height:1.25}
-    .member-hierarchy-block>p{font-size:12px;line-height:1.4;color:var(--text-secondary);margin-top:4px}
-    @media(max-width:380px){.member-menu-grid{gap:5px}.member-menu-grid .member-tab{font-size:11px;min-height:42px;padding:8px 2px}.member-three-grid{gap:7px}.member-tier-card,.member-honour-card{padding:9px!important}.member-tier-card .tier-name,.member-honour-card .honour-title{font-size:12px}.member-tier-card .tier-range,.member-honour-card .honour-status{font-size:10px}.member-tier-card .tier-desc,.member-honour-card .honour-desc{font-size:11px;line-height:1.4}}
-    @media(min-width:700px){.member-three-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:380px){.member-stat-grid{gap:5px}.member-stat-grid .member-stat{padding:9px 4px;min-height:100px}.member-stat-grid .member-stat .font-literary{font-size:1.05rem}.member-stat-grid .member-stat>div:first-child{font-size:8px;letter-spacing:.06em}}
+  <style id="nocterra-Wanderer-record-theme-and-scale">
+    .Wanderer-archive{font-size:15px;gap:18px!important}
+    .Wanderer-profile-panel h1{color:var(--text-primary)!important;text-shadow:none!important}
+    .Wanderer-profile-panel{background:linear-gradient(135deg,color-mix(in srgb,var(--bg-surface) 94%,var(--accent-primary) 6%),var(--bg-primary));border:1px solid var(--border-subtle);box-shadow:0 14px 38px rgba(0,0,0,.16)}
+    .Wanderer-profile-panel:after{border-color:color-mix(in srgb,var(--accent-primary) 35%,transparent);box-shadow:0 0 0 22px color-mix(in srgb,var(--accent-primary) 5%,transparent),0 0 0 50px color-mix(in srgb,var(--accent-primary) 3%,transparent)}
+    .Wanderer-sigil{background:color-mix(in srgb,var(--accent-primary) 12%,var(--bg-surface));border:1px solid var(--border-subtle);box-shadow:inset 0 0 18px color-mix(in srgb,var(--accent-primary) 9%,transparent)}
+    .Wanderer-eyebrow,.Wanderer-tier-line{color:var(--accent-primary)}
+    .Wanderer-Wanderer-chip{border:1px solid var(--border-subtle);color:var(--accent-primary);background:var(--bg-surface)}
+    .Wanderer-stat-grid .Wanderer-stat{min-height:112px;padding:12px 7px;background:var(--bg-surface);border-color:var(--border-subtle);border-radius:17px}
+    .Wanderer-stat-grid .Wanderer-stat .font-literary{font-size:clamp(1.1rem,4.4vw,1.55rem)}
+    .Wanderer-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;border:0;background:transparent}
+    .Wanderer-menu-grid .Wanderer-tab{min-height:46px;padding:9px 4px;border:1px solid var(--border-subtle);border-radius:11px;background:var(--bg-surface);font-size:12px;line-height:1.2;color:var(--text-primary)}
+    .Wanderer-menu-grid .Wanderer-tab[aria-current="page"]{background:var(--accent-primary);color:var(--accent-text,var(--bg-primary));border-color:var(--accent-primary)}
+    .Wanderer-detail-panel{background:var(--bg-surface);border-color:var(--border-subtle);padding:14px!important}
+    .Wanderer-detail-panel h2{font-size:clamp(19px,5vw,22px)!important}
+    .Wanderer-hierarchy-block{gap:10px!important}
+    @media(max-width:480px){.Wanderer-detail-panel{padding:12px!important}.Wanderer-detail-panel.space-y-4>*+*{margin-top:13px!important}.Wanderer-hierarchy-block{padding-top:11px}}
+    .Wanderer-tier-card,.Wanderer-honour-card,.Wanderer-honour-row{background:var(--bg-primary)}
+    .Wanderer-tier-card.is-current{border-color:var(--accent-primary);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-primary) 25%,transparent)}
+    .Wanderer-current-tag{color:var(--accent-primary)}
+    .Wanderer-comment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px;padding:5px;border:1px solid var(--border-subtle);border-radius:13px;background:var(--bg-primary)}
+    .Wanderer-comment-grid button{padding:12px 8px;border-radius:9px;font-size:14px;font-weight:700;color:var(--text-secondary)}
+    .Wanderer-comment-grid button[aria-current="page"]{background:var(--accent-primary);color:var(--accent-text,var(--bg-primary))}
+    .Wanderer-featured-honour{background:color-mix(in srgb,var(--accent-primary) 7%,var(--bg-primary))}
+    .Wanderer-three-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .Wanderer-tier-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+    .Wanderer-three-grid>*{min-width:0}
+    .Wanderer-tier-card,.Wanderer-honour-card{padding:10px!important;border-radius:12px!important;min-width:0}
+    .Wanderer-tier-grid .Wanderer-tier-card{display:block;min-width:0}
+    .Wanderer-tier-grid .Wanderer-tier-card>.flex{display:flex;align-items:center;gap:9px;min-width:0}
+    .Wanderer-tier-grid .Wanderer-tier-symbol{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center}
+    .Wanderer-tier-grid .tier-name{display:block;flex:1 1 auto;min-width:0;font-size:13px;line-height:1.3;overflow-wrap:break-word;word-break:normal}
+    .Wanderer-tier-grid .tier-range{margin-top:5px}
+    .Wanderer-tier-grid .tier-desc{margin-top:4px;overflow-wrap:break-word;word-break:normal}
+    .Wanderer-tier-card .Wanderer-tier-symbol{padding:5px 7px!important;font-size:14px!important}
+    .Wanderer-tier-card .tier-name{font-size:12px;line-height:1.3;font-weight:750;overflow-wrap:break-word;word-break:normal;min-width:0}
+    .Wanderer-tier-card .tier-range{font-size:10px;line-height:1.35;color:var(--accent-primary);margin-top:5px}
+    .Wanderer-tier-card .tier-desc,.Wanderer-honour-card .honour-desc{font-size:11px;line-height:1.4;color:var(--text-secondary);margin-top:6px;overflow-wrap:anywhere}
+    .Wanderer-honour-card .honour-title{font-size:12px;line-height:1.3;font-weight:750;overflow-wrap:anywhere}
+    .Wanderer-honour-card .honour-status{font-size:10px;line-height:1.35;color:var(--text-secondary);margin-top:6px}
+    .Wanderer-hierarchy-block{padding-top:14px;border-top:1px solid var(--border-subtle);}
+    .Wanderer-hierarchy-block h3{font-size:17px;line-height:1.25}
+    .Wanderer-hierarchy-block>p{font-size:12px;line-height:1.4;color:var(--text-secondary);margin-top:4px}
+    @media(max-width:380px){.Wanderer-menu-grid{gap:5px}.Wanderer-menu-grid .Wanderer-tab{font-size:11px;min-height:42px;padding:8px 2px}.Wanderer-three-grid{gap:7px}.Wanderer-tier-card,.Wanderer-honour-card{padding:9px!important}.Wanderer-tier-card .tier-name,.Wanderer-honour-card .honour-title{font-size:12px}.Wanderer-tier-card .tier-range,.Wanderer-honour-card .honour-status{font-size:10px}.Wanderer-tier-card .tier-desc,.Wanderer-honour-card .honour-desc{font-size:11px;line-height:1.4}}
+    @media(min-width:700px){.Wanderer-three-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:380px){.Wanderer-stat-grid{gap:5px}.Wanderer-stat-grid .Wanderer-stat{padding:9px 4px;min-height:100px}.Wanderer-stat-grid .Wanderer-stat .font-literary{font-size:1.05rem}.Wanderer-stat-grid .Wanderer-stat>div:first-child{font-size:8px;letter-spacing:.06em}}
   </style>
 
 
   <style id="nocterra-mobile-type-and-tier-overflow-fix">
     /* Compact typography tuned for narrow mobile screens. */
     @media (max-width: 600px) {
-      .member-archive { font-size: 13px !important; gap: 14px !important; }
-      .member-detail-panel { padding: 11px !important; }
-      .member-detail-panel h2 { font-size: 17px !important; line-height: 1.3 !important; }
-      .member-detail-panel > div:first-child p,
-      .member-hierarchy-block > div:first-child p { font-size: 12px !important; line-height: 1.45 !important; }
-      .member-hierarchy-block h3 { font-size: 14px !important; line-height: 1.3 !important; }
-      .member-tier-card { padding: 9px 10px !important; }
+      .Wanderer-archive { font-size: 13px !important; gap: 14px !important; }
+      .Wanderer-detail-panel { padding: 11px !important; }
+      .Wanderer-detail-panel h2 { font-size: 17px !important; line-height: 1.3 !important; }
+      .Wanderer-detail-panel > div:first-child p,
+      .Wanderer-hierarchy-block > div:first-child p { font-size: 12px !important; line-height: 1.45 !important; }
+      .Wanderer-hierarchy-block h3 { font-size: 14px !important; line-height: 1.3 !important; }
+      .Wanderer-tier-card { padding: 9px 10px !important; }
       /* Use an explicit two-column card layout; never let long Tier names
          shrink to a one-character flex column. */
-      .member-tier-grid .member-tier-card {
+      .Wanderer-tier-grid .Wanderer-tier-card {
         display: grid !important;
         grid-template-columns: 34px minmax(0, 1fr) !important;
         grid-template-rows: auto auto auto auto !important;
@@ -1365,13 +1365,13 @@ footer { background:transparent !important; }
         align-items: start !important;
         min-width: 0 !important;
       }
-      .member-tier-grid .member-tier-card > .flex { display: contents !important; }
-      .member-tier-grid .member-tier-symbol {
+      .Wanderer-tier-grid .Wanderer-tier-card > .flex { display: contents !important; }
+      .Wanderer-tier-grid .Wanderer-tier-symbol {
         grid-column: 1 !important; grid-row: 1 / span 4 !important;
         width: 34px !important; height: 34px !important;
         min-width: 34px !important; margin-top: 1px !important;
       }
-      .member-tier-grid .tier-name {
+      .Wanderer-tier-grid .tier-name {
         grid-column: 2 !important; grid-row: 1 !important;
         display: block !important; width: 100% !important; max-width: 100% !important;
         min-width: 0 !important; flex: none !important;
@@ -1379,27 +1379,27 @@ footer { background:transparent !important; }
         white-space: normal !important; word-break: normal !important;
         overflow-wrap: anywhere !important; writing-mode: horizontal-tb !important;
       }
-      .member-tier-grid .tier-range {
+      .Wanderer-tier-grid .tier-range {
         grid-column: 2 !important; grid-row: 2 !important;
         margin: 1px 0 0 !important; font-size: 10px !important; line-height: 1.3 !important;
       }
-      .member-tier-grid .tier-desc {
+      .Wanderer-tier-grid .tier-desc {
         grid-column: 2 !important; grid-row: 3 !important;
         margin: 3px 0 0 !important; font-size: 11px !important; line-height: 1.4 !important;
         overflow-wrap: anywhere !important;
       }
-      .member-tier-grid .member-current-tag {
+      .Wanderer-tier-grid .Wanderer-current-tag {
         grid-column: 2 !important; grid-row: 4 !important;
         margin-top: 4px !important; font-size: 9px !important;
       }
-      .member-honour-card { padding: 8px !important; }
-      .member-honour-card .honour-title { font-size: 11px !important; line-height: 1.3 !important; }
-      .member-honour-card .honour-desc { font-size: 10px !important; line-height: 1.35 !important; }
-      .member-honour-card .honour-status { font-size: 9px !important; line-height: 1.3 !important; }
-      .member-menu-grid .member-tab { font-size: 11px !important; min-height: 42px !important; }
-      .member-stat-grid .member-stat { min-height: 92px !important; padding: 8px 4px !important; }
-      .member-stat-grid .member-stat > div:first-child { font-size: 9px !important; }
-      .member-stat-grid .member-stat .font-literary { font-size: 17px !important; }
+      .Wanderer-honour-card { padding: 8px !important; }
+      .Wanderer-honour-card .honour-title { font-size: 11px !important; line-height: 1.3 !important; }
+      .Wanderer-honour-card .honour-desc { font-size: 10px !important; line-height: 1.35 !important; }
+      .Wanderer-honour-card .honour-status { font-size: 9px !important; line-height: 1.3 !important; }
+      .Wanderer-menu-grid .Wanderer-tab { font-size: 11px !important; min-height: 42px !important; }
+      .Wanderer-stat-grid .Wanderer-stat { min-height: 92px !important; padding: 8px 4px !important; }
+      .Wanderer-stat-grid .Wanderer-stat > div:first-child { font-size: 9px !important; }
+      .Wanderer-stat-grid .Wanderer-stat .font-literary { font-size: 17px !important; }
     }
   </style>
 
@@ -1579,7 +1579,7 @@ footer { background:transparent !important; }
       } else if (state.activeTab === "peringkat") {
         pageTitle = "Hall of Ascendants — NOCTERRA";
       } else if (state.activeTab === "codex") {
-        pageTitle = "The Chronicles — Lore of NOCTERRA";
+        pageTitle = "The Chapterss — Lore of NOCTERRA";
         pageDesc = "NOCTERRA platform mythology, Nexus principles, and the ten-volume Codex.";
       } else if (state.activeTab === "lexicon") {
         pageTitle = "The Lexicon — NOCTERRA";
@@ -1754,12 +1754,12 @@ footer { background:transparent !important; }
       { id: "ten-thousand-pages", name: "The Long Witness", icon: "☼", desc: "Membaca 10.000 chapter dan menjadi saksi perjalanan panjang.", goal: 10000 },
       { id: "fifteen-thousand-pages", name: "Eternal Legacy", icon: "♛", desc: "Membaca 15.000 bab dan meninggalkan warisan abadi.", goal: 15000 }
     ];
-    // Deeds and Epithets are platform honours derived from verifiable member activity.
+    // Deeds and Epithets are platform honours derived from verifiable Wanderer activity.
     // They do not alter the canonical ten-step Wanderer Hierarchy.
     const NOCTERRA_DEEDS = [
       { id: "first-leaf", name: "First Leaf", desc: "Membaca chapter pertama di The Grand Archive.", metric: "chapters", goal: 1, mark: "✦" },
       { id: "steady-reader", name: "Steady Reader", desc: "Menyelesaikan 50 chapter berbeda.", metric: "chapters", goal: 50, mark: "◈" },
-      { id: "deep-chronicle", name: "Deep Chronicle", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
+      { id: "deep-chronicle", name: "Deep Chapters", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
       { id: "realm-keeper", name: "Realm Keeper", desc: "Menyimpan 5 Realm ke Saved Realms.", metric: "saved", goal: 5, mark: "⌑" },
       { id: "first-voice", name: "First Voice", desc: "Mengirim komentar pertama pada chapter.", metric: "comments", goal: 1, mark: "✧" },
     ];
@@ -2027,7 +2027,7 @@ footer { background:transparent !important; }
     let currentServerHonours = null;
     let currentServerIsAdmin = false;
 
-    async function startGoogleLogin(intent = "member") {
+    async function startGoogleLogin(intent = "Wanderer") {
       if (!supabaseClient) { showToast("Layanan autentikasi belum siap. Muat ulang halaman."); return; }
       try {
         const { error } = await supabaseClient.auth.signInWithOAuth({
@@ -2115,7 +2115,7 @@ footer { background:transparent !important; }
 
     async function loadReadingHistoryFromServer() {
       if (!state.user.isRegistered || !currentAuthSession?.access_token) return;
-      const result = await readerApi("/members/reading-history");
+      const result = await readerApi("/Wanderers/reading-history");
       const rows = Array.isArray(result.history) ? result.history : [];
       const history = rows.map(row => {
         const chapter = state.chapters.find(ch => ch.id === row.chapter_id);
@@ -2214,11 +2214,11 @@ footer { background:transparent !important; }
 
     async function persistMemberActivity() {
       if (!state.user.isRegistered || !currentAuthSession?.access_token) return;
-      const result = await readerApi("/members/activity", {
+      const result = await readerApi("/Wanderers/activity", {
         method: "PATCH",
         body: JSON.stringify({ bookmarks: state.user.bookmarks, readChapterIds: state.user.readChapterIds, readingSeconds: state.user.readingSeconds })
       });
-      if (result.member) currentServerMember = result.member;
+      if (result.Wanderer) currentServerMember = result.Wanderer;
     }
 
     async function loadLibraryFromServer() {
@@ -2263,7 +2263,7 @@ footer { background:transparent !important; }
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.authenticated) throw new Error(result.error || "Verifikasi akun gagal.");
-      currentServerMember = result.member || null;
+      currentServerMember = result.Wanderer || null;
       currentServerIsAdmin = result.isAdmin === true;
       state.isAdminUnlocked = currentServerIsAdmin === true;
       if (currentServerMember) {
@@ -2274,11 +2274,11 @@ footer { background:transparent !important; }
         state.user.readChapterIds = Array.isArray(currentServerMember.read_chapter_ids) ? currentServerMember.read_chapter_ids : [];
         state.user.readingSeconds = Math.max(0, Number(currentServerMember.reading_seconds || 0));
         try {
-          const honoursResponse = await fetch(`${NOCTERRA_API_URL}/members/honours`, { headers: { Authorization: `Bearer ${currentAuthSession.access_token}` } });
+          const honoursResponse = await fetch(`${NOCTERRA_API_URL}/Wanderers/honours`, { headers: { Authorization: `Bearer ${currentAuthSession.access_token}` } });
           const honoursResult = await honoursResponse.json().catch(() => ({}));
           if (honoursResponse.ok && honoursResult.success) currentServerHonours = honoursResult;
-          else console.warn("NOCTERRA member honours:", honoursResult.error || honoursResponse.status);
-        } catch (honoursError) { console.warn("NOCTERRA member honours:", honoursError); }
+          else console.warn("NOCTERRA Wanderer honours:", honoursResult.error || honoursResponse.status);
+        } catch (honoursError) { console.warn("NOCTERRA Wanderer honours:", honoursError); }
       } else {
         state.user.isRegistered = false;
         state.user.penName = "";
@@ -2964,7 +2964,7 @@ footer { background:transparent !important; }
       saveState();
       persistMemberActivity().catch(error => console.warn("NOCTERRA read-progress sync:", error));
       if (state.user.isRegistered && currentAuthSession?.access_token) {
-        readerApi("/members/reading-history", {
+        readerApi("/Wanderers/reading-history", {
           method: "POST", body: JSON.stringify({ chapterId: chap.id })
         }).catch(error => console.warn("NOCTERRA reading-history sync:", error));
       }
@@ -2999,7 +2999,7 @@ footer { background:transparent !important; }
       if (readingPositionSaveTimer) clearTimeout(readingPositionSaveTimer);
       readingPositionSaveTimer = setTimeout(() => {
         if (!state.user.isRegistered || !currentAuthSession?.access_token) return;
-        readerApi("/members/reading-history", {
+        readerApi("/Wanderers/reading-history", {
           method: "POST",
           body: JSON.stringify({ chapterId, paragraphId })
         }).catch(error => console.warn("NOCTERRA paragraph-position sync:", error));
@@ -3011,7 +3011,7 @@ footer { background:transparent !important; }
       const idx = state.user.bookmarks.indexOf(novelId);
       if (idx === -1) {
         state.user.bookmarks.push(novelId);
-        showToast(state.user.isRegistered ? "Novel saved to your member account." : "Novel saved on this device. Sign in as a member to sync it.");
+        showToast(state.user.isRegistered ? "Novel saved to your Wanderer account." : "Novel saved on this device. Sign in as a Wanderer to sync it.");
       } else {
         state.user.bookmarks.splice(idx, 1);
         showToast("Novel removed from your saved list.");
@@ -3218,7 +3218,7 @@ footer { background:transparent !important; }
           <div class="flex flex-wrap items-center gap-4 mt-5 text-xs font-medium">
             <button data-action="nav" data-tab="beranda" class="hover:text-acc">The Dominion</button>
             <button data-action="nav" data-tab="katalog" class="hover:text-acc">The Grand Archive</button>
-            <button data-action="nav" data-tab="codex" class="hover:text-acc">The Chronicles</button>
+            <button data-action="nav" data-tab="codex" class="hover:text-acc">The Chapterss</button>
             <button data-action="nav" data-tab="lexicon" class="hover:text-acc">The Lexicon</button>
             <button data-action="nav" data-tab="peringkat" class="hover:text-acc">Hall of Ascendants</button>
             <button data-action="nav" data-tab="privacy" class="hover:text-acc">Privacy Policy</button>
@@ -3412,7 +3412,7 @@ footer { background:transparent !important; }
       { title:"The Grand Archive", tag:"THE COLLECTION OF STORIES", body:"The Grand Archive merupakan tempat penyimpanan dan katalog karya di NOCTERRA. Setiap entri memuat identitas Realm, atribusi penulis, klasifikasi, status publikasi, serta urutan chapter.", detail:"Archive berfungsi sebagai katalog dan gerbang untuk membaca, bukan otoritas di dalam dunia fiksi yang tercantum di dalamnya. Metadata editorial dapat menjelaskan sebuah karya tanpa mengubah kanonnya." },
       { title:"The Manuscript", tag:"THE READING EXPERIENCE", body:"The Manuscript merupakan ruang bagi pembaca untuk memasuki karya yang telah diterbitkan. Chapter, susunan paragraf, tipografi, progres membaca, dan anotasi menjadi bagian dari pengalaman membaca Realm tersebut.", detail:"The Manuscript menjaga teks sumber sebagaimana disediakan oleh penerbit atau kurator yang berwenang. Lore platform NOCTERRA tidak boleh disisipkan ke dalam isi chapter novel." },
       { title:"The Wanderers", tag:"THE COMMUNITY", body:"Wanderers adalah pembaca dan anggota yang menjelajahi The Grand Archive, meninggalkan jejak aktivitas membaca, serta berkumpul untuk membahas karya yang mereka temukan.", detail:"Character Record menyimpan identitas publik dan riwayat membaca anggota. Hierarchy dan Resonance menggambarkan partisipasi di dalam platform, bukan kekuatan atau peringkat dalam dunia fiksi novel mana pun." },
-      { title:"The Unwritten Record", tag:"UNKNOWN · DISPUTED · UNVERIFIED", body:"Tidak semua misteri memiliki jawaban dan tidak semua fragmen dapat dipercaya. The Chronicles membedakan kanon platform yang telah ditetapkan dari rumor, catatan yang diperdebatkan, dan informasi yang belum memiliki kepastian.", detail:"Informasi yang belum diketahui harus tetap ditandai sebagai Unknown sampai ada penetapan yang jelas. Lore baru dapat memperluas pemahaman tentang Nexus tanpa memaksa Realm yang tidak berkaitan masuk ke dalam satu sejarah fiksi bersama." }
+      { title:"The Unwritten Record", tag:"UNKNOWN · DISPUTED · UNVERIFIED", body:"Tidak semua misteri memiliki jawaban dan tidak semua fragmen dapat dipercaya. The Chapterss membedakan kanon platform yang telah ditetapkan dari rumor, catatan yang diperdebatkan, dan informasi yang belum memiliki kepastian.", detail:"Informasi yang belum diketahui harus tetap ditandai sebagai Unknown sampai ada penetapan yang jelas. Lore baru dapat memperluas pemahaman tentang Nexus tanpa memaksa Realm yang tidak berkaitan masuk ke dalam satu sejarah fiksi bersama." }
     ];
 
     const NOCTERRA_CHRONICLES_VOLUMES = [
@@ -3492,7 +3492,7 @@ footer { background:transparent !important; }
                   },
                   {
                         "heading": "Conflicting Mythologies",
-                        "body": "Apabila dua kisah asal-usul bertentangan, keduanya dipertahankan dalam konteks masing-masing. The Chronicles tidak menyatukan kontradiksi dengan menghapus salah satu versi."
+                        "body": "Apabila dua kisah asal-usul bertentangan, keduanya dipertahankan dalam konteks masing-masing. The Chapterss tidak menyatukan kontradiksi dengan menghapus salah satu versi."
                   },
                   {
                         "heading": "The Principle of Non-Assimilation",
@@ -3506,7 +3506,7 @@ footer { background:transparent !important; }
             "tag": "DIVINITY AND COSMIC ORDERS",
             "summary": "Divinity adalah konsep yang didefinisikan oleh masing-masing Realm. Status dewa, kesucian, keabadian, dan otoritas metafisik tidak memiliki ukuran universal di NOCTERRA.",
             "record": "Suatu Realm dapat memiliki pantheon, keluarga ilahi, dewa tunggal, atau tidak memiliki entitas ilahi sama sekali. Susunan dan relasi mereka mengikuti sumber cerita. Heaven, celestial planes, divine domains, dan istilah sejenis dicatat sebagai bagian dari kosmologi lokal. Nama yang sama di karya berbeda tidak berarti tempat yang sama.",
-            "principle": "The Chronicles mencatat istilah dan prinsip katalog, bukan menetapkan siapa dewa terkuat. Tidak ada hierarki lintas-Realm yang diasumsikan.",
+            "principle": "The Chapterss mencatat istilah dan prinsip katalog, bukan menetapkan siapa dewa terkuat. Tidak ada hierarki lintas-Realm yang diasumsikan.",
             "sections": [
                   {
                         "heading": "The Meaning of Divinity",
@@ -3538,21 +3538,21 @@ footer { background:transparent !important; }
                   },
                   {
                         "heading": "The Limits of Divine Records",
-                        "body": "The Chronicles mencatat istilah dan prinsip katalog, bukan menetapkan siapa dewa terkuat. Tidak ada hierarki lintas-Realm yang diasumsikan."
+                        "body": "The Chapterss mencatat istilah dan prinsip katalog, bukan menetapkan siapa dewa terkuat. Tidak ada hierarki lintas-Realm yang diasumsikan."
                   }
             ]
       },
       {
             "volume": "IV",
-            "title": "The Ancient Chronicles",
+            "title": "The Ancient Chapterss",
             "tag": "RECORDS OF THE REALMS",
-            "summary": "The Chronicles adalah codex lore dan prinsip platform NOCTERRA. Fungsinya menjelaskan identitas Nexus, menjaga konsistensi istilah, serta membedakan fakta, dugaan, dan hal yang belum diketahui.",
+            "summary": "The Chapterss adalah codex lore dan prinsip platform NOCTERRA. Fungsinya menjelaskan identitas Nexus, menjaga konsistensi istilah, serta membedakan fakta, dugaan, dan hal yang belum diketahui.",
             "record": "The Grand Archive adalah katalog karya. Di dalamnya pembaca menemukan Realm, penulis, sinopsis, kategori, status publikasi, dan daftar chapter. Setiap novel diperlakukan sebagai Realm dalam sistem katalog. Identitas Realm mencakup metadata karya dan tidak mengubah dunia fiksi yang diciptakan penulis.",
             "principle": "Metadata dapat diperbarui untuk memperjelas katalog, tetapi isi novel dan chapter tidak boleh diubah oleh pembaruan lore platform.",
             "sections": [
                   {
-                        "heading": "The Purpose of the Chronicles",
-                        "body": "The Chronicles adalah codex lore dan prinsip platform NOCTERRA. Fungsinya menjelaskan identitas Nexus, menjaga konsistensi istilah, serta membedakan fakta, dugaan, dan hal yang belum diketahui."
+                        "heading": "The Purpose of the Chapterss",
+                        "body": "The Chapterss adalah codex lore dan prinsip platform NOCTERRA. Fungsinya menjelaskan identitas Nexus, menjaga konsistensi istilah, serta membedakan fakta, dugaan, dan hal yang belum diketahui."
                   },
                   {
                         "heading": "The Grand Archive",
@@ -3572,7 +3572,7 @@ footer { background:transparent !important; }
                   },
                   {
                         "heading": "The Lexicon",
-                        "body": "The Lexicon adalah glosarium istilah resmi platform. Ia berbeda dari The Chronicles: Lexicon mendefinisikan istilah, sedangkan Chronicles menjelaskan prinsip dan catatan lore."
+                        "body": "The Lexicon adalah glosarium istilah resmi platform. Ia berbeda dari The Chapterss: Lexicon mendefinisikan istilah, sedangkan Chapterss menjelaskan prinsip dan catatan lore."
                   },
                   {
                         "heading": "Record Classification",
@@ -3614,7 +3614,7 @@ footer { background:transparent !important; }
                   },
                   {
                         "heading": "Stewardship and Moderation",
-                        "body": "Admin dan moderator menjaga keamanan, keteraturan, serta integritas katalog dan komunitas. Hak administratif tidak memberi kewenangan untuk mengubah kanon novel."
+                        "body": "Admin dan moderator menjaga keamanan, keteraturan, serta integritas katalog dan komunitas. Hak administratif tidak Wandereri kewenangan untuk mengubah kanon novel."
                   },
                   {
                         "heading": "The Principle of Respect",
@@ -3826,7 +3826,7 @@ footer { background:transparent !important; }
                   },
                   {
                         "heading": "The Principle of Neutral Record",
-                        "body": "The Chronicles mencatat kelompok tanpa mengubah deskripsi menjadi dukungan atau propaganda. Sudut pandang dan konflik harus dijelaskan secara kontekstual."
+                        "body": "The Chapterss mencatat kelompok tanpa mengubah deskripsi menjadi dukungan atau propaganda. Sudut pandang dan konflik harus dijelaskan secara kontekstual."
                   },
                   {
                         "heading": "Preservation of Organizational History",
@@ -3842,13 +3842,13 @@ footer { background:transparent !important; }
             "volume": "X",
             "title": "The History, Ages & Forgotten Civilizations",
             "tag": "HISTORICAL AND CIVILIZATIONAL REGISTRY",
-            "summary": "History adalah rekaman perubahan yang terjadi dalam suatu Realm. The Chronicles mengelompokkan konsep sejarah sebagai panduan pencatatan, bukan kronologi universal yang memaksa semua novel.",
+            "summary": "History adalah rekaman perubahan yang terjadi dalam suatu Realm. The Chapterss mengelompokkan konsep sejarah sebagai panduan pencatatan, bukan kronologi universal yang memaksa semua novel.",
             "record": "Sebagai kerangka provisional, catatan dapat menggunakan Primordial Age, Genesis Age, Age of Divinity, Age of Civilizations, Age of Cataclysm, Age of Remnants, dan Unknown Era. Setiap Realm bebas memiliki periodisasi berbeda. Primordial Age dapat digunakan untuk menandai masa paling awal menurut tradisi suatu dunia. Bukti, batas waktu, dan peristiwa pentingnya harus berasal dari sumber Realm.",
-            "principle": "Sejarah harus mencatat apa yang diketahui, menandai apa yang diperdebatkan, dan mengakui apa yang hilang. The Chronicles tidak akan mengorbankan kebenaran sebuah Realm demi mitologi platform yang tampak seragam.",
+            "principle": "Sejarah harus mencatat apa yang diketahui, menandai apa yang diperdebatkan, dan mengakui apa yang hilang. The Chapterss tidak akan mengorbankan kebenaran sebuah Realm demi mitologi platform yang tampak seragam.",
             "sections": [
                   {
                         "heading": "The Nature of History",
-                        "body": "History adalah rekaman perubahan yang terjadi dalam suatu Realm. The Chronicles mengelompokkan konsep sejarah sebagai panduan pencatatan, bukan kronologi universal yang memaksa semua novel."
+                        "body": "History adalah rekaman perubahan yang terjadi dalam suatu Realm. The Chapterss mengelompokkan konsep sejarah sebagai panduan pencatatan, bukan kronologi universal yang memaksa semua novel."
                   },
                   {
                         "heading": "The Great Ages",
@@ -3903,12 +3903,12 @@ footer { background:transparent !important; }
                         "body": "Sejarah yang terlupakan dapat bertahan melalui artefak, prasasti, kesaksian, tradisi lisan, atau fragmen dokumen. Tiap sumber memiliki batas keandalan dan konteks."
                   },
                   {
-                        "heading": "The Chronicles Registry",
+                        "heading": "The Chapterss Registry",
                         "body": "Setiap entri sejarah idealnya mencatat Realm asal, rentang waktu lokal, peristiwa, pihak terkait, bukti, sumber chapter, dan status kepastian. Tanggal yang tidak diketahui tetap Unknown."
                   },
                   {
                         "heading": "Integration with the Grand Archive",
-                        "body": "The Grand Archive menjadi titik penemuan karya; The Chronicles menyediakan kerangka pencatatan lore platform. Hubungan antara keduanya bersifat referensial dan tidak mengubah isi novel."
+                        "body": "The Grand Archive menjadi titik penemuan karya; The Chapterss menyediakan kerangka pencatatan lore platform. Hubungan antara keduanya bersifat referensial dan tidak mengubah isi novel."
                   },
                   {
                         "heading": "The Principle of Historical Integrity",
@@ -3916,7 +3916,7 @@ footer { background:transparent !important; }
                   },
                   {
                         "heading": "The Final Historical Oath",
-                        "body": "Sejarah harus mencatat apa yang diketahui, menandai apa yang diperdebatkan, dan mengakui apa yang hilang. The Chronicles tidak akan mengorbankan kebenaran sebuah Realm demi mitologi platform yang tampak seragam."
+                        "body": "Sejarah harus mencatat apa yang diketahui, menandai apa yang diperdebatkan, dan mengakui apa yang hilang. The Chapterss tidak akan mengorbankan kebenaran sebuah Realm demi mitologi platform yang tampak seragam."
                   }
             ]
       }
@@ -3926,15 +3926,15 @@ footer { background:transparent !important; }
       { term:"NOCTERRA", type:"Platform", meaning:"Platform dan identitas utama yang menjadi tempat pembaca menemukan serta menjelajahi berbagai Realm fiksi yang berdiri sendiri.", note:"NOCTERRA bukan nama sebuah dunia universal yang menjadi latar bersama seluruh novel." },
       { term:"The Endless Nexus", type:"Core Lore", meaning:"Titik pertemuan misterius yang memungkinkan perjumpaan dengan berbagai realitas independen.", note:"Asal mula dan hakikatnya secara utuh masih belum diketahui. Keberadaan Nexus tidak menjadikan seluruh Realm bagian dari satu kronologi." },
       { term:"Realm", type:"Catalogue", meaning:"Sebutan untuk setiap proyek novel atau realitas fiksi yang diwakilinya dalam arsip NOCTERRA.", note:"Setiap Realm memiliki kanon, genre, sejarah, tokoh, dan aturan masing-masing. Nomor Realm merupakan metadata katalog, bukan linimasa di dalam cerita." },
-      { term:"The Grand Archive", type:"Feature", meaning:"Katalog utama yang memuat proyek novel beserta chapter yang telah diterbitkan.", note:"Gunakan bagian ini untuk menemukan karya. Fungsinya berbeda dari The Chronicles dan The Lexicon." },
+      { term:"The Grand Archive", type:"Feature", meaning:"Katalog utama yang memuat proyek novel beserta chapter yang telah diterbitkan.", note:"Gunakan bagian ini untuk menemukan karya. Fungsinya berbeda dari The Chapterss dan The Lexicon." },
       { term:"The Manuscript", type:"Feature", meaning:"Antarmuka membaca yang menampilkan chapter dari suatu Realm.", note:"Teks chapter dan format penulisannya merupakan bagian dari karya, sehingga tidak boleh diubah akibat pembaruan lore platform." },
-      { term:"The Chronicles", type:"Reference", meaning:"Ensiklopedia yang memuat mitologi platform, prinsip, catatan, dan lore NOCTERRA yang telah ditetapkan.", note:"Bagian ini mencatat Nexus dan kanon platform. Isinya tidak boleh menggantikan kanon novel yang berdiri sendiri." },
+      { term:"The Chapterss", type:"Reference", meaning:"Ensiklopedia yang memuat mitologi platform, prinsip, catatan, dan lore NOCTERRA yang telah ditetapkan.", note:"Bagian ini mencatat Nexus dan kanon platform. Isinya tidak boleh menggantikan kanon novel yang berdiri sendiri." },
       { term:"The Lexicon", type:"Reference", meaning:"Glosarium yang memuat istilah resmi, nama, label fitur, beserta maknanya.", note:"Bagian ini menjaga konsistensi istilah, bukan menyajikan sejarah naratif atau katalog novel." },
       { term:"Wanderer", type:"Community", meaning:"Anggota atau pembaca NOCTERRA yang menjelajahi karya-karya di The Grand Archive.", note:"Identitas dalam platform, bukan kelas karakter yang diterapkan kepada tokoh novel." },
       { term:"Character Record", type:"Feature", meaning:"Profil anggota yang memuat identitas, progres membaca, karya tersimpan, dan catatan partisipasi.", note:"Ini adalah profil platform, bukan lembar karakter dari semesta fiksi sebuah novel." },
       { term:"Hierarchy", type:"Progression", meaning:"Sistem tingkatan anggota yang mencerminkan akumulasi partisipasi di platform.", note:"Batas setiap tier dan catatan anggota tetap dipertahankan saat nama tampilan diperbarui." },
       { term:"Resonance", type:"Progression", meaning:"Nilai reputasi atau partisipasi yang diperoleh dari aktivitas anggota.", note:"Sistem ini sebaiknya menghargai aktivitas yang bermakna, bukan sekadar klik atau tindakan berulang yang bersifat spam." },
-      { term:"Marks", type:"Progression", meaning:"Lencana atau tanda penghargaan visual yang ditampilkan pada Character Record anggota.", note:"Marks menandai pencapaian di platform dan tidak memberikan kekuatan di dalam Realm mana pun." },
+      { term:"Marks", type:"Progression", meaning:"Lencana atau tanda penghargaan visual yang ditampilkan pada Character Record anggota.", note:"Marks menandai pencapaian di platform dan tidak Wandererikan kekuatan di dalam Realm mana pun." },
       { term:"Deeds", type:"Progression", meaning:"Pencapaian yang tercatat dan diperoleh melalui partisipasi yang bermakna.", note:"Aturan pencapaian harus transparan, terukur, dan tidak mudah dieksploitasi melalui aktivitas berulang." },
       { term:"Epithets", type:"Progression", meaning:"Gelar kehormatan yang ditampilkan pada profil anggota.", note:"Epithets merupakan gelar komunitas, bukan gelar kanonis di dalam novel." },
       { term:"Hall of Ascendants", type:"Community", meaning:"Papan peringkat yang menampilkan anggota berdasarkan aturan pemeringkatan platform.", note:"Peringkat dapat menggunakan periode tertentu atau akumulasi sepanjang waktu, bergantung pada tampilan yang tersedia." },
@@ -3948,8 +3948,8 @@ footer { background:transparent !important; }
         <main class="noct-page space-y-5">
           <header class="space-y-3">
             <div class="noct-eyebrow">THE UNWRITTEN RECORDS OF THE ENDLESS NEXUS</div>
-            <h1 class="noct-title">The Chronicles</h1>
-            <p class="noct-lead">The Chronicles memuat mitologi platform NOCTERRA dan prinsip-prinsip Endless Nexus. Setiap Realm merupakan realitas independen dengan sejarah, hukum, penghuni, genre, dan identitasnya sendiri. Tidak ada hubungan kronologi atau kosmologi yang diasumsikan antarnovel. Catatan yang belum pasti ditandai sebagai Unknown, Disputed, atau Unverified.</p>
+            <h1 class="noct-title">The Chapterss</h1>
+            <p class="noct-lead">The Chapterss memuat mitologi NOCTERRA dan prinsip Endless Nexus. Setiap Realm merupakan realitas independen dengan sejarah, hukum, penghuni, genre, dan identitasnya sendiri. Tidak ada hubungan kronologi atau kosmologi yang diasumsikan antarnovel. Catatan yang belum pasti ditandai sebagai Unknown, Disputed, atau Unverified.</p>
             <div class="flex flex-wrap gap-2"><span class="noct-chip">NEXUS PRINCIPLES</span><span class="noct-chip">REALM RECORDS</span><span class="noct-chip">UNVERIFIED FRAGMENTS</span></div>
           </header>
           <section class="noct-panel space-y-3">
@@ -3957,7 +3957,7 @@ footer { background:transparent !important; }
             <h2 class="text-2xl font-literary">A Convergence Without a Common Origin</h2>
             <p class="noct-lead">Endless Nexus dikenal melalui perjumpaan yang dimungkinkannya. Asal mula, batas, tujuan, dan hakikatnya masih belum diketahui secara pasti. Belum ada catatan yang membuktikan bahwa setiap Realm diciptakan atau diperintah oleh Nexus, maupun bahwa seluruhnya pernah menjadi bagian dari satu dunia.</p>
             <div class="noct-rule"></div>
-            <p class="text-xs leading-7 text-sec">Nexus menjadi penghubung yang memungkinkan pembaca menemukan berbagai kisah melalui Archive, tetapi tidak menyatukan kanon masing-masing. Setiap Realm dapat memiliki mitos penciptaan, tatanan ilahi, sejarah, dan hukumnya sendiri. Seluruh ketentuan tersebut hanya berlaku bagi Realm terkait, kecuali penulisnya menetapkan hubungan lain.</p>
+            <p class="text-xs leading-7 text-sec">Nexus menjadi penghubung yang membantu pembaca menemukan berbagai kisah melalui The Grand Archive, tanpa menyatukan kanon masing-masing. Setiap Realm dapat memiliki mitos penciptaan, tatanan ilahi, sejarah, dan hukumnya sendiri. Seluruh ketentuan tersebut hanya berlaku bagi Realm terkait, kecuali penulisnya menetapkan hubungan lain.</p>
           </section>
           <section class="space-y-3">
             <div><div class="noct-eyebrow">THE NEXUS RECORDS</div><h2 class="font-literary text-2xl font-bold text-acc">Principles of the Convergence</h2><p class="text-xs text-sec mt-1">Catatan berikut menjelaskan platform NOCTERRA dan cara arsip memperlakukan Realms independen, bukan sejarah gabungan dari seluruh novel.</p></div>
@@ -3983,7 +3983,7 @@ footer { background:transparent !important; }
           <header class="space-y-3">
             <div class="noct-eyebrow">A REFERENCE FOR EVERY WANDERER</div>
             <h1 class="noct-title">The Lexicon</h1>
-            <p class="noct-lead">Rujukan istilah resmi NOCTERRA. Bagian ini membantu pembaca memahami nama, konsep Nexus, istilah komunitas, dan nama fitur yang digunakan di NOCTERRA. Untuk prinsip dan catatan lore platform, baca The Chronicles. Untuk novel dan chapter, kunjungi The Grand Archive.</p>
+            <p class="noct-lead">Glosarium resmi NOCTERRA untuk memahami nama, konsep Nexus, istilah komunitas, dan fitur platform. Pelajari lore platform melalui The Chapterss, lalu temukan novel dan chapter di The Grand Archive.</p>
             <div class="flex flex-wrap gap-2"><span class="noct-chip">TERMS</span><span class="noct-chip">MEANINGS</span><span class="noct-chip">TRANSLATION NOTES</span></div>
           </header>
           <section class="noct-panel space-y-3">
@@ -4042,7 +4042,7 @@ footer { background:transparent !important; }
       const lastNovel = lastRead ? publishedNovels.find(n => n.id === lastRead.novelId) : null;
       const lastChapter = lastRead ? state.chapters.find(c => c.id === lastRead.chapterId) : null;
       const currentUserTier = getTierForCount(state.user.readChapterIds.length);
-      const topMembers = getCombinedLeaderboard().slice(0, 3);
+      const topWanderers = getCombinedLeaderboard().slice(0, 3);
 
       return `
         <main class="home-page px-3 sm:px-4 pt-4 pb-4 space-y-5 flex-1 max-w-4xl mx-auto w-full">
@@ -4129,7 +4129,7 @@ footer { background:transparent !important; }
                         <span>${chapterLabel}</span>
                         ${relTime ? `<span>· ${escapeHtml(relTime)}</span>` : ""}
                       </div>
-                      <span class="new-release-cta mt-2.5 self-start">Continue / Read <span aria-hidden="true">→</span></span>
+                      <span class="new-release-cta mt-2.5 self-start">Continue Reading <span aria-hidden="true">→</span></span>
                     </div>
                   </article>
                 `;
@@ -4191,18 +4191,18 @@ footer { background:transparent !important; }
             </div>
             ${(() => {
               const slots = [
-                { member: topMembers[1] || null, rank: 2, height: 72, cls: "second" },
-                { member: topMembers[0] || null, rank: 1, height: 104, cls: "first" },
-                { member: topMembers[2] || null, rank: 3, height: 58, cls: "third" }
+                { Wanderer: topWanderers[1] || null, rank: 2, height: 72, cls: "second" },
+                { Wanderer: topWanderers[0] || null, rank: 1, height: 104, cls: "first" },
+                { Wanderer: topWanderers[2] || null, rank: 3, height: 58, cls: "third" }
               ];
               return `<div class="podium-grid">${slots.map(slot => {
-                const member = slot.member;
-                const tier = member ? getTierForCount(member.readCount) : null;
+                const Wanderer = slot.Wanderer;
+                const tier = Wanderer ? getTierForCount(Wanderer.readCount) : null;
                 return `<div class="podium-slot ${slot.cls}">
-                  <div ${member ? `data-action="open-member-profile" data-pen-name="${escapeHtml(member.penName)}"` : ""} class="podium-person ${member ? "cursor-pointer hover:bg-ele" : "opacity-70"}">
-                    <div class="podium-avatar">${member ? getEmblemSvg(member.emblem) : "<span>✦</span>"}</div>
-                    <div class="text-[11px] font-bold truncate">${member ? `${escapeHtml(member.penName)}${member.isCurrentUser ? " (You)" : ""}` : "Awaiting Wanderer"}</div>
-                    <div class="text-[9px] text-mut truncate mt-0.5">${member ? `${tier.name} · ${member.xp.toLocaleString("id-ID")} Resonance Points` : "Menanti Wanderer berikutnya"}</div>
+                  <div ${Wanderer ? `data-action="open-Wanderer-profile" data-pen-name="${escapeHtml(Wanderer.penName)}"` : ""} class="podium-person ${Wanderer ? "cursor-pointer hover:bg-ele" : "opacity-70"}">
+                    <div class="podium-avatar">${Wanderer ? getEmblemSvg(Wanderer.emblem) : "<span>✦</span>"}</div>
+                    <div class="text-[11px] font-bold truncate">${Wanderer ? `${escapeHtml(Wanderer.penName)}${Wanderer.isCurrentUser ? " (You)" : ""}` : "Awaiting Wanderer"}</div>
+                    <div class="text-[9px] text-mut truncate mt-0.5">${Wanderer ? `${tier.name} · ${Wanderer.xp.toLocaleString("id-ID")} Resonance Points` : "Menanti Wanderer berikutnya"}</div>
                   </div>
                   <div class="podium-step" style="height:${slot.height}px">${slot.rank}</div>
                 </div>`;
@@ -4222,7 +4222,7 @@ footer { background:transparent !important; }
           </section>
 
           <section class="noct-mobile-grid">
-            <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">The Chronicles</div><p class="text-xs text-sec leading-relaxed">Jelajahi sejarah, relik, zaman, dan rahasia dalam lore resmi NOCTERRA.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
+            <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REWANDERERS</div><div class="font-literary text-2xl font-bold text-acc">The Chapterss</div><p class="text-xs text-sec leading-relaxed">Jelajahi sejarah, relik, zaman, dan rahasia dalam lore resmi NOCTERRA.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
             <button data-action="nav" data-tab="lexicon" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">WORDS HAVE MEANING</div><div class="font-literary text-2xl font-bold text-acc">The Lexicon</div><p class="text-xs text-sec leading-relaxed">Temukan istilah resmi dan penjelasan maknanya untuk memahami dunia NOCTERRA.</p><span class="text-[10px] font-bold text-acc tracking-widest">FIND A MEANING →</span></button>
           </section>
         </main>
@@ -4321,9 +4321,9 @@ footer { background:transparent !important; }
             </div>
             <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">1. Scope of Service</h3><p>NOCTERRA merupakan platform untuk membaca novel terjemahan dan berinteraksi melalui fitur komunitas, termasuk profil, bookmark, riwayat membaca, komentar, balasan, apresiasi, Resonance, Hierarchy, Marks, dan ranking.</p></section>
             <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">2. Akun Pengguna</h3><p>Autentikasi pengguna dilakukan melalui Google. Pengguna bertanggung jawab menjaga keamanan akun Google dan aktivitas yang dilakukan melalui akunnya. Dilarang mengakses akun orang lain atau menyalahgunakan layanan.</p></section>
-            <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">3. Publishing & Content Management</h3><p>Hanya admin NOCTERRA yang berwenang menerbitkan, mengubah, mengatur status publikasi, atau menghapus novel dan bab di platform. Pengguna biasa tidak dapat mengunggah atau menerbitkan novel melalui layanan.</p></section>
-            <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">4. Fan Translation & Copyright</h3><p>NOCTERRA dapat memuat fan translation atau terjemahan penggemar. Hak cipta karya asli tetap berada pada penulis atau pemegang hak yang sah. Kredit penerjemah harus dicantumkan secara wajar dan dilarang mengaku sebagai penerjemah karya orang lain. Terjemahan tidak memberikan kepemilikan atas karya asli.</p><p>Penerjemahan dan publikasi karya yang masih dilindungi hak cipta tetap harus memperhatikan izin atau lisensi yang diwajibkan oleh hukum. Penyebutan fan translation, pencantuman kredit, atau pernyataan nonkomersial tidak dengan sendirinya menggantikan izin tersebut.</p></section>
-            <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">5. Laporan Hak Cipta</h3><p>Author, pemegang hak, atau perwakilan yang berwenang dapat mengajukan laporan melalui <a class="text-acc underline" href="mailto:nocterrars@gmail.com">nocterrars@gmail.com</a>. Sertakan judul dan tautan karya, identitas serta kapasitas pelapor, penjelasan hak yang dimiliki, bagian yang dipermasalahkan, dan bukti atau informasi pendukung.</p><p>Admin akan meninjau laporan dan dapat meminta klarifikasi. Materi dapat dibatasi sementara atau dihapus apabila diperlukan selama atau setelah pemeriksaan. Pengiriman laporan tidak menjamin hasil tertentu; setiap laporan dinilai berdasarkan informasi dan ketentuan yang relevan.</p></section>
+            <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">3. Publishing & Content Management</h3><p>Hanya admin NOCTERRA yang berwenang menerbitkan, mengubah, mengatur status publikasi, atau menghapus novel dan chapter di platform. Pengguna biasa tidak dapat mengunggah atau menerbitkan novel melalui layanan.</p></section>
+            <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">4. Fan Translation & Copyright</h3><p>NOCTERRA dapat memuat fan translation atau terjemahan penggemar. Hak cipta karya asli tetap berada pada penulis atau pemegang hak yang sah. Kredit penerjemah harus dicantumkan secara wajar dan dilarang mengaku sebagai penerjemah karya orang lain. Terjemahan tidak Wandererikan kepemilikan atas karya asli.</p><p>Penerjemahan dan publikasi karya yang masih dilindungi hak cipta tetap harus memperhatikan izin atau lisensi yang diwajibkan oleh hukum. Penyebutan fan translation, pencantuman kredit, atau pernyataan nonkomersial tidak dengan sendirinya menggantikan izin tersebut.</p></section>
+            <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">5. Laporan Hak Cipta</h3><p>Penulis, pemegang hak, atau perwakilan yang berwenang dapat mengajukan laporan melalui <a class="text-acc underline" href="mailto:nocterrars@gmail.com">nocterrars@gmail.com</a>. Sertakan judul dan tautan karya, identitas serta kapasitas pelapor, penjelasan hak yang dimiliki, bagian yang dipermasalahkan, dan bukti atau informasi pendukung.</p><p>Admin akan meninjau laporan dan dapat meminta klarifikasi. Materi dapat dibatasi sementara atau dihapus apabila diperlukan selama atau setelah pemeriksaan. Pengiriman laporan tidak menjamin hasil tertentu; setiap laporan dinilai berdasarkan informasi dan ketentuan yang relevan.</p></section>
             <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">6. Pedoman Komunitas</h3><p>Pengguna dilarang melakukan spam, penghinaan, ancaman, pelecehan, penipuan, penyamaran identitas, menyebarkan data pribadi orang lain tanpa dasar yang sah, membagikan tautan berbahaya, atau menyalahgunakan fitur komunitas.</p></section>
             <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">7. Resonance, Hierarchy, Marks & Rankings</h3><p>Fitur pencapaian disediakan untuk mendukung pengalaman komunitas. Manipulasi aktivitas membaca, eksploitasi celah, atau upaya memperoleh keuntungan secara tidak wajar dilarang. Pengelola dapat meninjau dan memperbaiki data yang terbukti disalahgunakan.</p></section>
             <section class="space-y-2"><h3 class="font-literary text-base font-bold text-pri">8. Moderasi</h3><p>Admin dapat menyembunyikan atau menghapus komentar, membatasi fitur, atau mengambil tindakan terhadap akun yang melanggar ketentuan. Tindakan dilakukan dengan mempertimbangkan sifat pelanggaran dan informasi yang tersedia.</p></section>
@@ -4542,7 +4542,7 @@ footer { background:transparent !important; }
                     <div class="w-11 h-11 rounded-full border-2 border-str bg-ele p-2 text-sec mb-1.5">
                       ${getEmblemSvg(top3[1].emblem)}
                     </div>
-                    <button data-action="open-member-profile" data-pen-name="${escapeHtml(top3[1].penName)}" class="text-xs font-bold line-clamp-1 w-full">${escapeHtml(top3[1].penName)}</button>
+                    <button data-action="open-Wanderer-profile" data-pen-name="${escapeHtml(top3[1].penName)}" class="text-xs font-bold line-clamp-1 w-full">${escapeHtml(top3[1].penName)}</button>
                     <div class="text-[10px] text-mut mb-2">${top3[1].xp.toLocaleString("id-ID")} Resonance Points</div>
                     <div class="w-full h-20 rounded-t-lg bg-ele border border-sub flex flex-col items-center justify-center">
                       <span class="font-literary text-xl font-bold text-sec">II</span>
@@ -4557,7 +4557,7 @@ footer { background:transparent !important; }
                     <div class="w-14 h-14 rounded-full border-2 bg-ele p-2.5 text-acc mb-1.5" style="border-color: var(--accent-primary);">
                       ${getEmblemSvg(top3[0].emblem)}
                     </div>
-                    <button data-action="open-member-profile" data-pen-name="${escapeHtml(top3[0].penName)}" class="text-xs font-bold line-clamp-1 w-full">${escapeHtml(top3[0].penName)}</button>
+                    <button data-action="open-Wanderer-profile" data-pen-name="${escapeHtml(top3[0].penName)}" class="text-xs font-bold line-clamp-1 w-full">${escapeHtml(top3[0].penName)}</button>
                     <div class="text-[10px] text-acc font-semibold mb-2">${top3[0].xp.toLocaleString("id-ID")} Resonance Points</div>
                     <div class="w-full h-28 rounded-t-lg btn-accent flex flex-col items-center justify-center">
                       <span class="font-literary text-2xl font-bold">I</span>
@@ -4571,7 +4571,7 @@ footer { background:transparent !important; }
                     <div class="w-10 h-10 rounded-full border border-str bg-ele p-2 text-sec mb-1.5">
                       ${getEmblemSvg(top3[2].emblem)}
                     </div>
-                    <button data-action="open-member-profile" data-pen-name="${escapeHtml(top3[2].penName)}" class="text-xs font-bold line-clamp-1 w-full">${escapeHtml(top3[2].penName)}</button>
+                    <button data-action="open-Wanderer-profile" data-pen-name="${escapeHtml(top3[2].penName)}" class="text-xs font-bold line-clamp-1 w-full">${escapeHtml(top3[2].penName)}</button>
                     <div class="text-[10px] text-mut mb-2">${top3[2].xp.toLocaleString("id-ID")} Resonance Points</div>
                     <div class="w-full h-16 rounded-t-lg bg-ele border border-sub flex flex-col items-center justify-center">
                       <span class="font-literary text-lg font-bold text-sec">III</span>
@@ -4606,7 +4606,7 @@ footer { background:transparent !important; }
                   </div>
                 </div>
                 <div class="pt-2.5 border-t border-sub flex items-center justify-between text-[11px]">
-                  <span class="text-sec">${nextTier ? `Sisa <strong>${remainingChaps.toLocaleString("id-ID")} bab</strong> lagi menuju <strong>${nextTier.name}</strong>` : "Kamu telah mencapai gelar tertinggi di NOCTERRA."}</span>
+                  <span class="text-sec">${nextTier ? `Tinggal <strong>${remainingChaps.toLocaleString("id-ID")} chapter</strong> lagi untuk mencapai <strong>${nextTier.name}</strong>` : "Kamu telah mencapai gelar tertinggi di NOCTERRA."}</span>
                 </div>
               </div>
             ` : `
@@ -4621,23 +4621,23 @@ footer { background:transparent !important; }
             <h2 class="font-literary text-xl font-bold text-acc">The Ascendant Register</h2>
             ${board.length === 0 ? `
               <div class="p-4 rounded-xl surface text-center">
-                <p class="text-xs text-mut">Belum ada data peringkat anggota.</p>
+                <p class="text-xs text-mut">Belum ada data peringkat Wanderer.</p>
               </div>
-            ` : board.map((member, index) => {
-              const t = getTierForCount(member.readCount);
+            ` : board.map((Wanderer, index) => {
+              const t = getTierForCount(Wanderer.readCount);
               return `
-                <div class="p-3 rounded-xl surface flex items-center justify-between gap-3 ${member.isCurrentUser ? 'border-str bg-ele' : ''}">
+                <div class="p-3 rounded-xl surface flex items-center justify-between gap-3 ${Wanderer.isCurrentUser ? 'border-str bg-ele' : ''}">
                   <div class="flex items-center gap-3 min-w-0">
                     <span class="w-6 text-center font-code text-xs font-bold text-mut">#${index + 1}</span>
                     <div class="w-8 h-8 rounded-full border border-sub bg-pri p-1.5 text-acc shrink-0">
-                      ${getEmblemSvg(member.emblem)}
+                      ${getEmblemSvg(Wanderer.emblem)}
                     </div>
                     <div class="min-w-0">
-                      <div class="text-xs font-bold truncate">${escapeHtml(member.penName)} ${member.isCurrentUser ? '(Anda)' : ''}</div>
-                      <div class="text-[10px] text-sec truncate">${t.symbol} ${t.name} • Tier ${member.readerProgress.tier.tier} ${member.readerProgress.tier.name}</div>
+                      <div class="text-xs font-bold truncate">${escapeHtml(Wanderer.penName)} ${Wanderer.isCurrentUser ? '(Anda)' : ''}</div>
+                      <div class="text-[10px] text-sec truncate">${t.symbol} ${t.name} • Tier ${Wanderer.readerProgress.tier.tier} ${Wanderer.readerProgress.tier.name}</div>
                     </div>
                   </div>
-                  <span class="font-code text-xs font-semibold text-acc shrink-0">${member.xp.toLocaleString("id-ID")} Resonance Points</span>
+                  <span class="font-code text-xs font-semibold text-acc shrink-0">${Wanderer.xp.toLocaleString("id-ID")} Resonance Points</span>
                 </div>
               `;
             }).join("")}
@@ -4660,7 +4660,7 @@ footer { background:transparent !important; }
             <span class="text-xl" aria-hidden="true">📢</span>
             <h2 class="text-base font-bold">Character Record Guide</h2>
           </div>
-          <p class="text-xs text-sec leading-relaxed mb-3">Character Record adalah ruang identitas pembaca. Hubungkan akun Google, tetapkan nama pena dan lambang, lalu gunakan profil ini untuk menyimpan bacaan serta mencatat perjalananmu di NOCTERRA.</p>
+          <p class="text-xs text-sec leading-relaxed mb-3">Character Record adalah ruang identitas Wanderer. Hubungkan akun Google, tetapkan nama pena dan lambang, lalu gunakan profil ini untuk menyimpan bacaan serta mencatat perjalananmu di NOCTERRA.</p>
           <ol class="space-y-2 text-xs leading-relaxed pr-1">
             <li class="flex gap-2"><span class="font-bold text-acc">1.</span><span>Pilih <strong>Continue with Google</strong>, lalu masuk menggunakan akun Google yang ingin kamu hubungkan ke NOCTERRA.</span></li>
             <li class="flex gap-2"><span class="font-bold text-acc">2.</span><span>Setelah proses masuk selesai, buat <strong>Pen Name</strong> sebagai identitas yang akan tampil di komunitas dan pilih <strong>Profile Sigil</strong> sebagai lambang profilmu.</span></li>
@@ -4684,19 +4684,19 @@ footer { background:transparent !important; }
             ${renderLoginGuideNotice()}
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-widest text-acc">WANDERER IDENTITY</span>
-              <h1 class="font-literary text-3xl font-bold text-acc">Member Account</h1>
+              <h1 class="font-literary text-3xl font-bold text-acc">Wanderer Record</h1>
               <p class="text-xs text-sec mt-1 leading-relaxed">
                 Bangun identitas pembacamu melalui nama pena dan sigil. Dari Character Record, kamu dapat mengelola profil, memantau progres membaca, menyimpan novel, dan melihat aktivitasmu di NOCTERRA.
               </p>
             </div>
 
             <section class="p-4 rounded-xl surface space-y-3">
-              <button type="button" id="google-member-login" class="w-full py-3 rounded-xl border border-str bg-pri text-xs font-semibold flex items-center justify-center gap-2">
+              <button type="button" id="google-Wanderer-login" class="w-full py-3 rounded-xl border border-str bg-pri text-xs font-semibold flex items-center justify-center gap-2">
                 <span class="font-bold text-base">G</span> Continue with Google
               </button>
               <p class="text-[10px] text-sec text-center">Masuk dengan Google, lalu lengkapi Pen Name dan pilih Profile Sigil untuk mengaktifkan identitas Wanderer.</p>
             </section>
-            <form id="register-member-form" class="p-4 rounded-xl surface space-y-4">
+            <form id="register-Wanderer-form" class="p-4 rounded-xl surface space-y-4">
               <div>
                 <label class="block text-xs font-semibold mb-1.5">Pen Name</label>
                 <input
@@ -4767,7 +4767,7 @@ footer { background:transparent !important; }
         : 100;
 
       return `
-        <main class="px-4 pt-4 space-y-5 flex-1 member-archive">
+        <main class="px-4 pt-4 space-y-5 flex-1 Wanderer-archive">
           ${currentServerIsAdmin === true ? `
             <div class="p-3 rounded-xl surface border-str flex items-center justify-between gap-3">
               <div class="min-w-0"><div class="text-[10px] uppercase tracking-widest text-acc font-bold">Reader Mode</div><div class="text-xs text-sec">Masuk sebagai ${escapeHtml(state.user.penName || "Member")}</div></div>
@@ -4775,18 +4775,18 @@ footer { background:transparent !important; }
             </div>
           ` : ""}
           ${renderLoginGuideNotice()}
-          <section class="member-hero member-profile-panel rounded-[24px] p-4 sm:p-5 space-y-4">
+          <section class="Wanderer-hero Wanderer-profile-panel rounded-[24px] p-4 sm:p-5 space-y-4">
             <div class="flex items-start justify-between gap-3 relative z-10">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-[58px] h-[58px] rounded-2xl member-sigil p-3 shrink-0">${getEmblemSvg(state.user.emblem)}</div>
+                <div class="w-[58px] h-[58px] rounded-2xl Wanderer-sigil p-3 shrink-0">${getEmblemSvg(state.user.emblem)}</div>
                 <div class="min-w-0">
-                  <div class="member-eyebrow text-[11px] uppercase tracking-[.2em] font-bold">Wanderer Records</div>
+                  <div class="Wanderer-eyebrow text-[11px] uppercase tracking-[.2em] font-bold">Wanderer Records</div>
                   <h1 class="font-literary text-2xl sm:text-3xl font-bold truncate mt-1">Nocterra</h1>
-                  <div class="member-tier-line text-sm font-semibold mt-1">Tier ${tier.tier} · ${escapeHtml(tier.name)}</div>
+                  <div class="Wanderer-tier-line text-sm font-semibold mt-1">Tier ${tier.tier} · ${escapeHtml(tier.name)}</div>
                 </div>
               </div>
               <div class="shrink-0 flex flex-col items-end gap-2">
-                <span class="member-member-chip rounded-full px-3 py-1.5 text-[10px] uppercase tracking-widest font-bold">✦ MEMBER</span>
+                <span class="Wanderer-Wanderer-chip rounded-full px-3 py-1.5 text-[10px] uppercase tracking-widest font-bold">✦ WANDERER</span>
                 <button type="button" data-action="logout-account" class="text-xs text-sec underline underline-offset-4">Sign Out</button>
               </div>
             </div>
@@ -4796,16 +4796,16 @@ footer { background:transparent !important; }
             </div>
           </section>
 
-          <section class="grid grid-cols-4 gap-2 member-stat-grid" aria-label="Member statistics">
-            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Resonance</div><div class="font-literary text-2xl font-bold text-acc mt-1">${getReaderProgress(readCount).xp.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Points</div></div>
-            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Chronicle</div><div class="font-literary text-2xl font-bold mt-1">${readCount.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Chapters</div></div>
-            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Realms</div><div class="font-literary text-2xl font-bold mt-1">${state.user.bookmarks.filter(nid => isUploadedNovel(state.novels.find(n => n.id === nid))).length.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Saved</div></div>
-            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Record</div><div class="font-literary text-xl font-bold mt-1">${formatMemberReadingDuration(getMemberReadingDurationSeconds())}</div><div class="text-[10px] text-mut mt-1">Read Time</div></div>
+          <section class="grid grid-cols-4 gap-2 Wanderer-stat-grid" aria-label="Wanderer statistics">
+            <div class="Wanderer-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Resonance</div><div class="font-literary text-2xl font-bold text-acc mt-1">${getReaderProgress(readCount).xp.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Points</div></div>
+            <div class="Wanderer-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Chapters</div><div class="font-literary text-2xl font-bold mt-1">${readCount.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Chapters</div></div>
+            <div class="Wanderer-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Realms</div><div class="font-literary text-2xl font-bold mt-1">${state.user.bookmarks.filter(nid => isUploadedNovel(state.novels.find(n => n.id === nid))).length.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Saved Realms</div></div>
+            <div class="Wanderer-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Reading Time</div><div class="font-literary text-xl font-bold mt-1">${formatMemberReadingDuration(getMemberReadingDurationSeconds())}</div><div class="text-[10px] text-mut mt-1">Reading Time</div></div>
           </section>
 
 
 
-          <nav class="member-tabbar member-menu-grid" aria-label="Member account sections">
+          <nav class="Wanderer-tabbar Wanderer-menu-grid" aria-label="Wanderer account sections">
             ${[
               { id: "hierarchy", label: "Hierarchy" },
               { id: "identity", label: "Identity" },
@@ -4814,39 +4814,39 @@ footer { background:transparent !important; }
               { id: "comments", label: "Comment" },
               { id: "security", label: "Security" }
             ].map(tab => `
-              <button type="button" data-action="set-account-tab" data-subtab="${tab.id}" aria-current="${accountSubTab === tab.id ? 'page' : 'false'}" class="member-tab ${accountSubTab === tab.id ? 'text-white' : 'text-sec'}">${tab.label}</button>
+              <button type="button" data-action="set-account-tab" data-subtab="${tab.id}" aria-current="${accountSubTab === tab.id ? 'page' : 'false'}" class="Wanderer-tab ${accountSubTab === tab.id ? 'text-white' : 'text-sec'}">${tab.label}</button>
             `).join("")}
           </nav>
 
-          ${accountSubTab === "hierarchy" ? `<section class="member-section member-detail-panel space-y-4">
-            <div><h2 class="font-literary text-2xl font-bold text-acc">Hierarchy of the Wanderers</h2><p class="text-sm text-sec mt-1">Tingkatan perjalanan Wanderer di NOCTERRA.</p></div>
-            <div class="member-hierarchy-block space-y-3">
+          ${accountSubTab === "hierarchy" ? `<section class="Wanderer-section Wanderer-detail-panel space-y-4">
+            <div><h2 class="font-literary text-2xl font-bold text-acc">Hierarchy of the Wanderers</h2><p class="text-sm text-sec mt-1">Perjalanan dan perkembangan setiap Wanderer di NOCTERRA.</p></div>
+            <div class="Wanderer-hierarchy-block space-y-3">
               <div><h3 class="font-literary font-bold text-acc">Wanderer Tiers</h3><p>Sepuluh tier berdasarkan jumlah chapter yang telah dibaca.</p></div>
-              <div class="member-tier-grid">
-                ${TIERS.map(t => { const active = tier.tier === t.tier; return `<article class="member-tier-card ${active ? 'is-current' : ''} rounded-xl border border-sub ${active ? 'is-current' : ''}">
-                  <div class="flex items-center gap-2"><span class="member-tier-symbol shrink-0 rounded-lg" style="background:${t.badgeBg};color:${t.badgeText}">${t.symbol}</span><span class="tier-name">Tier ${t.tier} · ${escapeHtml(t.name)}</span></div>
+              <div class="Wanderer-tier-grid">
+                ${TIERS.map(t => { const active = tier.tier === t.tier; return `<article class="Wanderer-tier-card ${active ? 'is-current' : ''} rounded-xl border border-sub ${active ? 'is-current' : ''}">
+                  <div class="flex items-center gap-2"><span class="Wanderer-tier-symbol shrink-0 rounded-lg" style="background:${t.badgeBg};color:${t.badgeText}">${t.symbol}</span><span class="tier-name">Tier ${t.tier} · ${escapeHtml(t.name)}</span></div>
                   <div class="tier-range">${t.min.toLocaleString("id-ID")}–${t.tier === 9 ? "7.500+" : (TIERS[t.tier + 1].min - 1).toLocaleString("id-ID")} chapters</div>
                   <div class="tier-desc">${escapeHtml(t.desc)}</div>
-                  ${active ? '<div class="member-current-tag text-[9px] font-bold uppercase mt-2">Current Tier</div>' : ''}
+                  ${active ? '<div class="Wanderer-current-tag text-[9px] font-bold uppercase mt-2">Current Tier</div>' : ''}
                 </article>`; }).join("")}
               </div>
             </div>
-            <div class="member-hierarchy-block space-y-3">
+            <div class="Wanderer-hierarchy-block space-y-3">
               <div class="flex items-center justify-between gap-2"><div><h3 class="font-literary font-bold text-acc">Wanderers Marks</h3><p>Badge untuk pencapaian membaca.</p></div><span class="text-xs text-sec shrink-0">${getReaderProgress(readCount).earnedMarks.length}/${getReaderProgress(readCount).allMarks.length}</span></div>
-              <div class="member-three-grid">${getReaderProgress(readCount).allMarks.map(mark => { const earned = getReaderProgress(readCount).earnedMarks.some(x => x.id === mark.id); return `<div class="member-honour-card rounded-xl border ${earned ? 'border-str' : 'border-sub'} ${earned ? '' : 'opacity-70'}"><div class="text-xl">${mark.icon}</div><div class="honour-title mt-1">${escapeHtml(mark.name)}</div><div class="honour-desc">${escapeHtml(mark.desc)}</div><div class="honour-status">${earned ? 'Earned' : `${mark.goal.toLocaleString('id-ID')} chapters`}</div></div>`; }).join("")}</div>
+              <div class="Wanderer-three-grid">${getReaderProgress(readCount).allMarks.map(mark => { const earned = getReaderProgress(readCount).earnedMarks.some(x => x.id === mark.id); return `<div class="Wanderer-honour-card rounded-xl border ${earned ? 'border-str' : 'border-sub'} ${earned ? '' : 'opacity-70'}"><div class="text-xl">${mark.icon}</div><div class="honour-title mt-1">${escapeHtml(mark.name)}</div><div class="honour-desc">${escapeHtml(mark.desc)}</div><div class="honour-status">${earned ? 'Earned' : `${mark.goal.toLocaleString('id-ID')} chapters`}</div></div>`; }).join("")}</div>
             </div>
             ${(() => { const metrics = currentServerHonours?.metrics || { chapters: readCount, saved: state.user.bookmarks.filter(nid => isUploadedNovel(state.novels.find(n => n.id === nid))).length, comments: userComments.length, replies: repliesToUser.length, community: userComments.length + repliesToUser.length }; const deeds = getMemberDeedProgress(metrics).map(item => ({ ...item, earned: currentServerHonours ? currentServerHonours.honours.some(record => record.honour_type === "deed" && record.honour_id === item.id) : item.earned })); const epithets = getMemberEpithets(metrics).map(item => ({ ...item, earned: currentServerHonours ? currentServerHonours.honours.some(record => record.honour_type === "epithet" && record.honour_id === item.id) : item.earned })); const earnedEpithets = epithets.filter(x => x.earned); return `
-              <div class="member-hierarchy-block space-y-3"><div class="flex items-center justify-between gap-2"><div><h3 class="font-literary font-bold text-acc">Deeds</h3><p>Catatan kontribusi dan aktivitas Wanderer.</p></div><span class="text-xs text-sec shrink-0">${deeds.filter(x => x.earned).length}/${deeds.length}</span></div>
-                <div class="member-three-grid">${deeds.map(deed => `<div class="member-honour-card rounded-xl border ${deed.earned ? 'border-str' : 'border-sub'} ${deed.earned ? '' : 'opacity-70'}"><div class="flex items-center gap-1"><span class="text-lg">${deed.mark}</span><span class="honour-title">${escapeHtml(deed.name)}</span></div><div class="honour-desc">${escapeHtml(deed.desc)}</div><div class="honour-status">${deed.earned ? 'Recorded' : `${deed.value}/${deed.goal} ${deed.metric}`}</div></div>`).join('')}</div>
+              <div class="Wanderer-hierarchy-block space-y-3"><div class="flex items-center justify-between gap-2"><div><h3 class="font-literary font-bold text-acc">Deeds</h3><p>Catatan kontribusi dan aktivitas Wanderer.</p></div><span class="text-xs text-sec shrink-0">${deeds.filter(x => x.earned).length}/${deeds.length}</span></div>
+                <div class="Wanderer-three-grid">${deeds.map(deed => `<div class="Wanderer-honour-card rounded-xl border ${deed.earned ? 'border-str' : 'border-sub'} ${deed.earned ? '' : 'opacity-70'}"><div class="flex items-center gap-1"><span class="text-lg">${deed.mark}</span><span class="honour-title">${escapeHtml(deed.name)}</span></div><div class="honour-desc">${escapeHtml(deed.desc)}</div><div class="honour-status">${deed.earned ? 'Recorded' : `${deed.value}/${deed.goal} ${deed.metric}`}</div></div>`).join('')}</div>
               </div>
-              <div class="member-hierarchy-block space-y-3"><div class="flex items-center justify-between gap-2"><div><h3 class="font-literary font-bold text-acc">Epithets · Honours</h3><p>Gelar kehormatan berdasarkan perjalanan dan partisipasi.</p></div><span class="text-xs text-sec shrink-0">${earnedEpithets.length}/${epithets.length}</span></div>
-                <div class="member-three-grid">${epithets.map(ep => `<div class="member-honour-card rounded-xl border ${ep.earned ? 'border-str' : 'border-sub'} ${ep.earned ? '' : 'opacity-70'}"><div class="honour-title ${ep.earned ? 'text-acc' : ''}">${escapeHtml(ep.name)}</div><div class="honour-desc">${escapeHtml(ep.desc)}</div><div class="honour-status">${ep.earned ? 'Earned' : `${ep.value}/${ep.goal} ${ep.metric}`}</div></div>`).join('')}</div>
+              <div class="Wanderer-hierarchy-block space-y-3"><div class="flex items-center justify-between gap-2"><div><h3 class="font-literary font-bold text-acc">Epithets · Honours</h3><p>Gelar kehormatan berdasarkan perjalanan dan partisipasi.</p></div><span class="text-xs text-sec shrink-0">${earnedEpithets.length}/${epithets.length}</span></div>
+                <div class="Wanderer-three-grid">${epithets.map(ep => `<div class="Wanderer-honour-card rounded-xl border ${ep.earned ? 'border-str' : 'border-sub'} ${ep.earned ? '' : 'opacity-70'}"><div class="honour-title ${ep.earned ? 'text-acc' : ''}">${escapeHtml(ep.name)}</div><div class="honour-desc">${escapeHtml(ep.desc)}</div><div class="honour-status">${ep.earned ? 'Earned' : `${ep.value}/${ep.goal} ${ep.metric}`}</div></div>`).join('')}</div>
               </div>`; })()}
           </section>` : ""}
 
-          ${accountSubTab === "identity" ? `<section class="member-section space-y-4">
-            <div><h2 class="font-literary text-xl font-bold text-acc">Identity</h2><p class="text-sm text-sec mt-1">Atur Pen Name dan Profile Sigil pada Character Record-mu.</p></div>
-            <form id="edit-member-profile-form" class="space-y-4">
+          ${accountSubTab === "identity" ? `<section class="Wanderer-section space-y-4">
+            <div><h2 class="font-literary text-xl font-bold text-acc">Identity</h2><p class="text-sm text-sec mt-1">Kelola Pen Name dan Profile Sigil melalui Character Record.</p></div>
+            <form id="edit-Wanderer-profile-form" class="space-y-4">
               <div><label for="edit-pen-name" class="block text-sm font-semibold mb-2">Pen Name</label><input id="edit-pen-name" type="text" maxlength="24" value="${escapeHtml(state.user.penName || '')}" class="w-full py-3 px-3 rounded-xl border border-str bg-pri text-sm focus:outline-none" required />
                 ${(() => { const changed = currentServerMember?.pen_name_changed_at ? new Date(currentServerMember.pen_name_changed_at).getTime() : 0; const next = changed ? changed + 30 * DAY_MS : 0; const locked = next > Date.now(); return locked ? `<p class="text-xs text-sec mt-2">Pen Name dapat diubah kembali pada <strong>${new Date(next).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' })}</strong>.</p>` : `<p class="text-xs text-sec mt-2">${changed ? 'Masa tunggu 30 hari sudah selesai.' : 'Kamu belum pernah mengubah Pen Name.'} Setelah perubahan berikutnya, masa tunggu 30 hari akan berlaku.</p>`; })()}
               </div>
@@ -4857,11 +4857,11 @@ footer { background:transparent !important; }
             </form>
           </section>` : ""}
 
-          ${accountSubTab === "security" ? `<section class="member-section space-y-3">
+          ${accountSubTab === "security" ? `<section class="Wanderer-section space-y-3">
             <div><div class="home-kicker">Account Security</div><h2 class="font-literary text-lg font-bold mt-1">Access & Session</h2><p class="text-[11px] text-sec mt-1">Informasi autentikasi yang terhubung dengan Character Record ini.</p></div>
-            <div class="member-setting-row"><div class="min-w-0"><div class="text-xs font-semibold">Authentication Provider</div><div class="text-[10px] text-sec mt-1">Google via Supabase Auth</div></div><span class="text-[9px] font-bold tracking-wider text-acc border border-str rounded-full px-2 py-1">CONNECTED</span></div>
-            <div class="member-setting-row"><div class="min-w-0"><div class="text-xs font-semibold">Google Account</div><div class="text-[10px] text-sec mt-1 break-all">${escapeHtml(currentAuthUser?.email || "Email tidak tersedia")}</div></div><span class="text-[9px] text-sec">READ ONLY</span></div>
-            <div class="member-setting-row"><div class="min-w-0"><div class="text-xs font-semibold">Session Status</div><div class="text-[10px] text-sec mt-1">Sesi login saat ini aktif di perangkat ini.</div></div><span class="text-[9px] font-bold text-acc">ACTIVE</span></div>
+            <div class="Wanderer-setting-row"><div class="min-w-0"><div class="text-xs font-semibold">Authentication Provider</div><div class="text-[10px] text-sec mt-1">Google via Supabase Auth</div></div><span class="text-[9px] font-bold tracking-wider text-acc border border-str rounded-full px-2 py-1">CONNECTED</span></div>
+            <div class="Wanderer-setting-row"><div class="min-w-0"><div class="text-xs font-semibold">Google Account</div><div class="text-[10px] text-sec mt-1 break-all">${escapeHtml(currentAuthUser?.email || "Email tidak tersedia")}</div></div><span class="text-[9px] text-sec">READ ONLY</span></div>
+            <div class="Wanderer-setting-row"><div class="min-w-0"><div class="text-xs font-semibold">Session Status</div><div class="text-[10px] text-sec mt-1">Sesi login saat ini aktif di perangkat ini.</div></div><span class="text-[9px] font-bold text-acc">ACTIVE</span></div>
             <div class="rounded-xl border border-sub bg-pri p-3"><div class="text-xs font-semibold">Security note</div><p class="text-[10px] leading-relaxed text-sec mt-1">Google mengelola kata sandi dan pemulihan akun. NOCTERRA tidak menyimpan kata sandi Google. Untuk menjaga keamanan akun, gunakan pengaturan keamanan Google.</p><a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer" class="inline-flex mt-2 text-[10px] font-semibold text-acc underline underline-offset-4">Open Google Security</a></div>
             <button type="button" data-action="logout-account" class="w-full py-3 rounded-xl border border-str text-xs font-semibold" style="color:var(--danger)">Sign Out This Device</button>
           </section>` : ""}
@@ -4925,9 +4925,9 @@ footer { background:transparent !important; }
             ` : ""}
 
             ${accountSubTab === "comments" ? `
-              <nav class="member-comment-grid" aria-label="Comment sections">
-                <button type="button" data-action="set-comment-tab" data-comment-tab="comments" aria-current="${accountCommentTab === 'comments' ? 'page' : 'false'}">Comment (${userComments.length})</button>
-                <button type="button" data-action="set-comment-tab" data-comment-tab="replies" aria-current="${accountCommentTab === 'replies' ? 'page' : 'false'}">Reply (${repliesToUser.length})</button>
+              <nav class="Wanderer-comment-grid" aria-label="Comment sections">
+                <button type="button" data-action="set-comment-tab" data-comment-tab="comments" aria-current="${accountCommentTab === 'comments' ? 'page' : 'false'}">Comments (${userComments.length})</button>
+                <button type="button" data-action="set-comment-tab" data-comment-tab="replies" aria-current="${accountCommentTab === 'replies' ? 'page' : 'false'}">Replies (${repliesToUser.length})</button>
               </nav>
               ${accountCommentTab === "comments" ? `
               ${userComments.length === 0 ? `<div class="p-6 text-center rounded-xl surface text-xs text-mut">Kamu belum pernah menulis komentar chapter.</div>` : ""}
@@ -4988,8 +4988,8 @@ footer { background:transparent !important; }
       if (!stats) return `<section class="p-4 rounded-xl surface space-y-3"><p class="text-xs text-sec">Muat ringkasan statistik anggota, pustaka, aktivitas membaca, dan interaksi.</p><button data-action="admin-refresh-stats" class="px-4 py-2 rounded-lg btn-accent text-xs font-semibold">Load Statistics</button></section>`;
       const totals = stats.totals || {};
       const cards = [
-        ["Total Member", totals.members || 0, "users"],
-        ["Member Aktif · 7 Hari", totals.activeMembers7d || 0, "user-check"],
+        ["Total Member", totals.Wanderers || 0, "users"],
+        ["Member Aktif · 7 Hari", totals.activeWanderers7d || 0, "user-check"],
         ["Published Novels", totals.novels || 0, "book-open"],
         ["Published Chapters", totals.chapters || 0, "book"],
         ["Reading Activity", totals.readingEvents || 0, "activity"],
@@ -4998,11 +4998,11 @@ footer { background:transparent !important; }
       const daily = Array.isArray(stats.daily) ? stats.daily : [];
       const maxReads = Math.max(1, ...daily.map(day => Number(day.reads || 0)));
       return `<section class="space-y-4">
-        <div class="flex items-center justify-between gap-2"><div><h2 class="font-literary text-lg font-bold">NOCTERRA Member Overview</h2><p class="text-[10px] text-mut">Diperbarui ${escapeHtml(formatRelativeTime(new Date(stats.generatedAt).getTime()))}</p></div><button data-action="admin-refresh-stats" class="px-3 py-2 rounded-lg border border-str text-[11px] font-semibold">↻ Refresh</button></div>
+        <div class="flex items-center justify-between gap-2"><div><h2 class="font-literary text-lg font-bold">NOCTERRA Wanderer Overview</h2><p class="text-[10px] text-mut">Diperbarui ${escapeHtml(formatRelativeTime(new Date(stats.generatedAt).getTime()))}</p></div><button data-action="admin-refresh-stats" class="px-3 py-2 rounded-lg border border-str text-[11px] font-semibold">↻ Refresh</button></div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${cards.map(([label,value,icon]) => `<div class="p-3 rounded-xl surface space-y-1"><div class="text-[10px] text-mut">${label}</div><div class="font-literary text-2xl font-bold text-acc">${Number(value).toLocaleString("id-ID")}</div></div>`).join("")}</div>
         <div class="p-4 rounded-xl surface space-y-3"><h3 class="font-literary text-base font-bold">Reading Activity · 7 Days</h3><div class="grid grid-cols-7 gap-2 items-end h-32">${daily.map(day => `<div class="flex flex-col items-center justify-end h-full gap-1"><div class="text-[9px] text-sec">${Number(day.reads || 0)}</div><div class="w-full rounded-t-md" style="height:${Math.max(4, Math.round((Number(day.reads || 0)/maxReads)*76))}%;background:var(--accent-primary);opacity:.85"></div><div class="text-[8px] text-mut whitespace-nowrap">${escapeHtml(day.date || "")}</div></div>`).join("")}</div></div>
-        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Most Read Chronicles</h3>${(stats.topNovels || []).length ? stats.topNovels.map((novel,index) => `<div class="flex items-center gap-2 py-2 border-b border-sub last:border-0"><span class="text-xs font-bold text-acc w-5">${index+1}.</span><span class="text-xs flex-1">${escapeHtml(novel.title)}</span><strong class="text-xs">${Number(novel.reads || 0).toLocaleString("id-ID")} pembacaan</strong></div>`).join("") : `<p class="text-xs text-mut">Belum ada catatan pembacaan.</p>`}</div>
-        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Recent Wanderer Activity</h3>${(stats.recentActivity || []).length ? stats.recentActivity.map(item => `<div class="py-2 border-b border-sub last:border-0"><div class="text-xs font-semibold">${escapeHtml(item.penName || "Members")}</div><div class="text-[10px] text-sec">Membaca ${escapeHtml(item.novelTitle || "Novel")} · ${escapeHtml(formatRelativeTime(new Date(item.readAt).getTime()))}</div></div>`).join("") : `<p class="text-xs text-mut">Belum ada aktivitas membaca.</p>`}</div>
+        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Most Read Realms</h3>${(stats.topNovels || []).length ? stats.topNovels.map((novel,index) => `<div class="flex items-center gap-2 py-2 border-b border-sub last:border-0"><span class="text-xs font-bold text-acc w-5">${index+1}.</span><span class="text-xs flex-1">${escapeHtml(novel.title)}</span><strong class="text-xs">${Number(novel.reads || 0).toLocaleString("id-ID")} pembacaan</strong></div>`).join("") : `<p class="text-xs text-mut">Belum ada catatan pembacaan.</p>`}</div>
+        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Recent Wanderer Activity</h3>${(stats.recentActivity || []).length ? stats.recentActivity.map(item => `<div class="py-2 border-b border-sub last:border-0"><div class="text-xs font-semibold">${escapeHtml(item.penName || "Wanderers")}</div><div class="text-[10px] text-sec">Membaca ${escapeHtml(item.novelTitle || "Novel")} · ${escapeHtml(formatRelativeTime(new Date(item.readAt).getTime()))}</div></div>`).join("") : `<p class="text-xs text-mut">Belum ada aktivitas membaca.</p>`}</div>
       </section>`;
     }
 
@@ -5302,7 +5302,7 @@ footer { background:transparent !important; }
 
           <div class="p-4 rounded-xl surface space-y-3.5">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-literary text-lg font-bold">${editingChapter ? `Ubah Chapter ${editingChapter.number}` : 'Tulis Chapter Baru'}</h3>
+              <h3 class="font-literary text-lg font-bold">${editingChapter ? `Ubah Chapter ${editingChapter.number}` : 'Tulis New Chapter'}</h3>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-action="editor-preview-chapter" class="px-3 py-1.5 rounded-lg btn-accent text-[11px] font-semibold">
                   👁 Live Preview
@@ -5606,13 +5606,13 @@ footer { background:transparent !important; }
     function renderReader() {
       const chap = state.chapters.find(c => c.id === state.selectedChapterId);
       if (!chap) {
-        return `<main class="p-6 text-center"><p class="text-xs text-mut">Chapter tidak ditemukan.</p><button data-action="nav" data-tab="katalog" class="mt-3 px-4 py-2 rounded-lg btn-accent text-xs">Back to the Grand Archive</button></main>`;
+        return `<main class="p-6 text-center"><p class="text-xs text-mut">Chapter tidak ditemukan.</p><button data-action="nav" data-tab="katalog" class="mt-3 px-4 py-2 rounded-lg btn-accent text-xs">Back to The Grand Archive</button></main>`;
       }
       if (chap.contentLoaded !== true) {
         if (chap.contentLoadError) {
           return `<main class="min-h-screen flex items-center justify-center p-8 text-center"><div class="space-y-3 max-w-sm"><div class="text-acc text-sm font-semibold">Unable to Load Chapter</div><p class="text-xs text-mut">${escapeHtml(chap.contentLoadError)}</p><button data-action="retry-chapter-content" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Coba Lagi</button></div></main>`;
         }
-        return `<main class="min-h-screen flex items-center justify-center p-8 text-center"><div class="space-y-2"><div class="text-acc text-sm font-semibold">Membuka Segel Chapter...</div><p class="text-xs text-mut">Memverifikasi akses dan memuat naskah.</p></div></main>`;
+        return `<main class="min-h-screen flex items-center justify-center p-8 text-center"><div class="space-y-2"><div class="text-acc text-sm font-semibold">Opening Chapter...</div><p class="text-xs text-mut">Memverifikasi akses dan memuat naskah.</p></div></main>`;
       }
       const novel = state.novels.find(n => n.id === chap.novelId);
       const siblingChaps = getSortedChaptersForNovel(chap.novelId, false);
@@ -5795,7 +5795,7 @@ footer { background:transparent !important; }
 
             ${chap.translatorNote ? `
               <aside class="chapter-reading-column p-4 rounded-xl bg-ele border border-str space-y-1.5">
-                <div class="text-[10px] font-bold uppercase tracking-widest text-acc">Catatan Penerjemah (TN)</div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-acc">Translator's Note (TN)</div>
                 <p class="text-xs text-sec leading-relaxed font-reading-serif">${escapeHtml(chap.translatorNote)}</p>
               </aside>
             ` : ""}
@@ -5830,7 +5830,7 @@ footer { background:transparent !important; }
               </div>
 
               <form id="chapter-comment-form" class="p-3.5 rounded-xl surface space-y-2.5">
-                <textarea id="chapter-comment-input" rows="2" placeholder="${state.user.isRegistered ? `Tulis tanggapan sebagai ${state.user.penName}...` : 'Tulis tanggapan Anda...'}" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs focus:outline-none" required></textarea>
+                <textarea id="chapter-comment-input" rows="2" placeholder="${state.user.isRegistered ? `Tulis tanggapan sebagai ${state.user.penName}...` : 'Tulis tanggapanmu...'}" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs focus:outline-none" required></textarea>
                 <div class="flex items-center justify-between">
                   <label class="flex items-center gap-2 text-xs text-sec cursor-pointer">
                     <input type="checkbox" id="chapter-spoiler-check" ${spoilerCommentToggle ? 'checked' : ''} />
@@ -5873,7 +5873,7 @@ footer { background:transparent !important; }
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <button type="button" data-action="open-member-profile" data-pen-name="${escapeHtml(c.authorName)}" class="text-xs font-bold truncate text-left">${escapeHtml(c.authorName)}</button>
+                  <button type="button" data-action="open-Wanderer-profile" data-pen-name="${escapeHtml(c.authorName)}" class="text-xs font-bold truncate text-left">${escapeHtml(c.authorName)}</button>
                   <span class="px-1.5 py-0.2 rounded bg-ele border border-sub text-[9px] text-sec shrink-0">Tier ${c.authorTier}</span>
                 </div>
                 <div data-live-ts="${c.createdAt || ''}" data-live-mode="relative" class="text-[10px] text-mut">${escapeHtml(commentRelTime)}</div>
@@ -5936,7 +5936,7 @@ footer { background:transparent !important; }
                 return `
                   <div class="p-2 rounded-lg bg-ele text-xs space-y-1">
                     <div class="flex items-center justify-between gap-2">
-                      <button type="button" data-action="open-member-profile" data-pen-name="${escapeHtml(r.authorName)}" class="font-bold text-acc text-left">${escapeHtml(r.authorName)}</button>
+                      <button type="button" data-action="open-Wanderer-profile" data-pen-name="${escapeHtml(r.authorName)}" class="font-bold text-acc text-left">${escapeHtml(r.authorName)}</button>
                       <div class="flex items-center gap-1.5">
                         <span data-live-ts="${r.createdAt || ''}" data-live-mode="relative" class="text-[9px] text-mut">${escapeHtml(replyRelTime)}</span>
                         ${canModifyReply ? `
@@ -6009,7 +6009,7 @@ footer { background:transparent !important; }
                 <input type="text" id="comp-name" value="${escapeHtml(state.user.penName)}" placeholder="Nama kamu" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" required />
                 <input type="email" id="comp-email" placeholder="Email untuk balasan" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" required />
                 <input type="text" id="comp-subject" placeholder="Subjek laporan" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" required />
-                <textarea id="comp-message" rows="3" placeholder="Jelaskan laporan atau saran yang ingin disampaikan..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" required></textarea>
+                <textarea id="comp-message" rows="3" placeholder="Jelaskan laporan atau saran yang ingin kamu sampaikan..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" required></textarea>
                 <div class="flex items-center justify-between gap-2 pt-1">
                   <a href="mailto:nocterrars@gmail.com" class="text-[11px] text-acc underline">Open Email App</a>
                   <button type="submit" class="px-4 py-2 rounded-lg btn-accent text-xs font-semibold">Send to Admin</button>
@@ -6031,7 +6031,7 @@ footer { background:transparent !important; }
               </div>
               <div class="flex justify-end gap-2 pt-1">
                 <button type="button" data-action="close-modals" class="px-3.5 py-2 rounded-lg border border-sub text-xs font-semibold">Cancel</button>
-                <button type="button" data-action="confirm-delete-execute" class="px-4 py-2 rounded-lg text-xs font-semibold text-white" style="background-color:var(--danger);">Yes, Delete Permanently</button>
+                <button type="button" data-action="confirm-delete-execute" class="px-4 py-2 rounded-lg text-xs font-semibold text-white" style="background-color:var(--danger);">Yes, Delete Permanentlytly</button>
               </div>
             </div>
           </div>
@@ -6097,7 +6097,7 @@ footer { background:transparent !important; }
 
               ${lp.translatorNote ? `
                 <aside class="chapter-reading-column p-4 rounded-xl bg-ele border border-str space-y-1.5">
-                  <div class="text-[10px] font-bold uppercase tracking-widest text-acc">Catatan Penerjemah (TN)</div>
+                  <div class="text-[10px] font-bold uppercase tracking-widest text-acc">Translator's Note (TN)</div>
                   <p class="text-xs text-sec leading-relaxed font-reading-serif">${escapeHtml(lp.translatorNote)}</p>
                 </aside>
               ` : ""}
@@ -6127,8 +6127,8 @@ footer { background:transparent !important; }
       }
 
       if (ui.publicMemberProfileeLoading || ui.publicMemberProfilee) {
-        const member = ui.publicMemberProfilee;
-        const progress = member ? getReaderProgress(member.readCount) : null;
+        const Wanderer = ui.publicMemberProfilee;
+        const progress = Wanderer ? getReaderProgress(Wanderer.readCount) : null;
         html += `
           <div class="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4" data-action="close-modals">
             <div class="w-full max-w-[380px] p-5 rounded-2xl surface border-str space-y-3.5" onclick="event.stopPropagation()">
@@ -6138,11 +6138,11 @@ footer { background:transparent !important; }
               </div>
               ${ui.publicMemberProfileeLoading ? `<p class="text-xs text-sec py-6 text-center">Memuat profil Wanderer...</p>` : `
                 <div class="flex items-center gap-3">
-                  <div class="w-12 h-12 rounded-full border border-str bg-ele p-2.5 text-acc shrink-0">${getEmblemSvg(member.emblem)}</div>
+                  <div class="w-12 h-12 rounded-full border border-str bg-ele p-2.5 text-acc shrink-0">${getEmblemSvg(Wanderer.emblem)}</div>
                   <div>
-                    <h3 class="font-literary text-xl font-bold">${escapeHtml(member.penName)}</h3>
-                    <div class="text-xs text-acc font-semibold">${getTierForCount(member.readCount).name}</div>
-                    <div class="text-[11px] text-mut">${Number(member.readCount || 0).toLocaleString("id-ID")} bab terbaca • ${progress.xp.toLocaleString("id-ID")} Resonance Points</div>
+                    <h3 class="font-literary text-xl font-bold">${escapeHtml(Wanderer.penName)}</h3>
+                    <div class="text-xs text-acc font-semibold">${getTierForCount(Wanderer.readCount).name}</div>
+                    <div class="text-[11px] text-mut">${Number(Wanderer.readCount || 0).toLocaleString("id-ID")} bab terbaca • ${progress.xp.toLocaleString("id-ID")} Resonance Points</div>
                   </div>
                 </div>
                 <div class="pt-3 border-t border-sub space-y-2">
@@ -6323,7 +6323,7 @@ footer { background:transparent !important; }
       const catalogSortSelect = document.getElementById("catalog-sort");
       if (catalogSortSelect) catalogSortSelect.addEventListener("change", (e) => { state.catalogSort = e.target.value; saveState(); render(); });
 
-      const regForm = document.getElementById("register-member-form");
+      const regForm = document.getElementById("register-Wanderer-form");
       if (regForm) {
         regForm.addEventListener("submit", async (e) => {
           e.preventDefault();
@@ -6331,23 +6331,23 @@ footer { background:transparent !important; }
           if (!isValidPenName(name)) { showToast("Pen name must be 3-24 characters, letters, numbers, and single spaces only."); return; }
           if (!currentAuthSession || !currentAuthUser) { showToast("Silakan masuk dengan Google sebelum mendaftarkan Pen Name."); return; }
           try {
-            const response = await fetch(`${NOCTERRA_API_URL}/members/profile`, {
+            const response = await fetch(`${NOCTERRA_API_URL}/Wanderers/profile`, {
               method: "POST",
               headers: { "Content-Type": "application/json", Authorization: `Bearer ${currentAuthSession.access_token}` },
               body: JSON.stringify({ pen_name: name, emblem: selectedRegEmblem })
             });
             const result = await response.json().catch(() => ({}));
-            if (!response.ok || !result.member) { showToast(result.error || "Pendaftaran member gagal."); return; }
-            currentServerMember = result.member;
-            state.user.isRegistered = true; state.user.penName = result.member.pen_name; state.user.emblem = result.member.emblem || selectedRegEmblem;
-            state.user.bookmarks = Array.isArray(result.member.bookmarks) ? result.member.bookmarks : [];
-            state.user.readChapterIds = Array.isArray(result.member.read_chapter_ids) ? result.member.read_chapter_ids : [];
+            if (!response.ok || !result.Wanderer) { showToast(result.error || "Pendaftaran Wanderer gagal."); return; }
+            currentServerMember = result.Wanderer;
+            state.user.isRegistered = true; state.user.penName = result.Wanderer.pen_name; state.user.emblem = result.Wanderer.emblem || selectedRegEmblem;
+            state.user.bookmarks = Array.isArray(result.Wanderer.bookmarks) ? result.Wanderer.bookmarks : [];
+            state.user.readChapterIds = Array.isArray(result.Wanderer.read_chapter_ids) ? result.Wanderer.read_chapter_ids : [];
             saveState(); render(); showToast(`Selamat datang di NOCTERRA, ${name}.`);
-          } catch (error) { console.error("Member registration error:", error); showToast(error.message || "Failed to register member."); }
+          } catch (error) { console.error("Member registration error:", error); showToast(error.message || "Failed to register Wanderer."); }
         });
       }
 
-      const editProfileeForm = document.getElementById("edit-member-profile-form");
+      const editProfileeForm = document.getElementById("edit-Wanderer-profile-form");
       if (editProfileeForm) {
         editProfileeForm.addEventListener("submit", async (e) => {
           e.preventDefault();
@@ -6357,23 +6357,23 @@ footer { background:transparent !important; }
           const oldName = normalizePenName(state.user.penName || "");
           const nameChanged = name.toLocaleLowerCase() !== oldName.toLocaleLowerCase();
           try {
-            const response = await fetch(`${NOCTERRA_API_URL}/members/profile`, {
+            const response = await fetch(`${NOCTERRA_API_URL}/Wanderers/profile`, {
               method: "PATCH",
               headers: { "Content-Type": "application/json", Authorization: `Bearer ${currentAuthSession.access_token}` },
               body: JSON.stringify({ pen_name: name, emblem: selectedProfileeEmblem || state.user.emblem || "quill" })
             });
             const result = await response.json().catch(() => ({}));
-            if (!response.ok || !result.member) { showToast(result.error || "Failed to update profile."); return; }
-            currentServerMember = result.member;
-            state.user.penName = result.member.pen_name;
-            state.user.emblem = result.member.emblem || selectedProfileeEmblem;
+            if (!response.ok || !result.Wanderer) { showToast(result.error || "Failed to update profile."); return; }
+            currentServerMember = result.Wanderer;
+            state.user.penName = result.Wanderer.pen_name;
+            state.user.emblem = result.Wanderer.emblem || selectedProfileeEmblem;
             saveState(); render();
             showToast(nameChanged ? "Pen name and profile emblem updated." : "Lambang profil berhasil diperbarui.");
           } catch (error) { console.error("Profilee update error:", error); showToast(error.message || "Failed to update profile."); }
         });
       }
 
-      document.getElementById("google-member-login")?.addEventListener("click", () => startGoogleLogin("member"));
+      document.getElementById("google-Wanderer-login")?.addEventListener("click", () => startGoogleLogin("Wanderer"));
       document.getElementById("google-admin-login")?.addEventListener("click", () => startGoogleLogin("admin"));
 
       const chapCommentForm = document.getElementById("chapter-comment-form");
@@ -6385,7 +6385,7 @@ footer { background:transparent !important; }
           const text = input?.value.trim();
           if (!text) return;
           if (!state.user.isRegistered || !currentAuthSession?.access_token) {
-            showToast("Silakan masuk sebagai member melalui tab Account sebelum mengirim komentar.");
+            showToast("Silakan masuk sebagai Wanderer melalui tab Account sebelum mengirim komentar.");
             return;
           }
           const chap = state.chapters.find(c => c.id === state.selectedChapterId);
@@ -6414,7 +6414,7 @@ footer { background:transparent !important; }
           const text = input?.value.trim();
           if (!text || !ui.activeParagraphId) return;
           if (!state.user.isRegistered || !currentAuthSession?.access_token) {
-            showToast("Silakan masuk sebagai member melalui tab Account sebelum mengirim komentar paragraf.");
+            showToast("Silakan masuk sebagai Wanderer melalui tab Account sebelum mengirim komentar paragraf.");
             return;
           }
           const chap = state.chapters.find(c => c.id === state.selectedChapterId);
@@ -6442,7 +6442,7 @@ footer { background:transparent !important; }
           const text = input?.value.trim();
           if (!text) return;
           if (!state.user.isRegistered || !currentAuthSession?.access_token) {
-            showToast("Silakan masuk sebagai member melalui tab Account sebelum membalas komentar.");
+            showToast("Silakan masuk sebagai Wanderer melalui tab Account sebelum membalas komentar.");
             return;
           }
           const targetComment = state.chapterComments.find(c => c.id === commentId);
@@ -6880,7 +6880,7 @@ footer { background:transparent !important; }
           }
           case "switch-account-mode": {
             if (currentServerIsAdmin !== true || !state.user.isRegistered) {
-              showToast("Dual mode requires an admin account that also has a member profile.");
+              showToast("Dual mode requires an admin account that also has a Wanderer profile.");
               return;
             }
             state.accountMode = actionEl.getAttribute("data-mode") === "reader" ? "reader" : "admin";
@@ -6911,14 +6911,14 @@ footer { background:transparent !important; }
           case "logout-account":
             await logoutNocterra();
             return;
-          case "open-member-profile": {
+          case "open-Wanderer-profile": {
             const penName = actionEl.getAttribute("data-pen-name");
             if (!penName) return;
             ui.publicMemberProfilee = null;
             ui.publicMemberProfileeLoading = true;
             render();
             try {
-              const result = await readerApi(`/members/public-profile?pen_name=${encodeURIComponent(penName)}`);
+              const result = await readerApi(`/Wanderers/public-profile?pen_name=${encodeURIComponent(penName)}`);
               ui.publicMemberProfilee = result.profile ? {
                 penName: result.profile.penName,
                 emblem: result.profile.emblem || "quill",
@@ -7151,7 +7151,7 @@ footer { background:transparent !important; }
             const ch = state.chapters.find(c => c.id === cid);
             if (!ch) return;
             if (!state.user.isRegistered || !currentAuthSession?.access_token) {
-              showToast("Please sign in as a member in the Account tab before giving appreciation.");
+              showToast("Please sign in as a Wanderer in the Account tab before giving appreciation.");
               return;
             }
             if (state.user.appreciatedChapterIds.includes(cid)) {
@@ -7984,7 +7984,7 @@ footer { background:transparent !important; }
                     state.notifications.unshift({
                       id: "notif_" + nowTs,
                       type: "chapter",
-                      title: `Chapter Baru: ${nov?.title || 'Novel'}`,
+                      title: `New Chapter: ${nov?.title || 'Novel'}`,
                       body: `${title} telah diterbitkan.`,
                       createdAt: nowTs,
                       time: formatRelativeTime(nowTs),
@@ -8020,7 +8020,7 @@ footer { background:transparent !important; }
                     state.notifications.unshift({
                       id: "notif_" + nowTs,
                       type: "chapter",
-                      title: `Chapter Baru: ${nov?.title || 'Novel'}`,
+                      title: `New Chapter: ${nov?.title || 'Novel'}`,
                       body: `${title} telah diterbitkan.`,
                       createdAt: nowTs,
                       time: formatRelativeTime(nowTs),
@@ -8197,10 +8197,10 @@ footer { background:transparent !important; }
       if (state.activeTab === "reader" && isPageVisible && currentAuthUser?.id && state.user.isRegistered && elapsedSeconds > 0) {
         state.user.readingSeconds = Math.max(0, Number(state.user.readingSeconds || 0)) + elapsedSeconds;
         saveState();
-        readerApi("/members/activity", {
+        readerApi("/Wanderers/activity", {
           method: "PATCH",
           body: JSON.stringify({ readingSeconds: state.user.readingSeconds })
-        }).then(result => { if (result.member) currentServerMember = result.member; })
+        }).then(result => { if (result.Wanderer) currentServerMember = result.Wanderer; })
           .catch(error => console.warn("NOCTERRA reading duration sync:", error));
       }
       checkScheduleReminders(null, false);
