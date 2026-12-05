@@ -4165,7 +4165,7 @@ footer { background:transparent !important; }
                       ${realm.image ? `<div class="upcoming-realm-art"><img src="${escapeHtml(realm.image)}" alt="Cover ${escapeHtml(realm.title || 'Upcoming Realm')}" loading="lazy"></div>` : ""}
                       <div class="upcoming-realm-copy">
                         <h3 class="font-literary font-bold">${escapeHtml(realm.title || "Unnamed Realm")}</h3>
-                        <p class="text-sec">${escapeHtml(realm.description || "A new world is being prepared behind the mist.")}</p>
+                        <p class="text-sec">${escapeHtml(realm.description || "Sebuah dunia baru sedang dipersiapkan di balik kabut.")}</p>
                       </div>
                     </div>
                   </article>
@@ -4596,7 +4596,7 @@ footer { background:transparent !important; }
                         <span class="text-xs font-bold truncate">${escapeHtml(state.user.penName)}</span>
                         <span class="px-1.5 py-0.5 rounded text-[9px] font-bold" style="background-color:${userTier.badgeBg}; color:${userTier.badgeText};">${userTier.name}</span>
                       </div>
-                      <div class="text-[11px] text-mut mt-0.5">${userReadCount.toLocaleString("id-ID")} bab dibaca • ${getReaderProgress(userReadCount).xp.toLocaleString("id-ID")} Resonance Points</div>
+                      <div class="text-[11px] text-mut mt-0.5">${userReadCount.toLocaleString("id-ID")} Chapters Read • ${getReaderProgress(userReadCount).xp.toLocaleString("id-ID")} Resonance Points</div>
                       <div class="text-[10px] text-acc font-semibold">Tier ${getReaderProgress(userReadCount).tier.roman || getReaderProgress(userReadCount).tier.tier} • ${getReaderProgress(userReadCount).tier.name}</div>
                     </div>
                   </div>
@@ -4606,7 +4606,7 @@ footer { background:transparent !important; }
                   </div>
                 </div>
                 <div class="pt-2.5 border-t border-sub flex items-center justify-between text-[11px]">
-                  <span class="text-sec">${nextTier ? `Sisa <strong>${remainingChaps.toLocaleString("id-ID")} bab</strong> lagi menuju <strong>${nextTier.name}</strong>` : "Kamu telah mencapai gelar tertinggi di NOCTERRA."}</span>
+                  <span class="text-sec">${nextTier ? `Tinggal <strong>${remainingChaps.toLocaleString("id-ID")} chapter</strong> lagi untuk mencapai <strong>${nextTier.name}</strong>` : "Kamu telah mencapai gelar tertinggi di NOCTERRA."}</span>
                 </div>
               </div>
             ` : `
@@ -4684,7 +4684,7 @@ footer { background:transparent !important; }
             ${renderLoginGuideNotice()}
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-widest text-acc">WANDERER IDENTITY</span>
-              <h1 class="font-literary text-3xl font-bold text-acc">Member Account</h1>
+              <h1 class="font-literary text-3xl font-bold text-acc">Wanderer Record</h1>
               <p class="text-xs text-sec mt-1 leading-relaxed">
                 Bangun identitas pembacamu melalui nama pena dan sigil. Dari Character Record, kamu dapat mengelola profil, memantau progres membaca, menyimpan novel, dan melihat aktivitasmu di NOCTERRA.
               </p>
@@ -4770,7 +4770,7 @@ footer { background:transparent !important; }
         <main class="px-4 pt-4 space-y-5 flex-1 member-archive">
           ${currentServerIsAdmin === true ? `
             <div class="p-3 rounded-xl surface border-str flex items-center justify-between gap-3">
-              <div class="min-w-0"><div class="text-[10px] uppercase tracking-widest text-acc font-bold">Reader Mode</div><div class="text-xs text-sec">Signed in as ${escapeHtml(state.user.penName || "Members")}</div></div>
+              <div class="min-w-0"><div class="text-[10px] uppercase tracking-widest text-acc font-bold">Reader Mode</div><div class="text-xs text-sec">Signed in as ${escapeHtml(state.user.penName || "Wanderer")}</div></div>
               <button type="button" data-action="switch-account-mode" data-mode="admin" class="shrink-0 px-3 py-2 rounded-lg btn-accent text-[11px] font-semibold">Enter Admin Mode</button>
             </div>
           ` : ""}
@@ -4798,9 +4798,9 @@ footer { background:transparent !important; }
 
           <section class="grid grid-cols-4 gap-2 member-stat-grid" aria-label="Member statistics">
             <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Resonance</div><div class="font-literary text-2xl font-bold text-acc mt-1">${getReaderProgress(readCount).xp.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Points</div></div>
-            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Chronicle</div><div class="font-literary text-2xl font-bold mt-1">${readCount.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Chapters</div></div>
+            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Chapters Read</div><div class="font-literary text-2xl font-bold mt-1">${readCount.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Chapters</div></div>
             <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Realms</div><div class="font-literary text-2xl font-bold mt-1">${state.user.bookmarks.filter(nid => isUploadedNovel(state.novels.find(n => n.id === nid))).length.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Saved</div></div>
-            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Record</div><div class="font-literary text-xl font-bold mt-1">${formatMemberReadingDuration(getMemberReadingDurationSeconds())}</div><div class="text-[10px] text-mut mt-1">Read Time</div></div>
+            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Reading Time</div><div class="font-literary text-xl font-bold mt-1">${formatMemberReadingDuration(getMemberReadingDurationSeconds())}</div><div class="text-[10px] text-mut mt-1">Read Time</div></div>
           </section>
 
 
@@ -5001,7 +5001,7 @@ footer { background:transparent !important; }
         <div class="flex items-center justify-between gap-2"><div><h2 class="font-literary text-lg font-bold">NOCTERRA Member Overview</h2><p class="text-[10px] text-mut">Diperbarui ${escapeHtml(formatRelativeTime(new Date(stats.generatedAt).getTime()))}</p></div><button data-action="admin-refresh-stats" class="px-3 py-2 rounded-lg border border-str text-[11px] font-semibold">↻ Refresh</button></div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${cards.map(([label,value,icon]) => `<div class="p-3 rounded-xl surface space-y-1"><div class="text-[10px] text-mut">${label}</div><div class="font-literary text-2xl font-bold text-acc">${Number(value).toLocaleString("id-ID")}</div></div>`).join("")}</div>
         <div class="p-4 rounded-xl surface space-y-3"><h3 class="font-literary text-base font-bold">Reading Activity · 7 Days</h3><div class="grid grid-cols-7 gap-2 items-end h-32">${daily.map(day => `<div class="flex flex-col items-center justify-end h-full gap-1"><div class="text-[9px] text-sec">${Number(day.reads || 0)}</div><div class="w-full rounded-t-md" style="height:${Math.max(4, Math.round((Number(day.reads || 0)/maxReads)*76))}%;background:var(--accent-primary);opacity:.85"></div><div class="text-[8px] text-mut whitespace-nowrap">${escapeHtml(day.date || "")}</div></div>`).join("")}</div></div>
-        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Most Read Chronicles</h3>${(stats.topNovels || []).length ? stats.topNovels.map((novel,index) => `<div class="flex items-center gap-2 py-2 border-b border-sub last:border-0"><span class="text-xs font-bold text-acc w-5">${index+1}.</span><span class="text-xs flex-1">${escapeHtml(novel.title)}</span><strong class="text-xs">${Number(novel.reads || 0).toLocaleString("id-ID")} pembacaan</strong></div>`).join("") : `<p class="text-xs text-mut">Belum ada catatan pembacaan.</p>`}</div>
+        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Most Read Realms</h3>${(stats.topNovels || []).length ? stats.topNovels.map((novel,index) => `<div class="flex items-center gap-2 py-2 border-b border-sub last:border-0"><span class="text-xs font-bold text-acc w-5">${index+1}.</span><span class="text-xs flex-1">${escapeHtml(novel.title)}</span><strong class="text-xs">${Number(novel.reads || 0).toLocaleString("id-ID")} pembacaan</strong></div>`).join("") : `<p class="text-xs text-mut">Belum ada catatan pembacaan.</p>`}</div>
         <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Recent Wanderer Activity</h3>${(stats.recentActivity || []).length ? stats.recentActivity.map(item => `<div class="py-2 border-b border-sub last:border-0"><div class="text-xs font-semibold">${escapeHtml(item.penName || "Members")}</div><div class="text-[10px] text-sec">Membaca ${escapeHtml(item.novelTitle || "Novel")} · ${escapeHtml(formatRelativeTime(new Date(item.readAt).getTime()))}</div></div>`).join("") : `<p class="text-xs text-mut">Belum ada aktivitas membaca.</p>`}</div>
       </section>`;
     }
