@@ -5473,17 +5473,31 @@ footer { background:transparent !important; }
       return `
         <section class="space-y-4">
           <div class="p-3.5 rounded-xl surface space-y-2.5">
-            <label class="block text-xs font-bold uppercase tracking-wider text-sec">Select Target Novel</label>
-            <div id="admin-editor-novel-list" class="max-h-44 overflow-y-auto overflow-x-auto space-y-1.5 pr-1">
-              ${state.novels.length === 0 ? `<p class="text-xs text-mut py-2">Buat novel terlebih dahulu melalui tab 1. Realm Library.</p>` : ""}
-              ${state.novels.map(n => {
-                const active = n.id === selectedNovelId;
-                return `
-                  <button type="button" data-action="editor-select-novel" data-novel-id="${n.id}" class="w-full text-left p-2.5 rounded-lg border text-xs leading-snug whitespace-normal break-words transition-colors ${active ? 'btn-accent font-semibold' : 'border-sub bg-pri text-sec'}">
-                    ${escapeHtml(n.title)}
-                  </button>
-                `;
-              }).join("")}
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-sec">Select Target Novel</label>
+              <span class="text-[10px] text-mut">${state.novels.length} Realm</span>
+            </div>
+            <div class="rounded-xl border border-str bg-pri p-3 space-y-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[9px] uppercase tracking-wider text-mut font-bold">Currently Selected</div>
+                  <div class="text-sm font-semibold text-acc truncate">${escapeHtml(state.novels.find(n => String(n.id) === String(selectedNovelId))?.title || "Belum ada novel dipilih")}</div>
+                </div>
+                <span class="text-acc text-lg shrink-0">⌄</span>
+              </div>
+              ${state.novels.length ? `
+                <input type="search" id="editor-novel-search" value="${escapeHtml(state.editorNovelSearchQuery || "")}" placeholder="Cari judul novel..." autocomplete="off" class="w-full py-2.5 px-3 rounded-lg border border-sub bg-ele text-xs" />
+                <div id="admin-editor-novel-results" class="${state.editorNovelSearchQuery ? 'block' : 'hidden'} max-h-44 overflow-y-auto space-y-1.5">
+                  ${state.novels.filter(n => !String(state.editorNovelSearchQuery || "").trim() || n.title.toLocaleLowerCase("id-ID").includes(String(state.editorNovelSearchQuery || "").trim().toLocaleLowerCase("id-ID"))).map(n => {
+                    const active = String(n.id) === String(selectedNovelId);
+                    return `
+                      <button type="button" data-action="editor-select-novel" data-novel-id="${n.id}" class="w-full text-left p-2.5 rounded-lg border text-xs leading-snug whitespace-normal break-words ${active ? 'btn-accent font-semibold' : 'border-sub bg-ele text-sec'}">
+                        ${escapeHtml(n.title)} ${active ? '<span class="float-right">✓</span>' : ''}
+                      </button>
+                    `;
+                  }).join("") || '<p class="text-xs text-mut py-2 text-center">Novel tidak ditemukan.</p>'}
+                </div>
+              ` : '<p class="text-xs text-mut">Buat novel terlebih dahulu melalui tab 1. Realm Library.</p>'}
             </div>
 
             <div class="pt-3 mt-1 border-t border-sub space-y-2.5">
@@ -6495,6 +6509,17 @@ footer { background:transparent !important; }
           });
           const empty = document.getElementById("noct-lexicon-empty");
           if (empty) empty.classList.toggle("hidden", visible !== 0);
+        });
+      }
+
+      const editorNovelSearch = document.getElementById("editor-novel-search");
+      if (editorNovelSearch) {
+        editorNovelSearch.addEventListener("input", (e) => {
+          const pos = e.target.selectionStart;
+          state.editorNovelSearchQuery = e.target.value;
+          render();
+          const next = document.getElementById("editor-novel-search");
+          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
         });
       }
 
@@ -7819,6 +7844,7 @@ footer { background:transparent !important; }
           case "editor-select-novel": {
             const nid = actionEl.getAttribute("data-novel-id");
             state.editorSelectedNovelId = nid;
+            state.editorNovelSearchQuery = "";
             state.editorChapterListPage = 1;
             state.editorChapterListQuery = "";
             state.editingChapterId = null;
