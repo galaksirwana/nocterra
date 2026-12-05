@@ -226,15 +226,15 @@ async function readJsonWithLimit(request, maxBytes = MAX_NOVEL_REQUEST_BYTES) {
   try {
     return { body: JSON.parse(new TextDecoder().decode(bytes)) };
   } catch {
-    return { error: "Invalid JSON format." };
+    return { error: "Format data tidak valid." };
   }
 }
 
 function decodeAndValidateImage(value) {
-  if (typeof value !== "string") return { error: "Invalid image format." };
+  if (typeof value !== "string") return { error: "Format gambar tidak valid." };
 
   const match = value.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]*={0,2})$/);
-  if (!match) return { error: "Image must be a valid JPEG, PNG, or WebP." };
+  if (!match) return { error: "Gunakan gambar berformat JPEG, PNG, atau WebP." };
 
   const base64 = match[2];
   if (!base64 || base64.length % 4 !== 0 || base64.length > Math.ceil(MAX_COVER_BYTES / 3) * 4) {
@@ -245,7 +245,7 @@ function decodeAndValidateImage(value) {
   try {
     binary = atob(base64);
   } catch {
-    return { error: "Invalid image data." };
+    return { error: "Data gambar tidak valid." };
   }
 
   if (binary.length === 0 || binary.length > MAX_COVER_BYTES) {
@@ -262,7 +262,7 @@ function decodeAndValidateImage(value) {
     String.fromCharCode(byte(8), byte(9), byte(10), byte(11)) === "WEBP";
 
   if (!isJpeg && !isPng && !isWebp) {
-    return { error: "File content does not match the selected image format." };
+    return { error: "Isi file tidak sesuai dengan format gambar yang dipilih." };
   }
 
   const bytes = new Uint8Array(binary.length);
@@ -385,8 +385,8 @@ function chapterPatchToRow(body) {
 
 async function requireAdmin(request, env) {
   const user = await authenticate(request, env);
-  if (!user) return { error: json({ error: "Unauthorized" }, 401) };
-  if (!(await isAdmin(env, user.id))) return { error: json({ error: "Forbidden" }, 403) };
+  if (!user) return { error: json({ error: "Akses tidak terautentikasi." }, 401) };
+  if (!(await isAdmin(env, user.id))) return { error: json({ error: "Akses ditolak." }, 403) };
   return { user };
 }
 
@@ -598,7 +598,7 @@ export default {
     const url = new URL(request.url);
 
     if (request.headers.get("Origin") && headers["Access-Control-Allow-Origin"] === "null") {
-      return json({ error: "Origin not allowed" }, 403, headers);
+      return json({ error: "Asal permintaan tidak diizinkan." }, 403, headers);
     }
 
     if (request.method === "OPTIONS") {
@@ -606,7 +606,7 @@ export default {
     }
 
     if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
-      return json({ error: "Server configuration missing" }, 500, headers);
+      return json({ error: "Konfigurasi server belum lengkap." }, 500, headers);
     }
 
     const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -634,7 +634,7 @@ export default {
         );
         return json({ url: publicUrl }, 201, headers);
       } catch (error) {
-        return json({ error: "Failed to upload image.", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal mengunggah gambar.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -647,10 +647,10 @@ export default {
         const subject = typeof body.subject === "string" ? body.subject.trim() : "";
         const message = typeof body.message === "string" ? body.message.trim() : "";
         if (!subject || subject.length > 160) {
-          return json({ error: "Subject is required and max 160 characters." }, 400, headers);
+          return json({ error: "Subjek wajib diisi dan maksimal 160 karakter." }, 400, headers);
         }
         if (!message || message.length > 5000) {
-          return json({ error: "Message is required and max 5,000 characters." }, 400, headers);
+          return json({ error: "Pesan wajib diisi dan maksimal 5.000 karakter." }, 400, headers);
         }
         if (name.length > 80) {
           return json({ error: "Nama maksimal 80 karakter." }, 400, headers);
@@ -683,7 +683,7 @@ export default {
         }));
         return json({ complaints }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load reports." }, 502, headers);
+        return json({ error: "Gagal memuat laporan." }, 502, headers);
       }
     }
 
@@ -691,13 +691,13 @@ export default {
       const auth = await requireAdmin(request, env);
       if (auth.error) return withCors(auth.error, headers);
       const id = decodeURIComponent(path.slice("/admin/complaints/".length));
-      if (!/^\d+$/.test(id)) return json({ error: "Invalid report ID." }, 400, headers);
+      if (!/^\d+$/.test(id)) return json({ error: "ID laporan tidak valid." }, 400, headers);
       try {
         const response = await supabaseRequest(env, `/rest/v1/complaints?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
         if (!response.ok) throw new Error(`complaint_delete_${response.status}`);
         return json({ success: true }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to delete report." }, 502, headers);
+        return json({ error: "Gagal menghapus laporan." }, 502, headers);
       }
     }
 
@@ -712,14 +712,14 @@ export default {
         }
         return json({ status: "connected", service: "NOCTERRA API" }, 200, headers);
       } catch {
-        return json({ status: "error", message: "Supabase connection failed" }, 502, headers);
+        return json({ status: "error", message: "Koneksi database gagal." }, 502, headers);
       }
     }
 
     if (path === "/auth/me" && request.method === "GET") {
       try {
         const user = await authenticate(request, env);
-        if (!user) return json({ error: "Unauthorized" }, 401, headers);
+        if (!user) return json({ error: "Akses tidak terautentikasi." }, 401, headers);
 
         const [member, admin] = await Promise.all([
           findMember(env, user.id),
@@ -733,17 +733,17 @@ export default {
           isAdmin: admin
         }, 200, headers);
       } catch (error) {
-        return json({ error: "Account verification failed", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Verifikasi akun gagal.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
     if (path === "/members/profile" && request.method === "POST") {
       try {
         const user = await authenticate(request, env);
-        if (!user) return json({ error: "Unauthorized" }, 401, headers);
+        if (!user) return json({ error: "Akses tidak terautentikasi." }, 401, headers);
 
         if (await isAdmin(env, user.id)) {
-          return json({ error: "An administrator account cannot be registered as a member." }, 403, headers);
+          return json({ error: "Akun administrator tidak dapat didaftarkan sebagai member." }, 403, headers);
         }
 
         const body = await request.json().catch(() => null);
@@ -753,11 +753,11 @@ export default {
         const emblem = typeof body?.emblem === "string" ? body.emblem.trim() : "quill";
 
         if (!validPenName(penName)) {
-          return json({ error: "Pen name must be 3-24 characters and contain only letters, numbers, and spaces." }, 400, headers);
+          return json({ error: "Pen Name harus terdiri dari 3–24 karakter dan hanya boleh berisi huruf, angka, serta spasi." }, 400, headers);
         }
 
         if (!ALLOWED_EMBLEMS.has(emblem)) {
-          return json({ error: "Invalid profile emblem." }, 400, headers);
+          return json({ error: "Profile Sigil tidak valid." }, 400, headers);
         }
 
         const existing = await findMember(env, user.id);
@@ -768,7 +768,7 @@ export default {
           `/rest/v1/members?pen_name=ilike.${encodeURIComponent(penName)}&select=id&limit=1`
         );
         if (!duplicateResponse.ok) {
-          return json({ error: "Failed to check pen name", httpStatus: duplicateResponse.status }, 502, headers);
+          return json({ error: "Gagal memeriksa ketersediaan Pen Name.", httpStatus: duplicateResponse.status }, 502, headers);
         }
         if ((await duplicateResponse.json()).length > 0) {
           return json({ error: "Nama pena sudah digunakan" }, 409, headers);
@@ -798,13 +798,13 @@ export default {
           if (insertResponse.status === 409 || databaseError?.code === "23505") {
             return json({ error: "Nama pena sudah digunakan." }, 409, headers);
           }
-          return json({ error: "Failed to create member profile", httpStatus: insertResponse.status, detail: resultText.slice(0, 400) }, 502, headers);
+          return json({ error: "Gagal membuat profil member.", httpStatus: insertResponse.status, detail: resultText.slice(0, 400) }, 502, headers);
         }
 
         const rows = resultText ? JSON.parse(resultText) : [];
         return json({ success: true, member: rows[0] || null }, 201, headers);
       } catch (error) {
-        return json({ error: "Profile creation failed", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Pembuatan profil gagal.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -815,8 +815,8 @@ export default {
         const body = await request.json().catch(() => null);
         const penName = typeof body?.pen_name === "string" ? body.pen_name.trim().replace(/\s+/gu, " ") : auth.member.pen_name;
         const emblem = typeof body?.emblem === "string" ? body.emblem.trim() : (auth.member.emblem || "quill");
-        if (!validPenName(penName)) return json({ error: "Pen name must be 3-24 characters and contain only letters, numbers, and spaces." }, 400, headers);
-        if (!ALLOWED_EMBLEMS.has(emblem)) return json({ error: "Invalid profile emblem." }, 400, headers);
+        if (!validPenName(penName)) return json({ error: "Pen Name harus terdiri dari 3–24 karakter dan hanya boleh berisi huruf, angka, serta spasi." }, 400, headers);
+        if (!ALLOWED_EMBLEMS.has(emblem)) return json({ error: "Profile Sigil tidak valid." }, 400, headers);
 
         const nameChanged = penName.toLocaleLowerCase() !== String(auth.member.pen_name || "").toLocaleLowerCase();
         if (nameChanged) {
@@ -826,7 +826,7 @@ export default {
             return json({ error: `Nama pena hanya dapat diganti sekali setiap 30 hari. Kamu dapat menggantinya lagi pada ${new Date(nextAllowed).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "long", timeStyle: "short" })}.`, next_change_at: new Date(nextAllowed).toISOString() }, 429, headers);
           }
           const duplicateResponse = await supabaseRequest(env, `/rest/v1/members?pen_name=ilike.${encodeURIComponent(penName)}&id=neq.${encodeURIComponent(auth.member.id)}&select=id&limit=1`);
-          if (!duplicateResponse.ok) return json({ error: "Failed to check pen name", httpStatus: duplicateResponse.status }, 502, headers);
+          if (!duplicateResponse.ok) return json({ error: "Gagal memeriksa ketersediaan Pen Name.", httpStatus: duplicateResponse.status }, 502, headers);
           if ((await duplicateResponse.json()).length) return json({ error: "Nama pena sudah digunakan." }, 409, headers);
         }
 
@@ -841,18 +841,18 @@ export default {
           body: JSON.stringify(update)
         });
         const savedText = await saved.text();
-        if (!saved.ok) return json({ error: "Failed to save profile changes", httpStatus: saved.status, detail: savedText.slice(0, 300) }, 502, headers);
+        if (!saved.ok) return json({ error: "Gagal menyimpan perubahan profil.", httpStatus: saved.status, detail: savedText.slice(0, 300) }, 502, headers);
         const rows = savedText ? JSON.parse(savedText) : [];
         return json({ success: true, member: rows[0] || null }, 200, headers);
       } catch (error) {
-        return json({ error: "Profile update failed", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Pembaruan profil gagal.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
     if (path === "/members/public-profile" && request.method === "GET") {
       try {
         const penName = (url.searchParams.get("pen_name") || "").trim().replace(/\s+/gu, " ");
-        if (!penName || penName.length > 24) return json({ error: "Invalid member name." }, 400, headers);
+        if (!penName || penName.length > 24) return json({ error: "Nama member tidak valid." }, 400, headers);
         const matches = await readRows(env, "members", `select=id,pen_name,emblem,read_count,read_chapter_ids&pen_name=ilike.${encodeURIComponent(penName)}&limit=1`);
         const member = matches[0];
         if (!member) return json({ error: "Profil member tidak ditemukan." }, 404, headers);
@@ -873,7 +873,7 @@ export default {
 
         return json({ profile: { penName: member.pen_name, emblem: member.emblem || "quill", readCount: count, rank } }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load member profile.", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal memuat profil member.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -908,7 +908,7 @@ export default {
           }).sort((a,b) => b.readCount - a.readCount || a.penName.localeCompare(b.penName, "id")).slice(0,100);
           return json({ period: requestedPeriod, days, leaderboard }, 200, { ...headers, "Cache-Control": "no-store" });
         } catch (error) {
-          return json({ error: "Failed to load periodic leaderboard", detail: String(error.message || "") }, 502, headers);
+          return json({ error: "Gagal memuat leaderboard berkala.", detail: String(error.message || "") }, 502, headers);
         }
       }
       try {
@@ -940,7 +940,7 @@ export default {
 
         return json({ leaderboard: entries }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load leaderboard", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal memuat leaderboard.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -953,7 +953,7 @@ export default {
       try {
         const chapterId = decodeURIComponent(chapterContentMatch[1]);
         if (!chapterId || chapterId.length > 200) {
-          return json({ error: "Invalid chapter ID." }, 400, headers);
+          return json({ error: "ID chapter tidak valid." }, 400, headers);
         }
 
         let authorized = false;
@@ -974,7 +974,7 @@ export default {
         );
         const chapterRow = chapterRows[0];
         if (!chapterRow || chapterRow.is_draft === true) {
-          return json({ error: "Chapter not found or not yet published." }, 404, headers);
+          return json({ error: "Chapter tidak ditemukan atau belum diterbitkan." }, 404, headers);
         }
 
         let guestCount = null;
@@ -996,7 +996,7 @@ export default {
             const responseHeaders = { ...headers, "Cache-Control": "private, no-store" };
             if (setCookie) responseHeaders["Set-Cookie"] = setCookie;
             return json({
-              error: "The 5 free chapters limit has been reached. Sign in or register as a Member to continue reading.",
+              error: "Batas 5 chapter gratis telah tercapai. Masuk atau daftar sebagai member untuk melanjutkan membaca.",
               reason: decision?.reason || "guest_limit_reached",
               readCount: guestCount,
               limit: 5
@@ -1015,7 +1015,7 @@ export default {
       } catch (error) {
         const responseHeaders = { ...headers, "Cache-Control": "no-store" };
         if (setCookie) responseHeaders["Set-Cookie"] = setCookie;
-        return json({ error: "Failed to verify chapter access.", detail: String(error.message || "") }, 502, responseHeaders);
+        return json({ error: "Gagal memverifikasi akses chapter.", detail: String(error.message || "") }, 502, responseHeaders);
       }
     }
 
@@ -1036,7 +1036,7 @@ export default {
         const counts = Object.fromEntries([...readersByNovel.entries()].map(([id, readers]) => [id, readers.size]));
         return json({ counts }, 200, { ...headers, "Cache-Control": "public, max-age=300" });
       } catch (error) {
-        return json({ error: "Failed to load novel reader counts.", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal memuat jumlah pembaca novel.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1084,7 +1084,7 @@ export default {
         }, 200, headers);
       } catch (error) {
         return json({
-          error: "Failed to load library",
+          error: "Gagal memuat pustaka.",
           detail: String(error.message || "")
         }, 502, headers);
       }
@@ -1123,7 +1123,7 @@ export default {
           if (!Object.keys(row).length) return json({ error: "Tidak ada perubahan." }, 400, headers);
           row.updated_at = new Date().toISOString();
           const rows = await writeRow(env, "upcoming_realms", "PATCH", row, id);
-          if (!rows.length) return json({ error: "Project not found." }, 404, headers);
+          if (!rows.length) return json({ error: "Proyek tidak ditemukan." }, 404, headers);
           const item = rows[0]; return json({ realm: { id: item.id, title: item.title, description: item.description || "", image: item.image || "", status: item.status } }, 200, headers);
         }
         if (id && request.method === "DELETE") {
@@ -1131,7 +1131,7 @@ export default {
           if (!response.ok) throw new Error(`upcoming_realms_delete_${response.status}`);
           return json({ success: true }, 200, headers);
         }
-        return json({ error: "Method not allowed" }, 405, headers);
+        return json({ error: "Metode permintaan tidak diizinkan." }, 405, headers);
       } catch (error) {
         return json({ error: "Pengelolaan Upcoming Realms gagal", detail: String(error.message || "") }, 502, headers);
       }
@@ -1203,7 +1203,7 @@ export default {
           recentActivity
         }, 200, headers);
       } catch (error) {
-        return json({ error: "Failed to load admin statistics", detail: String(error.message || "") }, 502, headers);
+        return json({ error: "Gagal memuat statistik admin.", detail: String(error.message || "") }, 502, headers);
       }
     }
 
@@ -1221,7 +1221,7 @@ export default {
           const row = novelToRow(body);
 
           if (!row.id || !row.title || !row.author) {
-            return json({ error: "ID, title, and author are required." }, 400, headers);
+            return json({ error: "ID, judul, dan author wajib diisi." }, 400, headers);
           }
 
           const archiveNumberResponse = await supabaseRequest(env, "/rest/v1/rpc/nocterra_next_archive_number", {
@@ -1267,11 +1267,11 @@ export default {
           if (beforeNovel?.archive_number != null) row.lore_designation = realmDesignationForNumber(beforeNovel.archive_number);
 
           if (!Object.keys(row).length) {
-            return json({ error: "No changes were sent." }, 400, headers);
+            return json({ error: "Tidak ada perubahan yang dikirim." }, 400, headers);
           }
 
           const rows = await writeRow(env, "novels", "PATCH", row, id);
-          if (!rows.length) return json({ error: "Novel not found." }, 404, headers);
+          if (!rows.length) return json({ error: "Novel tidak ditemukan." }, 404, headers);
 
           const updatedNovel = rows[0];
           if (beforeNovel?.is_draft === true && updatedNovel.is_draft === false) {
@@ -1350,7 +1350,7 @@ export default {
         return json({ chapter: mapChapter(rows[0]) }, 201, headers);
       } catch (error) {
         return json({
-          error: "Failed to save chapter",
+          error: "Gagal menyimpan chapter.",
           detail: String(error.message || "")
         }, 502, headers);
       }
@@ -1381,11 +1381,11 @@ export default {
         }
 
         if (!Object.keys(row).length) {
-          return json({ error: "No changes were sent." }, 400, headers);
+          return json({ error: "Tidak ada perubahan yang dikirim." }, 400, headers);
         }
 
         const rows = await writeRow(env, "chapters", "PATCH", row, id);
-        if (!rows.length) return json({ error: "Chapter not found." }, 404, headers);
+        if (!rows.length) return json({ error: "Chapter tidak ditemukan." }, 404, headers);
 
         const updatedChapter = rows[0];
         if (beforeChapter?.is_draft === true && updatedChapter.is_draft === false) {
@@ -1402,7 +1402,7 @@ export default {
         return json({ chapter: mapChapter(updatedChapter) }, 200, headers);
       } catch (error) {
         return json({
-          error: "Failed to update chapter",
+          error: "Gagal memperbarui chapter.",
           detail: String(error.message || "")
         }, 502, headers);
       }
@@ -1547,7 +1547,7 @@ export default {
         const deleteAll = body?.all === true;
         const chapterId = String(body?.chapterId || "").trim();
         if (!deleteAll && (!chapterId || chapterId.length > 200)) {
-          return json({ error: "Invalid chapter ID." }, 400, headers);
+          return json({ error: "ID chapter tidak valid." }, 400, headers);
         }
         const chapterFilter = deleteAll ? "" : `&chapter_id=eq.${encodeURIComponent(chapterId)}`;
         const response = await supabaseRequest(
@@ -1569,7 +1569,7 @@ export default {
         const body = await request.json().catch(() => null);
         const chapterId = String(body?.chapterId || "").trim();
         if (!chapterId || chapterId.length > 200) {
-          return json({ error: "Invalid chapter ID." }, 400, headers);
+          return json({ error: "ID chapter tidak valid." }, 400, headers);
         }
 
         const validChapter = await readRows(
@@ -1641,7 +1641,7 @@ export default {
           if (!admin) member = await findMember(env, user.id);
         }
         const chapterRows = await readRows(env, "chapters", `id=eq.${encodeURIComponent(chapterId)}&select=id,novel_id&limit=1`);
-        if (!chapterRows.length) return json({ error: "Chapter not found." }, 404, headers);
+        if (!chapterRows.length) return json({ error: "Chapter tidak ditemukan." }, 404, headers);
         const now = new Date().toISOString();
         const memberReadCount = Number(member?.read_count ?? (Array.isArray(member?.read_chapter_ids) ? member.read_chapter_ids.length : 0));
         const row = {
@@ -1792,7 +1792,7 @@ export default {
         const index = replies.findIndex(reply => String(reply.id) === replyId);
         if (index < 0) return json({ error: "Reply not found." }, 404, headers);
         const reply = replies[index];
-        if (replyActionMatch[3] === "like" && request.method !== "POST") return json({ error: "Method not allowed." }, 405, headers);
+        if (replyActionMatch[3] === "like" && request.method !== "POST") return json({ error: "Metode permintaan tidak diizinkan.." }, 405, headers);
         if (replyActionMatch[3] === "like" && request.method === "POST") {
           const likes = Array.isArray(reply.likes) ? reply.likes : [];
           const liked = likes.includes(auth.user.id);
@@ -1811,7 +1811,7 @@ export default {
             replies[index] = next;
           } else if (request.method === "DELETE") {
             replies.splice(index, 1);
-          } else return json({ error: "Method not allowed." }, 405, headers);
+          } else return json({ error: "Metode permintaan tidak diizinkan.." }, 405, headers);
         }
         const updated = await supabaseRequest(env, `/rest/v1/reader_comments?id=eq.${encodeURIComponent(commentId)}`, { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify({ replies }) });
         const raw = await updated.text();
@@ -1837,7 +1837,7 @@ export default {
             patch.text = text;
           }
           if (Object.prototype.hasOwnProperty.call(body || {}, "isSpoiler")) patch.is_spoiler = body.isSpoiler === true;
-          if (!Object.keys(patch).length) return json({ error: "No changes were sent." }, 400, headers);
+          if (!Object.keys(patch).length) return json({ error: "Tidak ada perubahan yang dikirim." }, 400, headers);
           const updated = await writeRow(env, "reader_comments", "PATCH", patch, commentId);
           return updated.length ? json({ comment: mapReaderComment(updated[0], auth.user.id) }, 200, headers) : json({ error: "Comment not found" }, 404, headers);
         }
@@ -1846,7 +1846,7 @@ export default {
           if (!res.ok) throw new Error(`comment_delete_${res.status}`);
           return json({ success: true }, 200, headers);
         }
-        return json({ error: "Method not allowed" }, 405, headers);
+        return json({ error: "Metode permintaan tidak diizinkan." }, 405, headers);
       } catch (error) {
         return json({ error: "Operasi komentar gagal", detail: String(error.message || "") }, 502, headers);
       }
