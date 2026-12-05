@@ -10,18 +10,31 @@
     html, body { width:100%; max-width:100%; overflow-x:hidden; }
     #app, #main-app, .app-shell { min-width:0; max-width:100%; }
 
-    .realm-detail-page { max-width: 760px; width: 100%; margin-inline: auto; }
-    .realm-folio-label { max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8px; letter-spacing: .13em; color: var(--accent-primary); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 7px 10px; }
-    .realm-detail-hero { background: radial-gradient(ellipse at 50% 8%, color-mix(in srgb, var(--accent-primary) 13%, transparent), transparent 58%), var(--bg-surface); }
+    .realm-detail-page { max-width: 980px; width: 100%; margin-inline: auto; }
+    .realm-folio-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; letter-spacing: .035em; font-weight: 650; color: var(--accent-primary); }
+    .realm-detail-hero { background: radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--accent-primary) 10%, transparent), transparent 55%), var(--bg-surface); }
     .realm-detail-cover { box-shadow: 0 10px 28px rgba(0,0,0,.24); border: 1px solid var(--border-strong); }
     .realm-cover-frame { position:relative; flex:0 0 auto; }
-    .realm-detail-info { min-height:100%; display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
-    .realm-detail-action { margin-top:auto; padding-top:8px; }
-.realm-tag { font-size: 9px; line-height: 1.2; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border-subtle); color: var(--text-secondary); background: var(--bg-elevated); }
-    .realm-primary-action { color: var(--accent-contrast); background: linear-gradient(110deg,var(--accent-primary),var(--accent-secondary,var(--accent-primary))); border: 1px solid var(--border-strong); }
-    .realm-save-action { border: 1px solid var(--accent-primary); color: var(--text-primary); background: var(--bg-elevated); }
+    .realm-detail-info { min-height:100%; display:flex; flex-direction:column; justify-content:flex-start; min-width:0; gap:14px; }
+    .realm-detail-identity { color:var(--accent-primary); font-size:12px; font-weight:650; line-height:1.35; }
+    .realm-detail-title { font-size:clamp(21px,3.2vw,34px)!important; line-height:1.12!important; }
+    .realm-detail-author { font-size:clamp(13px,1.7vw,17px)!important; }
+    .realm-detail-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:4px; }
+    .realm-tag { font-size:clamp(11px,1.35vw,14px); line-height:1.2; padding:7px 12px; border-radius:999px; border:1px solid var(--border-strong); color:var(--text-secondary); background:transparent; }
+    .realm-detail-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 9px; color:var(--text-secondary); font-size:clamp(11px,1.35vw,14px); font-weight:550; }
+    .realm-detail-meta-dot { color:var(--accent-primary); }
+    .realm-primary-action { color: var(--accent-contrast); background: linear-gradient(110deg,var(--accent-primary),var(--accent-secondary,var(--accent-primary))); border: 1px solid var(--border-strong); min-height:58px; font-size:clamp(14px,1.8vw,18px)!important; }
+    .realm-save-action { min-height:54px; border: 1px solid var(--accent-primary); color: var(--accent-primary); background: transparent; font-size:clamp(14px,1.7vw,17px)!important; }
     .realm-save-action.is-saved { color: var(--accent-primary); background: var(--accent-soft); }
     .realm-section-divider { display:flex; align-items:center; gap:9px; color:var(--accent-primary); font-size:9px; letter-spacing:.22em; font-weight:800; justify-content:center; }
+    @media(max-width:560px) {
+      .realm-detail-page { padding-left:10px!important; padding-right:10px!important; gap:12px!important; }
+      .realm-detail-hero { padding:12px!important; border-radius:20px!important; }
+      .realm-detail-cover { width:min(38vw,142px)!important; }
+      .realm-detail-info { gap:10px; }
+      .realm-detail-title { font-size:clamp(18px,5vw,24px)!important; }
+      .realm-tag { padding:6px 9px; font-size:10px; }
+    }
     .realm-section-divider:before,.realm-section-divider:after { content:""; height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--border-strong)); }
     .realm-section-divider:after { transform:scaleX(-1); }
     .realm-small-kicker { color:var(--accent-primary); font-size:8px; letter-spacing:.17em; font-weight:800; }
@@ -2051,6 +2064,23 @@ footer { background:transparent !important; }
         throw error;
       }
       return result;
+    }
+
+    async function ensureNovelReaderCounts() {
+      if (state.novelReaderCountsLoaded || state.novelReaderCountsLoading) return;
+      state.novelReaderCountsLoading = true;
+      try {
+        const result = await readerApi("/novel-reader-counts");
+        state.novelReaderCounts = result.counts && typeof result.counts === "object" ? result.counts : {};
+        state.novelReaderCountsLoaded = true;
+        if (state.activeTab === "detail") render();
+      } catch (error) {
+        console.warn("Novel reader counts unavailable:", error);
+        state.novelReaderCounts = state.novelReaderCounts || {};
+        state.novelReaderCountsLoaded = true;
+      } finally {
+        state.novelReaderCountsLoading = false;
+      }
     }
 
     const readerContentRequests = new Set();
@@ -4407,33 +4437,39 @@ footer { background:transparent !important; }
       const hasUnreadInfo = announcements.some(a => a.unread);
       const statusLabel = String(novel.status || "Ongoing");
       const tags = Array.isArray(novel.categories) ? novel.categories : [];
+      ensureNovelReaderCounts();
 
 
       return `
         <main class="realm-detail-page px-3 sm:px-4 pt-3 pb-5 space-y-4 flex-1">
           <div class="flex items-center justify-between gap-2">
             <button data-action="back-grand-archive" class="rounded-xl py-2 px-3 text-[11px] font-semibold border border-sub text-sec">← The Grand Archive</button>
-            <button data-action="toggle-bookmark" data-novel-id="${novel.id}" class="realm-save-action rounded-xl py-2 px-3 text-[11px] font-bold ${isBookmarked ? 'is-saved' : ''}">${isBookmarked ? '★ Saved Realm' : '☆ Save Realm'}</button>
           </div>
 
-          <section class="realm-detail-hero surface rounded-[22px] border border-str p-3 sm:p-4">
-            <div class="flex items-stretch gap-3.5 sm:gap-4">
+          <section class="realm-detail-hero surface rounded-[22px] border border-str p-4 sm:p-5">
+            <div class="flex items-stretch gap-3.5 sm:gap-5">
               <div class="realm-cover-frame">
                 ${renderNovelCover(novel, "realm-detail-cover w-[min(38vw,150px)] aspect-[2/3] object-cover rounded-[14px]")}
               </div>
               <div class="realm-detail-info min-w-0 flex-1 text-left pt-0.5">
-                <div class="min-w-0">
-                  <div class="realm-detail-identity">✦ ${escapeHtml(getNovelRealmMark(novel))}</div>
-                  <h1 class="realm-detail-title font-literary text-[18px] sm:text-xl leading-tight font-bold mt-2 break-words">${escapeHtml(novel.title)}</h1>
-                  <p class="realm-detail-author text-[11px] text-sec mt-1">Author: <span class="font-semibold text-acc">${escapeHtml(novel.author || "Unknown Author")}</span></p>
+                <div class="min-w-0 space-y-2.5">
+                  <div class="realm-detail-identity">${escapeHtml(getNovelRealmMark(novel))}</div>
+                  <h1 class="realm-detail-title font-literary font-bold break-words">${escapeHtml(novel.title)}</h1>
+                  <p class="realm-detail-author text-sec">by <span class="font-semibold text-pri">${escapeHtml(novel.author || "Unknown Author")}</span></p>
                 </div>
-                <div class="realm-detail-action w-full">
-                  ${(() => { const lastRead = state.user.lastRead?.novelId === novel.id ? state.user.lastRead : null; const nextChapter = lastRead ? getSortedChaptersForNovel(novel.id, false).find(ch => Number(ch.number) > Number(state.chapters.find(x => x.id === lastRead.chapterId)?.number || 0)) : null; const target = nextChapter || (lastRead ? state.chapters.find(ch => ch.id === lastRead.chapterId) : getSortedChaptersForNovel(novel.id, false).slice().sort((a,b) => Number(a.number) - Number(b.number))[0]); return target ? `<button data-action="open-reader" data-chapter-id="${target.id}" class="realm-primary-action rounded-lg py-2 px-3 text-[10px] font-bold text-center leading-snug inline-flex flex-col items-center justify-center w-full"><span>${lastRead ? 'Continue Reading' : 'Begin Reading'}</span><span class="text-[9px] font-medium opacity-90 mt-0.5">Bab ${escapeHtml(String(target.number))}</span></button>` : `<button disabled class="realm-primary-action rounded-lg py-2 px-3 text-[10px] font-bold opacity-50 w-full">No Published Chapter</button>`; })()}
+                ${tags.length ? `<div class="realm-detail-tags">${tags.map(tag => `<span class="realm-tag">${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
+                <div class="realm-detail-meta">
+                  <span>${escapeHtml(statusLabel)}</span><span class="realm-detail-meta-dot">•</span>
+                  <span>${allChaps.length.toLocaleString("id-ID")} Chapters</span><span class="realm-detail-meta-dot">•</span>
+                  <span>${Number(state.novelReaderCounts?.[String(novel.id)] || 0).toLocaleString("id-ID")} Readers</span>
                 </div>
               </div>
             </div>
-
           </section>
+
+          ${(() => { const lastRead = state.user.lastRead?.novelId === novel.id ? state.user.lastRead : null; const nextChapter = lastRead ? getSortedChaptersForNovel(novel.id, false).find(ch => Number(ch.number) > Number(state.chapters.find(x => x.id === lastRead.chapterId)?.number || 0)) : null; const target = nextChapter || (lastRead ? state.chapters.find(ch => ch.id === lastRead.chapterId) : getSortedChaptersForNovel(novel.id, false).slice().sort((a,b) => Number(a.number) - Number(b.number))[0]); return target ? `<button data-action="open-reader" data-chapter-id="${target.id}" class="realm-primary-action rounded-xl px-4 py-3 font-bold text-center inline-flex items-center justify-center gap-2 w-full"><span>${lastRead ? 'Continue Reading' : 'Begin Reading'}</span><span class="opacity-90">·</span><span>Chapter ${escapeHtml(String(target.number))}</span></button>` : `<button disabled class="realm-primary-action rounded-xl px-4 py-3 font-bold opacity-50 w-full">No Published Chapter</button>`; })()}
+
+          <button data-action="toggle-bookmark" data-novel-id="${novel.id}" class="realm-save-action rounded-xl py-3 px-4 w-full font-bold inline-flex items-center justify-center gap-2 ${isBookmarked ? 'is-saved' : ''}"><span aria-hidden="true">${isBookmarked ? '♥' : '♡'}</span><span>${isBookmarked ? 'Saved Realm' : 'Save Realm'}</span></button>
 
           <section class="surface rounded-2xl border border-sub p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2"><h2 class="font-literary text-base font-bold text-acc tracking-wide">Realm Overview</h2><span class="realm-small-kicker">THE ARCHIVE RECORD</span></div>
