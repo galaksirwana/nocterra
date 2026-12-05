@@ -68,7 +68,7 @@
   <meta id="og-url" property="og:url" content="https://nocterra.pages.dev/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="NOCTERRA — Takhta di Bawah Gerhana" />
-  <meta name="twitter:description" content="Countless Realms. Endless Stories. One Eternal Nexus." />
+  <meta name="twitter:description" content="Sembilan Sumpah. Seribu Kisah. Satu Gerhana yang Tak Bernama." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -85,9 +85,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-primary: #F7F5F0;
-      --bg-surface: #FFFFFF;
-      --bg-elevated: #ECE8DF;
+      --bg-primary: #08090D;
+      --bg-surface: #10131A;
+      --bg-elevated: #181D27;
       --border-subtle: #D5D0C5;
       --border-strong: #B0A99B;
       --text-primary: #161513;
@@ -1692,9 +1692,6 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
         pageTitle = "Arsip Nadir — NOCTERRA";
       } else if (state.activeTab === "peringkat") {
         pageTitle = "Takhta Para Saksi — NOCTERRA";
-      } else if (state.activeTab === "percakapan") {
-        pageTitle = "Majelis Nadir — NOCTERRA";
-        pageDesc = "A community space for Para Penempuh to chat and share knowledge.";
       } else if (state.activeTab === "codex") {
         pageTitle = "Kitab Sumpah — Lore of NOCTERRA";
         pageDesc = "NOCTERRA platform mythology, Nexus principles, and the ten-volume Codex.";
@@ -1906,7 +1903,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       { id: "deep-chronicle", name: "Deep Chronicle", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
       { id: "realm-keeper", name: "Penjaga Ranah", desc: "Menyimpan 5 Realm ke Ranah Tersimpan.", metric: "saved", goal: 5, mark: "⌑" },
       { id: "first-voice", name: "First Voice", desc: "Mengirim komentar pertama pada chapter.", metric: "comments", goal: 1, mark: "✧" },
-      { id: "gathering-presence", name: "Jejak di Balairung", desc: "Mengirim 10 komentar yang tercatat.", metric: "comments", goal: 10, mark: "☽" },
+      { id: "gathering-presence", name: "Jejak Marginalia", desc: "Meninggalkan 10 catatan pada kisah yang dibaca.", metric: "comments", goal: 10, mark: "☽" },
       { id: "kindred-response", name: "Kindred Response", desc: "Memberikan 5 balasan yang tercatat.", metric: "replies", goal: 5, mark: "❂" }
     ];
     const NOCTERRA_EPITHETS = [
@@ -1914,7 +1911,6 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       { id: "realm-walker", name: "The Penjelajah Ranah", desc: "Diberikan setelah menyimpan 10 Realm.", metric: "saved", goal: 10 },
       { id: "archive-voice", name: "The Archive Voice", desc: "Diberikan setelah menulis 25 komentar.", metric: "comments", goal: 25 },
       { id: "steadfast-witness", name: "The Steadfast Witness", desc: "Diberikan setelah membaca 1.000 chapter.", metric: "chapters", goal: 1000 },
-      { id: "gathering-pillar", name: "Tiang Penjaga Balairung", desc: "Diberikan setelah menulis 50 komentar dan balasan.", metric: "community", goal: 50 }
     ];
     function getMemberDeedProgress(metrics) {
       return NOCTERRA_DEEDS.map(deed => ({ ...deed, value: metrics[deed.metric] || 0, earned: (metrics[deed.metric] || 0) >= deed.goal }));
@@ -5471,7 +5467,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
           <div class="p-4 rounded-xl surface space-y-3">
             <h3 class="font-literary text-lg font-bold">Moderasi Comments dan Obrolan</h3>
             <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
-              <div class="text-[11px] font-semibold text-mut">Balairung Messages (${state.chatMessages.length})</div>
+              <div class="text-[11px] font-semibold text-mut">Catatan Percakapan (${state.chatMessages.length})</div>
               ${state.chatMessages.map(m => `
                 <div class="p-2 rounded-lg border border-sub bg-pri flex items-center justify-between gap-2 text-xs">
                   <div class="min-w-0">
@@ -6134,7 +6130,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
           case "beranda": content += renderHome(); break;
           case "katalog": content += renderCatalog(); break;
           case "detail": content += renderNovelDetail(); break;
-          case "percakapan": content += renderPercakapan(); break;
+          case "percakapan": content += renderHome(); break;
           case "peringkat": content += renderLeaderboard(); break;
           case "codex": content += renderCodex(); break;
           case "lexicon": content += renderLexicon(); break;
