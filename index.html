@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head><style>
 @font-face {
   font-family: "Optimistic";
@@ -56,18 +56,18 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="mM9s-beCe7BwlTn648EgLpj3rj_71D3egCfPcLxS3lE" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>NOCTERRA — The Archive at the Edge of Sleep</title>
+  <title>NOCTERRA — Perpustakaan di Ambang Tidur</title>
   <meta id="meta-description" name="description" content="Di antara debu bintang dan halaman yang terlupakan, Nocterra menyimpan kisah-kisah yang menolak lenyap." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link id="canonical-link" rel="canonical" href="https://nocterra.pages.dev/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="NOCTERRA" />
   <meta property="og:locale" content="en_US" />
-  <meta id="og-title" property="og:title" content="NOCTERRA — The Archive at the Edge of Sleep" />
+  <meta id="og-title" property="og:title" content="NOCTERRA — Perpustakaan di Ambang Tidur" />
   <meta id="og-description" property="og:description" content="Di ambang semesta, setiap kisah menemukan tempat untuk tetap hidup." />
   <meta id="og-url" property="og:url" content="https://nocterra.pages.dev/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="NOCTERRA — A Realm Beyond the Written Word" />
+  <meta name="twitter:title" content="NOCTERRA — Rumah di Seberang Bintang Terakhir" />
   <meta name="twitter:description" content="Countless Realms. Endless Stories. One Eternal Nexus." />
   <script type="application/ld+json">
   {
@@ -816,7 +816,7 @@
     }
 
 
-    /* NOCTERRA: Endless Nexus visual system — obsidian, antique gold, crimson, and dark silver. */
+    /* NOCTERRA: Rumah di Seberang Bintang Terakhir visual system — obsidian, antique gold, crimson, and dark silver. */
     :root {
       color-scheme: dark;
       --bg-primary:#09090D;
@@ -1075,7 +1075,7 @@
     [data-theme-variant="ruby-bloom"] .upcoming-realm-banner { background:linear-gradient(90deg,#FBE2D3,#FFFAF4); }
   
 
-    /* NOCTERRA — Endless Nexus: obsidian, antique gold, crimson, and dark silver visual system. */
+    /* NOCTERRA — Rumah di Seberang Bintang Terakhir: obsidian, antique gold, crimson, and dark silver visual system. */
     [data-theme="nocterra"][data-theme-variant="nocterra"] {
       color-scheme: dark;
       --bg-primary:#0B0809; --bg-surface:#151011; --bg-elevated:#211719;
@@ -1563,6 +1563,25 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
  @keyframes noctera-arrival { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
 }
 </style>
+
+  <style id="nocterra-requiem-total-identity">
+    :root { --bg-primary:#09090D; --bg-surface:#111117; --bg-elevated:#191720; --border-subtle:#302633; --border-strong:#765A2A; --text-primary:#F0EDF4; --text-secondary:#C4BDCA; --text-muted:#918997; --accent-primary:#D4AF63; --accent-contrast:#100D12; --accent-soft:#2C271D; --font-serif:'Cormorant Garamond',Georgia,serif; --font-body-serif:'Lora',Georgia,serif; }
+    html,body,[data-theme="nocterra"] { background:#09090D!important; color:#F0EDF4!important; }
+    #main-app-header,.bottom-nav-bar,footer { background:rgba(9,9,13,.96)!important; border-color:rgba(212,175,99,.25)!important; backdrop-filter:blur(18px); }
+    .home-hero { border:1px solid #765A2A!important; background:radial-gradient(ellipse at 82% 14%,rgba(212,175,99,.18),transparent 34%),radial-gradient(ellipse at 8% 100%,rgba(111,35,54,.24),transparent 45%),linear-gradient(150deg,#19151d,#09090d 68%,#160d14)!important; }
+    .home-hero h1,.font-literary { letter-spacing:-.025em; }
+    .home-kicker,.realm-small-kicker { letter-spacing:.24em!important; }
+    .surface,.elevated,.chat-room,.realm-review-card { border-color:rgba(212,175,99,.2)!important; box-shadow:0 14px 36px rgba(0,0,0,.24); }
+    .btn-accent,.realm-primary-action { background:linear-gradient(125deg,#D8B978,#A77B36)!important; color:#100D12!important; border-color:#E5C986!important; }
+    .bottom-nav-bar { border-top:1px solid rgba(212,175,99,.28)!important; box-shadow:0 -12px 34px rgba(0,0,0,.42)!important; }
+    .bottom-nav-bar button { letter-spacing:.07em; font-size:10px!important; }
+    .home-novel-card .cover-wrap { border-color:#765A2A!important; box-shadow:0 12px 30px rgba(0,0,0,.38)!important; }
+    .story-flow-identical { font-family:var(--font-body-serif)!important; line-height:1.9!important; }
+    .realm-detail-hero { border:1px solid rgba(212,175,99,.22); }
+    ::selection { background:rgba(212,175,99,.3); color:#fff; }
+    @media(max-width:640px){ .home-hero { min-height:320px; } .bottom-nav-bar button { min-height:52px; } }
+  </style>
+
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
@@ -1617,7 +1636,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       url.searchParams.delete("chapter");
 
       let pageTitle = "NOCTERRA — A Realm Beyond the Written Word";
-      let pageDesc = "NOCTERRA adalah Endless Nexus: ruang temu bagi Realms independen, kisah, dan pengetahuan yang melampaui batas satu dunia.";
+      let pageDesc = "NOCTERRA adalah Rumah di Seberang Bintang Terakhir: ruang temu bagi Realms independen, kisah, dan pengetahuan yang melampaui batas satu dunia.";
 
       if (state.activeTab === "detail" && state.selectedNovelId) {
         const novel = state.novels.find(n => String(n.id) === String(state.selectedNovelId));
@@ -1637,17 +1656,17 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
           pageDesc = `Baca ${chapter.title}${novel ? ` dari ${novel.title}` : ""} terjemahan Bahasa Indonesia di NOCTERRA.`;
         }
       } else if (state.activeTab === "katalog") {
-        pageTitle = "The Grand Archive — NOCTERRA";
+        pageTitle = "Perpustakaan Senja — NOCTERRA";
       } else if (state.activeTab === "peringkat") {
-        pageTitle = "Hall of Ascendants — NOCTERRA";
+        pageTitle = "Balairung Para Penjaga — NOCTERRA";
       } else if (state.activeTab === "percakapan") {
-        pageTitle = "The Gathering — NOCTERRA";
-        pageDesc = "A community space for Wanderers to chat and share knowledge.";
+        pageTitle = "Balairung Abu — NOCTERRA";
+        pageDesc = "A community space for Para Pengelana to chat and share knowledge.";
       } else if (state.activeTab === "codex") {
-        pageTitle = "The Chronicles — Lore of NOCTERRA";
+        pageTitle = "Kitab Ambang — Lore of NOCTERRA";
         pageDesc = "NOCTERRA platform mythology, Nexus principles, and the ten-volume Codex.";
       } else if (state.activeTab === "lexicon") {
-        pageTitle = "The Lexicon — NOCTERRA";
+        pageTitle = "Leksikon Abu — NOCTERRA";
         pageDesc = "Official terminology, names, titles, and platform nomenclature of NOCTERRA.";
       }
 
@@ -1809,16 +1828,16 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     }
 
     const TIERS = [
-      { tier: 0, min: 0, max: 49, name: "Unmarked Wanderer", desc: "Wanderer yang baru tercatat dalam jaringan Endless Nexus.", badgeBg: "#4B454F", badgeText: "#F0EDF4", symbol: "✦" },
-      { tier: 1, min: 50, max: 149, name: "Nexus Seeker", desc: "Seeker yang mulai menjelajahi berbagai kisah di Grand Archive.", badgeBg: "#77717D", badgeText: "#F5F1F7", symbol: "◈" },
-      { tier: 2, min: 150, max: 349, name: "Gilded Wayfarer", desc: "Wayfarer yang mulai membangun jejak Resonance di antara para Wanderers.", badgeBg: "#A98235", badgeText: "#120E08", symbol: "❖" },
-      { tier: 3, min: 350, max: 699, name: "Veilbound Wanderer", desc: "Wanderer yang telah menjelajahi banyak kisah dan meninggalkan jejak yang dikenali.", badgeBg: "#66517F", badgeText: "#F5EEFF", symbol: "☽" },
+      { tier: 0, min: 0, max: 49, name: "Unmarked Pengelana", desc: "Pengelana yang baru tercatat dalam jaringan Rumah di Seberang Bintang Terakhir.", badgeBg: "#4B454F", badgeText: "#F0EDF4", symbol: "✦" },
+      { tier: 1, min: 50, max: 149, name: "Nexus Seeker", desc: "Seeker yang mulai menjelajahi berbagai kisah di Perpustakaan Senja.", badgeBg: "#77717D", badgeText: "#F5F1F7", symbol: "◈" },
+      { tier: 2, min: 150, max: 349, name: "Gilded Wayfarer", desc: "Wayfarer yang mulai membangun jejak Resonance di antara para Para Pengelana.", badgeBg: "#A98235", badgeText: "#120E08", symbol: "❖" },
+      { tier: 3, min: 350, max: 699, name: "Veilbound Pengelana", desc: "Pengelana yang telah menjelajahi banyak kisah dan meninggalkan jejak yang dikenali.", badgeBg: "#66517F", badgeText: "#F5EEFF", symbol: "☽" },
       { tier: 4, min: 700, max: 1199, name: "Crimson Keeper", desc: "Keeper yang menjaga ruang temu dan menghormati setiap Realm yang dijelajahi.", badgeBg: "#8D1729", badgeText: "#FFF0F2", symbol: "✧" },
       { tier: 5, min: 1200, max: 1999, name: "Umbral Sentinel", desc: "Sentinel yang konsisten menjaga kehadirannya di tengah luasnya Nexus.", badgeBg: "#344052", badgeText: "#EEF3FA", symbol: "⚔" },
       { tier: 6, min: 2000, max: 3199, name: "Ember Archivist", desc: "Archivist yang membantu menjaga ingatan dan penemuan dalam perjalanan membaca.", badgeBg: "#8A4B2C", badgeText: "#FFF1E6", symbol: "♨" },
-      { tier: 7, min: 3200, max: 4999, name: "Keeper of Records", desc: "Keeper of Records yang telah membangun kontribusi berarti bagi komunitas.", badgeBg: "#4E6177", badgeText: "#F0F5FB", symbol: "⌑" },
+      { tier: 7, min: 3200, max: 4999, name: "Juru Rawat Catatan", desc: "Juru Rawat Catatan yang telah membangun kontribusi berarti bagi komunitas.", badgeBg: "#4E6177", badgeText: "#F0F5FB", symbol: "⌑" },
       { tier: 8, min: 5000, max: 7499, name: "Nexus Ascendant", desc: "Ascendant yang memiliki jejak kontribusi dan Resonance yang menonjol.", badgeBg: "#B88B35", badgeText: "#120E08", symbol: "❂" },
-      { tier: 9, min: 7500, max: 1000000000, name: "Eternal Witness", desc: "Eternal Witness, penghormatan tertinggi dalam Hierarchy para Wanderers.", badgeBg: "#D5B85F", badgeText: "#17110A", symbol: "♛" }
+      { tier: 9, min: 7500, max: 1000000000, name: "Eternal Witness", desc: "Eternal Witness, penghormatan tertinggi dalam Hierarchy para Para Pengelana.", badgeBg: "#D5B85F", badgeText: "#17110A", symbol: "♛" }
     ];
 
     function getTierForCount(count) {
@@ -1832,37 +1851,37 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       return currentTierIndex < TIERS.length - 1 ? TIERS[currentTierIndex + 1] : null;
     }
 
-    // Nocterra progression: Hierarchy of the Wanderers is the sole rank ladder.
+    // Nocterra progression: Hierarchy of the Para Pengelana is the sole rank ladder.
     // Resonance is measured as 10 XP per chapter; Marks are separate milestones.
     const WANDERER_MARKS = [
-      { id: "twenty-pages", name: "First Passage", icon: "✦", desc: "Menyelesaikan 20 chapter dan memulai perjalanan di Grand Archive.", goal: 20 },
-      { id: "fifty-pages", name: "Nexus Initiate", icon: "◈", desc: "Membaca 50 chapter dari Realms di Grand Archive.", goal: 50 },
+      { id: "twenty-pages", name: "First Passage", icon: "✦", desc: "Menyelesaikan 20 chapter dan memulai perjalanan di Perpustakaan Senja.", goal: 20 },
+      { id: "fifty-pages", name: "Murid Ambang", icon: "◈", desc: "Membaca 50 chapter dari Realms di Perpustakaan Senja.", goal: 50 },
       { id: "hundred-pages", name: "Gilded Pages", icon: "❖", desc: "Membaca 100 chapter dalam perjalananmu.", goal: 100 },
       { id: "two-fifty-pages", name: "Crimson Resolve", icon: "✧", desc: "Membaca 250 chapter dan memperluas jejak penjelajahanmu.", goal: 250 },
-      { id: "five-hundred-pages", name: "Realmfarer", icon: "⚔", desc: "Membaca 500 chapter dari berbagai Realm.", goal: 500 },
+      { id: "five-hundred-pages", name: "Pengelana Ranah", icon: "⚔", desc: "Membaca 500 chapter dari berbagai Realm.", goal: 500 },
       { id: "one-thousand-pages", name: "Archive Keeper", icon: "⌑", desc: "Membaca 1.000 chapter dan menjadi penjelajah berpengalaman.", goal: 1000 },
-      { id: "two-five-thousand-pages", name: "Keeper of Records", icon: "▤", desc: "Membaca 2.500 chapter dari berbagai Realms.", goal: 2500 },
+      { id: "two-five-thousand-pages", name: "Juru Rawat Catatan", icon: "▤", desc: "Membaca 2.500 chapter dari berbagai Realms.", goal: 2500 },
       { id: "five-thousand-pages", name: "Ascendant's Mark", icon: "♜", desc: "Membaca 5.000 chapter dan memperoleh pengakuan.", goal: 5000 },
       { id: "ten-thousand-pages", name: "The Long Witness", icon: "☼", desc: "Membaca 10.000 chapter dan menjadi saksi perjalanan panjang.", goal: 10000 },
       { id: "fifteen-thousand-pages", name: "Eternal Legacy", icon: "♛", desc: "Membaca 15.000 bab dan meninggalkan warisan abadi.", goal: 15000 }
     ];
     // Deeds and Epithets are platform honours derived from verifiable member activity.
-    // They do not alter the canonical ten-step Wanderer Hierarchy.
+    // They do not alter the canonical ten-step Pengelana Hierarchy.
     const NOCTERRA_DEEDS = [
-      { id: "first-leaf", name: "First Leaf", desc: "Membaca chapter pertama di The Grand Archive.", metric: "chapters", goal: 1, mark: "✦" },
+      { id: "first-leaf", name: "First Leaf", desc: "Membaca chapter pertama di Perpustakaan Senja.", metric: "chapters", goal: 1, mark: "✦" },
       { id: "steady-reader", name: "Steady Reader", desc: "Menyelesaikan 50 chapter berbeda.", metric: "chapters", goal: 50, mark: "◈" },
       { id: "deep-chronicle", name: "Deep Chronicle", desc: "Menyelesaikan 250 chapter berbeda.", metric: "chapters", goal: 250, mark: "❖" },
-      { id: "realm-keeper", name: "Realm Keeper", desc: "Menyimpan 5 Realm ke Saved Realms.", metric: "saved", goal: 5, mark: "⌑" },
+      { id: "realm-keeper", name: "Penjaga Ranah", desc: "Menyimpan 5 Realm ke Ranah Tersimpan.", metric: "saved", goal: 5, mark: "⌑" },
       { id: "first-voice", name: "First Voice", desc: "Mengirim komentar pertama pada chapter.", metric: "comments", goal: 1, mark: "✧" },
-      { id: "gathering-presence", name: "Gathering Presence", desc: "Mengirim 10 komentar yang tercatat.", metric: "comments", goal: 10, mark: "☽" },
+      { id: "gathering-presence", name: "Balairung Presence", desc: "Mengirim 10 komentar yang tercatat.", metric: "comments", goal: 10, mark: "☽" },
       { id: "kindred-response", name: "Kindred Response", desc: "Memberikan 5 balasan yang tercatat.", metric: "replies", goal: 5, mark: "❂" }
     ];
     const NOCTERRA_EPITHETS = [
       { id: "page-turner", name: "The Page-Turner", desc: "Diberikan setelah membaca 100 chapter.", metric: "chapters", goal: 100 },
-      { id: "realm-walker", name: "The Realm-Walker", desc: "Diberikan setelah menyimpan 10 Realm.", metric: "saved", goal: 10 },
+      { id: "realm-walker", name: "The Penjelajah Ranah", desc: "Diberikan setelah menyimpan 10 Realm.", metric: "saved", goal: 10 },
       { id: "archive-voice", name: "The Archive Voice", desc: "Diberikan setelah menulis 25 komentar.", metric: "comments", goal: 25 },
       { id: "steadfast-witness", name: "The Steadfast Witness", desc: "Diberikan setelah membaca 1.000 chapter.", metric: "chapters", goal: 1000 },
-      { id: "gathering-pillar", name: "Pillar of the Gathering", desc: "Diberikan setelah menulis 50 komentar dan balasan.", metric: "community", goal: 50 }
+      { id: "gathering-pillar", name: "Pillar of the Balairung", desc: "Diberikan setelah menulis 50 komentar dan balasan.", metric: "community", goal: 50 }
     ];
     function getMemberDeedProgress(metrics) {
       return NOCTERRA_DEEDS.map(deed => ({ ...deed, value: metrics[deed.metric] || 0, earned: (metrics[deed.metric] || 0) >= deed.goal }));
@@ -2373,7 +2392,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     }
 
     async function submitRealmReview(novelId) {
-      if (!state.user.isRegistered || !currentAuthSession?.access_token) { showToast("Masuk sebagai Wanderer untuk menulis ulasan."); return; }
+      if (!state.user.isRegistered || !currentAuthSession?.access_token) { showToast("Masuk sebagai Pengelana untuk menulis ulasan."); return; }
       const field = document.getElementById("realm-review-text");
       const reviewText = String(field?.value || "").trim();
       if (reviewText.length < 10) { showToast("Ulasan minimal 10 karakter."); return; }
@@ -2416,7 +2435,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
 
     async function submitRealmRating(novelId) {
       if (!state.user.isRegistered || !currentAuthSession?.access_token) {
-        showToast("Masuk sebagai Wanderer untuk memberi Reader Rating.");
+        showToast("Masuk sebagai Pengelana untuk memberi Reader Rating.");
         return;
       }
       const rating = Number(ui.realmRatingDrafts[novelId] || 0);
@@ -2530,7 +2549,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       activeReminderNovelIds: [],
       reminderNotifiedKeys: [],
       tagline: "Di ambang semesta, kisah-kisah menolak lenyap.",
-      siteNotice: "Explore stories that survived ruin. Every manuscript is carefully translated and edited.",
+      siteNotice: "Jelajahi stories that survived ruin. Every manuscript is carefully translated and edited.",
       isAdminUnlocked: false,
       accountMode: "admin",
       adminLastActiveAt: 0,
@@ -2765,14 +2784,14 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     }
 
     const THEMES = [
-      { id: "nocterra", name: "Endless Nexus", mood: "Dark Fantasy", swatch: "#0B0809", border: "#D9AE68" },
-      { id: "crimson-dawn", name: "Crimson Dawn", mood: "Light", swatch: "#F7F5F6", border: "#A51F3D" },
-      { id: "azure-reverie", name: "Azure Reverie", mood: "Light", swatch: "#EAF3FA", border: "#8CAFCB" },
-      { id: "glass-sanctum", name: "Glass Sanctum", mood: "Light", swatch: "#F4F7F8", border: "#A8BAC3" },
-      { id: "astral-dominion", name: "Astral Dominion", mood: "Dark", swatch: "#111426", border: "#777FC0" },
-      { id: "verdant-oath", name: "Verdant Oath", mood: "Dark", swatch: "#101B18", border: "#709B83" },
-      { id: "obsidian-veil", name: "Obsidian Veil", mood: "Dark", swatch: "#100D10", border: "#92717D" },
-      { id: "lunar-eclipse", name: "Lunar Eclipse", mood: "Light", swatch: "#F0EDF5", border: "#A69BB8" }
+      { id: "nocterra", name: "Malam yang Mendengar", mood: "Obsidian · Emas Pudar", swatch: "#09090D", border: "#D9AE68" },
+      { id: "crimson-dawn", name: "Fajar di Atas Abu", mood: "Vellum · Merah Arang", swatch: "#F7F1E9", border: "#9D3548" },
+      { id: "azure-reverie", name: "Laut di Bawah Langit Mati", mood: "Biru Kelam", swatch: "#101D2B", border: "#8CAFCB" },
+      { id: "glass-sanctum", name: "Kapel Kaca", mood: "Pualam Pucat", swatch: "#F4F0E8", border: "#A8BAC3" },
+      { id: "astral-dominion", name: "Takhta Astral", mood: "Indigo · Perak", swatch: "#111426", border: "#777FC0" },
+      { id: "verdant-oath", name: "Sumpah Rimba Sunyi", mood: "Hijau Lumut", swatch: "#101B18", border: "#709B83" },
+      { id: "obsidian-veil", name: "Selubung Obsidian", mood: "Arang · Mawar Tua", swatch: "#100D10", border: "#92717D" },
+      { id: "lunar-eclipse", name: "Gerhana Tanpa Fajar", mood: "Perak Bulan", swatch: "#F0EDF5", border: "#A69BB8" }
     ];
 
     function applyTheme(themeId) {
@@ -3414,7 +3433,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       const items = [
         { id: "beranda", label: "Realm", icon: `<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>` },
         { id: "katalog", label: "Archive", icon: `<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>` },
-        { id: "percakapan", label: "Gathering", icon: `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>` },
+        { id: "codex", label: "Kitab", icon: `<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 6h16M8 8.5h8M8 12h8"/>` },
         { id: "peringkat", label: "Ranking", icon: `<path d="M8 21h8M12 17v4M7 4h10l-1 8H8L7 4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/><path d="M9 4V2h6v2"/>` },
         { id: "akun", label: "Sanctum", icon: `<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>` }
       ];
@@ -3463,22 +3482,22 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
             </div>
 
             <div class="flex items-center gap-3">
-              <button data-action="open-complaint-modal" aria-label="Email Service Desk" title="Email Service Desk" class="p-3.5 rounded-xl border border-sub bg-pri text-pri hover:bg-ele">
+              <button data-action="open-complaint-modal" aria-label="Email Balai Bantuan" title="Email Balai Bantuan" class="p-3.5 rounded-xl border border-sub bg-pri text-pri hover:bg-ele">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="w-7 h-7"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               </button>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-4 mt-5 text-xs font-medium">
-            <button data-action="nav" data-tab="beranda" class="hover:text-acc">The Dominion</button>
-            <button data-action="nav" data-tab="katalog" class="hover:text-acc">The Grand Archive</button>
-            <button data-action="nav" data-tab="codex" class="hover:text-acc">The Chronicles</button>
-            <button data-action="nav" data-tab="lexicon" class="hover:text-acc">The Lexicon</button>
-            <button data-action="nav" data-tab="peringkat" class="hover:text-acc">Hall of Ascendants</button>
-            <button data-action="nav" data-tab="percakapan" class="hover:text-acc">The Gathering</button>
-            <button data-action="nav" data-tab="privacy" class="hover:text-acc">Privacy Policy</button>
-            <button data-action="nav" data-tab="terms" class="hover:text-acc">Terms of Service</button>
-            <a href="mailto:nocterrars@gmail.com" class="hover:text-acc">Service Desk</a>
+            <button data-action="nav" data-tab="beranda" class="hover:text-acc">Ambang Nocterra</button>
+            <button data-action="nav" data-tab="katalog" class="hover:text-acc">Perpustakaan Senja</button>
+            <button data-action="nav" data-tab="codex" class="hover:text-acc">Kitab Ambang</button>
+            <button data-action="nav" data-tab="lexicon" class="hover:text-acc">Leksikon Abu</button>
+            <button data-action="nav" data-tab="peringkat" class="hover:text-acc">Balairung Para Penjaga</button>
+            <button data-action="nav" data-tab="codex" class="hover:text-acc">Kitab Ambang</button>
+            <button data-action="nav" data-tab="privacy" class="hover:text-acc">Ikrar Privasi</button>
+            <button data-action="nav" data-tab="terms" class="hover:text-acc">Ketentuan Penggunaan</button>
+            <a href="mailto:nocterrars@gmail.com" class="hover:text-acc">Balai Bantuan</a>
           </div>
 
           <div class="border-t border-sub mt-5 pt-4 text-[11px] text-mut space-y-1">
@@ -3656,18 +3675,18 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
           <div class="cover-wrap">${renderNovelCover(novel, "w-full h-full rounded-lg")}</div>
           <div class="realm-novel-mark">${escapeHtml(getNovelRealmMark(novel))}</div>
           <h3>${escapeHtml(novel.title)}</h3>
-          <p>${escapeHtml(label || novel.author || "A Realm in the Grand Archive")}</p>
+          <p>${escapeHtml(label || novel.author || "A Realm in the Perpustakaan Senja")}</p>
         </article>
       `;
     }
 
     const NOCTERRA_MITOLOGI_ENTRIES = [
       { title:"The House Beyond the Last Star", tag:"THE FIRST ACCOUNT", body:"Nocterra bukan negeri yang ditemukan dengan peta, melainkan sebuah Rumah-Arsip yang sesekali tampak di sela tidur, di antara satu detik dan detik berikutnya. Jendelanya menghadap langit yang tidak pernah sama; pintunya terbuka bagi kisah-kisah yang kehilangan jalan pulang.", detail:"Letaknya tidak dapat dipastikan. Mereka yang mengaku pernah tiba selalu mengingat lorong yang berbeda, tetapi seluruhnya bersaksi tentang lonceng yang berdentang tanpa suara." },
-      { title:"The Curators of Dust", tag:"THE KEEPERS", body:"Di dalam Rumah-Arsip tinggal para Kurator Abu: penjaga tanpa silsilah yang merawat naskah, mengikat lembaran yang tercerai, dan menyalakan lentera pada rak-rak yang hampir padam. Wajah mereka tak pernah dicatat; hanya pekerjaan mereka yang diwariskan.", detail:"Tidak diketahui apakah Kurator adalah manusia, bayang-bayang, atau ingatan yang mengambil rupa. Mereka tidak menulis akhir bagi kisah mana pun." },
-      { title:"The Unmoored Realms", tag:"WORLDS IN CUSTODY", body:"Setiap Realm adalah dunia yang utuh, dengan hukum, sejarah, dan takdir sendiri. Nocterra menyimpan jejaknya tanpa menaklukkan asal-usulnya. Sebuah kisah boleh berlayar dari mitos menuju mesin, dari kerajaan menuju bintang, tanpa harus tunduk pada satu kosmologi.", detail:"Keserupaan dua dunia bukan bukti bahwa keduanya bersaudara. Hanya naskah dan penetapan penulisnya yang berhak menyatakan hubungan kanon." },
-      { title:"The Pale Index", tag:"THE ORDER OF NAMES", body:"Sebelum sebuah kisah dibuka, namanya dicatat pada Indeks Pucat. Judul, pengarang, bab, dan jejak penerbitannya menjadi penanda agar tak satu pun naskah tertukar dengan bayangannya sendiri.", detail:"Indeks adalah alat penuntun, bukan kitab takdir. Ia dapat menandai keberadaan sebuah karya, tetapi tak berwenang mengubah isinya." },
-      { title:"The Lantern-Bearers", tag:"THE WANDERERS", body:"Para pembaca disebut Pembawa Lentera. Mereka menyeberangi rak, menyimak suara halaman, dan meninggalkan gema melalui catatan serta percakapan. Setiap pembacaan menyalakan cahaya kecil di lorong yang mungkin tak akan dikunjungi orang lain.", detail:"Gelar, jejak, dan penghargaan Pembawa Lentera adalah tanda partisipasi di Nocterra; semuanya tidak menjadi kekuatan atau kedudukan di dalam Realm yang mereka baca." },
-      { title:"The Listening Dark", tag:"THE UNSPOKEN", body:"Di balik rak terakhir terbentang Kegelapan yang Mendengar. Ia tidak mengejar, tidak menjawab, dan tidak pernah tercatat bergerak. Namun, kadang-kadang sebuah buku kembali ke tempatnya dengan halaman yang jumlahnya bertambah satu.", detail:"Keberadaan sesuatu di balik rak terakhir belum dapat dibuktikan. Para Kurator melarang siapa pun menuliskan nama bagi hal yang belum mereka pahami." }
+      { title:"Para Juru Rawat Abu", tag:"THE KEEPERS", body:"Di dalam Rumah-Arsip tinggal para Kurator Abu: penjaga tanpa silsilah yang merawat naskah, mengikat lembaran yang tercerai, dan menyalakan lentera pada rak-rak yang hampir padam. Wajah mereka tak pernah dicatat; hanya pekerjaan mereka yang diwariskan.", detail:"Tidak diketahui apakah Kurator adalah manusia, bayang-bayang, atau ingatan yang mengambil rupa. Mereka tidak menulis akhir bagi kisah mana pun." },
+      { title:"Ranah-Ranah Terlepas", tag:"WORLDS IN CUSTODY", body:"Setiap Realm adalah dunia yang utuh, dengan hukum, sejarah, dan takdir sendiri. Nocterra menyimpan jejaknya tanpa menaklukkan asal-usulnya. Sebuah kisah boleh berlayar dari mitos menuju mesin, dari kerajaan menuju bintang, tanpa harus tunduk pada satu kosmologi.", detail:"Keserupaan dua dunia bukan bukti bahwa keduanya bersaudara. Hanya naskah dan penetapan penulisnya yang berhak menyatakan hubungan kanon." },
+      { title:"Indeks Pucat", tag:"THE ORDER OF NAMES", body:"Sebelum sebuah kisah dibuka, namanya dicatat pada Indeks Pucat. Judul, pengarang, bab, dan jejak penerbitannya menjadi penanda agar tak satu pun naskah tertukar dengan bayangannya sendiri.", detail:"Indeks adalah alat penuntun, bukan kitab takdir. Ia dapat menandai keberadaan sebuah karya, tetapi tak berwenang mengubah isinya." },
+      { title:"Para Pembawa Lentera", tag:"THE WANDERERS", body:"Para pembaca disebut Pembawa Lentera. Mereka menyeberangi rak, menyimak suara halaman, dan meninggalkan gema melalui catatan serta percakapan. Setiap pembacaan menyalakan cahaya kecil di lorong yang mungkin tak akan dikunjungi orang lain.", detail:"Gelar, jejak, dan penghargaan Pembawa Lentera adalah tanda partisipasi di Nocterra; semuanya tidak menjadi kekuatan atau kedudukan di dalam Realm yang mereka baca." },
+      { title:"Kegelapan yang Menyimak", tag:"THE UNSPOKEN", body:"Di balik rak terakhir terbentang Kegelapan yang Mendengar. Ia tidak mengejar, tidak menjawab, dan tidak pernah tercatat bergerak. Namun, kadang-kadang sebuah buku kembali ke tempatnya dengan halaman yang jumlahnya bertambah satu.", detail:"Keberadaan sesuatu di balik rak terakhir belum dapat dibuktikan. Para Kurator melarang siapa pun menuliskan nama bagi hal yang belum mereka pahami." }
     ];
 
     const NOCTERRA_CHRONICLES_VOLUMES = [
@@ -3680,7 +3699,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       {volume:"II",tag:"THE KEEPERS",title:"The Curators of Ash",summary:"Para Kurator Abu merawat naskah dan ingatan, menjaga agar setiap kisah tetap utuh tanpa merampas haknya untuk berubah.",principle:"Kurator menjaga, bukan mengarang takdir bagi dunia yang mereka simpan.",sections:[
         {heading:"Faceless Custodians",body:"Para Kurator tidak memiliki potret. Dalam catatan yang berbeda, mereka digambarkan sebagai sosok berjubah, tangan berdebu, atau suara yang datang dari balik rak."},
         {heading:"The Vow of Unwritten Hands",body:"Mereka bersumpah tidak menambahkan satu kalimat pun ke dalam naskah tanpa izin pemilik kisah. Tugas mereka adalah merawat, menata, dan membuka jalan bagi pembaca."},
-        {heading:"The Ashen Thread",body:"Benang abu mengikat halaman yang tercerai. Ia tidak menyatukan cerita yang berbeda; ia hanya mengembalikan lembaran kepada jilidnya sendiri."},
+        {heading:"Benang Kelabu",body:"Benang abu mengikat halaman yang tercerai. Ia tidak menyatukan cerita yang berbeda; ia hanya mengembalikan lembaran kepada jilidnya sendiri."},
         {heading:"The Silent Succession",body:"Tak seorang pun tahu bagaimana seorang Kurator digantikan. Ketika satu lentera padam, lentera lain menyala di lorong yang sebelumnya kosong."}
       ]},
       {volume:"III",tag:"THE REALMS",title:"Worlds Without a Common Sky",summary:"Realm adalah dunia-dunia mandiri yang singgah di dalam arsip. Masing-masing membawa langit, hukum, sejarah, dan luka sendiri.",principle:"Setiap Realm berdaulat atas kanonnya; Nocterra tidak memaksakan satu sejarah universal.",sections:[
@@ -3689,17 +3708,17 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
         {heading:"The Uncrossed Borders",body:"Batas antarnaskah dijaga bukan oleh tembok, melainkan oleh kehendak penulis dan keutuhan cerita. Tidak setiap pintu harus dilalui."},
         {heading:"The Names They Keep",body:"Nama Realm dicatat sebagaimana diberikan. Gelar katalog hanyalah penanda di rak; ia bukan gelar yang harus diakui oleh penghuni dunia tersebut."}
       ]},
-      {volume:"IV",tag:"THE INDEX",title:"The Pale Index",summary:"Indeks Pucat memberi nama pada setiap jilid dan menjaga agar karya dapat ditemukan kembali di antara rak yang terus berubah.",principle:"Catatan katalog menjelaskan sebuah karya; ia tidak mengubah isi maupun kanonnya.",sections:[
+      {volume:"IV",tag:"THE INDEX",title:"Indeks Pucat",summary:"Indeks Pucat memberi nama pada setiap jilid dan menjaga agar karya dapat ditemukan kembali di antara rak yang terus berubah.",principle:"Catatan katalog menjelaskan sebuah karya; ia tidak mengubah isi maupun kanonnya.",sections:[
         {heading:"The First Entry",body:"Setiap naskah memperoleh satu entri: judul, nama pengarang, klasifikasi, status, dan susunan bab. Entri itu adalah alamat sementara di dalam Rumah-Arsip."},
         {heading:"The Numbered Shelves",body:"Nomor arsip membantu Kurator menemukan jilid. Angka bukan urutan sejarah, pangkat, ataupun ukuran nilai sebuah kisah."},
         {heading:"Errata and Memory",body:"Jika catatan keliru, Indeks diperbaiki dengan jejak perubahan yang terang. Ingatan tidak boleh dipalsukan demi tampilan yang rapi."},
-        {heading:"The Uncatalogued",body:"Ada naskah yang belum diberi judul dan lembaran yang tak diketahui pemiliknya. Mereka disimpan terpisah, bukan dihapus."}
+        {heading:"Yang Belum Bernama",body:"Ada naskah yang belum diberi judul dan lembaran yang tak diketahui pemiliknya. Mereka disimpan terpisah, bukan dihapus."}
       ]},
       {volume:"V",tag:"THE LANTERN-BEARERS",title:"Those Who Read by Starlight",summary:"Pembaca adalah pengunjung yang menghidupkan lorong-lorong melalui perhatian, tafsir, dan percakapan.",principle:"Pembaca boleh menafsirkan; hanya pencipta karya yang menetapkan kanon karyanya.",sections:[
         {heading:"The First Reading",body:"Sebuah kisah tidak benar-benar sunyi selama masih ada yang membacanya. Setiap halaman yang dibuka meninggalkan pijar kecil di ruang arsip."},
         {heading:"Marginalia",body:"Catatan pembaca adalah tinta di tepi halaman: kesan, pertanyaan, sanggahan, dan kekaguman. Ia memperkaya perjumpaan tanpa menggantikan teks."},
-        {heading:"The Gathering Hall",body:"Di aula pertemuan, para Pembawa Lentera bertukar pandangan. Perbedaan tafsir tidak dianggap keretakan, melainkan bukti bahwa satu kisah dapat memantulkan banyak cahaya."},
-        {heading:"The Marks of Passage",body:"Jejak baca, penghargaan, dan gelar komunitas menjadi tanda perjalanan di Nocterra. Semuanya adalah kenangan partisipasi, bukan kuasa atas Realm."}
+        {heading:"Balairung Para Pengelana",body:"Di aula pertemuan, para Pembawa Lentera bertukar pandangan. Perbedaan tafsir tidak dianggap keretakan, melainkan bukti bahwa satu kisah dapat memantulkan banyak cahaya."},
+        {heading:"Tanda-Tanda Persinggahan",body:"Jejak baca, penghargaan, dan gelar komunitas menjadi tanda perjalanan di Nocterra. Semuanya adalah kenangan partisipasi, bukan kuasa atas Realm."}
       ]},
       {volume:"VI",tag:"THE MANUSCRIPT",title:"The Living Page",summary:"Naskah adalah ruang paling dekat dengan suara penciptanya. Di sanalah pembaca memasuki bab demi bab, dengan teks yang dijaga keutuhannya.",principle:"Teks karya tidak boleh diubah oleh lore platform atau hiasan antarmuka.",sections:[
         {heading:"The Bound Leaf",body:"Setiap bab adalah lembar yang memiliki urutan, judul, dan batasnya sendiri. Susunannya dijaga agar pembaca tidak kehilangan arah."},
@@ -3726,7 +3745,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
         {heading:"The Open Door",body:"Arsip hadir untuk mempertemukan pembaca dan karya. Ia tidak boleh menghalangi jalan pulang, memaksa tafsir, atau menuntut kesetiaan yang tak diberikan."}
       ]},
       {volume:"X",tag:"THE LAST FOLIO",title:"A Book That Has Not Ended",summary:"Nocterra tidak memiliki akhir yang ditetapkan. Selama masih ada kisah yang ditulis dan pembaca yang bersedia mendengarkan, Rumah-Arsip akan menyisakan satu rak kosong.",principle:"Kanon Nocterra dapat berkembang melalui penetapan yang disengaja; misteri yang belum dijawab tetap terbuka.",sections:[
-        {heading:"The Empty Shelf",body:"Di ujung aula terdapat satu rak tanpa judul. Tidak ada Kurator yang berani mengisinya, sebab ruang itu disediakan bagi kisah yang belum menemukan penulis."},
+        {heading:"Rak yang Menanti",body:"Di ujung aula terdapat satu rak tanpa judul. Tidak ada Kurator yang berani mengisinya, sebab ruang itu disediakan bagi kisah yang belum menemukan penulis."},
         {heading:"The Unfinished Quill",body:"Pena perak terletak di meja tanpa pemilik. Tinta di ujungnya tidak pernah mengering, tetapi tak seorang pun melihatnya menulis."},
         {heading:"The Returning Reader",body:"Konon, setiap pengunjung meninggalkan sesuatu di Nocterra: nama, pertanyaan, atau sepotong ingatan. Rumah-Arsip menyimpannya sampai seseorang mengenalinya kembali."},
         {heading:"The Next Folio",body:"Jika suatu hari rak kosong itu terisi, bukan berarti kisah telah berakhir. Itu hanya pertanda bahwa halaman berikutnya akhirnya tiba."}
@@ -3737,18 +3756,18 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       {term:"NOCTERRA",type:"Core Lore",meaning:"Rumah-Arsip di ambang tidur semesta, tempat kisah-kisah yang tercerai disimpan dan ditemukan kembali.",note:"Identitas mitologis platform; bukan dunia wajib yang menaungi kanon setiap novel."},
       {term:"The House Beyond the Last Star",type:"Core Lore",meaning:"Nama puitis bagi Rumah-Arsip Nocterra yang tak memiliki koordinat tetap.",note:"Disebut juga Rumah di Seberang Bintang Terakhir."},
       {term:"The Curators of Ash",type:"Lore",meaning:"Para penjaga naskah yang merawat jilid, menata arsip, dan menjaga keutuhan kisah.",note:"Wajah dan asal-usul mereka tidak diketahui."},
-      {term:"The Pale Index",type:"Lore",meaning:"Indeks yang mencatat identitas karya agar dapat ditemukan kembali.",note:"Metadata katalog tidak mengubah kanon atau isi naskah."},
-      {term:"The Listening Dark",type:"Lore",meaning:"Misteri di balik rak terakhir yang hanya dikenal melalui fragmen dan kesunyian.",note:"Keberadaannya belum terverifikasi; jangan menyatakannya sebagai fakta pasti."},
-      {term:"The Lantern-Bearers",type:"Community",meaning:"Sebutan bagi para pembaca yang menjelajahi arsip dan meninggalkan gema melalui pembacaan serta percakapan.",note:"Identitas komunitas, bukan kelas karakter dalam novel."},
+      {term:"Indeks Pucat",type:"Lore",meaning:"Indeks yang mencatat identitas karya agar dapat ditemukan kembali.",note:"Metadata katalog tidak mengubah kanon atau isi naskah."},
+      {term:"Kegelapan yang Menyimak",type:"Lore",meaning:"Misteri di balik rak terakhir yang hanya dikenal melalui fragmen dan kesunyian.",note:"Keberadaannya belum terverifikasi; jangan menyatakannya sebagai fakta pasti."},
+      {term:"Para Pembawa Lentera",type:"Community",meaning:"Sebutan bagi para pembaca yang menjelajahi arsip dan meninggalkan gema melalui pembacaan serta percakapan.",note:"Identitas komunitas, bukan kelas karakter dalam novel."},
       {term:"Realm",type:"Catalogue",meaning:"Sebuah dunia atau karya mandiri yang disimpan di dalam arsip.",note:"Setiap Realm mempertahankan sejarah, hukum, tokoh, dan kanonnya sendiri."},
-      {term:"The Manuscript",type:"Feature",meaning:"Ruang baca tempat bab-bab sebuah karya dibuka dan dinikmati.",note:"Teks asli tetap berada di bawah kewenangan pencipta dan penerbitnya."},
-      {term:"The Gathering Hall",type:"Community",meaning:"Aula pertemuan bagi pembaca untuk bertukar tafsir, kesan, dan percakapan.",note:"Perbedaan pendapat adalah bagian dari kehidupan komunitas."},
+      {term:"Lembar Naskah",type:"Feature",meaning:"Ruang baca tempat bab-bab sebuah karya dibuka dan dinikmati.",note:"Teks asli tetap berada di bawah kewenangan pencipta dan penerbitnya."},
+      {term:"Balairung Para Pengelana",type:"Community",meaning:"Aula pertemuan bagi pembaca untuk bertukar tafsir, kesan, dan percakapan.",note:"Perbedaan pendapat adalah bagian dari kehidupan komunitas."},
       {term:"Marginalia",type:"Reference",meaning:"Catatan di tepi halaman: komentar, pertanyaan, dan renungan pembaca.",note:"Tafsiran pembaca memperkaya pengalaman, tetapi bukan pengganti kanon."},
-      {term:"The Ashen Thread",type:"Lore",meaning:"Benang abu yang mengikat kembali halaman yang tercerai pada jilid asalnya.",note:"Simbol perawatan dan pemulihan naskah."},
-      {term:"The Uncatalogued",type:"Record Status",meaning:"Naskah atau fragmen yang belum memiliki identitas dan entri lengkap.",note:"Disimpan terpisah sampai asal-usulnya dapat dipastikan."},
-      {term:"The Empty Shelf",type:"Lore",meaning:"Rak terakhir yang disediakan bagi kisah yang belum menemukan penulisnya.",note:"Lambang masa depan Nocterra yang belum tertulis."},
+      {term:"Benang Kelabu",type:"Lore",meaning:"Benang abu yang mengikat kembali halaman yang tercerai pada jilid asalnya.",note:"Simbol perawatan dan pemulihan naskah."},
+      {term:"Yang Belum Bernama",type:"Record Status",meaning:"Naskah atau fragmen yang belum memiliki identitas dan entri lengkap.",note:"Disimpan terpisah sampai asal-usulnya dapat dipastikan."},
+      {term:"Rak yang Menanti",type:"Lore",meaning:"Rak terakhir yang disediakan bagi kisah yang belum menemukan penulisnya.",note:"Lambang masa depan Nocterra yang belum tertulis."},
       {term:"Resonance",type:"Progression",meaning:"Nilai partisipasi yang merekam jejak keterlibatan anggota.",note:"Sistem reputasi platform; tidak memberi kuasa di dalam Realm."},
-      {term:"Hall of Ascendants",type:"Community",meaning:"Papan kehormatan bagi anggota berdasarkan aktivitas yang tercatat.",note:"Peringkat komunitas, bukan hierarki kosmik."},
+      {term:"Balairung Para Penjaga",type:"Community",meaning:"Papan kehormatan bagi anggota berdasarkan aktivitas yang tercatat.",note:"Peringkat komunitas, bukan hierarki kosmik."},
       {term:"Unknown",type:"Record Status",meaning:"Hal yang belum memiliki jawaban atau penetapan resmi.",note:"Pertahankan ketidakpastian sampai ada dasar yang sahih."},
       {term:"Disputed",type:"Record Status",meaning:"Catatan yang memiliki beberapa versi yang saling bertentangan.",note:"Tampilkan perbedaan tanpa diam-diam memilih satu versi sebagai kebenaran."},
       {term:"Unverified",type:"Record Status",meaning:"Klaim yang belum dapat dibuktikan melalui catatan berwenang.",note:"Boleh disimpan sebagai rumor atau fragmen, bukan fakta."}
@@ -3759,14 +3778,14 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
         <main class="noct-page space-y-5">
           <header class="space-y-3">
             <div class="noct-eyebrow">THE UNWRITTEN RECORDS OF THE ENDLESS NEXUS</div>
-            <h1 class="noct-title">The Chronicles</h1>
-            <p class="noct-lead">The Chronicles memuat mitologi platform NOCTERRA dan prinsip-prinsip Endless Nexus. Setiap Realm merupakan realitas independen dengan sejarah, hukum, penghuni, genre, dan identitasnya sendiri. Tidak ada hubungan kronologi atau kosmologi yang diasumsikan antarnovel. Catatan yang belum pasti ditandai sebagai Unknown, Disputed, atau Unverified.</p>
+            <h1 class="noct-title">Kitab Ambang</h1>
+            <p class="noct-lead">Kitab Ambang memuat mitologi platform NOCTERRA dan prinsip-prinsip Rumah di Seberang Bintang Terakhir. Setiap Realm merupakan realitas independen dengan sejarah, hukum, penghuni, genre, dan identitasnya sendiri. Tidak ada hubungan kronologi atau kosmologi yang diasumsikan antarnovel. Catatan yang belum pasti ditandai sebagai Unknown, Disputed, atau Unverified.</p>
             <div class="flex flex-wrap gap-2"><span class="noct-chip">NEXUS PRINCIPLES</span><span class="noct-chip">REALM RECORDS</span><span class="noct-chip">UNVERIFIED FRAGMENTS</span></div>
           </header>
           <section class="noct-panel space-y-3">
             <div class="noct-eyebrow">THE FIRST KNOWN PRINCIPLE</div>
             <h2 class="text-2xl font-literary">A Convergence Without a Common Origin</h2>
-            <p class="noct-lead">Endless Nexus dikenal melalui perjumpaan yang dimungkinkannya. Asal mula, batas, tujuan, dan hakikatnya masih belum diketahui secara pasti. Belum ada catatan yang membuktikan bahwa setiap Realm diciptakan atau diperintah oleh Nexus, maupun bahwa seluruhnya pernah menjadi bagian dari satu dunia.</p>
+            <p class="noct-lead">Rumah di Seberang Bintang Terakhir dikenal melalui perjumpaan yang dimungkinkannya. Asal mula, batas, tujuan, dan hakikatnya masih belum diketahui secara pasti. Belum ada catatan yang membuktikan bahwa setiap Realm diciptakan atau diperintah oleh Nexus, maupun bahwa seluruhnya pernah menjadi bagian dari satu dunia.</p>
             <div class="noct-rule"></div>
             <p class="text-xs leading-7 text-sec">Nexus menjadi penghubung yang memungkinkan pembaca menemukan berbagai kisah melalui Archive, tetapi tidak menyatukan kanon masing-masing. Setiap Realm dapat memiliki mitos penciptaan, tatanan ilahi, sejarah, dan hukumnya sendiri. Seluruh ketentuan tersebut hanya berlaku bagi Realm terkait, kecuali penulisnya menetapkan hubungan lain.</p>
           </section>
@@ -3775,11 +3794,11 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
             <div class="noct-mobile-grid">${NOCTERRA_MITOLOGI_ENTRIES.map((entry,i)=>`<article class="noct-entry space-y-2"><div class="noct-eyebrow">${entry.tag}</div><h3 class="font-literary text-xl font-bold text-acc">${entry.title}</h3><p>${entry.body}</p><p class="text-[11px] text-mut border-t border-sub pt-2">${entry.detail}</p></article>`).join("")}</div>
           </section>
           <section class="space-y-3">
-            <div><div class="noct-eyebrow">THE TEN VOLUMES</div><h2 class="font-literary text-2xl font-bold text-acc">The Codex of the Endless Nexus</h2><p class="text-xs text-sec mt-1">Sepuluh volume yang memuat lore platform NOCTERRA dan prinsip pengarsipan. Seluruhnya menjaga kemandirian setiap Realm tanpa memaksakan satu semesta fiksi bersama.</p></div>
+            <div><div class="noct-eyebrow">THE TEN VOLUMES</div><h2 class="font-literary text-2xl font-bold text-acc">The Codex of the Rumah di Seberang Bintang Terakhir</h2><p class="text-xs text-sec mt-1">Sepuluh volume yang memuat lore platform NOCTERRA dan prinsip pengarsipan. Seluruhnya menjaga kemandirian setiap Realm tanpa memaksakan satu semesta fiksi bersama.</p></div>
             <div class="space-y-3">${NOCTERRA_CHRONICLES_VOLUMES.map(v=>`<details class="noct-entry space-y-2" ${v.volume==='I'?'open':''}><summary class="cursor-pointer list-none"><div class="flex items-center gap-3"><span class="noct-chip">VOL. ${v.volume}</span><div class="min-w-0 flex-1"><div class="noct-eyebrow">${v.tag}</div><h3 class="font-literary text-lg font-bold text-acc">${v.title}</h3></div><span class="text-acc">＋</span></div></summary><div class="pt-3 space-y-4 border-t border-sub"><p class="text-sm leading-7">${v.summary}</p><div class="space-y-4">${v.sections.map((section,index)=>`<article class="space-y-1"><div class="noct-eyebrow">${String(index+1).padStart(2,'0')} · ${v.volume}</div><h4 class="font-literary text-base font-semibold text-acc">${section.heading}</h4><p class="text-sm text-sec leading-7">${section.body}</p></article>`).join("")}</div><p class="text-xs leading-6"><strong class="text-acc">CANON PRINCIPLE</strong><br>${v.principle}</p></div></details>`).join("")}</div>
           </section>
           <section class="noct-panel space-y-3">
-            <div class="noct-eyebrow">A COMPANION TO THE CHRONICLES</div><h2>The Lexicon</h2>
+            <div class="noct-eyebrow">A COMPANION TO THE CHRONICLES</div><h2>Leksikon Abu</h2>
             <p class="text-xs text-sec leading-relaxed">Glosarium ini memuat istilah resmi NOCTERRA, termasuk nama fitur, konsep Nexus, identitas komunitas, dan sistem partisipasi. Bagian ini bukan katalog novel maupun kronologi dunia.</p>
             <button data-action="nav" data-tab="lexicon" class="w-full py-3 rounded-lg btn-accent text-xs font-bold tracking-wider">OPEN THE LEXICON →</button>
           </section>
@@ -3793,8 +3812,8 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
         <main class="noct-page space-y-5">
           <header class="space-y-3">
             <div class="noct-eyebrow">A REFERENCE FOR EVERY WANDERER</div>
-            <h1 class="noct-title">The Lexicon</h1>
-            <p class="noct-lead">Rujukan istilah resmi NOCTERRA. Bagian ini membantu pembaca memahami nama, konsep Nexus, istilah komunitas, dan nama fitur yang digunakan di NOCTERRA. Untuk prinsip dan catatan lore platform, baca The Chronicles. Untuk novel dan chapter, kunjungi The Grand Archive.</p>
+            <h1 class="noct-title">Leksikon Abu</h1>
+            <p class="noct-lead">Rujukan istilah resmi NOCTERRA. Bagian ini membantu pembaca memahami nama, konsep Nexus, istilah komunitas, dan nama fitur yang digunakan di NOCTERRA. Untuk prinsip dan catatan lore platform, baca Kitab Ambang. Untuk novel dan chapter, kunjungi Perpustakaan Senja.</p>
             <div class="flex flex-wrap gap-2"><span class="noct-chip">TERMS</span><span class="noct-chip">MEANINGS</span><span class="noct-chip">TRANSLATION NOTES</span></div>
           </header>
           <section class="noct-panel space-y-3">
@@ -3814,7 +3833,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
 
     function renderHome() {
       const publishedNovels = state.novels.filter(n => !n.isDraft && isUploadedNovel(n));
-      // Chronicles Unfolding hanya memuat novel dengan jadwal rilis yang benar-benar diatur.
+      // Kitab Ambang Unfolding hanya memuat novel dengan jadwal rilis yang benar-benar diatur.
       const scheduledNovels = publishedNovels.filter(novel => {
         const schedule = String(novel.schedule || "").trim();
         return schedule !== "" && !["-", "—", "belum diatur", "tidak ada", "none", "null"].includes(schedule.toLowerCase());
@@ -3850,7 +3869,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
               <div class="editor-novel-carousel">${publishedNovels.map(n => `<div class="editor-novel-slide">${renderNovelMiniCard(n, (n.categories || []).slice(0,2).join(" · "))}</div>`).join("")}</div>
             </section>
             ${publishedNovels.length >= 3 ? `<section class="p-4 rounded-xl surface space-y-3">
-              <div class="home-section-heading mb-0"><div><div class="home-kicker">THE WANDERERS' CHOICE</div><h2 class="font-literary text-xl font-bold">Most Sought Chronicles</h2></div></div>
+              <div class="home-section-heading mb-0"><div><div class="home-kicker">THE WANDERERS' CHOICE</div><h2 class="font-literary text-xl font-bold">Most Sought Kitab Ambang</h2></div></div>
               <div class="home-novel-grid">${publishedNovels.slice().sort((a,b) => (state.chapters.filter(c=>c.novelId===b.id && !c.isDraft).reduce((t,c)=>t+(Number(c.appreciations)||0),0)) - (state.chapters.filter(c=>c.novelId===a.id && !c.isDraft).reduce((t,c)=>t+(Number(c.appreciations)||0),0))).slice(0,3).map(n => renderNovelMiniCard(n, "Pilihan pembaca")).join("")}</div>
             </section>` : ""}
           ` : ""}
@@ -3891,7 +3910,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
                   <div class="text-xs font-semibold">No Reading History Yet</div>
                   <p class="text-[11px] text-mut mt-0.5">Mulailah menjelajahi katalog kisah pilihan kami.</p>
                 </div>
-                <button data-action="nav" data-tab="katalog" class="px-3 py-2 rounded-lg btn-accent text-xs font-semibold shrink-0">Explore</button>
+                <button data-action="nav" data-tab="katalog" class="px-3 py-2 rounded-lg btn-accent text-xs font-semibold shrink-0">Jelajahi</button>
               </div>
             `}
           </section>
@@ -3899,10 +3918,10 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
           <section class="p-3.5 sm:p-4 rounded-xl surface space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h2 class="font-literary text-lg sm:text-xl font-bold">Member Honors</h2>
-                <p class="text-[11px] text-mut">Tiga Wanderer dengan jejak perjalanan membaca tertinggi.</p>
+                <h2 class="font-literary text-lg sm:text-xl font-bold">Tanda Bakti</h2>
+                <p class="text-[11px] text-mut">Tiga Pengelana dengan jejak perjalanan membaca tertinggi.</p>
               </div>
-              <button data-action="nav" data-tab="peringkat" class="text-xs font-semibold text-acc px-2.5 py-1.5 rounded-lg border border-sub bg-pri shrink-0">View Ascendants →</button>
+              <button data-action="nav" data-tab="peringkat" class="text-xs font-semibold text-acc px-2.5 py-1.5 rounded-lg border border-sub bg-pri shrink-0">View Para Penjaga →</button>
             </div>
             ${(() => {
               const slots = [
@@ -3916,8 +3935,8 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
                 return `<div class="podium-slot ${slot.cls}">
                   <div ${member ? `data-action="open-member-profile" data-pen-name="${escapeHtml(member.penName)}"` : ""} class="podium-person ${member ? "cursor-pointer hover:bg-ele" : "opacity-70"}">
                     <div class="podium-avatar">${member ? getEmblemSvg(member.emblem) : "<span>✦</span>"}</div>
-                    <div class="text-[11px] font-bold truncate">${member ? `${escapeHtml(member.penName)}${member.isCurrentUser ? " (You)" : ""}` : "Awaiting Wanderer"}</div>
-                    <div class="text-[9px] text-mut truncate mt-0.5">${member ? `${tier.name} · ${member.xp.toLocaleString("id-ID")} Resonance Points` : "Menanti Wanderer berikutnya"}</div>
+                    <div class="text-[11px] font-bold truncate">${member ? `${escapeHtml(member.penName)}${member.isCurrentUser ? " (You)" : ""}` : "Awaiting Pengelana"}</div>
+                    <div class="text-[9px] text-mut truncate mt-0.5">${member ? `${tier.name} · ${member.xp.toLocaleString("id-ID")} Resonance Points` : "Menanti Pengelana berikutnya"}</div>
                   </div>
                   <div class="podium-step" style="height:${slot.height}px">${slot.rank}</div>
                 </div>`;
@@ -3928,7 +3947,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
           ${scheduledNovels.length > 0 ? `<section>
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="font-literary text-xl font-bold">Chronicles Unfolding</h2>
+                <h2 class="font-literary text-xl font-bold">Kitab Ambang Unfolding</h2>
                 <p class="text-[11px] text-mut">Geser kartu atau aktifkan pengingat rilis</p>
               </div>
               <div class="flex items-center gap-1">
@@ -4004,8 +4023,8 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
             <div class="flex items-center justify-between mb-3">
               <div>
                 <div class="home-kicker">RECENTLY RECORDED IN THE GRAND ARCHIVE</div>
-                <h2 class="font-literary text-xl font-bold">Newly Unsealed Chronicles</h2>
-                <p class="text-[11px] text-mut">Chapter terbaru yang telah dibuka untuk para Wanderers.</p>
+                <h2 class="font-literary text-xl font-bold">Newly Unsealed Kitab Ambang</h2>
+                <p class="text-[11px] text-mut">Chapter terbaru yang telah dibuka untuk para Para Pengelana.</p>
               </div>
               <button data-action="nav" data-tab="releases" class="text-xs font-semibold text-acc px-2.5 py-1.5 rounded-lg border border-sub bg-sur shrink-0 self-start">View All →</button>
             </div>
@@ -4035,7 +4054,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
             </div>
           </section>` : `<section class="noct-panel space-y-2">
             <div class="home-kicker">RECENTLY RECORDED IN THE GRAND ARCHIVE</div>
-            <h2 class="font-literary text-xl font-bold">Newly Unsealed Chronicles</h2>
+            <h2 class="font-literary text-xl font-bold">Newly Unsealed Kitab Ambang</h2>
             <div class="upcoming-realm-empty rounded-xl border border-sub bg-pri p-4 text-center space-y-2">
               <div class="text-2xl text-acc" aria-hidden="true">✦</div>
               <p class="text-xs font-semibold">The Archive Awaits Its Next Record</p>
@@ -4043,8 +4062,8 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
             </div>
           </section>`}
           <section class="noct-mobile-grid">
-            <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">The Chronicles</div><p class="text-xs text-sec leading-relaxed">Sejarah kerajaan, relik, zaman, dan rahasia yang membentuk Nocterra.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
-            <button data-action="nav" data-tab="lexicon" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">WORDS HAVE MEANING</div><div class="font-literary text-2xl font-bold text-acc">The Lexicon</div><p class="text-xs text-sec leading-relaxed">Glosarium istilah dan catatan makna untuk membantu memahami setiap kisah.</p><span class="text-[10px] font-bold text-acc tracking-widest">FIND A MEANING →</span></button>
+            <button data-action="nav" data-tab="codex" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">THE WORLD REMEMBERS</div><div class="font-literary text-2xl font-bold text-acc">Kitab Ambang</div><p class="text-xs text-sec leading-relaxed">Sejarah kerajaan, relik, zaman, dan rahasia yang membentuk Nocterra.</p><span class="text-[10px] font-bold text-acc tracking-widest">EXPLORE THE CHRONICLES →</span></button>
+            <button data-action="nav" data-tab="lexicon" class="noct-panel text-left space-y-2"><div class="noct-eyebrow">WORDS HAVE MEANING</div><div class="font-literary text-2xl font-bold text-acc">Leksikon Abu</div><p class="text-xs text-sec leading-relaxed">Glosarium istilah dan catatan makna untuk membantu memahami setiap kisah.</p><span class="text-[10px] font-bold text-acc tracking-widest">FIND A MEANING →</span></button>
           </section>
         </main>
         ${renderFooter()}
@@ -4104,7 +4123,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
         <main class="px-4 pt-4 space-y-4 flex-1">
           <div class="flex items-center gap-2.5">
             <button data-action="nav" data-tab="beranda" class="p-2 rounded-lg border border-sub bg-sur text-xs font-semibold">← Back</button>
-            <h1 class="font-literary text-2xl font-bold">Privacy Policy</h1>
+            <h1 class="font-literary text-2xl font-bold">Ikrar Privasi</h1>
           </div>
           <div class="p-5 rounded-xl surface space-y-4 text-xs text-sec leading-relaxed font-reading-serif">
             <div class="pb-3 border-b border-sub space-y-1">
@@ -4132,7 +4151,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
         <main class="px-4 pt-4 space-y-4 flex-1">
           <div class="flex items-center gap-2.5">
             <button data-action="nav" data-tab="beranda" class="p-2 rounded-lg border border-sub bg-sur text-xs font-semibold">← Back</button>
-            <h1 class="font-literary text-2xl font-bold">Terms of Service</h1>
+            <h1 class="font-literary text-2xl font-bold">Ketentuan Penggunaan</h1>
           </div>
           <div class="p-5 rounded-xl surface space-y-4 text-xs text-sec leading-relaxed font-reading-serif">
             <div class="pb-3 border-b border-sub space-y-1">
@@ -4198,7 +4217,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
         <main class="px-4 pt-4 space-y-4 flex-1">
           <div>
             <span class="text-[11px] font-semibold uppercase tracking-widest text-acc">THE ENDLESS NEXUS · CATALOGUE OF REALMS</span>
-            <h1 class="font-literary text-3xl font-bold text-acc">The Grand Archive</h1>
+            <h1 class="font-literary text-3xl font-bold text-acc">Perpustakaan Senja</h1>
             <p class="text-xs text-sec mt-0.5">Temukan setiap Realm berdasarkan judul, author, klasifikasi, atau status publikasi. Setiap Realm mempertahankan dunia dan kanonnya sendiri.</p>
           </div>
 
@@ -4245,7 +4264,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
 
     function renderNovelDetail() {
       const novel = state.novels.find(n => String(n.id) === String(state.selectedNovelId)) || state.novels[0];
-      if (!novel) return `<main class="px-4 pt-6 flex-1"><div class="p-6 rounded-xl surface text-center text-xs text-mut">Realm tidak ditemukan di The Grand Archive.</div></main>${renderFooter()}`;
+      if (!novel) return `<main class="px-4 pt-6 flex-1"><div class="p-6 rounded-xl surface text-center text-xs text-mut">Realm tidak ditemukan di Perpustakaan Senja.</div></main>${renderFooter()}`;
       const announcements = Array.isArray(novel.announcements) ? novel.announcements : [];
       const isBookmarked = state.user.bookmarks.includes(novel.id);
       const chapterSort = state.detailChapterSort || "terbaru";
@@ -4269,7 +4288,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       return `
         <main class="realm-detail-page px-3 sm:px-4 pt-3 pb-5 space-y-4 flex-1">
           <div class="flex items-center justify-between gap-2">
-            <button data-action="back-grand-archive" class="rounded-xl py-2 px-3 text-[11px] font-semibold border border-sub text-sec">← The Grand Archive</button>
+            <button data-action="back-grand-archive" class="rounded-xl py-2 px-3 text-[11px] font-semibold border border-sub text-sec">← Perpustakaan Senja</button>
             <button data-action="toggle-bookmark" data-novel-id="${novel.id}" class="realm-save-action rounded-xl py-2 px-3 text-[11px] font-bold ${isBookmarked ? 'is-saved' : ''}">${isBookmarked ? '★ Saved Realm' : '☆ Save Realm'}</button>
           </div>
 
@@ -4294,7 +4313,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
               <div class="realm-section-divider"><span>✦ ARCHIVE METRICS ✦</span></div>
               <div class="grid grid-cols-3 gap-1 rounded-xl border border-str bg-sur p-2">
                 <div class="text-center min-w-0 px-0.5"><div class="text-[8px] uppercase tracking-wider text-sec">Reader Rating</div><div id="realm-rating-average" class="font-literary text-lg font-bold text-acc mt-1">${metrics.ratingCount ? Number(metrics.ratingAverage).toFixed(1) : "—"}</div><div id="realm-rating-count" class="text-[8px] text-mut">${Number(metrics.ratingCount || 0).toLocaleString("id-ID")} ratings</div></div>
-                <div class="text-center min-w-0 px-0.5 border-x border-sub"><div class="text-[8px] uppercase tracking-wider text-sec">Wanderers</div><div id="realm-reader-count" class="font-literary text-lg font-bold mt-1">${Number(metrics.readerCount || 0).toLocaleString("id-ID")}</div><div class="text-[8px] text-mut">Unique readers</div></div>
+                <div class="text-center min-w-0 px-0.5 border-x border-sub"><div class="text-[8px] uppercase tracking-wider text-sec">Para Pengelana</div><div id="realm-reader-count" class="font-literary text-lg font-bold mt-1">${Number(metrics.readerCount || 0).toLocaleString("id-ID")}</div><div class="text-[8px] text-mut">Unique readers</div></div>
                 <div class="text-center min-w-0 px-0.5"><div class="text-[8px] uppercase tracking-wider text-sec">Appreciations</div><div id="realm-appreciation-count" class="font-literary text-lg font-bold text-acc mt-1">${Number(metrics.appreciationCount || 0).toLocaleString("id-ID")}</div><div class="text-[8px] text-mut">Total</div></div>
               </div>
             </div>
@@ -4328,12 +4347,12 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
                 <div class="divide-y divide-[var(--border-subtle)]">${filteredChaps.length ? filteredChaps.map(chap => { const isRead = state.user.readChapterIds.includes(chap.id); const displayDate = chap.publishedAt ? formatChapterListTime(chap.publishedAt, chap.publishDate) : chap.publishDate; return `<div data-action="open-reader" data-chapter-id="${chap.id}" class="py-3 px-1 flex items-center justify-between gap-2 cursor-pointer active:opacity-70"><div class="min-w-0 flex-1"><div class="flex items-center gap-2">${!isRead ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:var(--accent-primary)"></span>` : ''}<h3 class="text-[12px] leading-snug break-words ${isRead ? 'font-normal text-mut' : 'font-semibold'}">${escapeHtml(chap.title)}</h3></div><div class="text-[10px] mt-1 text-mut">${escapeHtml(displayDate || '')}</div></div><span class="text-[9px] text-mut shrink-0">${isRead ? 'Read' : 'Unread'} →</span></div>`; }).join('') : `<div class="p-5 text-center text-[11px] text-mut">Tidak ada chapter yang sesuai.</div>`}</div>
               </div>
             ` : state.detailSubTab === "review" ? (() => { const reviewState = ui.realmReviews[novel.id] || { items: [], mine: null }; const mine = reviewState.mine; const reviewDraft = ui.realmReviewDrafts[novel.id] || mine?.reviewText || ""; return `<div class="space-y-4">
-              <div class="space-y-1"><div class="realm-small-kicker">WANDERERS’ VOICE</div><h3 class="font-literary text-base font-bold text-acc">Reader Rating</h3><p class="text-[11px] text-sec">Satu Wanderer memiliki satu rating dan satu ulasan untuk setiap Realm. Keduanya dapat diperbarui.</p></div>
+              <div class="space-y-1"><div class="realm-small-kicker">WANDERERS’ VOICE</div><h3 class="font-literary text-base font-bold text-acc">Reader Rating</h3><p class="text-[11px] text-sec">Satu Pengelana memiliki satu rating dan satu ulasan untuk setiap Realm. Keduanya dapat diperbarui.</p></div>
               <div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-1 realm-rating-control">${ratingStars}</div><span id="realm-my-rating" class="text-[10px] text-mut">${metrics.myRating ? `Rating kamu: ${metrics.myRating}/5` : 'Belum memberi rating'}</span></div>
-              ${state.user.isRegistered ? `<button data-action="submit-realm-rating" data-novel-id="${novel.id}" class="realm-primary-action rounded-lg px-4 py-2 text-[10px] font-bold w-full">${metrics.myRating ? 'Update Rating' : 'Submit Rating'}</button>` : `<p class="text-[10px] text-mut">Masuk sebagai Wanderer untuk memberikan rating dan ulasan.</p>`}
-              <div class="border-t border-sub pt-3 space-y-2.5"><div><h3 class="font-literary text-base font-bold text-acc">Realm Reviews</h3><p class="text-[10px] text-sec">Setiap Wanderer hanya dapat menerbitkan satu ulasan untuk Realm ini.</p></div>
-                ${state.user.isRegistered ? `<div class="space-y-2"><textarea id="realm-review-text" rows="4" maxlength="3000" placeholder="Tuliskan ulasanmu tentang cerita, karakter, dan dunia Realm ini..." class="w-full rounded-xl border border-str bg-sur p-3 text-xs leading-relaxed focus:outline-none">${escapeHtml(reviewDraft)}</textarea><div class="flex items-center justify-between gap-2"><span class="text-[9px] text-mut">${mine ? 'Mengedit ulasan milikmu' : 'Ulasan akan tampil sebagai entri independen'}</span><button data-action="submit-realm-review" data-novel-id="${novel.id}" class="realm-primary-action rounded-lg px-3 py-2 text-[10px] font-bold">${mine ? 'Update Review' : 'Publish Review'}</button></div></div>` : `<p class="text-[10px] text-mut">Masuk sebagai Wanderer untuk menulis ulasan.</p>`}
-                ${ui.realmReviewLoading[novel.id] ? `<p class="text-[10px] text-mut text-center py-3">Memuat ulasan...</p>` : (reviewState.items || []).length ? `<div class="space-y-2">${reviewState.items.map(item => `<article class="realm-review-card space-y-1.5"><div class="flex items-center justify-between gap-2"><strong class="text-[11px]">${escapeHtml(item.penName || 'Wanderer')}</strong><time class="text-[9px] text-mut">${escapeHtml(item.createdAt ? new Date(item.createdAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "") }</time></div><p class="text-[11px] leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.reviewText)}</p>${String(item.memberId) === String(mine?.memberId || '') ? `<div class="flex justify-end"><button data-action="delete-realm-review" data-novel-id="${novel.id}" class="text-[9px] text-danger font-semibold">Delete Review</button></div>` : ''}</article>`).join('')}</div>` : `<div class="rounded-xl border border-dashed border-sub p-5 text-center text-[10px] text-mut">Belum ada ulasan untuk Realm ini.</div>`}
+              ${state.user.isRegistered ? `<button data-action="submit-realm-rating" data-novel-id="${novel.id}" class="realm-primary-action rounded-lg px-4 py-2 text-[10px] font-bold w-full">${metrics.myRating ? 'Update Rating' : 'Submit Rating'}</button>` : `<p class="text-[10px] text-mut">Masuk sebagai Pengelana untuk memberikan rating dan ulasan.</p>`}
+              <div class="border-t border-sub pt-3 space-y-2.5"><div><h3 class="font-literary text-base font-bold text-acc">Realm Reviews</h3><p class="text-[10px] text-sec">Setiap Pengelana hanya dapat menerbitkan satu ulasan untuk Realm ini.</p></div>
+                ${state.user.isRegistered ? `<div class="space-y-2"><textarea id="realm-review-text" rows="4" maxlength="3000" placeholder="Tuliskan ulasanmu tentang cerita, karakter, dan dunia Realm ini..." class="w-full rounded-xl border border-str bg-sur p-3 text-xs leading-relaxed focus:outline-none">${escapeHtml(reviewDraft)}</textarea><div class="flex items-center justify-between gap-2"><span class="text-[9px] text-mut">${mine ? 'Mengedit ulasan milikmu' : 'Ulasan akan tampil sebagai entri independen'}</span><button data-action="submit-realm-review" data-novel-id="${novel.id}" class="realm-primary-action rounded-lg px-3 py-2 text-[10px] font-bold">${mine ? 'Update Review' : 'Publish Review'}</button></div></div>` : `<p class="text-[10px] text-mut">Masuk sebagai Pengelana untuk menulis ulasan.</p>`}
+                ${ui.realmReviewLoading[novel.id] ? `<p class="text-[10px] text-mut text-center py-3">Memuat ulasan...</p>` : (reviewState.items || []).length ? `<div class="space-y-2">${reviewState.items.map(item => `<article class="realm-review-card space-y-1.5"><div class="flex items-center justify-between gap-2"><strong class="text-[11px]">${escapeHtml(item.penName || 'Pengelana')}</strong><time class="text-[9px] text-mut">${escapeHtml(item.createdAt ? new Date(item.createdAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "") }</time></div><p class="text-[11px] leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.reviewText)}</p>${String(item.memberId) === String(mine?.memberId || '') ? `<div class="flex justify-end"><button data-action="delete-realm-review" data-novel-id="${novel.id}" class="text-[9px] text-danger font-semibold">Delete Review</button></div>` : ''}</article>`).join('')}</div>` : `<div class="rounded-xl border border-dashed border-sub p-5 text-center text-[10px] text-mut">Belum ada ulasan untuk Realm ini.</div>`}
               </div></div>`; })() : `<div class="space-y-2.5">${announcements.length ? announcements.map(ann => { const annDate = ann.createdAt ? formatShortDate(ann.createdAt) : ann.date; return `<div data-action="read-announcement" data-novel-id="${novel.id}" data-ann-id="${ann.id}" class="p-3 rounded-xl surface cursor-pointer space-y-1.5 ${ann.unread ? 'border-str bg-ele' : ''}"><div class="flex items-center justify-between gap-2"><h3 class="text-[11px] font-bold">${escapeHtml(ann.title)}</h3><span class="text-[9px] text-mut">${escapeHtml(annDate || '')}</span></div><div class="text-[11px] text-sec leading-relaxed">${renderAnnouncementContent(ann.content)}</div>${ann.unread ? `<div class="text-[9px] font-semibold text-acc">Tap to mark as read</div>` : ''}</div>`; }).join('') : `<div class="p-5 text-center text-[11px] text-mut">Belum ada Realm Notices.</div>`}</div>`}
           </section>
         </main>
@@ -4354,7 +4373,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
 
     function renderPercakapan() {
       const channels = [
-        { id: "The Commons", slug: "commons", icon: "M3 10.5 12 3l9 7.5V21H3Z M9 21v-7h6v7", title: "The Commons", desc: "Ruang obrolan santai, perkenalan, dan percakapan antar-Wanderers." },
+        { id: "The Commons", slug: "commons", icon: "M3 10.5 12 3l9 7.5V21H3Z M9 21v-7h6v7", title: "The Commons", desc: "Ruang obrolan santai, perkenalan, dan percakapan antar-Para Pengelana." },
         { id: "Realm Discussions", slug: "realm-discussions", icon: "M4 5h16v14H4z M8 9h8 M8 13h5", title: "Realm Discussions", desc: "Diskusi tentang kisah, karakter, chapter, dan proyek Realm di Nocterra." },
         { id: "The Notice Board", slug: "notice-board", icon: "M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h4", title: "The Notice Board", desc: "Pengumuman resmi dan informasi penting dari pengelola Nocterra." }
       ];
@@ -4366,18 +4385,18 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
       return `
         <main class="chat-scroll-area px-3 pt-4 pb-44 space-y-4 flex-1">
           <section class="space-y-1">
-            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-acc">THE GATHERING · A PLACE BEYOND THE REALMS</span>
-            <h1 class="font-literary text-3xl font-bold text-acc">The Gathering</h1>
-            <p class="text-xs text-sec">Tempat persinggahan para Wanderers untuk berbagi cerita, berdiskusi, dan mengikuti kabar Nocterra.</p>
+            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-acc">BALAIUNG ABU · A PLACE BEYOND THE REALMS</span>
+            <h1 class="font-literary text-3xl font-bold text-acc">Balairung Abu</h1>
+            <p class="text-xs text-sec">Tempat persinggahan para Para Pengelana untuk berbagi cerita, berdiskusi, dan mengikuti kabar Nocterra.</p>
             <button data-action="nav" data-tab="peringkat" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-str text-acc text-[11px] font-bold">THE ASCENDANTS · VIEW ASCENDANTS →</button>
           </section>
           <section class="chat-room space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <div><div class="text-xs font-bold">Gathering Chambers</div><div class="text-[10px] text-mut">Pilih ruang sesuai tujuan percakapan.</div></div>
+              <div><div class="text-xs font-bold">Serambi Percakapan</div><div class="text-[10px] text-mut">Pilih ruang sesuai tujuan percakapan.</div></div>
               <span class="text-[10px] text-mut">${state.chatMessages.length} pesan</span>
             </div>
             <button type="button" data-action="set-chat-filter" data-cat="All" class="w-full text-left rounded-lg border px-3 py-2 ${!activeChannel ? 'btn-accent' : 'border-sub bg-sur text-sec'}">
-              <span class="block text-[11px] font-bold">All Chambers</span><span class="block text-[10px] opacity-80">Lihat percakapan dari seluruh ruang komunitas.</span>
+              <span class="block text-[11px] font-bold">Seluruh Serambi</span><span class="block text-[10px] opacity-80">Lihat percakapan dari seluruh ruang komunitas.</span>
             </button>
             <div class="grid grid-cols-1 gap-1.5">
               ${channels.map(ch => {
@@ -4387,7 +4406,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
               }).join("")}
             </div>
           </section>
-          ${activeChannel ? `<section class="px-1 py-1"><div class="text-[10px] font-bold uppercase tracking-wider text-acc">SEDANG MEMASUKI</div><div class="font-literary text-xl font-bold"># ${activeChannel.title}</div><p class="text-[11px] text-sec">${activeChannel.desc}</p></section>` : `<section class="px-1 py-1"><div class="font-literary text-xl font-bold">The Gathering Hall</div><p class="text-[11px] text-sec">Percakapan dari seluruh ruang ditampilkan di sini.</p></section>`}
+          ${activeChannel ? `<section class="px-1 py-1"><div class="text-[10px] font-bold uppercase tracking-wider text-acc">SEDANG MEMASUKI</div><div class="font-literary text-xl font-bold"># ${activeChannel.title}</div><p class="text-[11px] text-sec">${activeChannel.desc}</p></section>` : `<section class="px-1 py-1"><div class="font-literary text-xl font-bold">Balairung Para Pengelana</div><p class="text-[11px] text-sec">Percakapan dari seluruh ruang ditampilkan di sini.</p></section>`}
           <section class="space-y-2.5 pb-2">
             ${sortedMessages.length ? sortedMessages.map(msg => {
               const mine = state.user.isRegistered && msg.authorName === state.user.penName;
@@ -4397,7 +4416,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
                   <div class="min-w-0 flex flex-col ${mine ? 'items-end' : 'items-start'}">
                     <div class="flex items-center gap-1.5 px-1 mb-0.5 ${mine ? 'flex-row-reverse' : ''}">
                       <span class="text-[10px] font-bold">${mine ? 'Anda' : escapeHtml(msg.authorName)}</span>
-                      <span class="text-[9px] text-mut">${TIERS[Math.max(0,Math.min(9,Number(msg.authorTier)||0))]?.name || "Unmarked Wanderer"}</span>
+                      <span class="text-[9px] text-mut">${TIERS[Math.max(0,Math.min(9,Number(msg.authorTier)||0))]?.name || "Unmarked Pengelana"}</span>
                       ${msg.isPinned ? `<span class="text-[9px] text-acc" aria-label="Pinned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3 h-3"><path d="m16 3 5 5-4 1-4 4-1 5-2-2-4 5 1-7-2-2 5-1 4-4z"/></svg></span>` : ""}
                     </div>
                     <div class="chat-bubble">
@@ -4440,11 +4459,11 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
         <main class="px-4 pt-4 space-y-6 flex-1">
           <div>
             <span class="text-[11px] font-semibold uppercase tracking-widest text-acc">THE RECORD OF THE WANDERERS</span>
-            <h1 class="font-literary text-3xl font-bold text-acc">The Hall of Ascendants</h1>
-            <p class="text-xs text-sec mt-0.5">Papan peringkat para Wanderers berdasarkan jejak membaca yang tercatat di Nocterra.</p>
+            <h1 class="font-literary text-3xl font-bold text-acc">The Balairung Para Penjaga</h1>
+            <p class="text-xs text-sec mt-0.5">Papan peringkat para Para Pengelana berdasarkan jejak membaca yang tercatat di Nocterra.</p>
           </div>
 
-          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl surface" role="tablist" aria-label="Periode Ascendants">
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl surface" role="tablist" aria-label="Periode Para Penjaga">
             ${[{id:"weekly",label:"Weekly"},{id:"monthly",label:"Monthly"},{id:"realtime",label:"Real-time"}].map(item=>`<button type="button" data-action="set-leaderboard-period" data-period="${item.id}" role="tab" aria-selected="${period===item.id}" class="rounded-lg px-2 py-2.5 text-[11px] font-bold ${period===item.id?'btn-accent':'text-sec bg-pri'}">${item.label}</button>`).join("")}
           </div>
           <section class="p-4 rounded-xl surface">
@@ -4613,7 +4632,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
               <button type="button" id="google-member-login" class="w-full py-3 rounded-xl border border-str bg-pri text-xs font-semibold flex items-center justify-center gap-2">
                 <span class="font-bold text-base">G</span> Continue with Google
               </button>
-              <p class="text-[10px] text-sec text-center">Masuk dengan Google, lalu lengkapi Pen Name dan pilih Profile Sigil untuk mengaktifkan identitas Wanderer-mu.</p>
+              <p class="text-[10px] text-sec text-center">Masuk dengan Google, lalu lengkapi Pen Name dan pilih Profile Sigil untuk mengaktifkan identitas Pengelana-mu.</p>
             </section>
             <form id="register-member-form" class="p-4 rounded-xl surface space-y-4">
               <div>
@@ -4699,7 +4718,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-[58px] h-[58px] rounded-2xl member-sigil p-3 shrink-0">${getEmblemSvg(state.user.emblem)}</div>
                 <div class="min-w-0">
-                  <div class="member-eyebrow text-[11px] uppercase tracking-[.2em] font-bold">Wanderer Records</div>
+                  <div class="member-eyebrow text-[11px] uppercase tracking-[.2em] font-bold">Pengelana Records</div>
                   <h1 class="font-literary text-2xl sm:text-3xl font-bold truncate mt-1">Nocterra</h1>
                   <div class="member-tier-line text-sm font-semibold mt-1">Tier ${tier.tier} · ${escapeHtml(tier.name)}</div>
                 </div>
@@ -4738,9 +4757,9 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
           </nav>
 
           ${accountSubTab === "hierarchy" ? `<section class="member-section member-detail-panel space-y-4">
-            <div><h2 class="font-literary text-2xl font-bold text-acc">Hierarchy of the Wanderers</h2><p class="text-sm text-sec mt-1">Tingkatan perjalanan member di Nocterra.</p></div>
+            <div><h2 class="font-literary text-2xl font-bold text-acc">Hierarchy of the Para Pengelana</h2><p class="text-sm text-sec mt-1">Tingkatan perjalanan member di Nocterra.</p></div>
             <div class="member-hierarchy-block space-y-3">
-              <div><h3 class="font-literary font-bold text-acc">Wanderer Tiers</h3><p>Sepuluh tingkat berdasarkan jumlah chapter yang telah dibaca.</p></div>
+              <div><h3 class="font-literary font-bold text-acc">Pengelana Tiers</h3><p>Sepuluh tingkat berdasarkan jumlah chapter yang telah dibaca.</p></div>
               <div class="member-tier-grid">
                 ${TIERS.map(t => { const active = tier.tier === t.tier; return `<article class="member-tier-card ${active ? 'is-current' : ''} rounded-xl border border-sub ${active ? 'is-current' : ''}">
                   <div class="flex items-center gap-2"><span class="member-tier-symbol shrink-0 rounded-lg" style="background:${t.badgeBg};color:${t.badgeText}">${t.symbol}</span><span class="tier-name">Tier ${t.tier} · ${escapeHtml(t.name)}</span></div>
@@ -4751,7 +4770,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
               </div>
             </div>
             <div class="member-hierarchy-block space-y-3">
-              <div class="flex items-center justify-between gap-2"><div><h3 class="font-literary font-bold text-acc">Wanderers Marks</h3><p>Badge untuk pencapaian membaca.</p></div><span class="text-xs text-sec shrink-0">${getReaderProgress(readCount).earnedMarks.length}/${getReaderProgress(readCount).allMarks.length}</span></div>
+              <div class="flex items-center justify-between gap-2"><div><h3 class="font-literary font-bold text-acc">Para Pengelana Marks</h3><p>Badge untuk pencapaian membaca.</p></div><span class="text-xs text-sec shrink-0">${getReaderProgress(readCount).earnedMarks.length}/${getReaderProgress(readCount).allMarks.length}</span></div>
               <div class="member-three-grid">${getReaderProgress(readCount).allMarks.map(mark => { const earned = getReaderProgress(readCount).earnedMarks.some(x => x.id === mark.id); return `<div class="member-honour-card rounded-xl border ${earned ? 'border-str' : 'border-sub'} ${earned ? '' : 'opacity-70'}"><div class="text-xl">${mark.icon}</div><div class="honour-title mt-1">${escapeHtml(mark.name)}</div><div class="honour-desc">${escapeHtml(mark.desc)}</div><div class="honour-status">${earned ? 'Earned' : `${mark.goal.toLocaleString('id-ID')} chapters`}</div></div>`; }).join("")}</div>
             </div>
             ${(() => { const metrics = currentServerHonours?.metrics || { chapters: readCount, saved: state.user.bookmarks.filter(nid => isUploadedNovel(state.novels.find(n => n.id === nid))).length, comments: userComments.length, replies: repliesToUser.length, community: userComments.length + repliesToUser.length }; const deeds = getMemberDeedProgress(metrics).map(item => ({ ...item, earned: currentServerHonours ? currentServerHonours.honours.some(record => record.honour_type === "deed" && record.honour_id === item.id) : item.earned })); const epithets = getMemberEpithets(metrics).map(item => ({ ...item, earned: currentServerHonours ? currentServerHonours.honours.some(record => record.honour_type === "epithet" && record.honour_id === item.id) : item.earned })); const earnedEpithets = epithets.filter(x => x.earned); return `
@@ -4764,7 +4783,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
           </section>` : ""}
 
           ${accountSubTab === "identity" ? `<section class="member-section space-y-4">
-            <div><h2 class="font-literary text-xl font-bold text-acc">Identity</h2><p class="text-sm text-sec mt-1">Atur nama pena dan Profile Sigil untuk Wanderer Record-mu.</p></div>
+            <div><h2 class="font-literary text-xl font-bold text-acc">Identity</h2><p class="text-sm text-sec mt-1">Atur nama pena dan Profile Sigil untuk Pengelana Record-mu.</p></div>
             <form id="edit-member-profile-form" class="space-y-4">
               <div><label for="edit-pen-name" class="block text-sm font-semibold mb-2">Pen Name</label><input id="edit-pen-name" type="text" maxlength="24" value="${escapeHtml(state.user.penName || '')}" class="w-full py-3 px-3 rounded-xl border border-str bg-pri text-sm focus:outline-none" required />
                 ${(() => { const changed = currentServerMember?.pen_name_changed_at ? new Date(currentServerMember.pen_name_changed_at).getTime() : 0; const next = changed ? changed + 30 * DAY_MS : 0; const locked = next > Date.now(); return locked ? `<p class="text-xs text-sec mt-2">Pen Name dapat diganti lagi pada <strong>${new Date(next).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' })}</strong>.</p>` : `<p class="text-xs text-sec mt-2">${changed ? 'Masa tunggu 30 hari telah selesai.' : 'Kamu belum pernah mengganti nama pena.'} Penggantian berikutnya akan membuka masa tunggu 30 hari.</p>`; })()}
@@ -4780,7 +4799,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
             <div><div class="home-kicker">Account Security</div><h2 class="font-literary text-lg font-bold mt-1">Access & Session</h2><p class="text-[11px] text-sec mt-1">Informasi autentikasi yang terhubung dengan Character Record ini.</p></div>
             <div class="member-setting-row"><div class="min-w-0"><div class="text-xs font-semibold">Authentication Provider</div><div class="text-[10px] text-sec mt-1">Google via Supabase Auth</div></div><span class="text-[9px] font-bold tracking-wider text-acc border border-str rounded-full px-2 py-1">CONNECTED</span></div>
             <div class="member-setting-row"><div class="min-w-0"><div class="text-xs font-semibold">Google Account</div><div class="text-[10px] text-sec mt-1 break-all">${escapeHtml(currentAuthUser?.email || "Email tidak tersedia")}</div></div><span class="text-[9px] text-sec">READ ONLY</span></div>
-            <div class="member-setting-row"><div class="min-w-0"><div class="text-xs font-semibold">Session Status</div><div class="text-[10px] text-sec mt-1">Sesi login saat ini aktif di perangkat ini.</div></div><span class="text-[9px] font-bold text-acc">ACTIVE</span></div>
+            <div class="member-setting-row"><div class="min-w-0"><div class="text-xs font-semibold">Session Status</div><div class="text-[10px] text-sec mt-1">Sesi login saat ini aktif di perangkat ini.</div></div><span class="text-[9px] font-bold text-acc">SEDANG DIGUNAKAN</span></div>
             <div class="rounded-xl border border-sub bg-pri p-3"><div class="text-xs font-semibold">Security note</div><p class="text-[10px] leading-relaxed text-sec mt-1">Kata sandi dan pemulihan akun dikelola oleh Google. NOCTERRA tidak menyimpan kata sandi Google. Untuk mengamankan akun, gunakan pengaturan keamanan di Google Account.</p><a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer" class="inline-flex mt-2 text-[10px] font-semibold text-acc underline underline-offset-4">Open Google Security</a></div>
             <button type="button" data-action="logout-account" class="w-full py-3 rounded-xl border border-str text-xs font-semibold" style="color:var(--danger)">Sign Out This Device</button>
           </section>` : ""}
@@ -4920,8 +4939,8 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
         <div class="flex items-center justify-between gap-2"><div><h2 class="font-literary text-lg font-bold">NOCTERRA Member Overview</h2><p class="text-[10px] text-mut">Updated ${escapeHtml(formatRelativeTime(new Date(stats.generatedAt).getTime()))}</p></div><button data-action="admin-refresh-stats" class="px-3 py-2 rounded-lg border border-str text-[11px] font-semibold">↻ Refresh</button></div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${cards.map(([label,value,icon]) => `<div class="p-3 rounded-xl surface space-y-1"><div class="text-[10px] text-mut">${label}</div><div class="font-literary text-2xl font-bold text-acc">${Number(value).toLocaleString("id-ID")}</div></div>`).join("")}</div>
         <div class="p-4 rounded-xl surface space-y-3"><h3 class="font-literary text-base font-bold">Reading Activity · 7 Days</h3><div class="grid grid-cols-7 gap-2 items-end h-32">${daily.map(day => `<div class="flex flex-col items-center justify-end h-full gap-1"><div class="text-[9px] text-sec">${Number(day.reads || 0)}</div><div class="w-full rounded-t-md" style="height:${Math.max(4, Math.round((Number(day.reads || 0)/maxReads)*76))}%;background:var(--accent-primary);opacity:.85"></div><div class="text-[8px] text-mut whitespace-nowrap">${escapeHtml(day.date || "")}</div></div>`).join("")}</div></div>
-        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Most Read Chronicles</h3>${(stats.topNovels || []).length ? stats.topNovels.map((novel,index) => `<div class="flex items-center gap-2 py-2 border-b border-sub last:border-0"><span class="text-xs font-bold text-acc w-5">${index+1}.</span><span class="text-xs flex-1">${escapeHtml(novel.title)}</span><strong class="text-xs">${Number(novel.reads || 0).toLocaleString("id-ID")} baca</strong></div>`).join("") : `<p class="text-xs text-mut">Belum ada catatan pembacaan.</p>`}</div>
-        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Recent Wanderer Activity</h3>${(stats.recentActivity || []).length ? stats.recentActivity.map(item => `<div class="py-2 border-b border-sub last:border-0"><div class="text-xs font-semibold">${escapeHtml(item.penName || "Members")}</div><div class="text-[10px] text-sec">Membaca ${escapeHtml(item.novelTitle || "Novel")} · ${escapeHtml(formatRelativeTime(new Date(item.readAt).getTime()))}</div></div>`).join("") : `<p class="text-xs text-mut">Belum ada aktivitas membaca.</p>`}</div>
+        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Most Read Kitab Ambang</h3>${(stats.topNovels || []).length ? stats.topNovels.map((novel,index) => `<div class="flex items-center gap-2 py-2 border-b border-sub last:border-0"><span class="text-xs font-bold text-acc w-5">${index+1}.</span><span class="text-xs flex-1">${escapeHtml(novel.title)}</span><strong class="text-xs">${Number(novel.reads || 0).toLocaleString("id-ID")} baca</strong></div>`).join("") : `<p class="text-xs text-mut">Belum ada catatan pembacaan.</p>`}</div>
+        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Recent Pengelana Activity</h3>${(stats.recentActivity || []).length ? stats.recentActivity.map(item => `<div class="py-2 border-b border-sub last:border-0"><div class="text-xs font-semibold">${escapeHtml(item.penName || "Members")}</div><div class="text-[10px] text-sec">Membaca ${escapeHtml(item.novelTitle || "Novel")} · ${escapeHtml(formatRelativeTime(new Date(item.readAt).getTime()))}</div></div>`).join("") : `<p class="text-xs text-mut">Belum ada aktivitas membaca.</p>`}</div>
       </section>`;
     }
 
@@ -5469,7 +5488,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
           <div class="p-4 rounded-xl surface space-y-3">
             <h3 class="font-literary text-lg font-bold">Moderasi Comments dan Obrolan</h3>
             <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
-              <div class="text-[11px] font-semibold text-mut">Gathering Messages (${state.chatMessages.length})</div>
+              <div class="text-[11px] font-semibold text-mut">Balairung Messages (${state.chatMessages.length})</div>
               ${state.chatMessages.map(m => `
                 <div class="p-2 rounded-lg border border-sub bg-pri flex items-center justify-between gap-2 text-xs">
                   <div class="min-w-0">
@@ -5540,7 +5559,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
     function renderReader() {
       const chap = state.chapters.find(c => c.id === state.selectedChapterId);
       if (!chap) {
-        return `<main class="p-6 text-center"><p class="text-xs text-mut">Chapter tidak ditemukan.</p><button data-action="nav" data-tab="katalog" class="mt-3 px-4 py-2 rounded-lg btn-accent text-xs">Back to the Grand Archive</button></main>`;
+        return `<main class="p-6 text-center"><p class="text-xs text-mut">Chapter tidak ditemukan.</p><button data-action="nav" data-tab="katalog" class="mt-3 px-4 py-2 rounded-lg btn-accent text-xs">Back to the Perpustakaan Senja</button></main>`;
       }
       if (chap.contentLoaded !== true) {
         if (chap.contentLoadError) {
@@ -5595,7 +5614,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
                 </button>
                 <button data-action="toggle-reader-typo" aria-label="Typography Settings" title="Typography Settings" class="w-10 h-9 text-xs font-bold flex items-center justify-center transition-colors ${ui.showReaderTypoPopover ? 'btn-accent' : 'text-pri'}">Aa</button>
-                <button data-action="toggle-reader-theme" aria-label="Reading Themes" title="Reading Themes" class="w-10 h-9 flex items-center justify-center transition-colors ${ui.showReaderThemePanel ? 'btn-accent' : 'text-pri'}">
+                <button data-action="toggle-reader-theme" aria-label="Rupa Lembars" title="Rupa Lembars" class="w-10 h-9 flex items-center justify-center transition-colors ${ui.showReaderThemePanel ? 'btn-accent' : 'text-pri'}">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                 </button>
               </div>
@@ -5631,11 +5650,11 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
             ${ui.showReaderThemePanel ? `
               <div class="reader-settings-panel p-4 rounded-2xl surface border-str shadow-2xl space-y-3">
                 <div class="flex items-center justify-between pb-2 border-b border-sub">
-                  <span class="text-xs font-bold tracking-wide uppercase text-sec">Reading Theme</span>
+                  <span class="text-xs font-bold tracking-wide uppercase text-sec">Rupa Lembar</span>
                   <button data-action="toggle-reader-theme" aria-label="Close" title="Close" class="w-7 h-7 rounded-lg border border-sub bg-pri text-xs text-mut">✕</button>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                  ${THEMES.map(t => `<button data-action="set-theme" data-theme-id="${t.id}" aria-label="${t.name}" title="${t.name}" class="min-h-[76px] flex flex-col items-center justify-center gap-2 p-3 rounded-xl border text-center transition-all ${state.theme === t.id ? 'border-str bg-ele font-semibold' : 'border-sub bg-pri'}"><span class="w-9 h-9 rounded-full shrink-0 border shadow-inner flex items-center justify-center" style="background:linear-gradient(135deg,${t.swatch} 0 68%,${t.border} 68% 100%); border-color:${t.border};"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" style="color:${t.id === 'crimson-dawn' ? '#8F1934' : '#D4AF63'}">${t.id === 'crimson-dawn' ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>' : '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'}</svg></span><span class="text-xs font-semibold">${t.name}</span>${state.theme === t.id ? '<span class="text-[10px] text-acc">ACTIVE</span>' : ''}</button>`).join("")}
+                  ${THEMES.map(t => `<button data-action="set-theme" data-theme-id="${t.id}" aria-label="${t.name}" title="${t.name}" class="min-h-[76px] flex flex-col items-center justify-center gap-2 p-3 rounded-xl border text-center transition-all ${state.theme === t.id ? 'border-str bg-ele font-semibold' : 'border-sub bg-pri'}"><span class="w-9 h-9 rounded-full shrink-0 border shadow-inner flex items-center justify-center" style="background:linear-gradient(135deg,${t.swatch} 0 68%,${t.border} 68% 100%); border-color:${t.border};"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" style="color:${t.id === 'crimson-dawn' ? '#8F1934' : '#D4AF63'}">${t.id === 'crimson-dawn' ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>' : '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'}</svg></span><span class="text-xs font-semibold">${t.name}</span>${state.theme === t.id ? '<span class="text-[10px] text-acc">SEDANG DIGUNAKAN</span>' : ''}</button>`).join("")}
                 </div>
               </div>
             ` : ""}
@@ -6076,7 +6095,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
           <div class="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4" data-action="close-modals">
             <div class="w-full max-w-[380px] p-5 rounded-2xl surface border-str space-y-3.5" onclick="event.stopPropagation()">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-acc">Wanderer Profile</span>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-acc">Pengelana Profile</span>
                 <button data-action="close-modals" class="text-xs text-mut px-2 py-1 rounded border border-sub">✕</button>
               </div>
               ${ui.publicMemberProfileeLoading ? `<p class="text-xs text-sec py-6 text-center">Memuat profil member...</p>` : `
@@ -6089,7 +6108,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
                   </div>
                 </div>
                 <div class="pt-3 border-t border-sub space-y-2">
-                  <div class="text-[11px] font-semibold">Wanderer Marks (${progress.earnedMarks.length}/${progress.allMarks.length})</div>
+                  <div class="text-[11px] font-semibold">Pengelana Marks (${progress.earnedMarks.length}/${progress.allMarks.length})</div>
                   <div class="grid grid-cols-4 gap-2">${progress.allMarks.map(b => { const earned = progress.earnedMarks.some(x => x.id === b.id); return `<div class="rounded-lg border ${earned ? 'border-str bg-ele' : 'border-sub bg-pri opacity-45'} p-2 text-center" title="${escapeHtml(b.desc)}"><div class="text-lg ${earned ? '' : 'grayscale'}">${b.icon}</div><div class="text-[9px] font-semibold leading-tight mt-1">${escapeHtml(b.name)}</div></div>`; }).join("")}</div>
                 </div>
               `}
@@ -6976,7 +6995,7 @@ footer { background:#0B0A10!important;border-color:rgba(197,161,106,.2)!importan
             return;
           case "set-realm-rating": {
             const novelId = actionEl.getAttribute("data-novel-id");
-            if (!state.user.isRegistered || !currentAuthSession?.access_token) { showToast("Masuk sebagai Wanderer untuk memberi Reader Rating."); return; }
+            if (!state.user.isRegistered || !currentAuthSession?.access_token) { showToast("Masuk sebagai Pengelana untuk memberi Reader Rating."); return; }
             ui.realmRatingDrafts[novelId] = Math.max(1, Math.min(5, Number(actionEl.getAttribute("data-rating")) || 0));
             render();
             return;
