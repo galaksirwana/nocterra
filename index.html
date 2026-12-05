@@ -1036,6 +1036,29 @@ footer { background:transparent !important; }
 :root[data-noct-theme="frost"] .noct-chip { background:#E8EEF4 !important; color:#42698F !important; border-color:#C6D2DE !important; }
 :root[data-noct-theme="frost"] .home-hero::before,
 :root[data-noct-theme="frost"] .home-hero::after { display:none !important; content:none !important; }
+
+/* Reading callouts: keep system and ordinary boxes legible in Frost light mode. */
+:root[data-noct-theme="frost"] #reader-story-article .kotak-sistem {
+  background:#E5EDF5 !important;
+  color:#26384C !important;
+  border:1px solid #AFC2D5 !important;
+  border-left:4px solid #557A9F !important;
+  box-shadow:0 4px 14px rgba(47,72,99,.08) !important;
+}
+:root[data-noct-theme="frost"] #reader-story-article .kotak-biasa {
+  background:#F4F6F8 !important;
+  color:#303D4B !important;
+  border:1px solid #D2DAE3 !important;
+  box-shadow:0 3px 10px rgba(47,72,99,.045) !important;
+}
+:root[data-noct-theme="frost"] #reader-story-article .kotak-sistem *,
+:root[data-noct-theme="frost"] #reader-story-article .kotak-biasa * {
+  color:inherit !important;
+}
+:root[data-noct-theme="frost"] #reader-story-article .kotak-sistem strong,
+:root[data-noct-theme="frost"] #reader-story-article .kotak-biasa strong {
+  color:#243A52 !important;
+}
 </style>
 </head>
 <body>
