@@ -478,6 +478,21 @@ async function readRows(env, table, query) {
   return raw ? JSON.parse(raw) : [];
 }
 
+async function readRowsPaged(env, table, query, pageSize = 1000) {
+  const rows = [];
+  for (let offset = 0; offset < 250000; offset += pageSize) {
+    const response = await supabaseRequest(env, `/rest/v1/${table}?${query}`, {
+      headers: { "Range-Unit": "items", Range: `${offset}-${offset + pageSize - 1}` }
+    });
+    const raw = await response.text();
+    if (!response.ok) throw new Error(`${table}_${response.status}: ${raw.slice(0, 300)}`);
+    const page = raw ? JSON.parse(raw) : [];
+    rows.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return rows;
+}
+
 async function writeRow(env, table, method, row, id) {
   const query = id ? `?id=eq.${encodeURIComponent(id)}` : "";
   const response = await supabaseRequest(env, `/rest/v1/${table}${query}`, {
@@ -1007,8 +1022,8 @@ export default {
     if (path === "/novel-reader-counts" && request.method === "GET") {
       try {
         const [chapters, reads] = await Promise.all([
-          readRows(env, "chapters", "select=id,novel_id,is_draft&is_draft=eq.false&limit=5000"),
-          readRows(env, "member_read_chapters", "select=user_id,chapter_id&limit=50000")
+          readRowsPaged(env, "chapters", "select=id,novel_id,is_draft&is_draft=eq.false&order=id.asc"),
+          readRowsPaged(env, "member_read_chapters", "select=user_id,chapter_id&order=user_id.asc,chapter_id.asc")
         ]);
         const chapterToNovel = new Map(chapters.map(row => [String(row.id), String(row.novel_id)]));
         const readersByNovel = new Map();
