@@ -1635,6 +1635,26 @@ footer { background:transparent !important; }
       return result;
     }
 
+    let novelEventSessionKey = null;
+    function getNovelEventSessionKey() {
+      if (novelEventSessionKey) return novelEventSessionKey;
+      try {
+        novelEventSessionKey = sessionStorage.getItem("nocterra_novel_event_session");
+        if (!novelEventSessionKey) {
+          const bytes = new Uint8Array(18); crypto.getRandomValues(bytes);
+          novelEventSessionKey = Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+          sessionStorage.setItem("nocterra_novel_event_session", novelEventSessionKey);
+        }
+      } catch { novelEventSessionKey = Array.from({ length: 36 }, () => Math.floor(Math.random() * 16).toString(16)).join(""); }
+      return novelEventSessionKey;
+    }
+    async function recordNovelReadEvent(novelId, eventType, chapterId = null) {
+      if (!novelId || !["visit", "read"].includes(eventType)) return;
+      try {
+        await readerApi("/novel-read-events", { method: "POST", body: JSON.stringify({ novelId: String(novelId), eventType, chapterId: chapterId ? String(chapterId) : null, sessionKey: getNovelEventSessionKey() }) });
+        state.novelReaderCountsLoaded = false;
+      } catch (error) { console.warn("Novel activity event was not recorded:", error); }
+    }
     async function ensureNovelReaderCounts() {
       if (state.novelReaderCountsLoaded || state.novelReaderCountsLoading) return;
       state.novelReaderCountsLoading = true;
@@ -3922,6 +3942,7 @@ footer { background:transparent !important; }
         return matchesQuery && matchesGenre && matchesStatus;
       });
       filteredNovels = filteredNovels.slice().sort((a, b) => {
+        if (sortMode === "popular") return Number(state.novelReaderCounts?.[String(b.id)]?.reads || 0) - Number(state.novelReaderCounts?.[String(a.id)]?.reads || 0) || getNovelLatestTimestamp(b.id) - getNovelLatestTimestamp(a.id);
         if (sortMode === "judul") return String(a.title || "").localeCompare(String(b.title || ""), "id");
         return getNovelLatestTimestamp(b.id) - getNovelLatestTimestamp(a.id) || String(b.title || "").localeCompare(String(a.title || ""), "id");
       });
@@ -3949,7 +3970,7 @@ footer { background:transparent !important; }
               <select id="catalog-status-filter" class="w-full py-2.5 px-2.5 rounded-lg border border-str bg-sur text-xs"><option value="All">All Statuses</option>${statuses.map(st => `<option value="${escapeHtml(st)}" ${statusFilter === st ? "selected" : ""}>${escapeHtml(st)}</option>`).join("")}</select>
             </label>
             <label class="block space-y-1 col-span-2"><span class="text-[10px] font-semibold text-mut">SORT BY</span>
-              <select id="catalog-sort" class="w-full py-2.5 px-2.5 rounded-lg border border-str bg-sur text-xs"><option value="terbaru" ${sortMode === "terbaru" ? "selected" : ""}>Latest Releases</option><option value="judul" ${sortMode === "judul" ? "selected" : ""}>Title A–Z</option></select>
+              <select id="catalog-sort" class="w-full py-2.5 px-2.5 rounded-lg border border-str bg-sur text-xs"><option value="terbaru" ${sortMode === "terbaru" ? "selected" : ""}>Latest Releases</option><option value="popular" ${sortMode === "popular" ? "selected" : ""}>Most Popular</option><option value="judul" ${sortMode === "judul" ? "selected" : ""}>Title A–Z</option></select>
             </label>
           </div>
 
@@ -4024,7 +4045,8 @@ footer { background:transparent !important; }
             <div class="realm-detail-meta">
               <span>${escapeHtml(statusLabel)}</span><span class="realm-detail-meta-dot">•</span>
               <span>${allChaps.length.toLocaleString("id-ID")} Chapters</span><span class="realm-detail-meta-dot">•</span>
-              <span class="inline-flex items-center gap-1.5" role="img" aria-label="${Number(state.novelReaderCounts?.[String(novel.id)] || 0).toLocaleString("id-ID")} kali dibaca" title="Jumlah pembaca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>${Number(state.novelReaderCounts?.[String(novel.id)] || 0).toLocaleString("id-ID")}</span></span>
+              <span class="inline-flex items-center gap-1.5" role="img" aria-label="${Number(state.novelReaderCounts?.[String(novel.id)]?.reads || 0).toLocaleString("id-ID")} kali dibaca" title="Total pembacaan, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>${Number(state.novelReaderCounts?.[String(novel.id)]?.reads || 0).toLocaleString("id-ID")}</span></span>
+              <span class="text-[10px] text-mut" title="Total kunjungan halaman novel">${Number(state.novelReaderCounts?.[String(novel.id)]?.visits || 0).toLocaleString("id-ID")} visits</span>
             </div>
           </section>
 
@@ -6559,11 +6581,14 @@ footer { background:transparent !important; }
             synopsisExpanded = !synopsisExpanded;
             render();
             return;
-          case "open-novel":
+          case "open-novel": {
             synopsisExpanded = false;
             state.chapterSearchQuery = "";
-            navigateTo("detail", { novelId: actionEl.getAttribute("data-novel-id"), detailSubTab: "bab" });
+            const novelId = actionEl.getAttribute("data-novel-id");
+            recordNovelReadEvent(novelId, "visit");
+            navigateTo("detail", { novelId, detailSubTab: "bab" });
             return;
+          }
           case "retry-chapter-content": {
             const chapter = state.chapters.find(item => String(item.id) === String(state.selectedChapterId));
             if (chapter) chapter.contentLoadError = null;
@@ -6573,6 +6598,8 @@ footer { background:transparent !important; }
           case "open-reader": {
             const chapterId = actionEl.getAttribute("data-chapter-id");
             if (!canOpenChapterAsVisitor(chapterId)) return;
+            const chapter = state.chapters.find(item => String(item.id) === String(chapterId));
+            if (chapter) recordNovelReadEvent(chapter.novelId, "read", chapterId);
             navigateTo("reader", { chapterId, paragraphId: actionEl.getAttribute("data-paragraph-id") || null });
             return;
           }
