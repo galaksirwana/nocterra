@@ -1920,13 +1920,13 @@ footer { background:transparent !important; }
       state.novelReleaseSchedules = Array.isArray(result.novelSchedules) ? result.novelSchedules : [];
       return result;
     }
-    async function loadLibraryFromServer() {
+    async function loadLibraryFromServer({ loadSchedules = true } = {}) {
       const result = await libraryApi("/library");
       state.novels = Array.isArray(result.novels) ? result.novels : [];
       state.chapters = Array.isArray(result.chapters) ? result.chapters : [];
       state.upcomingRealms = Array.isArray(result.upcomingRealms) ? result.upcomingRealms : [];
-      // Jadwal bukan prasyarat untuk menampilkan katalog/reader. Muat di latar belakang agar API jadwal yang lambat tidak menahan konten utama.
-      loadReleaseScheduleData(false).catch(error => console.warn("NOCTERRA release schedule:", error));
+      // Jadwal bukan prasyarat untuk menampilkan katalog/reader. Muat terpisah hanya bila diperlukan.
+      if (loadSchedules) loadReleaseScheduleData(false).catch(error => console.warn("NOCTERRA release schedule:", error));
       saveState();
       return result;
     }
@@ -8299,7 +8299,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       // draft novels and chapters are included after a hard refresh.
       if (currentServerIsAdmin && currentAuthSession?.access_token) {
         backgroundLoads.push(
-          loadLibraryFromServer().then(() => loadReleaseScheduleData(true)).catch(error => {
+          loadLibraryFromServer({ loadSchedules: false }).then(() => loadReleaseScheduleData(true)).catch(error => {
             console.warn("NOCTERRA admin library load:", error);
           })
         );
