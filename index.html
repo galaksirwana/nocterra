@@ -1522,10 +1522,45 @@ footer { background:transparent !important; }
         fontFamilyCss = "var(--font-body-serif)",
         fontSizePx = 15,
         paragraphSpacingPx = 24,
-        extraClass = ""
+        extraClass = "",
+        novelId = null
       } = options;
 
-      const list = Array.isArray(paragraphs) ? paragraphs : [];
+      const sourceList = Array.isArray(paragraphs) ? paragraphs : [];
+      const importedNovelIds = new Set(["nov_1796168730017", "nov_1796281171377"]);
+      const normalizeImportedBlocks = importedNovelIds.has(String(novelId));
+      const list = [];
+      sourceList.forEach((sourceBlock, sourceIndex) => {
+        const sourceHtml = sourceBlock && typeof sourceBlock.html === "string" ? sanitizeHtml(sourceBlock.html) : "";
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = sourceHtml;
+        const nestedParagraphs = wrapper.querySelectorAll("p");
+        if (normalizeImportedBlocks && nestedParagraphs.length > 1) {
+          nestedParagraphs.forEach((paragraph, paragraphIndex) => {
+            list.push({
+              id: paragraphIndex === 0 ? (sourceBlock.id || `import_p_${sourceIndex}`) : `${sourceBlock.id || `import_p_${sourceIndex}`}__${paragraphIndex}`,
+              html: paragraph.outerHTML
+            });
+          });
+        } else {
+          list.push(sourceBlock || { id: `import_p_${sourceIndex}`, html: "" });
+        }
+      });
+
+      // Imported chapters often omit the explicit blank blocks used by NOCTERRA's
+      // native chapters. Add equivalent visual separators only when none exist.
+      if (normalizeImportedBlocks && list.length > 1 && !list.some(block => {
+        const html = block && typeof block.html === "string" ? sanitizeHtml(block.html) : "";
+        return !blockHasMeaningfulContent(html);
+      })) {
+        const spacedList = [];
+        list.forEach((block, index) => {
+          if (index > 0) spacedList.push({ id: `${block.id || "import"}__spacing`, html: "" });
+          spacedList.push(block);
+        });
+        list.splice(0, list.length, ...spacedList);
+      }
+
       const blocksHtml = list.map((p, idx) => {
         const htmlContent = (p && typeof p.html === "string") ? sanitizeHtml(p.html) : "";
         const hasContent = blockHasMeaningfulContent(htmlContent);
@@ -5386,7 +5421,8 @@ footer { background:transparent !important; }
               activeParagraphId: ui.activeParagraphId,
               fontFamilyCss: currentFont,
               fontSizePx: fontSize,
-              paragraphSpacingPx: paragraphSpacing
+              paragraphSpacingPx: paragraphSpacing,
+              novelId: chap.novelId
             })}
 
             ${chap.translatorNote ? `
