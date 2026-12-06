@@ -4093,9 +4093,12 @@ footer { background:transparent !important; }
 
     function getRecentChapterDisplayTitle(chapter) {
       const title = String(chapter?.title || "Untitled Chapter").trim();
-      const number = String(chapter?.number ?? "").trim();
+      const number = String(chapter?.number ?? "").trim().replace(".", "\\.");
       if (!number) return title;
-      return title.replace(new RegExp("^chapter\\s*" + number.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\    function renderReleaseSchedulePage() {
+      return title.replace(new RegExp("^chapter\\\\s*" + number + "\\\\s*[:：.\\\\-–—]\\\\s*", "i"), "");
+    }
+
+    function renderReleaseSchedulePage() {
       const entries = getUpcomingReleaseEntries(30);") + "\\s*[:：.\\-–—]\\s*", "i"), "");
     }
 
