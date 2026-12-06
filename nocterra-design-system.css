@@ -215,3 +215,237 @@
 :root[data-noct-theme="frost"] .home-novel-card h3 { color: #26384C; }
 :root[data-noct-theme="frost"] .home-novel-card p { color: #64748B; }
 
+
+
+/* Grand Archive catalogue — searchable, scan-friendly editorial cards. */
+main:has(#catalog-search-input) {
+  width: min(100%, 1080px);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 5rem !important;
+  gap: 1.25rem !important;
+}
+main:has(#catalog-search-input) > div:first-child {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--noct-border);
+  border-radius: var(--noct-radius-lg);
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb,var(--noct-accent) 10%,transparent),transparent 58%), var(--noct-surface);
+}
+main:has(#catalog-search-input) > div:first-child > span {
+  display: inline-block;
+  margin-bottom: .5rem;
+  font-size: var(--noct-text-xs) !important;
+  letter-spacing: .18em;
+}
+main:has(#catalog-search-input) > div:first-child h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem) !important;
+  line-height: 1 !important;
+  letter-spacing: -.035em;
+}
+main:has(#catalog-search-input) > div:first-child p {
+  max-width: 48rem;
+  margin-top: .7rem;
+  font-size: var(--noct-text-sm) !important;
+  line-height: 1.75;
+}
+#catalog-search-input {
+  min-height: 48px;
+  padding-left: 2.75rem !important;
+  border-radius: var(--noct-radius-md) !important;
+  border-color: var(--noct-border) !important;
+  background: var(--noct-surface) !important;
+  color: var(--noct-text) !important;
+  font-size: var(--noct-text-sm) !important;
+}
+main:has(#catalog-search-input) label span {
+  font-size: var(--noct-text-xs) !important;
+  letter-spacing: .1em;
+}
+main:has(#catalog-search-input) select {
+  min-height: 44px;
+  border-radius: var(--noct-radius-sm) !important;
+  border-color: var(--noct-border) !important;
+  background-color: var(--noct-surface) !important;
+  color: var(--noct-text-secondary) !important;
+  font-size: var(--noct-text-sm) !important;
+}
+main:has(#catalog-search-input) > .grid {
+  gap: .75rem !important;
+}
+main:has(#catalog-search-input) > .space-y-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .85rem;
+}
+main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"] {
+  min-width: 0;
+  padding: .9rem !important;
+  gap: 1rem !important;
+  align-items: stretch;
+  border: 1px solid var(--noct-border);
+  border-radius: var(--noct-radius-md) !important;
+  background: linear-gradient(145deg, var(--noct-surface), color-mix(in srgb,var(--noct-elevated) 62%,var(--noct-surface))) !important;
+  box-shadow: var(--noct-shadow-card);
+  transition: border-color var(--noct-motion-standard), transform var(--noct-motion-standard), background var(--noct-motion-standard);
+}
+main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"] > :first-child {
+  width: 5.75rem !important;
+  height: 8.5rem !important;
+  flex: 0 0 5.75rem;
+  border-radius: var(--noct-radius-sm);
+  overflow: hidden;
+}
+main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"] h2 {
+  margin-top: .35rem !important;
+  color: var(--noct-text);
+  font-size: 1.12rem !important;
+  line-height: 1.22 !important;
+}
+main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"] .realm-novel-mark {
+  font-size: var(--noct-text-xs);
+  letter-spacing: .1em;
+}
+main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"] p {
+  color: var(--noct-text-secondary);
+  font-size: var(--noct-text-xs) !important;
+}
+main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"] [class*="rounded bg-ele"] {
+  padding: .25rem .45rem;
+  border-radius: 5px;
+  font-size: var(--noct-text-xs) !important;
+}
+@media (hover:hover) and (pointer:fine) {
+  main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"]:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb,var(--noct-accent) 45%,var(--noct-border));
+    background: var(--noct-elevated) !important;
+  }
+}
+@media (min-width:760px) {
+  main:has(#catalog-search-input) > .space-y-3 {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: stretch;
+  }
+  main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"] {
+    min-height: 190px;
+  }
+}
+@media (max-width:390px) {
+  main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"] {
+    gap: .7rem !important;
+    padding: .7rem !important;
+  }
+  main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"] > :first-child {
+    width: 4.8rem !important;
+    height: 7.2rem !important;
+    flex-basis: 4.8rem;
+  }
+}
+
+/* Reader — reduce visual noise and protect a comfortable reading measure. */
+.reader-mode-shell {
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb,var(--noct-accent) 4%,transparent),transparent 48%),
+    var(--noct-bg);
+}
+#reader-top-header {
+  border-bottom: 1px solid var(--noct-border);
+  background: color-mix(in srgb,var(--noct-bg) 94%,transparent) !important;
+  backdrop-filter: blur(18px);
+}
+#reader-top-header > div {
+  min-height: 58px;
+  max-width: 980px;
+  margin-inline: auto;
+}
+#reader-top-header button {
+  min-height: 40px;
+  border-radius: var(--noct-radius-sm);
+}
+#reader-story-article {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 3.25rem) clamp(1.1rem, 6vw, 3.5rem) 4rem !important;
+  gap: 2rem !important;
+}
+#reader-story-article .chapter-reading-column,
+#reader-story-article .story-flow-identical {
+  width: 100%;
+  max-width: 700px;
+  margin-inline: auto;
+}
+#reader-story-article .reader-chapter-heading {
+  padding-bottom: 1.5rem !important;
+  margin-bottom: .25rem;
+  border-color: var(--noct-border) !important;
+  text-align: center;
+}
+#reader-story-article .reader-novel-link {
+  margin-bottom: .65rem;
+  color: var(--noct-accent) !important;
+  font-size: var(--noct-text-xs) !important;
+  letter-spacing: .16em !important;
+}
+#reader-story-article .reader-chapter-heading h1 {
+  margin: .2rem auto .65rem;
+  max-width: 22ch;
+  color: var(--noct-text);
+  font-size: clamp(1.65rem, 4vw, 2.25rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.025em;
+}
+#reader-story-article .reader-chapter-heading > div {
+  color: var(--noct-text-muted);
+  font-size: var(--noct-text-xs) !important;
+}
+#reader-story-article .story-flow-identical {
+  color: var(--noct-text) !important;
+  line-height: 1.82 !important;
+  text-wrap: pretty;
+  -webkit-font-smoothing: antialiased;
+}
+#reader-story-article .story-flow-identical img.story-inline-img {
+  border-color: var(--noct-border);
+  border-radius: var(--noct-radius-md);
+}
+#reader-story-article .reader-chapter-meta {
+  max-width: 700px;
+}
+#reader-story-article .reader-appreciation-card,
+#reader-story-article > .reader-chapter-meta {
+  border-color: var(--noct-border) !important;
+  border-radius: var(--noct-radius-md) !important;
+}
+.reader-settings-panel {
+  border: 1px solid var(--noct-border-strong) !important;
+  border-radius: var(--noct-radius-lg) !important;
+  background: color-mix(in srgb,var(--noct-surface) 96%,transparent) !important;
+  box-shadow: var(--noct-shadow-overlay) !important;
+  backdrop-filter: blur(18px);
+}
+.reader-settings-panel button {
+  min-height: 40px;
+  border-radius: var(--noct-radius-sm);
+}
+@media (max-width:560px) {
+  #reader-story-article {
+    padding: 1.5rem 1rem 3rem !important;
+    gap: 1.5rem !important;
+  }
+  #reader-story-article .story-flow-identical { line-height: 1.78 !important; }
+  #reader-story-article .reader-chapter-heading { padding-inline: .25rem; }
+}
+:root[data-noct-theme="frost"] .reader-mode-shell {
+  background: radial-gradient(ellipse at 50% 0%,rgba(85,122,159,.07),transparent 48%),#F4F6F9;
+}
+:root[data-noct-theme="frost"] #reader-top-header {
+  background: rgba(247,249,252,.94) !important;
+  border-color: #D2DAE3;
+}
+:root[data-noct-theme="frost"] #reader-story-article .reader-chapter-heading h1,
+:root[data-noct-theme="frost"] #reader-story-article .story-flow-identical { color: #26384C !important; }
+:root[data-noct-theme="frost"] #reader-story-article .reader-chapter-heading > div { color: #64748B; }
+:root[data-noct-theme="frost"] .reader-settings-panel {
+  background: rgba(255,255,255,.97) !important;
+  border-color: #B9C7D5 !important;
+}
