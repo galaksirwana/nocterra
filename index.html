@@ -2014,6 +2014,10 @@ footer { background:transparent !important; }
       currentAuthSession = null; currentAuthUser = null; currentServerMember = null; currentServerHonours = null; currentServerIsAdmin = false;
       state.isAdminUnlocked = false;
       state.user.isRegistered = false; state.user.penName = "";
+      state.user.readingHistory = []; state.user.lastRead = null;
+      state.user.readChapterIds = []; state.user.bookmarks = [];
+      state.user.readingSeconds = 0; state.user.appreciatedChapterIds = [];
+      state.user.authUserId = null;
       saveState(); render(); showToast("Signed out of NOCTERRA.");
     }
 
@@ -8274,6 +8278,10 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         if (event === "SIGNED_OUT") {
           currentAuthSession = null; currentAuthUser = null; currentServerMember = null; currentServerHonours = null; currentServerIsAdmin = false;
           state.isAdminUnlocked = false; state.user.isRegistered = false; state.user.penName = "";
+          state.user.readingHistory = []; state.user.lastRead = null;
+          state.user.readChapterIds = []; state.user.bookmarks = [];
+          state.user.readingSeconds = 0; state.user.appreciatedChapterIds = [];
+          state.user.authUserId = null;
           syncAdminPresenceChannel();
           saveState(); render();
         } else if (event === "TOKEN_REFRESHED") {
