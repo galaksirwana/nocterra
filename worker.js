@@ -1934,7 +1934,7 @@ export default {
       }
     }
 
-    const nestedReplyCreateMatch = path.match(/^\\/reader\\/comments\\/([^/]+)\\/replies\\/([^/]+)\\/reply$/);
+    const nestedReplyCreateMatch = path.match(/^\/reader\/comments\/([^/]+)\\/replies\\/([^/]+)\\/reply$/);
     if (nestedReplyCreateMatch && request.method === "POST") {
       const auth = await requireMember(request, env);
       if (auth.error) return withCors(auth.error, headers);
@@ -1972,7 +1972,7 @@ export default {
       }
     }
 
-    if (path.match(/^\\/reader\\/comments\\/[^/]+\\/reply$/) && request.method === "POST") {
+    if (path.match(/^\/reader\/comments\/[^/]+\\/reply$/) && request.method === "POST") {
       try {
         const commentId = decodeURIComponent(path.slice("/reader/comments/".length, -"/reply".length));
         const body = await request.json().catch(() => null);
