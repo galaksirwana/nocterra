@@ -2032,7 +2032,7 @@ export default {
       }
     }
 
-    if (path.startsWith("/reader/comments/") && path.endsWith("/like") && request.method === "POST") {
+    if (/^\/reader\/comments\/[^/]+\/like$/.test(path) && request.method === "POST") {
       const likeUser = await authenticate(request, env);
       if (!likeUser) return json({ error: "Sign-in is required to like a comment." }, 401, headers);
       const auth = { user: likeUser };
