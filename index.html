@@ -4834,7 +4834,7 @@ footer { background:transparent !important; }
       try {
         state.adminStats = await readerApi("/admin/stats");
       } catch (error) {
-        showToast(error.message || "Failed to load statistics.");
+        showToast(error.message || "Gagal memuat statistik.");
       } finally {
         state.adminStatsLoading = false;
         render();
@@ -4859,9 +4859,9 @@ footer { background:transparent !important; }
       return `<section class="space-y-4">
         <div class="flex items-center justify-between gap-2"><div><h2 class="font-literary text-lg font-bold">Ringkasan Anggota NOCTERRA</h2><p class="text-[10px] text-mut">Diperbarui ${escapeHtml(formatRelativeTime(new Date(stats.generatedAt).getTime()))}</p></div><button data-action="admin-refresh-stats" class="px-3 py-2 rounded-lg border border-str text-[11px] font-semibold">↻ Muat Ulang</button></div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${cards.map(([label,value,icon]) => `<div class="p-3 rounded-xl surface space-y-1"><div class="text-[10px] text-mut">${label}</div><div class="font-literary text-2xl font-bold text-acc">${Number(value).toLocaleString("id-ID")}</div></div>`).join("")}</div>
-        <div class="p-4 rounded-xl surface space-y-3"><h3 class="font-literary text-base font-bold">Aktivitas Membaca · 7 Days</h3><div class="grid grid-cols-7 gap-2 items-end h-32">${daily.map(day => `<div class="flex flex-col items-center justify-end h-full gap-1"><div class="text-[9px] text-sec">${Number(day.reads || 0)}</div><div class="w-full rounded-t-md" style="height:${Math.max(4, Math.round((Number(day.reads || 0)/maxReads)*76))}%;background:var(--accent-primary);opacity:.85"></div><div class="text-[8px] text-mut whitespace-nowrap">${escapeHtml(day.date || "")}</div></div>`).join("")}</div></div>
+        <div class="p-4 rounded-xl surface space-y-3"><h3 class="font-literary text-base font-bold">Aktivitas Membaca · 7 Hari</h3><div class="grid grid-cols-7 gap-2 items-end h-32">${daily.map(day => `<div class="flex flex-col items-center justify-end h-full gap-1"><div class="text-[9px] text-sec">${Number(day.reads || 0)}</div><div class="w-full rounded-t-md" style="height:${Math.max(4, Math.round((Number(day.reads || 0)/maxReads)*76))}%;background:var(--accent-primary);opacity:.85"></div><div class="text-[8px] text-mut whitespace-nowrap">${escapeHtml(day.date || "")}</div></div>`).join("")}</div></div>
         <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Realm Paling Banyak Dibaca</h3>${(stats.topNovels || []).length ? stats.topNovels.map((novel,index) => `<div class="flex items-center gap-2 py-2 border-b border-sub last:border-0"><span class="text-xs font-bold text-acc w-5">${index+1}.</span><span class="text-xs flex-1">${escapeHtml(novel.title)}</span><strong class="text-xs">${Number(novel.reads || 0).toLocaleString("id-ID")} kali dibaca</strong></div>`).join("") : `<p class="text-xs text-mut">Belum ada data pembacaan.</p>`}</div>
-        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Aktivitas Pembaca Terkini</h3>${(stats.recentActivity || []).length ? stats.recentActivity.map(item => `<div class="py-2 border-b border-sub last:border-0"><div class="text-xs font-semibold">${escapeHtml(item.penName || "Members")}</div><div class="text-[10px] text-sec">Membaca ${escapeHtml(item.novelTitle || "Novel")} · ${escapeHtml(formatRelativeTime(new Date(item.readAt).getTime()))}</div></div>`).join("") : `<p class="text-xs text-mut">Belum ada aktivitas membaca.</p>`}</div>
+        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Aktivitas Pembaca Terkini</h3>${(stats.recentActivity || []).length ? stats.recentActivity.map(item => `<div class="py-2 border-b border-sub last:border-0"><div class="text-xs font-semibold">${escapeHtml(item.penName || "Anggota")}</div><div class="text-[10px] text-sec">Membaca ${escapeHtml(item.novelTitle || "Novel")} · ${escapeHtml(formatRelativeTime(new Date(item.readAt).getTime()))}</div></div>`).join("") : `<p class="text-xs text-mut">Belum ada aktivitas membaca.</p>`}</div>
       </section>`;
     }
 
@@ -4911,7 +4911,7 @@ footer { background:transparent !important; }
               <div class="admin-identity-copy">
                 <div class="admin-identity-eyebrow">RUANG SANG ARSIPARIS</div>
                 <h1 class="font-literary">NOCTERRA</h1>
-                <div class="admin-identity-role">PUSAT KENDALI <span>•</span> ${({novels:"PUSTAKA REALM",editor:"EDITOR BAB",schedule:"JADWAL RILIS",manage:"PENGATURAN SITUS",realms:"REALM MENDATANG",stats:"STATISTICS"})[state.adminSubTab] || "PUSTAKA REALM"}</div>
+                <div class="admin-identity-role">PUSAT KENDALI <span>•</span> ${({novels:"PUSTAKA REALM",editor:"EDITOR BAB",schedule:"JADWAL RILIS",manage:"PENGATURAN SITUS",realms:"REALM MENDATANG",stats:"STATISTIK"})[state.adminSubTab] || "PUSTAKA REALM"}</div>
               </div>
               <details class="admin-menu-drawer shrink-0">
               <summary class="admin-menu-trigger" aria-label="Buka navigasi admin"><span class="admin-menu-trigger-icon">☰</span><span>Menu</span></summary>
@@ -4919,10 +4919,10 @@ footer { background:transparent !important; }
                 <div class="admin-menu-heading"><div><span>NOCTERRA</span><small>NAVIGASI KENDALI</small></div><span class="admin-menu-online">● ONLINE</span></div>
                 <div class="admin-menu-group">
                   <div class="admin-menu-label">PENGELOLAAN KONTEN</div>
-                  <button data-action="set-admin-tab" data-subtab="novels" class="admin-menu-item ${state.adminSubTab === 'novels' ? 'is-active' : ''}"><span class="admin-menu-icon">▤</span><span><b>Realm Library</b><small>Kelola novel terdaftar</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="novels" class="admin-menu-item ${state.adminSubTab === 'novels' ? 'is-active' : ''}"><span class="admin-menu-icon">▤</span><span><b>Pustaka Realm</b><small>Kelola novel terdaftar</small></span><span class="admin-menu-arrow">›</span></button>
                   <button data-action="set-admin-tab" data-subtab="editor" class="admin-menu-item ${state.adminSubTab === 'editor' ? 'is-active' : ''}"><span class="admin-menu-icon">✎</span><span><b>Editor Bab</b><small>Tulis dan kelola bab</small></span><span class="admin-menu-arrow">›</span></button>
                   <button data-action="set-admin-tab" data-subtab="schedule" class="admin-menu-item ${state.adminSubTab === 'schedule' ? 'is-active' : ''}"><span class="admin-menu-icon">◷</span><span><b>Jadwal Rilis</b><small>Atur dan otomatisasi jadwal rilis bab</small></span><span class="admin-menu-arrow">›</span></button>
-                  <button data-action="set-admin-tab" data-subtab="realms" class="admin-menu-item ${state.adminSubTab === 'realms' ? 'is-active' : ''}"><span class="admin-menu-icon">✧</span><span><b>Upcoming Realms</b><small>Kelola proyek mendatang</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="realms" class="admin-menu-item ${state.adminSubTab === 'realms' ? 'is-active' : ''}"><span class="admin-menu-icon">✧</span><span><b>Realm Mendatang</b><small>Kelola proyek mendatang</small></span><span class="admin-menu-arrow">›</span></button>
                 </div>
                 <div class="admin-menu-group">
                   <div class="admin-menu-label">OPERASIONAL SITUS</div>
@@ -6167,12 +6167,12 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           adminHoldTimer = setTimeout(() => {
             if (state.isAdminUnlocked && currentServerIsAdmin === true) {
               navigateTo("akun");
-              showToast("Admin Room sudah terbuka.");
+              showToast("Ruang admin berhasil dibuka.");
             } else if (currentServerIsAdmin === true) {
               state.isAdminUnlocked = true;
               saveState();
               navigateTo("akun");
-              showToast("Verifikasi Admin berhasil.");
+              showToast("Verifikasi admin berhasil.");
             } else {
               ui.showAdminPasswordModal = true;
               render();
@@ -7193,7 +7193,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               else state.chapterKomentar = state.chapterKomentar.filter(item => item.id !== commentId);
               ui.editingCommentTarget = null; saveState(); render();
               showToast(replyPath ? "Reply deleted." : "Comment deleted.");
-            } catch (error) { showToast(error.message || "Failed to delete comment."); }
+            } catch (error) { showToast(error.message || "Gagal menghapus komentar."); }
             return;
           }
           case "open-complaint-modal":
@@ -7254,29 +7254,29 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             const novelId=document.getElementById("release-rule-novel")?.value||"",weekdays=Array.from(document.querySelectorAll('input[name="release-weekday"]:checked')).map(x=>Number(x.value)),releaseTime=document.getElementById("release-rule-time")?.value||"",timezone=document.getElementById("release-rule-zone")?.value||"Asia/Jakarta";
             if(!novelId||!weekdays.length||!releaseTime){showToast("Pilih novel, minimal satu hari, dan jam rilis.");return;}
             if(state.novelReleaseSchedules.some(rule=>String(rule.novelId)===String(novelId))){showToast("Novel ini sudah memiliki jadwal mingguan. Hapus jadwal lama sebelum membuat yang baru.");return;}
-            try{await readerApi("/admin/novel-release-schedules",{method:"POST",body:JSON.stringify({novelId,weekdays,releaseTime,timezone})});await loadReleaseScheduleData(true);render();showToast("Weekly release schedule saved.");}catch(error){showToast(error.message||"Gagal menyimpan jadwal mingguan.");}return;
+            try{await readerApi("/admin/novel-release-schedules",{method:"POST",body:JSON.stringify({novelId,weekdays,releaseTime,timezone})});await loadReleaseScheduleData(true);render();showToast("Jadwal rilis mingguan berhasil disimpan.");}catch(error){showToast(error.message||"Gagal menyimpan jadwal mingguan.");}return;
           }
           case "admin-schedule-chapter": {
             const chapterId=document.getElementById("release-chapter-id")?.value||"",v=document.getElementById("release-chapter-time")?.value||"",scheduledAt=v?new Date(v):null;
             if(!chapterId||!scheduledAt||!Number.isFinite(scheduledAt.getTime())){showToast("Pilih chapter dan waktu publikasi.");return;}
-            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Chapter added to the automatic publishing queue.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}return;
+            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Bab berhasil ditambahkan ke antrean publikasi otomatis.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}return;
           }
           case "admin-schedule-next-slot": {
             const chapterId=document.getElementById("release-chapter-id")?.value||"",chapter=state.chapters.find(item=>String(item.id)===String(chapterId));
             if(!chapterId||!chapter){showToast("Pilih chapter draft terlebih dahulu.");return;}
             const scheduledAt=getNextNovelReleaseSlot(chapter.novelId,chapter.id);
             if(!scheduledAt){showToast("Novel ini belum memiliki jadwal mingguan aktif.");return;}
-            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Chapter dijadwalkan ke slot rilis novel berikutnya.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}
+            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Bab dijadwalkan pada slot rilis novel berikutnya.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}
             return;
           }
           case "admin-reschedule-chapter": {
             const id=actionEl.getAttribute("data-schedule-id"),v=document.getElementById(`release-time-${id}`)?.value||"",scheduledAt=v?new Date(v):null;
             if(!id||!scheduledAt||!Number.isFinite(scheduledAt.getTime())){showToast("Masukkan waktu rilis yang valid.");return;}
-            try{await readerApi(`/admin/release-schedules/${encodeURIComponent(id)}`,{method:"PATCH",body:JSON.stringify({scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Publication time updated.");}catch(error){showToast(error.message||"Gagal mengubah waktu publikasi.");}return;
+            try{await readerApi(`/admin/release-schedules/${encodeURIComponent(id)}`,{method:"PATCH",body:JSON.stringify({scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Waktu publikasi berhasil diperbarui.");}catch(error){showToast(error.message||"Gagal mengubah waktu publikasi.");}return;
           }
           case "admin-release-status": {
             const id=actionEl.getAttribute("data-schedule-id"),status=actionEl.getAttribute("data-status");if(!id||!status)return;
-            try{await readerApi(`/admin/release-schedules/${encodeURIComponent(id)}`,{method:"PATCH",body:JSON.stringify({status})});await loadReleaseScheduleData(true);render();showToast("Release status updated.");}catch(error){showToast(error.message||"Gagal memperbarui status jadwal.");}return;
+            try{await readerApi(`/admin/release-schedules/${encodeURIComponent(id)}`,{method:"PATCH",body:JSON.stringify({status})});await loadReleaseScheduleData(true);render();showToast("Status jadwal rilis berhasil diperbarui.");}catch(error){showToast(error.message||"Gagal memperbarui status jadwal.");}return;
           }
           case "admin-refresh-stats":
             loadAdminStats();
@@ -7293,7 +7293,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             if (!title) { showToast("Judul proyek wajib diisi."); return; }
             try {
               if (tempUpcomingRealmImageDataUrl) {
-                showToast("Mengunggah gambar Upcoming Realm...");
+                showToast("Mengunggah gambar realm mendatang...");
                 image = await uploadMediaToStorage(tempUpcomingRealmImageDataUrl, "covers");
               }
               const payload = { title, description, image, status };
@@ -7301,15 +7301,15 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               const result = await readerApi(editingId ? `/admin/upcoming-realms/${encodeURIComponent(editingId)}` : "/admin/upcoming-realms", { method: editingId ? "PATCH" : "POST", body: JSON.stringify(payload) });
               if (result.realm) {
                 state.upcomingRealms = editingId ? state.upcomingRealms.map(item => item.id === editingId ? result.realm : item) : [...state.upcomingRealms, result.realm];
-                state.editingUpcomingRealmId = null; tempUpcomingRealmImageDataUrl = null; saveState(); render(); showToast("Upcoming Realm saved successfully.");
+                state.editingUpcomingRealmId = null; tempUpcomingRealmImageDataUrl = null; saveState(); render(); showToast("Realm mendatang berhasil disimpan.");
               }
-            } catch (error) { showToast(error.message || "Failed to save project."); }
+            } catch (error) { showToast(error.message || "Gagal menyimpan proyek."); }
             return;
           }
           case "admin-delete-upcoming-realm": {
             const id = actionEl.getAttribute("data-realm-id");
-            if (!id || !confirm("Delete this Upcoming Realm project?")) return;
-            try { await readerApi(`/admin/upcoming-realms/${encodeURIComponent(id)}`, { method: "DELETE" }); state.upcomingRealms = state.upcomingRealms.filter(item => item.id !== id); if (state.editingUpcomingRealmId === id) state.editingUpcomingRealmId = null; saveState(); render(); showToast("Project deleted."); } catch (error) { showToast(error.message || "Failed to delete project."); }
+            if (!id || !confirm("Hapus proyek realm mendatang ini?")) return;
+            try { await readerApi(`/admin/upcoming-realms/${encodeURIComponent(id)}`, { method: "DELETE" }); state.upcomingRealms = state.upcomingRealms.filter(item => item.id !== id); if (state.editingUpcomingRealmId === id) state.editingUpcomingRealmId = null; saveState(); render(); showToast("Proyek berhasil dihapus."); } catch (error) { showToast(error.message || "Gagal menghapus proyek."); }
             return;
           }
           case "admin-new-novel":
@@ -7379,9 +7379,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 ui.confirmDeleteModal = null;
                 saveState();
                 render();
-                showToast("Novel and all its chapters have been deleted from the server.");
+                showToast("Novel beserta seluruh babnya berhasil dihapus dari server.");
               } catch (error) {
-                showToast(error.message || "Failed to delete novel on the server.");
+                showToast(error.message || "Gagal menghapus novel dari server.");
               }
             } else if (type === "chapter") {
               try {
@@ -7395,9 +7395,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 ui.confirmDeleteModal = null;
                 saveState();
                 render();
-                showToast("Chapter deleted from the server.");
+                showToast("Bab berhasil dihapus dari server.");
               } catch (error) {
-                showToast(error.message || "Failed to delete chapter on the server.");
+                showToast(error.message || "Gagal menghapus bab dari server.");
               }
             }
             return;
@@ -7461,7 +7461,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             const schedule = editorNovelDraftBuffer.schedule.trim();
             const synopsis = editorNovelDraftBuffer.synopsis.trim();
             if (!title) {
-              showToast("Novel title is required.");
+              showToast("Judul novel wajib diisi.");
               return;
             }
             try {
@@ -7547,9 +7547,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               tempNovelCoverDataUrl = null;
               saveState();
               render();
-              showToast(isDraft ? "Novel saved as a draft on the server." : "Novel published to the catalog!");
+              showToast(isDraft ? "Novel berhasil disimpan sebagai draf di server." : "Novel berhasil diterbitkan ke katalog!");
             } catch (error) {
-              showToast(error.message || "Failed to save novel to the server.");
+              showToast(error.message || "Gagal menyimpan novel ke server.");
             }
             return;
           }
@@ -7916,18 +7916,18 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             const isDraft = actionEl.getAttribute("data-draft") === "true";
             const targetNid = state.editorSelectedNovelId || state.novels[0]?.id;
             if (!targetNid) {
-              showToast("Choose or create a novel first.");
+              showToast("Pilih atau buat novel terlebih dahulu.");
               return;
             }
             const rawNumberStr = document.getElementById("editor-chap-number")?.value.trim();
             const parsedNum = Number(rawNumberStr);
             if (!rawNumberStr || Number.isNaN(parsedNum) || parsedNum < 0) {
-              showToast("Chapter number is required and must be a valid number (example: 1 or 1994.5).");
+              showToast("Nomor bab wajib diisi dengan angka yang valid (contoh: 1 atau 1994.5).");
               return;
             }
             const title = document.getElementById("editor-chap-title")?.value.trim();
             if (!title) {
-              showToast("Chapter title is required.");
+              showToast("Judul bab wajib diisi.");
               return;
             }
             const cat = document.querySelector("input[name='editor-chap-cat']:checked")?.value || "Tidak Ada";
@@ -8039,9 +8039,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               };
               saveState();
               render();
-              showToast(isDraft ? "Chapter saved as a draft on the server." : `Chapter ${parsedNum} berhasil diterbitkan ke halaman baca!`);
+              showToast(isDraft ? "Bab berhasil disimpan sebagai draf di server." : `Bab ${parsedNum} berhasil diterbitkan ke halaman baca!`);
             } catch (error) {
-              showToast(error.message || "Failed to save chapter to the server.");
+              showToast(error.message || "Gagal menyimpan bab ke server.");
             }
             return;
           }
@@ -8051,7 +8051,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             state.siteNotice = document.getElementById("admin-site-notice")?.value.trim() || state.siteNotice;
             saveState();
             render();
-            showToast("Home identity and notice updated.");
+            showToast("Identitas dan pengumuman halaman utama berhasil diperbarui.");
             return;
           case "admin-delete-notification": {
             const id = actionEl.getAttribute("data-notif-id");
@@ -8064,7 +8064,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               render();
               showToast("Notifikasi dihapus.");
             } catch (error) {
-              showToast(error.message || "Failed to delete notification.");
+              showToast(error.message || "Gagal menghapus notifikasi.");
             }
             return;
           }
@@ -8074,7 +8074,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             const content = document.getElementById("admin-ann-content")?.value.trim();
             const nov = state.novels.find(n => n.id === nid);
             if (!nov || !title || !content) {
-              showToast("Complete the novel announcement title and content.");
+              showToast("Lengkapi judul dan isi pengumuman novel.");
               return;
             }
             const nowTs = Date.now();
@@ -8087,7 +8087,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               if (currentServerIsAdmin) await loadAdminNotifikasiFromServer();
               saveState();
               render();
-              showToast("Novel info published and notification sent.");
+              showToast("Informasi novel berhasil diterbitkan dan notifikasi telah dikirim.");
             } catch (error) {
               nov.announcements = previousAnnouncements;
               saveState();
@@ -8112,7 +8112,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               nov.announcements = previousAnnouncements;
               saveState();
               render();
-              showToast(error.message || "Failed to delete novel info.");
+              showToast(error.message || "Gagal menghapus informasi novel.");
             }
             return;
           }
@@ -8136,9 +8136,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               state.chapterKomentar = state.chapterKomentar.filter(c => c.id !== cid);
               saveState();
               render();
-              showToast("Reader comment deleted.");
+              showToast("Komentar pembaca berhasil dihapus.");
             } catch (error) {
-              showToast(error.message || "Failed to delete comment.");
+              showToast(error.message || "Gagal menghapus komentar.");
             }
             return;
           }
@@ -8156,9 +8156,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 }
                 saveState();
                 render();
-                showToast("Comment reply deleted.");
+                showToast("Balasan komentar berhasil dihapus.");
               } catch (error) {
-                showToast(error.message || "Failed to delete reply.");
+                showToast(error.message || "Gagal menghapus balasan.");
               }
             }
             return;
@@ -8228,14 +8228,14 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           if (authIntent === "admin") {
             if (currentServerIsAdmin) {
               state.isAdminUnlocked = true; state.activeTab = "akun"; ui.showAdminPasswordModal = false;
-              saveState(); showToast("Berhasil masuk ke Admin Room NOCTERRA.");
+              saveState(); showToast("Berhasil masuk ke ruang admin NOCTERRA.");
             } else {
               state.isAdminUnlocked = false; saveState();
               showToast("Akun Google ini tidak terdaftar sebagai admin NOCTERRA.");
             }
           } else if (state.user.isRegistered) {
             state.activeTab = "akun"; saveState();
-            showToast(`Welcome back, ${state.user.penName}.`);
+            showToast(`Selamat datang kembali, ${state.user.penName}.`);
           } else {
             state.activeTab = "akun"; saveState();
             showToast("Google berhasil terhubung. Lengkapi Pen Name dan Profile Sigil.");
