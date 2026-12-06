@@ -900,7 +900,7 @@ footer { background:transparent !important; }
 </style>
 
 <style id="nocterra-admin-editor-refresh">
-/* Bab Ubahor: workspace layout */
+/* Chapter Editor: workspace layout */
 #admin-editor-novel-list{
   display:flex!important;flex-direction:row!important;gap:8px!important;
   max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;
@@ -1110,7 +1110,7 @@ footer { background:transparent !important; }
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${currentAuthSession.access_token}`
+          Penulisization: `Bearer ${currentAuthSession.access_token}`
         },
         body: JSON.stringify({ dataUrl, folder })
       });
@@ -1134,14 +1134,14 @@ footer { background:transparent !important; }
         url.searchParams.set("novel", state.selectedNovelId);
         if (novel) {
           pageTitle = `${novel.title} — NOCTERRA`;
-          const cleanSynopsis = String(novel.synopsis || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-          if (cleanSynopsis) pageDesc = cleanSynopsis.slice(0, 155);
+          const cleanSinopsis = String(novel.synopsis || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          if (cleanSinopsis) pageDesc = cleanSinopsis.slice(0, 155);
         }
-      } else if (state.activeTab === "reader" && state.selectedBabId) {
-        const chapter = state.chapters.find(c => String(c.id) === String(state.selectedBabId));
+      } else if (state.activeTab === "reader" && state.selectedChapterId) {
+        const chapter = state.chapters.find(c => String(c.id) === String(state.selectedChapterId));
         const novel = chapter ? state.novels.find(n => String(n.id) === String(chapter.novelId)) : null;
         if (novel) url.searchParams.set("novel", novel.id);
-        url.searchParams.set("chapter", state.selectedBabId);
+        url.searchParams.set("chapter", state.selectedChapterId);
         if (chapter) {
           pageTitle = `${chapter.title}${novel ? ` — ${novel.title}` : ""} | NOCTERRA`;
           pageDesc = `Baca ${chapter.title}${novel ? ` dari ${novel.title}` : ""} terjemahan Bahasa Indonesia di NOCTERRA.`;
@@ -1170,7 +1170,7 @@ footer { background:transparent !important; }
           {
             tab: state.activeTab,
             novelId: state.selectedNovelId || null,
-            chapterId: state.selectedBabId || null
+            chapterId: state.selectedChapterId || null
           },
           pageTitle,
           url.toString()
@@ -1180,7 +1180,7 @@ footer { background:transparent !important; }
 
     // Gate akses Guest diputuskan oleh Cloudflare Worker, bukan browser.
     // Fungsi ini hanya mempertahankan kompatibilitas navigasi lama.
-    function canOpenBabAsVisitor(chapterId) {
+    function canOpenChapterAsVisitor(chapterId) {
       return !!String(chapterId || "");
     }
 
@@ -1191,18 +1191,18 @@ footer { background:transparent !important; }
 
       if (chapterId && state.chapters.some(c => String(c.id) === String(chapterId))) {
         const ch = state.chapters.find(c => String(c.id) === String(chapterId));
-        if (canOpenBabAsVisitor(ch.id, { count: true, showMessage: false })) {
+        if (canOpenChapterAsVisitor(ch.id, { count: true, showMessage: false })) {
           state.selectedNovelId = ch.novelId;
-          state.selectedBabId = ch.id;
+          state.selectedChapterId = ch.id;
           state.activeTab = "reader";
         } else {
-          state.selectedBabId = null;
+          state.selectedChapterId = null;
           state.selectedNovelId = ch.novelId;
           state.activeTab = "akun";
         }
       } else if (novelId && state.novels.some(n => String(n.id) === String(novelId))) {
         state.selectedNovelId = novelId;
-        state.selectedBabId = null;
+        state.selectedChapterId = null;
         state.activeTab = "detail";
       }
       syncUrlAndSeo({ push: false });
@@ -1210,7 +1210,7 @@ footer { background:transparent !important; }
 
     window.addEventListener("popstate", () => {
       if (ui.chapterLivePreview) {
-        captureCurrentBabUbahorFields();
+        captureCurrentChapterEditorFields();
         ui.chapterLivePreview = null;
         render();
         return;
@@ -1273,7 +1273,7 @@ footer { background:transparent !important; }
       return formatShortDate(ts);
     }
 
-    function formatBabListTime(ts, fallbackStr = "") {
+    function formatChapterListTime(ts, fallbackStr = "") {
       if (!ts) return fallbackStr || "Baru saja";
       if (typeof ts === "string") return ts;
       const now = Date.now();
@@ -1437,7 +1437,7 @@ footer { background:transparent !important; }
       return plainText.length > 0;
     }
 
-    function paragraphsToUbahorHtml(paragraphs, novelId = null) {
+    function paragraphsToEditorHtml(paragraphs, novelId = null) {
       if (!Array.isArray(paragraphs) || paragraphs.length === 0) {
         return `<div data-noct-paragraph-id="p_empty_editor"><br/></div>`;
       }
@@ -1495,7 +1495,7 @@ footer { background:transparent !important; }
       }).join("");
     }
 
-    function serializeUbahorCanvasToParagraphs(canvasEl) {
+    function serializeEditorCanvasToParagraphs(canvasEl) {
       const paragraphs = [];
       if (!canvasEl) return paragraphs;
 
@@ -1576,7 +1576,7 @@ footer { background:transparent !important; }
       return paragraphs;
     }
 
-    function renderUnifiedBabBody(paragraphs, options = {}) {
+    function renderUnifiedChapterBody(paragraphs, options = {}) {
       const {
         mode = "reader",
         chapterId = null,
@@ -1648,14 +1648,14 @@ footer { background:transparent !important; }
       `;
     }
 
-    function getSortedBabsForNovel(novelId, includeDrafts = false) {
+    function getSortedChaptersForNovel(novelId, includeDrafts = false) {
       return state.chapters
         .filter(c => c.novelId === novelId && (includeDrafts || !c.isDraft))
         .slice()
         .sort((a, b) => Number(a.number) - Number(b.number));
     }
 
-    function getNextBabNumber(novelId) {
+    function getNextChapterNumber(novelId) {
       const chaps = state.chapters.filter(c => c.novelId === novelId);
       if (chaps.length === 0) return 1;
       const maxNum = Math.max(...chaps.map(c => Number(c.number) || 0));
@@ -1709,7 +1709,7 @@ footer { background:transparent !important; }
     async function libraryApi(path, options = {}) {
       const headers = { ...(options.body != null ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) };
       if (state.isAdminUnlocked && currentAuthSession?.access_token) {
-        headers.Authorization = `Bearer ${currentAuthSession.access_token}`;
+        headers.Penulisization = `Bearer ${currentAuthSession.access_token}`;
       }
       const response = await fetch(`${NOCTERRA_API_URL}${path}`, { ...options, headers });
       const result = await response.json().catch(() => ({}));
@@ -1719,7 +1719,7 @@ footer { background:transparent !important; }
 
     async function readerApi(path, options = {}) {
       const headers = { ...(options.body != null ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) };
-      if (currentAuthSession?.access_token) headers.Authorization = `Bearer ${currentAuthSession.access_token}`;
+      if (currentAuthSession?.access_token) headers.Penulisization = `Bearer ${currentAuthSession.access_token}`;
       const response = await fetch(`${NOCTERRA_API_URL}${path}`, { ...options, headers, credentials: "include" });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -1775,20 +1775,20 @@ footer { background:transparent !important; }
     }
 
     const readerContentRequests = new Set();
-    async function ensureReaderBabContent(chapterId) {
+    async function ensureReaderChapterContent(chapterId) {
       const chapter = state.chapters.find(item => String(item.id) === String(chapterId));
       if (!chapter || chapter.contentLoaded === true || chapter.contentLoadError || readerContentRequests.has(String(chapterId))) return;
       readerContentRequests.add(String(chapterId));
       try {
         const result = await readerApi(`/chapters/${encodeURIComponent(chapterId)}/content`);
         const loaded = result.chapter;
-        if (!loaded) throw new Error("Bab content not found.");
+        if (!loaded) throw new Error("Chapter content not found.");
         Object.assign(chapter, loaded, { contentLoaded: true });
         saveState();
-        if (state.activeTab === "reader" && String(state.selectedBabId) === String(chapterId)) render();
+        if (state.activeTab === "reader" && String(state.selectedChapterId) === String(chapterId)) render();
       } catch (error) {
         if (error.status === 403 && error.reason === "guest_limit_reached") {
-          state.selectedBabId = null;
+          state.selectedChapterId = null;
           state.activeTab = "akun";
           syncUrlAndSeo({ push: true });
           render();
@@ -1898,7 +1898,7 @@ footer { background:transparent !important; }
       if (state.user.isRegistered && currentAuthSession?.access_token) {
         try {
           const activityResult = await readerApi("/reader/appreciations/mine");
-          state.user.appreciatedBabIds = Array.isArray(activityResult.chapterIds) ? activityResult.chapterIds : [];
+          state.user.appreciatedChapterIds = Array.isArray(activityResult.chapterIds) ? activityResult.chapterIds : [];
         } catch (e) { console.warn("NOCTERRA appreciation history:", e); }
       }
       saveState();
@@ -1909,7 +1909,7 @@ footer { background:transparent !important; }
       if (!state.user.isRegistered || !currentAuthSession?.access_token) return;
       const result = await readerApi("/members/activity", {
         method: "PATCH",
-        body: JSON.stringify({ bookmarks: state.user.bookmarks, readBabIds: state.user.readBabIds, readingSeconds: state.user.readingSeconds })
+        body: JSON.stringify({ bookmarks: state.user.bookmarks, readChapterIds: state.user.readChapterIds, readingSeconds: state.user.readingSeconds })
       });
       if (result.member) currentServerMember = result.member;
     }
@@ -1960,7 +1960,7 @@ footer { background:transparent !important; }
         return;
       }
       const response = await fetch(`${NOCTERRA_API_URL}/auth/me`, {
-        headers: { Authorization: `Bearer ${currentAuthSession.access_token}` }
+        headers: { Penulisization: `Bearer ${currentAuthSession.access_token}` }
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.authenticated) throw new Error(result.error || "Verifikasi akun gagal.");
@@ -1972,10 +1972,10 @@ footer { background:transparent !important; }
         state.user.penName = currentServerMember.pen_name || "";
         state.user.emblem = currentServerMember.emblem || "quill";
         state.user.bookmarks = Array.isArray(currentServerMember.bookmarks) ? currentServerMember.bookmarks : [];
-        state.user.readBabIds = Array.isArray(currentServerMember.read_chapter_ids) ? currentServerMember.read_chapter_ids : [];
+        state.user.readChapterIds = Array.isArray(currentServerMember.read_chapter_ids) ? currentServerMember.read_chapter_ids : [];
         state.user.readingSeconds = Math.max(0, Number(currentServerMember.reading_seconds || 0));
         try {
-          const honoursResponse = await fetch(`${NOCTERRA_API_URL}/members/honours`, { headers: { Authorization: `Bearer ${currentAuthSession.access_token}` } });
+          const honoursResponse = await fetch(`${NOCTERRA_API_URL}/members/honours`, { headers: { Penulisization: `Bearer ${currentAuthSession.access_token}` } });
           const honoursResult = await honoursResponse.json().catch(() => ({}));
           if (honoursResponse.ok && honoursResult.success) currentServerHonours = honoursResult;
           else console.warn("NOCTERRA member honours:", honoursResult.error || honoursResponse.status);
@@ -2002,7 +2002,7 @@ footer { background:transparent !important; }
       activeTab: "beranda",
       previousTab: "beranda",
       selectedNovelId: null,
-      selectedBabId: null,
+      selectedChapterId: null,
       detailSubTab: "bab",
       catalogSearchQuery: "",
       catalogGenreFilter: "All",
@@ -2012,7 +2012,7 @@ footer { background:transparent !important; }
       releaseSchedules: [],
       novelReleaseSchedules: [],
       selectedScheduleDay: new Date().getDay(),
-      detailBabSort: "terbaru",
+      detailChapterSort: "terbaru",
       chapterSearchQuery: "",
       activeReminderNovelIds: [],
       reminderNotifiedKeys: [],
@@ -2027,10 +2027,10 @@ footer { background:transparent !important; }
       adminStats: null,
       adminStatsLoading: false,
       editingNovelId: null,
-      editingBabId: null,
+      editingChapterId: null,
       editorSelectedNovelId: null,
-      editorBabListHalaman: 1,
-      editorBabListQuery: "",
+      editorChapterListHalaman: 1,
+      editorChapterListQuery: "",
       readerSettings: {
         fontSize: 15,
         fontFamily: "lora",
@@ -2041,8 +2041,8 @@ footer { background:transparent !important; }
         penName: "",
         emblem: "quill",
         bookmarks: [],
-        readBabIds: [],
-        appreciatedBabIds: [],
+        readChapterIds: [],
+        appreciatedChapterIds: [],
         readingHistory: [],
         readingSeconds: 0,
         lastRead: null
@@ -2087,8 +2087,8 @@ footer { background:transparent !important; }
             user: {
               ...DEFAULT_STATE.user,
               ...(parsed.user || {}),
-              appreciatedBabIds: Array.isArray(parsed.user?.appreciatedBabIds)
-                ? parsed.user.appreciatedBabIds
+              appreciatedChapterIds: Array.isArray(parsed.user?.appreciatedChapterIds)
+                ? parsed.user.appreciatedChapterIds
                 : []
             },
             readerSettings: { ...DEFAULT_STATE.readerSettings, ...(parsed.readerSettings || {}), fontFamily: normalizedReaderFont }
@@ -2100,7 +2100,7 @@ footer { background:transparent !important; }
 
     function saveState() {
       try {
-        // Bab bodies stay in memory only; never persist them in localStorage.
+        // Chapter bodies stay in memory only; never persist them in localStorage.
         const persistedState = {
           ...state,
           chapters: (Array.isArray(state.chapters) ? state.chapters : []).map(chapter => {
@@ -2242,7 +2242,7 @@ footer { background:transparent !important; }
           state.notifications.unshift({
             id: "rem_" + nid + "_" + nowTs,
             type: "reminder",
-            title: "⏰ Pengingat Release Calendar",
+            title: "⏰ Pengingat Jadwal Rilis",
             body: detailText,
             createdAt: nowTs,
             time: formatRelativeTime(nowTs),
@@ -2282,14 +2282,14 @@ footer { background:transparent !important; }
 
     document.addEventListener("copy", (e) => {
       const target = e.target;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentUbahable)) return;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
       e.preventDefault();
       showToast("Hak cipta karya asli tetap berada pada pemegang hak cipta. Terima kasih telah membaca.");
     });
 
     document.addEventListener("cut", (e) => {
       const target = e.target;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentUbahable)) return;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
       e.preventDefault();
     });
 
@@ -2305,7 +2305,7 @@ footer { background:transparent !important; }
     function syncViewportComposer() {
       const paraDrawer = document.getElementById("para-comment-drawer");
       const active = document.activeElement;
-      const isTextFocused = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentUbahable);
+      const isTextFocused = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable);
 
       if (window.visualViewport) {
         const vv = window.visualViewport;
@@ -2328,7 +2328,7 @@ footer { background:transparent !important; }
 
     document.addEventListener("focusin", (e) => {
       const tag = e.target.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || e.target.isContentUbahable) {
+      if (tag === "INPUT" || tag === "TEXTAREA" || e.target.isContentEditable) {
         document.body.classList.add("keyboard-open");
         syncViewportComposer();
       }
@@ -2337,7 +2337,7 @@ footer { background:transparent !important; }
     document.addEventListener("focusout", () => {
       setTimeout(() => {
         const active = document.activeElement;
-        if (!active || (active.tagName !== "INPUT" && active.tagName !== "TEXTAREA" && !active.isContentUbahable)) {
+        if (!active || (active.tagName !== "INPUT" && active.tagName !== "TEXTAREA" && !active.isContentEditable)) {
           document.body.classList.remove("keyboard-open");
           resetViewportComposer();
         }
@@ -2358,7 +2358,7 @@ footer { background:transparent !important; }
       showMainHeader: true,
       showReaderHeader: false,
       showReaderTypoPopover: false,
-      showReaderBabDrawer: false,
+      showReaderChapterDrawer: false,
       activeCatatan KakiText: null,
       activeParagraphId: null,
       commentReplyToId: null,
@@ -2368,27 +2368,27 @@ footer { background:transparent !important; }
       editingCommentTargets: {},
       previewModalHtml: null,
       chapterLivePreview: null,
-      confirmHapusModal: null,
+      confirmDeleteModal: null,
       adminReplyModal: null,
       editingNotificationId: null,
       leaderboardPeriod: "realtime",
       periodicLeaderboards: {}
     };
 
-    let savedBabSelectionRange = null;
-    let selectedUbahorImgEl = null;
+    let savedChapterSelectionRange = null;
+    let selectedEditorImgEl = null;
 
-    function saveBabCursorRange() {
+    function saveChapterCursorRange() {
       const canvas = document.getElementById("chapter-rte-canvas");
       const sel = window.getSelection();
       if (!canvas || !sel || sel.rangeCount === 0) return;
       const range = sel.getRangeAt(0);
       if (canvas.contains(range.commonAncestorContainer)) {
-        savedBabSelectionRange = range.cloneRange();
+        savedChapterSelectionRange = range.cloneRange();
       }
     }
 
-    function buildUbahorPasteFragment(html, plainText) {
+    function buildEditorPasteFragment(html, plainText) {
       const template = document.createElement("template");
       const sourceHtml = String(html || "").trim();
       if (sourceHtml) {
@@ -2447,39 +2447,39 @@ footer { background:transparent !important; }
       return fragment;
     }
 
-    function restoreBabCursorRange() {
+    function restoreChapterCursorRange() {
       const canvas = document.getElementById("chapter-rte-canvas");
       if (!canvas) return null;
       canvas.focus();
       const sel = window.getSelection();
-      if (savedBabSelectionRange && canvas.contains(savedBabSelectionRange.commonAncestorContainer)) {
+      if (savedChapterSelectionRange && canvas.contains(savedChapterSelectionRange.commonAncestorContainer)) {
         sel.removeAllRanges();
-        sel.addRange(savedBabSelectionRange);
-        return savedBabSelectionRange;
+        sel.addRange(savedChapterSelectionRange);
+        return savedChapterSelectionRange;
       }
       const fallbackRange = document.createRange();
       fallbackRange.selectNodeContents(canvas);
       fallbackRange.collapse(false);
       sel.removeAllRanges();
       sel.addRange(fallbackRange);
-      savedBabSelectionRange = fallbackRange.cloneRange();
+      savedChapterSelectionRange = fallbackRange.cloneRange();
       return fallbackRange;
     }
 
-    function selectImageInUbahor(imgEl) {
-      clearSelectedUbahorImage();
+    function selectImageInEditor(imgEl) {
+      clearSelectedEditorImage();
       const canvas = document.getElementById("chapter-rte-canvas");
       if (!imgEl || !canvas || !canvas.contains(imgEl)) return;
-      selectedUbahorImgEl = imgEl;
+      selectedEditorImgEl = imgEl;
       imgEl.classList.add("selected-editor-img");
       updateImageResizeToolbar();
     }
 
-    function clearSelectedUbahorImage() {
-      if (selectedUbahorImgEl) {
-        selectedUbahorImgEl.classList.remove("selected-editor-img");
+    function clearSelectedEditorImage() {
+      if (selectedEditorImgEl) {
+        selectedEditorImgEl.classList.remove("selected-editor-img");
       }
-      selectedUbahorImgEl = null;
+      selectedEditorImgEl = null;
       const imgBar = document.getElementById("floating-img-resize-toolbar");
       if (imgBar) imgBar.classList.add("hidden");
     }
@@ -2513,22 +2513,22 @@ footer { background:transparent !important; }
       imgEl.style.width = `${clamped}%`;
       const labelEl = document.getElementById("img-resize-pct-label");
       if (labelEl) labelEl.textContent = `${clamped}%`;
-      captureCurrentBabUbahorFields();
+      captureCurrentChapterEditorFields();
       updateImageResizeToolbar();
     }
 
     function updateImageResizeToolbar() {
       const imgBar = document.getElementById("floating-img-resize-toolbar");
       const canvas = document.getElementById("chapter-rte-canvas");
-      if (!imgBar || !selectedUbahorImgEl || !canvas || !canvas.contains(selectedUbahorImgEl)) {
+      if (!imgBar || !selectedEditorImgEl || !canvas || !canvas.contains(selectedEditorImgEl)) {
         if (imgBar) imgBar.classList.add("hidden");
         return;
       }
-      const pct = getImgWidthPercent(selectedUbahorImgEl);
+      const pct = getImgWidthPercent(selectedEditorImgEl);
       const labelEl = document.getElementById("img-resize-pct-label");
       if (labelEl) labelEl.textContent = `${pct}%`;
 
-      const currentAlign = getImgAlign(selectedUbahorImgEl);
+      const currentAlign = getImgAlign(selectedEditorImgEl);
       imgBar.querySelectorAll('[data-action="img-align"]').forEach(btn => {
         const isCurrent = btn.getAttribute("data-align") === currentAlign;
         btn.classList.toggle("btn-accent", isCurrent);
@@ -2537,7 +2537,7 @@ footer { background:transparent !important; }
       });
 
       imgBar.classList.remove("hidden");
-      const rect = selectedUbahorImgEl.getBoundingClientRect();
+      const rect = selectedEditorImgEl.getBoundingClientRect();
       const tbWidth = imgBar.offsetWidth || 300;
       const tbHeight = imgBar.offsetHeight || 82;
 
@@ -2553,7 +2553,7 @@ footer { background:transparent !important; }
       imgBar.style.top = `${Math.max(12, top)}px`;
     }
 
-    let editorBabDraftBuffer = {
+    let editorChapterDraftBuffer = {
       loadedKey: null,
       number: 1,
       title: "",
@@ -2571,24 +2571,24 @@ footer { background:transparent !important; }
       synopsis: ""
     };
 
-    function captureCurrentBabUbahorFields() {
+    function captureCurrentChapterEditorFields() {
       const numEl = document.getElementById("editor-chap-number");
       const titleEl = document.getElementById("editor-chap-title");
       const catEl = document.querySelector("input[name='editor-chap-cat']:checked");
       const canvasEl = document.getElementById("chapter-rte-canvas");
       const tnEl = document.getElementById("editor-tn-note");
-      if (numEl && numEl.value !== "") editorBabDraftBuffer.number = numEl.value;
-      if (titleEl) editorBabDraftBuffer.title = titleEl.value;
-      if (catEl) editorBabDraftBuffer.category = catEl.value;
+      if (numEl && numEl.value !== "") editorChapterDraftBuffer.number = numEl.value;
+      if (titleEl) editorChapterDraftBuffer.title = titleEl.value;
+      if (catEl) editorChapterDraftBuffer.category = catEl.value;
       if (canvasEl) {
         const clone = canvasEl.cloneNode(true);
         clone.querySelectorAll(".selected-editor-img").forEach(el => el.classList.remove("selected-editor-img"));
-        editorBabDraftBuffer.bodyHtml = clone.innerHTML;
+        editorChapterDraftBuffer.bodyHtml = clone.innerHTML;
       }
-      if (tnEl) editorBabDraftBuffer.translatorNote = tnEl.value;
+      if (tnEl) editorChapterDraftBuffer.translatorNote = tnEl.value;
     }
 
-    function captureCurrentNovelUbahorFields() {
+    function captureCurrentNovelEditorFields() {
       const titleEl = document.getElementById("admin-novel-title");
       const authorEl = document.getElementById("admin-novel-author");
       const statusEl = document.getElementById("admin-novel-status");
@@ -2621,7 +2621,7 @@ footer { background:transparent !important; }
       return "nocterra_scroll_v1:" + [
         state.activeTab || "beranda",
         state.selectedNovelId || "",
-        state.selectedBabId || ""
+        state.selectedChapterId || ""
       ].join(":");
     }
 
@@ -2651,10 +2651,10 @@ footer { background:transparent !important; }
     }
 
     function navigateTo(tab, extra = {}) {
-      if (tab === "reader" && extra.chapterId && !canOpenBabAsVisitor(extra.chapterId)) return;
+      if (tab === "reader" && extra.chapterId && !canOpenChapterAsVisitor(extra.chapterId)) return;
       saveCurrentHalamanScroll();
       if (tab === "reader" && state.activeTab !== "reader") {
-        readerPreviousLocation = { tab: state.activeTab || state.previousTab || "beranda", novelId: state.selectedNovelId, chapterId: state.selectedBabId, detailSubTab: state.detailSubTab };
+        readerPreviousLocation = { tab: state.activeTab || state.previousTab || "beranda", novelId: state.selectedNovelId, chapterId: state.selectedChapterId, detailSubTab: state.detailSubTab };
       }
       if (state.activeTab !== tab) {
         state.previousTab = state.activeTab;
@@ -2664,7 +2664,7 @@ footer { background:transparent !important; }
       ui.showReaderHeader = false;
       ui.showNotifikasi = false;
       ui.showReaderTypoPopover = false;
-      ui.showReaderBabDrawer = false;
+      ui.showReaderChapterDrawer = false;
       ui.chapterLivePreview = null;
       ui.activeCatatan KakiText = null;
       ui.activeParagraphId = extra.paragraphId || null;
@@ -2676,8 +2676,8 @@ footer { background:transparent !important; }
 
       if (extra.novelId !== undefined) state.selectedNovelId = extra.novelId;
       if (extra.chapterId !== undefined) {
-        state.selectedBabId = extra.chapterId;
-        if (extra.chapterId) recordBabRead(extra.chapterId);
+        state.selectedChapterId = extra.chapterId;
+        if (extra.chapterId) recordChapterRead(extra.chapterId);
       }
       if (extra.detailSubTab) state.detailSubTab = extra.detailSubTab;
 
@@ -2705,7 +2705,7 @@ footer { background:transparent !important; }
       }
     }
 
-    function recordBabRead(chapterId) {
+    function recordChapterRead(chapterId) {
       const chap = state.chapters.find(c => c.id === chapterId);
       if (!chap) return;
       const novel = state.novels.find(n => n.id === chap.novelId);
@@ -2725,8 +2725,8 @@ footer { background:transparent !important; }
         updatedAt: formatRelativeTime(nowTs)
       };
 
-      if (!state.user.readBabIds.includes(chap.id)) {
-        state.user.readBabIds.push(chap.id);
+      if (!state.user.readChapterIds.includes(chap.id)) {
+        state.user.readChapterIds.push(chap.id);
       }
 
       state.user.readingHistory = [
@@ -2746,7 +2746,7 @@ footer { background:transparent !important; }
     let readingPositionSaveTimer = null;
 
     function persistCurrentReadingPosition() {
-      if (state.activeTab !== "reader" || !state.selectedBabId) return;
+      if (state.activeTab !== "reader" || !state.selectedChapterId) return;
       const article = document.getElementById("reader-story-article");
       if (!article) return;
       const paragraphNodes = Array.from(article.querySelectorAll("[data-para-block]"));
@@ -2758,7 +2758,7 @@ footer { background:transparent !important; }
       const progress = paragraphNodes.length > 0 && paragraphIndex >= 0
         ? Math.max(0, Math.min(100, Math.round(((paragraphIndex + 1) / paragraphNodes.length) * 100)))
         : 0;
-      const chapterId = state.selectedBabId;
+      const chapterId = state.selectedChapterId;
       const paragraphId = visibleParagraph?.getAttribute("data-para-block")
         || state.user.lastRead?.paragraphId
         || null;
@@ -2832,7 +2832,7 @@ footer { background:transparent !important; }
         if (existingIdx >= 0) {
           list[existingIdx] = {
             ...list[existingIdx],
-            readCount: Math.max(Number(list[existingIdx].readCount || 0), state.user.readBabIds.length),
+            readCount: Math.max(Number(list[existingIdx].readCount || 0), state.user.readChapterIds.length),
             isCurrentUser: true
           };
         } else {
@@ -2840,7 +2840,7 @@ footer { background:transparent !important; }
             id: "current_user",
             penName: state.user.penName,
             emblem: state.user.emblem,
-            readCount: state.user.readBabIds.length,
+            readCount: state.user.readChapterIds.length,
             isCurrentUser: true
           });
         }
@@ -2975,7 +2975,7 @@ footer { background:transparent !important; }
           <div class="flex flex-wrap items-center gap-4 mt-5 text-xs font-medium">
             <button data-action="nav" data-tab="beranda" class="hover:text-acc">The Dominion</button>
             <button data-action="nav" data-tab="katalog" class="hover:text-acc">The Grand Archive</button>
-            <button data-action="nav" data-tab="release-schedule" class="hover:text-acc">Jadwal Rilis</button>
+            <button data-action="nav" data-tab="release-schedule" class="hover:text-acc">Release Schedule</button>
             <button data-action="nav" data-tab="codex" class="hover:text-acc">The Chronicles</button>
             <button data-action="nav" data-tab="lexicon" class="hover:text-acc">The Lexicon</button>
             <button data-action="nav" data-tab="peringkat" class="hover:text-acc">Hall of Ascendants</button>
@@ -3168,7 +3168,7 @@ footer { background:transparent !important; }
       { title:"The Endless Nexus", tag:"THE CONVERGENCE", body:"Endless Nexus merupakan titik pertemuan misterius tempat berbagai realitas independen dapat dijumpai. Nexus bukan asal mula, penguasa, ataupun pencipta realitas tersebut; ia menjadi jalur perlintasan dan tempat perjumpaan bagi kisah-kisah yang sebelumnya berdiri sendiri.", detail:"Hakikat Nexus baru dipahami sebagian. Asal mula, batas, dan hukum yang mengaturnya belum dapat dipastikan. Belum ada satu catatan pun yang dianggap menjelaskan keseluruhannya." },
       { title:"The Realms", tag:"INDEPENDENT REALITIES", body:"Setiap novel yang tersimpan di NOCTERRA dicatat sebagai sebuah Realm: realitas tersendiri dengan sejarah, penghuni, hukum, konflik, dan identitas naratifnya masing-masing.", detail:"Sebuah Realm tidak harus berbagi linimasa, kosmologi, geografi, ataupun mitologi dengan Realm lain. Kesamaan nama atau motif tidak serta-merta membuktikan adanya hubungan kanon." },
       { title:"The Grand Archive", tag:"THE COLLECTION OF STORIES", body:"The Grand Archive merupakan tempat penyimpanan dan katalog karya di NOCTERRA. Setiap entri memuat identitas Realm, atribusi penulis, klasifikasi, status publikasi, serta urutan chapter.", detail:"Archive berfungsi sebagai katalog dan gerbang untuk membaca, bukan otoritas di dalam dunia fiksi yang tercantum di dalamnya. Metadata editorial dapat menjelaskan sebuah karya tanpa mengubah kanonnya." },
-      { title:"The Manuscript", tag:"THE READING EXPERIENCE", body:"The Manuscript merupakan ruang bagi pembaca untuk memasuki karya yang telah diterbitkan. Bab, susunan paragraf, tipografi, progres membaca, dan anotasi menjadi bagian dari pengalaman membaca Realm tersebut.", detail:"The Manuscript menjaga teks sumber sebagaimana disediakan oleh penerbit atau kurator yang berwenang. Lore platform NOCTERRA tidak boleh disisipkan ke dalam isi chapter novel." },
+      { title:"The Manuscript", tag:"THE READING EXPERIENCE", body:"The Manuscript merupakan ruang bagi pembaca untuk memasuki karya yang telah diterbitkan. Chapter, susunan paragraf, tipografi, progres membaca, dan anotasi menjadi bagian dari pengalaman membaca Realm tersebut.", detail:"The Manuscript menjaga teks sumber sebagaimana disediakan oleh penerbit atau kurator yang berwenang. Lore platform NOCTERRA tidak boleh disisipkan ke dalam isi chapter novel." },
       { title:"The Wanderers", tag:"THE COMMUNITY", body:"Wanderers adalah pembaca dan anggota yang menjelajahi The Grand Archive, meninggalkan jejak aktivitas membaca, serta berkumpul untuk membahas karya yang mereka temukan.", detail:"Character Record menyimpan identitas publik dan riwayat membaca anggota. Hierarchy dan Resonance menggambarkan partisipasi di dalam platform, bukan kekuatan atau peringkat dalam dunia fiksi novel mana pun." },
       { title:"The Unwritten Record", tag:"UNKNOWN · DISPUTED · UNVERIFIED", body:"Tidak semua misteri memiliki jawaban dan tidak semua fragmen dapat dipercaya. The Chronicles membedakan kanon platform yang telah ditetapkan dari rumor, catatan yang diperdebatkan, dan informasi yang belum memiliki kepastian.", detail:"Informasi yang belum diketahui harus tetap ditandai sebagai Unknown sampai ada penetapan yang jelas. Lore baru dapat memperluas pemahaman tentang Nexus tanpa memaksa Realm yang tidak berkaitan masuk ke dalam satu sejarah fiksi bersama." }
     ];
@@ -3283,7 +3283,7 @@ footer { background:transparent !important; }
                         "body": "Abyss, underworld, hell, dan ranah gelap dapat memiliki fungsi berbeda: tempat, dimensi, kerajaan, keadaan eksistensi, atau simbol. Definisinya tidak diseragamkan."
                   },
                   {
-                        "heading": "Divine Authority",
+                        "heading": "Divine Penulisity",
                         "body": "Kekuasaan ilahi dapat berasal dari penciptaan, hukum kosmik, penyembahan, warisan, kontrak, atau mekanisme lain yang ditetapkan penulis. NOCTERRA tidak menentukan satu sumber otoritas."
                   },
                   {
@@ -3759,7 +3759,7 @@ footer { background:transparent !important; }
         </main>`;
     }
 
-    function updateUbahorSelectionCarousel(advance = false) {
+    function updateEditorSelectionCarousel(advance = false) {
       const carousel = document.querySelector("[data-editor-carousel]");
       if (!carousel) return;
       if (!carousel.dataset.swipeBound) {
@@ -3779,7 +3779,7 @@ footer { background:transparent !important; }
           if (slides.length < 2) return;
           const current = Math.max(0, Math.min(slides.length - 1, Number(carousel.dataset.activeIndex) || 0));
           carousel.dataset.activeIndex = String((current + (deltaX < 0 ? 1 : slides.length - 1)) % slides.length);
-          updateUbahorSelectionCarousel(false);
+          updateEditorSelectionCarousel(false);
         });
         carousel.addEventListener("pointercancel", () => { swipeStart = null; });
       }
@@ -3799,14 +3799,14 @@ footer { background:transparent !important; }
 
     setInterval(() => {
       if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      updateUbahorSelectionCarousel(true);
+      updateEditorSelectionCarousel(true);
     }, 3200);
 
     function renderHome() {
       const publishedNovels = state.novels.filter(n => !n.isDraft && isUploadedNovel(n));
       const uploadedNovelIds = new Set(publishedNovels.map(n => n.id));
       // Tampilkan bab yang benar-benar sudah diterbitkan dari novel yang tersedia di arsip.
-      const publishedBabs = state.chapters
+      const publishedChapters = state.chapters
         .filter(chap => !chap.isDraft && publishedNovels.some(novel => String(novel.id) === String(chap.novelId)))
         .sort((a, b) => {
           const aTime = Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0;
@@ -3818,18 +3818,18 @@ footer { background:transparent !important; }
           }
           return bTime - aTime;
         });
-      const latestBabByNovel = [];
+      const latestChapterByNovel = [];
       const seenReleaseNovels = new Set();
-      publishedBabs.forEach(chap => {
+      publishedChapters.forEach(chap => {
         const novelKey = String(chap.novelId);
         if (seenReleaseNovels.has(novelKey)) return;
         seenReleaseNovels.add(novelKey);
-        latestBabByNovel.push(chap);
+        latestChapterByNovel.push(chap);
       });
       const lastRead = state.user.lastRead;
       const lastNovel = lastRead ? publishedNovels.find(n => n.id === lastRead.novelId) : null;
-      const lastBab = lastRead ? state.chapters.find(c => c.id === lastRead.chapterId) : null;
-      const currentUserTier = getTierForCount(state.user.readBabIds.length);
+      const lastChapter = lastRead ? state.chapters.find(c => c.id === lastRead.chapterId) : null;
+      const currentUserTier = getTierForCount(state.user.readChapterIds.length);
       const topMembers = getCombinedLeaderboard().slice(0, 3);
 
       return `
@@ -3850,12 +3850,12 @@ footer { background:transparent !important; }
               <h2 class="font-literary text-xl font-bold">Last Journey</h2>
               ${lastNovel ? `<span data-live-ts="${lastRead.updatedAtTs || ''}" data-live-mode="relative" class="text-[11px] text-mut">${escapeHtml(formatRelativeTime(lastRead.updatedAtTs, lastRead.updatedAt))}</span>` : ""}
             </div>
-            ${lastNovel && lastBab ? `
+            ${lastNovel && lastChapter ? `
               <div class="p-3.5 rounded-xl surface flex items-center gap-3.5">
                 ${renderNovelCover(lastNovel, "w-16 h-24")}
                 <div class="flex-1 min-w-0">
                   <div class="realm-novel-mark mb-1">${escapeHtml(getNovelRealmMark(lastNovel))}</div><div class="text-[11px] text-acc font-semibold truncate">${escapeHtml(lastNovel.title)}</div>
-                  <div class="text-sm font-semibold truncate mt-0.5">${escapeHtml(lastBab.title)}</div>
+                  <div class="text-sm font-semibold truncate mt-0.5">${escapeHtml(lastChapter.title)}</div>
                   <div class="mt-2.5">
                     <div class="flex justify-between text-[10px] text-mut mb-1">
                       <span>Reading Progress</span>
@@ -3865,7 +3865,7 @@ footer { background:transparent !important; }
                       <div class="h-full rounded-full" style="width:${lastRead.progress}%; background-color: var(--accent-primary);"></div>
                     </div>
                   </div>
-                  <button data-action="open-reader" data-chapter-id="${lastBab.id}" class="mt-3 px-3.5 py-2 rounded-lg btn-accent text-[11px] font-bold">Continue Reading →</button>
+                  <button data-action="open-reader" data-chapter-id="${lastChapter.id}" class="mt-3 px-3.5 py-2 rounded-lg btn-accent text-[11px] font-bold">Continue Reading →</button>
                 </div>
               </div>
             ` : `
@@ -3881,29 +3881,29 @@ footer { background:transparent !important; }
 
           ${publishedNovels.length >= 2 ? `
             <section class="space-y-3">
-              <div class="home-section-heading"><div><div class="home-kicker">THE EDITORIAL COVENANT</div><h2 class="font-literary text-2xl font-bold">Ubahor's Selection</h2><p class="text-[11px] text-mut mt-1">Kisah pilihan yang mendapat tempat istimewa di dalam arsip.</p></div></div>
-              <div class="editor-novel-carousel" data-editor-carousel aria-label="Ubahor Selection">
+              <div class="home-section-heading"><div><div class="home-kicker">THE EDITORIAL COVENANT</div><h2 class="font-literary text-2xl font-bold">Editor's Selection</h2><p class="text-[11px] text-mut mt-1">Kisah pilihan yang mendapat tempat istimewa di dalam arsip.</p></div></div>
+              <div class="editor-novel-carousel" data-editor-carousel aria-label="Editor Selection">
                 ${publishedNovels.map((n, index) => `<div class="editor-novel-slide" data-editor-slide data-editor-index="${index}">${renderNovelMiniCard(n, (n.categories || []).slice(0,2).join(" · "))}</div>`).join("")}
               </div>
             </section>
           ` : ""}
 
-          ${latestBabByNovel.length ? `<section class="newly-unsealed-section">
+          ${latestChapterByNovel.length ? `<section class="newly-unsealed-section">
             <div class="mb-3">
               <div class="flex items-center justify-between gap-2">
                 <div class="home-kicker min-w-0">RECENTLY RECORDED IN THE GRAND ARCHIVE</div>
                 <button data-action="nav" data-tab="releases" class="text-xs font-semibold text-acc px-2.5 py-1.5 rounded-lg border border-sub bg-sur shrink-0">View All →</button>
               </div>
               <h2 class="font-literary text-xl font-bold mt-1">Newly Unsealed</h2>
-              <p class="text-[11px] text-mut">Bab terbaru dari setiap Realm di dalam arsip.</p>
+              <p class="text-[11px] text-mut">Chapter terbaru dari setiap Realm di dalam arsip.</p>
             </div>
             <div class="space-y-3">
-              ${latestBabByNovel.map(chap => {
+              ${latestChapterByNovel.map(chap => {
                 const novel = publishedNovels.find(n => String(n.id) === String(chap.novelId));
                 if (!novel) return "";
                 const relTime = chap.publishedAt ? formatRelativeTime(chap.publishedAt, chap.publishDate) : chap.publishDate;
                 const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
-                const chapterLabel = isGhostStoryVolume && chap.title ? escapeHtml(String(chap.title)) : (chap.number != null && chap.number !== "" ? `Bab ${escapeHtml(String(chap.number))}` : "Latest Bab");
+                const chapterLabel = isGhostStoryVolume && chap.title ? escapeHtml(String(chap.title)) : (chap.number != null && chap.number !== "" ? `Chapter ${escapeHtml(String(chap.number))}` : "Latest Chapter");
 
                 return `
                   <article data-action="open-reader" data-chapter-id="${chap.id}" class="new-release-card group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl surface cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-lg">
@@ -3934,14 +3934,14 @@ footer { background:transparent !important; }
           </section>`}
           <section class="noct-panel space-y-3">
             <div class="flex items-center justify-between gap-2"><div><div class="home-kicker">THE NEXT ARRIVALS</div><h2 class="font-literary text-xl font-bold">Upcoming Releases</h2><p class="text-[11px] text-mut mt-1">Jadwal terdekat, kapan pun chapter berikutnya tiba.</p></div><button data-action="nav" data-tab="release-schedule" class="shrink-0 px-3 py-2 rounded-lg border border-sub bg-sur text-[10px] font-semibold text-acc">Full Schedule →</button></div>
-            ${(()=>{const entries=getUpcomingReleaseEntries(30).slice(0,3);if(entries.length)return `<div class="space-y-2">${entries.map(entry=>{const time=entry.scheduledAt.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:entry.timezone}),date=formatReleaseDate(entry.scheduledAt,entry.timezone,{weekday:"short",day:"numeric",month:"short"});return `<div class="flex items-center gap-3 p-2.5 rounded-lg bg-pri border border-sub"><div class="w-14 shrink-0 text-center"><div class="text-xs font-bold text-acc">${escapeHtml(date)}</div><div class="text-[10px] text-mut mt-0.5">${escapeHtml(time)} · ${entry.timezone==="Asia/Jayapura"?"WIT":entry.timezone==="Asia/Makassar"?"WITA":"WIB"}</div></div><div class="min-w-0 flex-1"><div class="text-xs font-semibold truncate">${escapeHtml(entry.novel?.title||"Novel")}</div><div class="text-[10px] text-mut">${entry.chapter?`Bab ${escapeHtml(String(entry.chapter.number))}`:"Next Bab"} · ${entry.status==="delayed"?"Delayed":"Scheduled"}</div></div><span class="text-acc">✦</span></div>`;}).join("")}</div>`;
+            ${(()=>{const entries=getUpcomingReleaseEntries(30).slice(0,3);if(entries.length)return `<div class="space-y-2">${entries.map(entry=>{const time=entry.scheduledAt.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:entry.timezone}),date=formatReleaseDate(entry.scheduledAt,entry.timezone,{weekday:"short",day:"numeric",month:"short"});return `<div class="flex items-center gap-3 p-2.5 rounded-lg bg-pri border border-sub"><div class="w-14 shrink-0 text-center"><div class="text-xs font-bold text-acc">${escapeHtml(date)}</div><div class="text-[10px] text-mut mt-0.5">${escapeHtml(time)} · ${entry.timezone==="Asia/Jayapura"?"WIT":entry.timezone==="Asia/Makassar"?"WITA":"WIB"}</div></div><div class="min-w-0 flex-1"><div class="text-xs font-semibold truncate">${escapeHtml(entry.novel?.title||"Novel")}</div><div class="text-[10px] text-mut">${entry.chapter?`Chapter ${escapeHtml(String(entry.chapter.number))}`:"Next Chapter"} · ${entry.status==="delayed"?"Delayed":"Scheduled"}</div></div><span class="text-acc">✦</span></div>`;}).join("")}</div>`;
               return `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Belum ada jadwal berikutnya. Nantikan jadwal rilis chapter selanjutnya di sini.</div>`})()}
           </section>
           <section class="noct-panel space-y-3" id="upcoming-realms">
             <div class="home-section-heading mb-0">
               <div>
                 <div class="home-kicker">BEYOND THE KNOWN DOMINION</div>
-                <h2 class="font-literary text-xl font-bold">Realm Mendatang</h2>
+                <h2 class="font-literary text-xl font-bold">Upcoming Realms</h2>
                 <p class="text-[11px] text-mut mt-1">Proyek baru yang sedang dipersiapkan untuk memperluas dunia NOCTERRA.</p>
               </div>
               <span class="noct-chip shrink-0">FUTURE PROJECTS</span>
@@ -4025,7 +4025,7 @@ footer { background:transparent !important; }
 
     function renderAllReleasesHalaman() {
       const publishedNovelIds = new Set(state.novels.filter(n => !n.isDraft && isUploadedNovel(n)).map(n => String(n.id)));
-      const publishedBabs = state.chapters
+      const publishedChapters = state.chapters
         .filter(chap => !chap.isDraft && publishedNovelIds.has(String(chap.novelId)))
         .sort((a, b) => {
           const at = Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0;
@@ -4045,8 +4045,8 @@ footer { background:transparent !important; }
             <h1 class="font-literary text-2xl font-bold">The Archive Record</h1>
             <p class="text-[11px] text-mut">Jelajahi urutan chapter yang telah diterbitkan di The Grand Archive.</p>
           </div>
-          ${publishedBabs.length ? `<div class="space-y-2.5">
-            ${publishedBabs.map(chap => {
+          ${publishedChapters.length ? `<div class="space-y-2.5">
+            ${publishedChapters.map(chap => {
               const novel = state.novels.find(n => n.id === chap.novelId);
               if (!novel) return "";
               const relTime = chap.publishedAt ? formatRelativeTime(chap.publishedAt, chap.publishDate) : chap.publishDate;
@@ -4071,19 +4071,19 @@ footer { background:transparent !important; }
       `;
     }
 
-    function getRecentlyUnsealedBabs(limit = 3) {
+    function getRecentlyUnsealedChapters(limit = 3) {
       const publishedNovelIds = new Set(state.novels.filter(n => !n.isDraft && isUploadedNovel(n)).map(n => String(n.id)));
       const sorted = state.chapters
         .filter(chapter => !chapter.isDraft && publishedNovelIds.has(String(chapter.novelId)) && chapter.id != null)
         .sort((a, b) => (Number(b.publishedAt) || Date.parse(b.publishDate || "") || 0) - (Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0));
-      const seenBabs = new Set();
+      const seenChapters = new Set();
       const seenNovels = new Set();
       const recent = [];
       for (const chapter of sorted) {
         const chapterId = String(chapter.id);
         const novelId = String(chapter.novelId);
-        if (seenBabs.has(chapterId) || seenNovels.has(novelId)) continue;
-        seenBabs.add(chapterId);
+        if (seenChapters.has(chapterId) || seenNovels.has(novelId)) continue;
+        seenChapters.add(chapterId);
         seenNovels.add(novelId);
         recent.push(chapter);
         if (recent.length >= limit) break;
@@ -4091,8 +4091,8 @@ footer { background:transparent !important; }
       return recent;
     }
 
-    function getRecentBabDisplayTitle(chapter) {
-      const title = String(chapter?.title || "Tanpa Judul Bab").trim();
+    function getRecentChapterDisplayTitle(chapter) {
+      const title = String(chapter?.title || "Untitled Chapter").trim();
       const number = String(chapter?.number ?? "").trim().replace(".", "\\.");
       if (!number) return title;
       return title.replace(new RegExp("^chapter\\\\s*" + number + "\\\\s*[:：.\\\\-–—]\\\\s*", "i"), "");
@@ -4107,14 +4107,14 @@ footer { background:transparent !important; }
         if (!group) { group = { key, date: entry.scheduledAt, timezone: entry.timezone, entries: [] }; grouped.push(group); }
         group.entries.push(entry);
       });
-      const recent = getRecentlyUnsealedBabs(3);
+      const recent = getRecentlyUnsealedChapters(3);
       const zoneLabel = zone => zone === "Asia/Jayapura" ? "WIT" : zone === "Asia/Makassar" ? "WITA" : "WIB";
       const totalNovels = new Set(entries.map(entry => String(entry.novel?.id || ""))).size;
       return `<main class="release-page flex-1 w-full max-w-3xl mx-auto px-3 sm:px-5 pt-5 pb-28 space-y-5">
         <header class="relative overflow-hidden rounded-2xl border border-str p-5 sm:p-6" style="background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent-primary) 17%,transparent),transparent 55%),linear-gradient(145deg,var(--bg-surface),var(--bg-primary))">
           <div class="absolute -right-5 -top-8 text-[112px] leading-none opacity-[.07] pointer-events-none">◷</div>
           <div class="relative"><div class="home-kicker mb-2">THE CHRONICLE OF ARRIVALS</div>
-            <div class="flex items-start justify-between gap-3"><div class="min-w-0"><h1 class="font-literary text-3xl sm:text-4xl font-bold leading-tight">Jadwal Rilis</h1><p class="text-xs sm:text-sm text-sec mt-2 max-w-md leading-relaxed">Jejak chapter yang akan tiba dari seluruh Realm. Semua waktu mengikuti zona waktu yang tertera.</p></div><span class="shrink-0 rounded-full border border-str bg-acc-soft px-3 py-1.5 text-[9px] font-bold tracking-wider text-acc">30 DAYS</span></div>
+            <div class="flex items-start justify-between gap-3"><div class="min-w-0"><h1 class="font-literary text-3xl sm:text-4xl font-bold leading-tight">Release Schedule</h1><p class="text-xs sm:text-sm text-sec mt-2 max-w-md leading-relaxed">Jejak chapter yang akan tiba dari seluruh Realm. Semua waktu mengikuti zona waktu yang tertera.</p></div><span class="shrink-0 rounded-full border border-str bg-acc-soft px-3 py-1.5 text-[9px] font-bold tracking-wider text-acc">30 DAYS</span></div>
             <div class="grid grid-cols-2 gap-2 mt-5"><div class="rounded-xl border border-sub bg-pri/70 p-3"><div class="text-[9px] uppercase tracking-widest text-mut">Upcoming slots</div><div class="font-literary text-2xl font-bold text-acc mt-1">${entries.length}</div></div><div class="rounded-xl border border-sub bg-pri/70 p-3"><div class="text-[9px] uppercase tracking-widest text-mut">Realms scheduled</div><div class="font-literary text-2xl font-bold text-acc mt-1">${totalNovels}</div></div></div>
           </div>
         </header>
@@ -4127,11 +4127,11 @@ footer { background:transparent !important; }
               const time = entry.scheduledAt.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: entry.timezone });
               return `<article class="group rounded-xl border border-sub bg-sur p-3 sm:p-3.5 flex items-center gap-3 transition-colors hover:border-str">
                 ${entry.novel?.customCover ? `<img src="${escapeHtml(entry.novel.customCover)}" alt="" loading="lazy" class="w-12 h-[68px] object-cover rounded-lg border border-sub shrink-0">` : `<div class="w-12 h-[68px] rounded-lg bg-ele border border-sub flex items-center justify-center text-xl text-acc shrink-0">✧</div>`}
-                <div class="min-w-0 flex-1"><div class="text-[9px] uppercase tracking-[.15em] text-acc font-bold truncate">${escapeHtml(entry.novel?.title || "Unknown Realm")}</div><div class="text-xs sm:text-sm font-semibold mt-1 leading-snug break-words">${entry.chapter ? `Bab ${escapeHtml(String(entry.chapter.number))}${entry.chapter.title ? ` · ${escapeHtml(entry.chapter.title)}` : ""}` : "Next Bab"}</div><div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-[10px]"><span class="font-bold text-pri">${escapeHtml(time)}</span><span class="text-mut">${zoneLabel(entry.timezone)}</span><span class="${tone} font-semibold">● ${status}</span></div></div>
+                <div class="min-w-0 flex-1"><div class="text-[9px] uppercase tracking-[.15em] text-acc font-bold truncate">${escapeHtml(entry.novel?.title || "Unknown Realm")}</div><div class="text-xs sm:text-sm font-semibold mt-1 leading-snug break-words">${entry.chapter ? `Chapter ${escapeHtml(String(entry.chapter.number))}${entry.chapter.title ? ` · ${escapeHtml(entry.chapter.title)}` : ""}` : "Next Chapter"}</div><div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-[10px]"><span class="font-bold text-pri">${escapeHtml(time)}</span><span class="text-mut">${zoneLabel(entry.timezone)}</span><span class="${tone} font-semibold">● ${status}</span></div></div>
                 ${entry.status==="published" && entry.chapter ? `<button data-action="open-reader" data-chapter-id="${escapeHtml(entry.chapter.id)}" class="shrink-0 px-3 py-2 rounded-lg btn-accent text-[10px] font-bold">Read</button>` : `<button data-action="nav" data-tab="katalog" class="shrink-0 px-3 py-2 rounded-lg border border-sub text-[10px] font-semibold text-sec hover:text-acc">View</button>`}
               </article>`;
             }).join("")}</div></section>`).join("") : `
-          <section class="rounded-2xl border border-dashed border-str p-7 sm:p-9 text-center" style="background:linear-gradient(145deg,var(--bg-surface),var(--bg-primary))"><div class="mx-auto w-14 h-14 rounded-2xl bg-acc-soft border border-str flex items-center justify-center text-3xl text-acc">⌑</div><h2 class="font-literary text-xl font-bold mt-4">The Archive Is Quiet</h2><p class="text-xs text-mut mt-2 max-w-sm mx-auto leading-relaxed">Belum ada jadwal mendatang. Bab terbaru tetap bisa kamu temukan di Grand Archive.</p><button data-action="nav" data-tab="katalog" class="mt-4 px-4 py-2.5 rounded-lg btn-accent text-[11px] font-bold">Explore the Archive</button></section>
+          <section class="rounded-2xl border border-dashed border-str p-7 sm:p-9 text-center" style="background:linear-gradient(145deg,var(--bg-surface),var(--bg-primary))"><div class="mx-auto w-14 h-14 rounded-2xl bg-acc-soft border border-str flex items-center justify-center text-3xl text-acc">⌑</div><h2 class="font-literary text-xl font-bold mt-4">The Archive Is Quiet</h2><p class="text-xs text-mut mt-2 max-w-sm mx-auto leading-relaxed">Belum ada jadwal mendatang. Chapter terbaru tetap bisa kamu temukan di Grand Archive.</p><button data-action="nav" data-tab="katalog" class="mt-4 px-4 py-2.5 rounded-lg btn-accent text-[11px] font-bold">Explore the Archive</button></section>
           
         `}
         <p class="text-[10px] text-mut text-center pt-1">Jadwal diperbarui langsung dari server NOCTERRA.</p>
@@ -4258,9 +4258,9 @@ footer { background:transparent !important; }
                   ${renderNovelCover(novel, "w-20 h-28")}
                   <div class="min-w-0 flex-1 flex flex-col justify-between"><div>
                     <div class="flex items-center justify-between gap-2"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-acc-soft text-acc">${escapeHtml(novel.status || "Realm")}</span>${hasUnreadAnn ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold" style="color:var(--danger);">NEW UPDATE</span>` : ""}</div>
-                    <div class="realm-novel-mark mt-1">${escapeHtml(getNovelRealmMark(novel))}</div><h2 class="font-literary text-lg font-bold leading-snug mt-1 line-clamp-2">${escapeHtml(novel.title)}</h2><p class="text-xs text-sec mt-0.5">Author: ${escapeHtml(novel.author)}</p>
+                    <div class="realm-novel-mark mt-1">${escapeHtml(getNovelRealmMark(novel))}</div><h2 class="font-literary text-lg font-bold leading-snug mt-1 line-clamp-2">${escapeHtml(novel.title)}</h2><p class="text-xs text-sec mt-0.5">Penulis: ${escapeHtml(novel.author)}</p>
                     <div class="flex flex-wrap gap-1 mt-1.5">${(novel.categories || []).slice(0,3).map(cat => `<span class="px-1.5 py-0.5 rounded bg-ele border border-sub text-[9px] text-sec">${escapeHtml(cat)}</span>`).join("")}</div>
-                  </div><div class="pt-2 mt-2 border-t border-sub flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-mut"><span>${chapCount} Babs</span><span class="inline-flex items-center gap-1" title="Total kali dibaca, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>${getNovelTotalActivity(novel.id).toLocaleString("id-ID")} Reads</span></div></div>
+                  </div><div class="pt-2 mt-2 border-t border-sub flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-mut"><span>${chapCount} Chapters</span><span class="inline-flex items-center gap-1" title="Total kali dibaca, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>${getNovelTotalActivity(novel.id).toLocaleString("id-ID")} Reads</span></div></div>
                 </div>`;
             }).join("")}
           </div>
@@ -4274,13 +4274,13 @@ footer { background:transparent !important; }
       if (!novel) return `<main class="px-4 pt-6 flex-1"><div class="p-6 rounded-xl surface text-center text-xs text-mut">Realm tidak ditemukan di The Grand Archive.</div></main>${renderFooter()}`;
       const announcements = Array.isArray(novel.announcements) ? novel.announcements : [];
       const isBookmarked = state.user.bookmarks.includes(novel.id);
-      const chapterSort = state.detailBabSort || "terbaru";
+      const chapterSort = state.detailChapterSort || "terbaru";
       const isLawsOfTheHunt = String(novel.title || "").trim().toLowerCase() === "the laws of the hunt";
-      const formatDisplayedBabTitle = title => isLawsOfTheHunt
-        ? String(title || "").replace(/^bab\b/i, "Bab")
+      const formatDisplayedChapterTitle = title => isLawsOfTheHunt
+        ? String(title || "").replace(/^bab\b/i, "Chapter")
         : String(title || "");
       const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
-      const allChaps = getSortedBabsForNovel(novel.id, false).sort((a, b) => {
+      const allChaps = getSortedChaptersForNovel(novel.id, false).sort((a, b) => {
         if (isGhostStoryVolume || novel.id === "nov_1796281171377") {
           const an = Number(a.number) || 0;
           const bn = Number(b.number) || 0;
@@ -4313,7 +4313,7 @@ footer { background:transparent !important; }
                 <div class="min-w-0 space-y-2.5">
                   <div class="realm-detail-identity">${escapeHtml(getNovelRealmMark(novel))}</div>
                   <h1 class="realm-detail-title font-literary font-bold break-words">${escapeHtml(novel.title)}</h1>
-                  <p class="realm-detail-author text-sec">by <span class="font-semibold text-pri">${escapeHtml(novel.author || "Unknown Author")}</span></p>
+                  <p class="realm-detail-author text-sec">by <span class="font-semibold text-pri">${escapeHtml(novel.author || "Unknown Penulis")}</span></p>
                 </div>
                 ${tags.length ? `<div class="realm-detail-tags">${tags.map(tag => `<span class="realm-tag">${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
 
@@ -4321,12 +4321,12 @@ footer { background:transparent !important; }
             </div>
             <div class="realm-detail-meta">
               <span>${escapeHtml(statusLabel)}</span><span class="realm-detail-meta-dot">•</span>
-              <span>${allChaps.length.toLocaleString("id-ID")} Babs</span><span class="realm-detail-meta-dot">•</span>
+              <span>${allChaps.length.toLocaleString("id-ID")} Chapters</span><span class="realm-detail-meta-dot">•</span>
               <span class="inline-flex items-center gap-1.5" role="img" aria-label="${getNovelTotalActivity(novel.id).toLocaleString("id-ID")} kali dibaca" title="Total kali dibaca, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>${getNovelTotalActivity(novel.id).toLocaleString("id-ID")}</span></span>
             </div>
           </section>
 
-          ${(() => { const lastRead = state.user.lastRead?.novelId === novel.id ? state.user.lastRead : null; const nextBab = lastRead ? getSortedBabsForNovel(novel.id, false).find(ch => Number(ch.number) > Number(state.chapters.find(x => x.id === lastRead.chapterId)?.number || 0)) : null; const target = nextBab || (lastRead ? state.chapters.find(ch => ch.id === lastRead.chapterId) : getSortedBabsForNovel(novel.id, false).slice().sort((a,b) => Number(a.number) - Number(b.number))[0]); return target ? `<button data-action="open-reader" data-chapter-id="${target.id}" class="realm-primary-action rounded-xl px-4 py-2 font-bold text-center inline-flex items-center justify-center gap-2 w-full"><span>${lastRead ? 'Continue Reading' : 'Begin Reading'}</span><span class="opacity-90">·</span><span>Bab ${escapeHtml(String(target.number))}</span></button>` : `<button disabled class="realm-primary-action rounded-xl px-4 py-2 font-bold opacity-50 w-full">No Bab Published Yet</button>`; })()}
+          ${(() => { const lastRead = state.user.lastRead?.novelId === novel.id ? state.user.lastRead : null; const nextChapter = lastRead ? getSortedChaptersForNovel(novel.id, false).find(ch => Number(ch.number) > Number(state.chapters.find(x => x.id === lastRead.chapterId)?.number || 0)) : null; const target = nextChapter || (lastRead ? state.chapters.find(ch => ch.id === lastRead.chapterId) : getSortedChaptersForNovel(novel.id, false).slice().sort((a,b) => Number(a.number) - Number(b.number))[0]); return target ? `<button data-action="open-reader" data-chapter-id="${target.id}" class="realm-primary-action rounded-xl px-4 py-2 font-bold text-center inline-flex items-center justify-center gap-2 w-full"><span>${lastRead ? 'Continue Reading' : 'Begin Reading'}</span><span class="opacity-90">·</span><span>Chapter ${escapeHtml(String(target.number))}</span></button>` : `<button disabled class="realm-primary-action rounded-xl px-4 py-2 font-bold opacity-50 w-full">No Chapter Published Yet</button>`; })()}
 
           <button data-action="toggle-bookmark" data-novel-id="${novel.id}" class="realm-save-action rounded-xl py-2 px-4 w-full font-bold inline-flex items-center justify-center gap-2 ${isBookmarked ? 'is-saved' : ''}"><span aria-hidden="true">${isBookmarked ? '♥' : '♡'}</span><span>${isBookmarked ? 'Saved Realm' : 'Save Realm'}</span></button>
 
@@ -4347,14 +4347,14 @@ footer { background:transparent !important; }
 
           <section class="surface rounded-2xl border border-sub p-3.5 space-y-3">
             <div class="chapter-tabs-grid ${['completed','complete','finished','tamat','selesai'].includes(String(statusLabel).toLowerCase()) ? 'single-tab' : ''} p-1 rounded-xl border border-sub bg-sur" role="tablist" aria-label="Novel detail sections">
-              <button data-action="set-detail-tab" data-subtab="bab" class="py-2 rounded-lg text-[10px] font-semibold ${state.detailSubTab === 'bab' ? 'btn-accent' : 'text-sec'}">Bab List</button>
+              <button data-action="set-detail-tab" data-subtab="bab" class="py-2 rounded-lg text-[10px] font-semibold ${state.detailSubTab === 'bab' ? 'btn-accent' : 'text-sec'}">Chapter List</button>
               ${['completed','complete','finished','tamat','selesai'].includes(String(statusLabel).toLowerCase()) ? '' : `<button data-action="set-detail-tab" data-subtab="informasi" class="py-2 rounded-lg text-[10px] font-semibold flex items-center justify-center gap-1 ${state.detailSubTab === 'informasi' ? 'btn-accent' : 'text-sec'}"><span>Notice</span>${hasUnreadInfo ? `<span class="w-1.5 h-1.5 rounded-full" style="background:var(--danger)"></span>` : ""}</button>`}
             </div>
             ${state.detailSubTab === "bab" ? `
               <div class="space-y-2.5">
                 <div class="relative"><input type="text" id="chapter-search-input" value="${escapeHtml(state.chapterSearchQuery)}" placeholder="Cari judul atau nomor chapter..." class="w-full py-2.5 pl-9 pr-3 rounded-xl border border-str bg-sur text-[11px] focus:outline-none"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 text-mut absolute left-3 top-1/2 -translate-y-1/2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
-                <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-semibold">${allChaps.length} Babs ${q ? `· ${filteredChaps.length} results` : ''}</span><div class="inline-flex rounded-lg border border-sub bg-sur p-0.5"><button type="button" data-action="set-detail-chapter-sort" data-sort="terbaru" class="px-2 py-1 rounded-md text-[9px] font-semibold ${chapterSort === 'terbaru' ? 'btn-accent' : 'text-sec'}">Latest</button><button type="button" data-action="set-detail-chapter-sort" data-sort="terlama" class="px-2 py-1 rounded-md text-[9px] font-semibold ${chapterSort === 'terlama' ? 'btn-accent' : 'text-sec'}">Oldest</button></div></div>
-                <div class="chapter-list-grid divide-y divide-[var(--border-subtle)]">${filteredChaps.length ? (novel.id === 'nov_1796281171377' ? ['Cerita Sampingan','Spin-off'].map(groupName => { const groupChaps = filteredChaps.filter(chap => String(chap.category || '').toLowerCase() === groupName.toLowerCase()); if (!groupChaps.length) return ''; return `<div class="chapter-list-group col-span-full"><div class="px-1 py-3 mt-2 border-b border-[var(--border-subtle)] flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider text-acc uppercase">${groupName}</span><span class="text-[9px] text-mut">${groupChaps.length} Babs</span></div>${groupChaps.map(chap => { const isRead = state.user.readBabIds.includes(chap.id); const displayDate = chap.publishedAt ? formatBabListTime(chap.publishedAt, chap.publishDate) : chap.publishDate; return `<button type="button" data-action="open-reader" data-chapter-id="${chap.id}" class="py-3 px-1 cursor-pointer active:opacity-70"><span class="chapter-list-copy"><span class="flex items-center gap-2">${!isRead ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:var(--accent-primary)"></span>` : ''}<span class="text-[12px] leading-snug break-words ${isRead ? 'font-normal text-mut' : 'font-semibold'}">${escapeHtml(formatDisplayedBabTitle(chap.title))}</span></span><span class="block text-[10px] mt-1 text-mut">${escapeHtml(displayDate || '')}</span></span><span class="chapter-list-state text-[9px] text-mut">${isRead ? 'Read' : 'Unread'} →</span></button>`; }).join('')}</div>`; }).join('') : filteredChaps.map(chap => { const isRead = state.user.readBabIds.includes(chap.id); const displayDate = chap.publishedAt ? formatBabListTime(chap.publishedAt, chap.publishDate) : chap.publishDate; return `<button type="button" data-action="open-reader" data-chapter-id="${chap.id}" class="py-3 px-1 cursor-pointer active:opacity-70"><span class="chapter-list-copy"><span class="flex items-center gap-2">${!isRead ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:var(--accent-primary)"></span>` : ''}<span class="text-[12px] leading-snug break-words ${isRead ? 'font-normal text-mut' : 'font-semibold'}">${escapeHtml(formatDisplayedBabTitle(chap.title))}</span></span><span class="block text-[10px] mt-1 text-mut">${escapeHtml(displayDate || '')}</span></span><span class="chapter-list-state text-[9px] text-mut">${isRead ? 'Read' : 'Unread'} →</span></button>`; }).join('')) : `<div class="p-5 text-center text-[11px] text-mut">Tidak ada chapter yang cocok dengan pencarian.</div>`}</div>
+                <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-semibold">${allChaps.length} Chapters ${q ? `· ${filteredChaps.length} results` : ''}</span><div class="inline-flex rounded-lg border border-sub bg-sur p-0.5"><button type="button" data-action="set-detail-chapter-sort" data-sort="terbaru" class="px-2 py-1 rounded-md text-[9px] font-semibold ${chapterSort === 'terbaru' ? 'btn-accent' : 'text-sec'}">Latest</button><button type="button" data-action="set-detail-chapter-sort" data-sort="terlama" class="px-2 py-1 rounded-md text-[9px] font-semibold ${chapterSort === 'terlama' ? 'btn-accent' : 'text-sec'}">Oldest</button></div></div>
+                <div class="chapter-list-grid divide-y divide-[var(--border-subtle)]">${filteredChaps.length ? (novel.id === 'nov_1796281171377' ? ['Cerita Sampingan','Spin-off'].map(groupName => { const groupChaps = filteredChaps.filter(chap => String(chap.category || '').toLowerCase() === groupName.toLowerCase()); if (!groupChaps.length) return ''; return `<div class="chapter-list-group col-span-full"><div class="px-1 py-3 mt-2 border-b border-[var(--border-subtle)] flex items-center justify-between"><span class="text-[11px] font-bold tracking-wider text-acc uppercase">${groupName}</span><span class="text-[9px] text-mut">${groupChaps.length} Chapters</span></div>${groupChaps.map(chap => { const isRead = state.user.readChapterIds.includes(chap.id); const displayDate = chap.publishedAt ? formatChapterListTime(chap.publishedAt, chap.publishDate) : chap.publishDate; return `<button type="button" data-action="open-reader" data-chapter-id="${chap.id}" class="py-3 px-1 cursor-pointer active:opacity-70"><span class="chapter-list-copy"><span class="flex items-center gap-2">${!isRead ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:var(--accent-primary)"></span>` : ''}<span class="text-[12px] leading-snug break-words ${isRead ? 'font-normal text-mut' : 'font-semibold'}">${escapeHtml(formatDisplayedChapterTitle(chap.title))}</span></span><span class="block text-[10px] mt-1 text-mut">${escapeHtml(displayDate || '')}</span></span><span class="chapter-list-state text-[9px] text-mut">${isRead ? 'Read' : 'Unread'} →</span></button>`; }).join('')}</div>`; }).join('') : filteredChaps.map(chap => { const isRead = state.user.readChapterIds.includes(chap.id); const displayDate = chap.publishedAt ? formatChapterListTime(chap.publishedAt, chap.publishDate) : chap.publishDate; return `<button type="button" data-action="open-reader" data-chapter-id="${chap.id}" class="py-3 px-1 cursor-pointer active:opacity-70"><span class="chapter-list-copy"><span class="flex items-center gap-2">${!isRead ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:var(--accent-primary)"></span>` : ''}<span class="text-[12px] leading-snug break-words ${isRead ? 'font-normal text-mut' : 'font-semibold'}">${escapeHtml(formatDisplayedChapterTitle(chap.title))}</span></span><span class="block text-[10px] mt-1 text-mut">${escapeHtml(displayDate || '')}</span></span><span class="chapter-list-state text-[9px] text-mut">${isRead ? 'Read' : 'Unread'} →</span></button>`; }).join('')) : `<div class="p-5 text-center text-[11px] text-mut">Tidak ada chapter yang cocok dengan pencarian.</div>`}</div>
               </div>
             ` : `<div class="space-y-2.5">${announcements.length ? announcements.map(ann => { const annDate = ann.createdAt ? formatShortDate(ann.createdAt) : ann.date; return `<div data-action="read-announcement" data-novel-id="${novel.id}" data-ann-id="${ann.id}" class="p-3 rounded-xl surface cursor-pointer space-y-1.5 ${ann.unread ? 'border-str bg-ele' : ''}"><div class="flex items-center justify-between gap-2"><h3 class="text-[11px] font-bold">${escapeHtml(ann.title)}</h3><span class="text-[9px] text-mut">${escapeHtml(annDate || '')}</span></div><div class="text-[11px] text-sec leading-relaxed">${renderAnnouncementContent(ann.content)}</div>${ann.unread ? `<div class="text-[9px] font-semibold text-acc">Ketuk untuk menandai sudah dibaca</div>` : ''}</div>`; }).join('') : `<div class="p-5 text-center text-[11px] text-mut">Belum ada pengumuman untuk Realm ini.</div>`}</div>`}
           </section>
@@ -4368,7 +4368,7 @@ footer { background:transparent !important; }
       const period = ui.leaderboardPeriod || "realtime";
       const board = period === "realtime" ? baseBoard : (ui.periodicLeaderboards[period] || []).map(item => ({...item, readCount:Number(item.readCount||0), xp:Number(item.readCount||0)*10, readerProgress:getReaderProgress(Number(item.readCount||0)), isCurrentUser:state.user.isRegistered && item.penName===state.user.penName}));
       const top3 = board.slice(0, 3);
-      const userReadCount = state.user.readBabIds.length;
+      const userReadCount = state.user.readChapterIds.length;
       const userTier = getTierForCount(userReadCount);
       const nextTier = getNextTier(userTier.tier);
       const userRankIndex = state.user.isRegistered ? board.findIndex(u => u.isCurrentUser) : -1;
@@ -4453,7 +4453,7 @@ footer { background:transparent !important; }
                         <span class="text-xs font-bold truncate">${escapeHtml(state.user.penName)}</span>
                         <span class="px-1.5 py-0.5 rounded text-[9px] font-bold" style="background-color:${userTier.badgeBg}; color:${userTier.badgeText};">${userTier.name}</span>
                       </div>
-                      <div class="text-[11px] text-mut mt-0.5">${userReadCount.toLocaleString("id-ID")} Babs Read • ${getReaderProgress(userReadCount).xp.toLocaleString("id-ID")} Resonance Points</div>
+                      <div class="text-[11px] text-mut mt-0.5">${userReadCount.toLocaleString("id-ID")} Chapters Read • ${getReaderProgress(userReadCount).xp.toLocaleString("id-ID")} Resonance Points</div>
                       <div class="text-[10px] text-acc font-semibold">Tier ${getReaderProgress(userReadCount).tier.roman || getReaderProgress(userReadCount).tier.tier} • ${getReaderProgress(userReadCount).tier.name}</div>
                     </div>
                   </div>
@@ -4592,7 +4592,7 @@ footer { background:transparent !important; }
       }
 
       const isAdminAccount = currentServerIsAdmin === true;
-      const readCount = isAdminAccount ? 0 : state.user.readBabIds.length;
+      const readCount = isAdminAccount ? 0 : state.user.readChapterIds.length;
       const tier = isAdminAccount ? TIERS.find(item => item.tier === 9) : getTierForCount(readCount);
       const nextTier = isAdminAccount ? null : getNextTier(tier.tier);
       const board = getCombinedLeaderboard();
@@ -4608,11 +4608,11 @@ footer { background:transparent !important; }
             const ch = state.chapters.find(x => x.id === c.chapterId);
             repliesToUser.push({
               novelTitle: nov?.title || "Novel",
-              chapterTitle: ch?.title || "Bab",
+              chapterTitle: ch?.title || "Chapter",
               chapterId: c.chapterId,
               paragraphId: c.paragraphId || null,
               originalComment: c.text,
-              replyAuthor: r.authorName,
+              replyPenulis: r.authorName,
               replyText: r.text,
               createdAt: r.createdAt,
               timestamp: r.timestamp
@@ -4657,7 +4657,7 @@ footer { background:transparent !important; }
 
           <section class="grid grid-cols-2 sm:grid-cols-4 gap-2 member-stat-grid" aria-label="Wanderer statistics">
             ${isAdminAccount ? "" : `            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Resonance</div><div class="font-literary text-2xl font-bold text-acc mt-1">${getReaderProgress(readCount).xp.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Points</div></div>`}
-            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Babs Read</div><div class="font-literary text-2xl font-bold mt-1">${readCount.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Babs</div></div>
+            <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Chapters Read</div><div class="font-literary text-2xl font-bold mt-1">${readCount.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Chapters</div></div>
             <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Realms</div><div class="font-literary text-2xl font-bold mt-1">${state.user.bookmarks.filter(nid => isUploadedNovel(state.novels.find(n => n.id === nid))).length.toLocaleString("id-ID")}</div><div class="text-[10px] text-mut mt-1">Saved</div></div>
             <div class="member-stat text-center"><div class="text-[10px] uppercase tracking-wider text-sec">Reading Time</div><div class="font-literary text-xl font-bold mt-1">${formatMemberReadingDuration(getMemberReadingDurationSeconds())}</div><div class="text-[10px] text-mut mt-1">Read Time</div></div>
           </section>
@@ -4744,8 +4744,8 @@ footer { background:transparent !important; }
             ` : ""}
 
             ${accountSubTab === "history" ? `
-              ${state.user.readingHistory.length > 0 ? `<div class="flex items-center justify-between gap-2 mb-3"><p class="text-[10px] text-mut">Recent Aktivitas Membaca</p><button type="button" data-action="delete-all-reading-history" class="px-2.5 py-1.5 rounded-lg border border-sub text-[10px] font-semibold" style="color:var(--danger);">Hapus All</button></div>` : ""}
-              ${state.user.readingHistory.length === 0 ? `<div class="p-6 text-center rounded-xl surface text-xs text-mut">Belum ada riwayat membaca. Bab yang kamu baca akan tercatat di sini.</div>` : (() => {
+              ${state.user.readingHistory.length > 0 ? `<div class="flex items-center justify-between gap-2 mb-3"><p class="text-[10px] text-mut">Recent Aktivitas Membaca</p><button type="button" data-action="delete-all-reading-history" class="px-2.5 py-1.5 rounded-lg border border-sub text-[10px] font-semibold" style="color:var(--danger);">Delete All</button></div>` : ""}
+              ${state.user.readingHistory.length === 0 ? `<div class="p-6 text-center rounded-xl surface text-xs text-mut">Belum ada riwayat membaca. Chapter yang kamu baca akan tercatat di sini.</div>` : (() => {
                 const sortedHistory = [...state.user.readingHistory].sort((a,b) => (Number(b.readAt)||0) - (Number(a.readAt)||0));
                 const groups = new Map();
                 sortedHistory.forEach(item => {
@@ -4811,7 +4811,7 @@ footer { background:transparent !important; }
                     <span data-live-ts="${rep.createdAt || ''}" data-live-mode="relative" class="text-[10px] text-mut shrink-0">${escapeHtml(formatRelativeTime(rep.createdAt, rep.timestamp))}</span>
                   </div>
                   <div class="p-2 rounded bg-ele text-[11px] text-sec italic">Komentarmu: "${escapeHtml(rep.originalComment)}"</div>
-                  <div class="text-xs"><strong>${escapeHtml(rep.replyAuthor)}:</strong> ${formatTextWithMentions(rep.replyText)}</div>
+                  <div class="text-xs"><strong>${escapeHtml(rep.replyPenulis)}:</strong> ${formatTextWithMentions(rep.replyText)}</div>
                   <div class="text-[10px] text-acc font-semibold">Ketuk untuk membuka paragraf yang dikomentari →</div>
                 </div>
               `).join("")}
@@ -4887,19 +4887,19 @@ footer { background:transparent !important; }
         tempNovelCoverDataUrl = editingNovel?.customCover || null;
       }
 
-      const activeUbahorNovelId = state.editorSelectedNovelId || state.novels[0]?.id || "";
-      const editingBab = state.editingBabId ? state.chapters.find(c => c.id === state.editingBabId) : null;
-      const chapterBufferKey = editingBab ? editingBab.id : `__new_chapter_${activeUbahorNovelId}__`;
-      if (editorBabDraftBuffer.loadedKey !== chapterBufferKey) {
-        editorBabDraftBuffer = {
+      const activeEditorNovelId = state.editorSelectedNovelId || state.novels[0]?.id || "";
+      const editingChapter = state.editingChapterId ? state.chapters.find(c => c.id === state.editingChapterId) : null;
+      const chapterBufferKey = editingChapter ? editingChapter.id : `__new_chapter_${activeEditorNovelId}__`;
+      if (editorChapterDraftBuffer.loadedKey !== chapterBufferKey) {
+        editorChapterDraftBuffer = {
           loadedKey: chapterBufferKey,
-          number: editingBab ? editingBab.number : getNextBabNumber(activeUbahorNovelId),
-          title: editingBab?.title || "",
-          category: editingBab?.category || "Tidak Ada",
-          bodyHtml: editingBab
-            ? paragraphsToUbahorHtml(editingBab.paragraphs, editingBab.novelId)
+          number: editingChapter ? editingChapter.number : getNextChapterNumber(activeEditorNovelId),
+          title: editingChapter?.title || "",
+          category: editingChapter?.category || "Tidak Ada",
+          bodyHtml: editingChapter
+            ? paragraphsToEditorHtml(editingChapter.paragraphs, editingChapter.novelId)
             : `<div>Tuliskan naskah terjemahan bab di sini. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
-          translatorNote: editingBab?.translatorNote || ""
+          translatorNote: editingChapter?.translatorNote || ""
         };
       }
 
@@ -4914,20 +4914,20 @@ footer { background:transparent !important; }
                 <div class="admin-identity-role">PUSAT KENDALI <span>•</span> ${({novels:"PUSTAKA REALM",editor:"EDITOR BAB",schedule:"JADWAL RILIS",manage:"PENGATURAN SITUS",realms:"REALM MENDATANG",stats:"STATISTICS"})[state.adminSubTab] || "PUSTAKA REALM"}</div>
               </div>
               <details class="admin-menu-drawer shrink-0">
-              <summary class="admin-menu-trigger" aria-label="Open admin navigation"><span class="admin-menu-trigger-icon">☰</span><span>Menu</span></summary>
+              <summary class="admin-menu-trigger" aria-label="Buka navigasi admin"><span class="admin-menu-trigger-icon">☰</span><span>Menu</span></summary>
               <div class="admin-menu-panel">
                 <div class="admin-menu-heading"><div><span>NOCTERRA</span><small>NAVIGASI KENDALI</small></div><span class="admin-menu-online">● ONLINE</span></div>
                 <div class="admin-menu-group">
                   <div class="admin-menu-label">PENGELOLAAN KONTEN</div>
-                  <button data-action="set-admin-tab" data-subtab="novels" class="admin-menu-item ${state.adminSubTab === 'novels' ? 'is-active' : ''}"><span class="admin-menu-icon">▤</span><span><b>Pustaka Realm</b><small>Kelola novel terdaftar</small></span><span class="admin-menu-arrow">›</span></button>
-                  <button data-action="set-admin-tab" data-subtab="editor" class="admin-menu-item ${state.adminSubTab === 'editor' ? 'is-active' : ''}"><span class="admin-menu-icon">✎</span><span><b>Bab Ubahor</b><small>Tulis dan kelola bab</small></span><span class="admin-menu-arrow">›</span></button>
-                  <button data-action="set-admin-tab" data-subtab="schedule" class="admin-menu-item ${state.adminSubTab === 'schedule' ? 'is-active' : ''}"><span class="admin-menu-icon">◷</span><span><b>Jadwal Rilis</b><small>Atur dan otomatisasi jadwal rilis bab</small></span><span class="admin-menu-arrow">›</span></button>
-                  <button data-action="set-admin-tab" data-subtab="realms" class="admin-menu-item ${state.adminSubTab === 'realms' ? 'is-active' : ''}"><span class="admin-menu-icon">✧</span><span><b>Realm Mendatang</b><small>Kelola proyek mendatang</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="novels" class="admin-menu-item ${state.adminSubTab === 'novels' ? 'is-active' : ''}"><span class="admin-menu-icon">▤</span><span><b>Realm Library</b><small>Kelola novel terdaftar</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="editor" class="admin-menu-item ${state.adminSubTab === 'editor' ? 'is-active' : ''}"><span class="admin-menu-icon">✎</span><span><b>Chapter Editor</b><small>Tulis dan kelola bab</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="schedule" class="admin-menu-item ${state.adminSubTab === 'schedule' ? 'is-active' : ''}"><span class="admin-menu-icon">◷</span><span><b>Release Schedule</b><small>Atur dan otomatisasi jadwal rilis bab</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="realms" class="admin-menu-item ${state.adminSubTab === 'realms' ? 'is-active' : ''}"><span class="admin-menu-icon">✧</span><span><b>Upcoming Realms</b><small>Kelola proyek mendatang</small></span><span class="admin-menu-arrow">›</span></button>
                 </div>
                 <div class="admin-menu-group">
                   <div class="admin-menu-label">OPERASIONAL SITUS</div>
-                  <button data-action="set-admin-tab" data-subtab="manage" class="admin-menu-item ${state.adminSubTab === 'manage' ? 'is-active' : ''}"><span class="admin-menu-icon">⚙</span><span><b>Pengaturan Situs</b><small>Pengumuman dan moderasi</small></span><span class="admin-menu-arrow">›</span></button>
-                  <button data-action="set-admin-tab" data-subtab="stats" class="admin-menu-item ${state.adminSubTab === 'stats' ? 'is-active' : ''}"><span class="admin-menu-icon">▥</span><span><b>Statistik</b><small>Anggota dan aktivitas arsip</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="manage" class="admin-menu-item ${state.adminSubTab === 'manage' ? 'is-active' : ''}"><span class="admin-menu-icon">⚙</span><span><b>Site Settings</b><small>Pengumuman dan moderasi</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="stats" class="admin-menu-item ${state.adminSubTab === 'stats' ? 'is-active' : ''}"><span class="admin-menu-icon">▥</span><span><b>Statistics</b><small>Anggota dan aktivitas arsip</small></span><span class="admin-menu-arrow">›</span></button>
                 </div>
                 <div class="admin-menu-footer">
                   <button data-action="switch-account-mode" data-mode="reader"><span>◫</span> Mode Pembaca</button>
@@ -4943,7 +4943,7 @@ footer { background:transparent !important; }
           </section>
 
           ${state.adminSubTab === "novels" ? renderAdminNovelsModule(editingNovel) : ""}
-${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, activeUbahorNovelId) : ""}
+${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter, activeEditorNovelId) : ""}
           ${state.adminSubTab === "schedule" ? renderAdminReleaseScheduleModule() : ""}
           ${state.adminSubTab === "manage" ? renderAdminManageModule() : ""}
           ${state.adminSubTab === "stats" ? renderAdminStatsModule() : ""}
@@ -5038,7 +5038,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             <p class="text-xs text-sec">Kelola proyek mendatang yang akan ditampilkan di halaman utama NOCTERRA.</p>
           </div>
           <div class="p-4 rounded-xl surface space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-sec">${editing ? 'Ubah' : 'Tambah Proyek'}</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-sec">${editing ? 'Edit' : 'Tambah Proyek'}</h3>
             <input id="admin-realm-title" value="${escapeHtml(editing?.title || '')}" maxlength="100" placeholder="Judul proyek" class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-sm" />
             <textarea id="admin-realm-description" rows="3" maxlength="500" placeholder="Masukkan deskripsi singkat proyek ini..." class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-sm">${escapeHtml(editing?.description || '')}</textarea>
             <input id="admin-realm-image" value="${escapeHtml(editing?.image || '')}" placeholder="URL gambar (opsional)" class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-xs" />
@@ -5046,7 +5046,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               <label for="admin-realm-image-file" class="block text-xs font-semibold text-sec">Unggah dari Perangkat</label>
               <input id="admin-realm-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full text-xs text-sec file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-ele file:text-pri" />
               <p class="text-[10px] text-mut">Pilih gambar JPG, PNG, atau WEBP dari perangkat (maksimal 2 MB). Gambar yang diunggah akan menggantikan URL di atas.</p>
-              <div id="admin-realm-image-preview" class="${editing?.image ? '' : 'hidden'}">${editing?.image ? `<img src="${escapeHtml(editing.image)}" alt="Preview Upcoming Realm" class="w-full max-h-40 object-contain object-right rounded-lg border border-sub" style="background:var(--bg-primary)" />` : ''}</div>
+              <div id="admin-realm-image-preview" class="${editing?.image ? '' : 'hidden'}">${editing?.image ? `<img src="${escapeHtml(editing.image)}" alt="Pratinjau Realm Mendatang" class="w-full max-h-40 object-contain object-right rounded-lg border border-sub" style="background:var(--bg-primary)" />` : ''}</div>
             </div>
             <select id="admin-realm-status" class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-sm">
               ${['Planned','In Development','Coming Soon'].map(status => `<option value="${status}" ${(editing?.status || 'Coming Soon') === status ? 'selected' : ''}>${status}</option>`).join('')}
@@ -5062,7 +5062,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               <div class="p-3 rounded-xl surface flex items-start gap-3">
                 <div class="min-w-0 flex-1"><div class="text-sm font-semibold">${escapeHtml(item.title)}</div><p class="text-xs text-sec mt-1">${escapeHtml(item.description || '')}</p><span class="inline-block mt-2 text-[10px] text-acc font-semibold">${escapeHtml(item.status)}</span></div>
                 <div class="flex flex-col gap-1"><button data-action="admin-edit-upcoming-realm" data-realm-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded border border-str text-[10px]">Ubah</button><button data-action="admin-delete-upcoming-realm" data-realm-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded border border-sub text-[10px]" style="color:var(--danger)">Hapus</button></div>
-              </div>`).join('') : `<div class="p-4 rounded-xl border border-sub text-xs text-mut text-center">Belum ada proyek. Tambahkan proyek agar tampil di halaman utama.</div>`}
+              </div>`).join('') : `<div class="p-4 rounded-xl border border-sub text-xs text-mut text-center">Belum ada proyek. Tambahkan proyek agar tampil di homepage.</div>`}
           </div>
         </section>`;
     }
@@ -5094,47 +5094,47 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
 
           <div class="p-4 rounded-xl surface space-y-3.5">
             <div class="flex items-center justify-between">
-              <h3 class="font-literary text-lg font-bold">${editingNovel ? 'Ubah Realm Record' : 'Daftarkan Realm Baru'}</h3>
+              <h3 class="font-literary text-lg font-bold">${editingNovel ? 'Ubah Data Realm' : 'Daftarkan Realm Baru'}</h3>
               ${editingNovel ? `
                 <button type="button" data-action="admin-delete-novel" data-novel-id="${editingNovel.id}" class="px-2.5 py-1 rounded-lg border border-sub text-[11px] font-semibold" style="color:var(--danger);">
-                  Hapus Novel
+                  Delete Novel
                 </button>
               ` : ""}
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Novel Cover (Cloud Storage)</label>
+              <label class="block text-xs font-semibold mb-1">Sampul Novel (Penyimpanan Cloud)</label>
               <input type="file" id="admin-novel-cover-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-ele file:text-sec" />
               <p class="mt-1 text-[10px] text-sec">Format JPEG, PNG, atau WebP. Maksimal 2 MB.</p>
               ${tempNovelCoverDataUrl ? `<img src="${escapeHtml(tempNovelCoverDataUrl)}" class="mt-2 w-20 h-28 object-cover rounded border border-str" />` : ""}
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Novel Title</label>
-              <input type="text" id="admin-novel-title" value="${escapeHtml(editorNovelDraftBuffer.title)}" placeholder="Enter the full novel title..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
+              <label class="block text-xs font-semibold mb-1">Judul Novel</label>
+              <input type="text" id="admin-novel-title" value="${escapeHtml(editorNovelDraftBuffer.title)}" placeholder="Masukkan judul lengkap novel..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-semibold mb-1">Author</label>
+                <label class="block text-xs font-semibold mb-1">Penulis</label>
                 <input type="text" id="admin-novel-author" value="${escapeHtml(editorNovelDraftBuffer.author)}" placeholder="Nama penulis..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1">Publication Status</label>
+                <label class="block text-xs font-semibold mb-1">Status Publikasi</label>
                 <input type="text" id="admin-novel-status" value="${escapeHtml(editorNovelDraftBuffer.status)}" placeholder="Contoh: Ongoing, Hiatus, Completed, Season 2..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Release Calendar</label>
+              <label class="block text-xs font-semibold mb-1">Jadwal Rilis</label>
               <input type="text" id="admin-novel-schedule" value="${escapeHtml(editorNovelDraftBuffer.schedule)}" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Categories & Tags</label>
+              <label class="block text-xs font-semibold mb-1">Kategori dan Tag</label>
               <div class="flex gap-2 mb-2">
                 <input type="text" id="admin-tag-input" placeholder="Masukkan tag, lalu pilih Add..." class="flex-1 py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
-                <button type="button" data-action="admin-add-tag" class="px-3 py-2 rounded-lg border border-str text-xs font-semibold">Add</button>
+                <button type="button" data-action="admin-add-tag" class="px-3 py-2 rounded-lg border border-str text-xs font-semibold">Tambah</button>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 ${tempNovelTags.map((tag, idx) => `
@@ -5148,7 +5148,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
 
             <div>
               <div class="flex items-center justify-between mb-1.5 gap-1">
-                <label class="text-xs font-semibold">Synopsis</label>
+                <label class="text-xs font-semibold">Sinopsis</label>
                 <div class="flex flex-wrap gap-1">
                   <button type="button" data-action="synopsis-fmt" data-cmd="bold" title="Tebal" class="px-2 py-1 rounded border border-str bg-pri text-xs font-bold">B</button>
                   <button type="button" data-action="synopsis-fmt" data-cmd="italic" title="Miring" class="px-2 py-1 rounded border border-str bg-pri text-xs italic">I</button>
@@ -5171,7 +5171,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
 
             <div class="grid grid-cols-3 gap-2 pt-2">
               <button type="button" data-action="admin-preview-novel" class="py-2.5 px-2 rounded-lg border border-str text-xs font-semibold">Pratinjau</button>
-              <button type="button" data-action="admin-save-novel" data-draft="true" class="py-2.5 px-2 rounded-lg border border-str bg-ele text-xs font-semibold">Save Draft</button>
+              <button type="button" data-action="admin-save-novel" data-draft="true" class="py-2.5 px-2 rounded-lg border border-str bg-ele text-xs font-semibold">Simpan Draf</button>
               <button type="button" data-action="admin-save-novel" data-draft="false" class="py-2.5 px-2 rounded-lg btn-accent text-xs font-semibold">Terbitkan</button>
             </div>
           </div>
@@ -5179,30 +5179,30 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
       `;
     }
 
-    function renderAdminBabUbahorModule(editingBab, activeNovelId) {
-      const selectedNovelId = editingBab ? editingBab.novelId : activeNovelId;
-      const novelBabs = getSortedBabsForNovel(selectedNovelId, true);
-      const chapterQuery = String(state.editorBabListQuery || "").trim().toLocaleLowerCase("id-ID");
-      const filteredUbahorBabs = novelBabs.filter(ch => {
+    function renderAdminChapterEditorModule(editingChapter, activeNovelId) {
+      const selectedNovelId = editingChapter ? editingChapter.novelId : activeNovelId;
+      const novelChapters = getSortedChaptersForNovel(selectedNovelId, true);
+      const chapterQuery = String(state.editorChapterListQuery || "").trim().toLocaleLowerCase("id-ID");
+      const filteredEditorChapters = novelChapters.filter(ch => {
         const haystack = `bab ${ch.number} ${ch.title || ""}`.toLocaleLowerCase("id-ID");
         return !chapterQuery || haystack.includes(chapterQuery);
       });
       const editorHalamanSize = 8;
-      const editorHalamanCount = Math.max(1, Math.ceil(filteredUbahorBabs.length / editorHalamanSize));
-      const editorHalaman = Math.min(Math.max(1, Number(state.editorBabListHalaman) || 1), editorHalamanCount);
-      const editorHalamanBabs = filteredUbahorBabs.slice((editorHalaman - 1) * editorHalamanSize, editorHalaman * editorHalamanSize);
+      const editorHalamanCount = Math.max(1, Math.ceil(filteredEditorChapters.length / editorHalamanSize));
+      const editorHalaman = Math.min(Math.max(1, Number(state.editorChapterListHalaman) || 1), editorHalamanCount);
+      const editorHalamanChapters = filteredEditorChapters.slice((editorHalaman - 1) * editorHalamanSize, editorHalaman * editorHalamanSize);
 
       return `
         <section class="space-y-4">
           <div class="p-3.5 rounded-xl surface space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <label class="block text-xs font-bold uppercase tracking-wider text-sec">Select Target Novel</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-sec">Pilih Novel Tujuan</label>
               <span class="text-[10px] text-mut">${state.novels.length} Realm</span>
             </div>
             <div class="rounded-xl border border-str bg-pri p-3 space-y-2">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="min-w-0 flex-1">
-                  <div class="text-[9px] uppercase tracking-wider text-mut font-bold">Currently Selected</div>
+                  <div class="text-[9px] uppercase tracking-wider text-mut font-bold">Novel yang Dipilih</div>
                   <div class="text-sm font-semibold text-acc truncate">${escapeHtml(state.novels.find(n => String(n.id) === String(selectedNovelId))?.title || "Belum ada novel dipilih")}</div>
                 </div>
                 <span class="text-acc text-lg shrink-0">⌄</span>
@@ -5219,28 +5219,28 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                     `;
                   }).join("") || '<p class="text-xs text-mut py-2 text-center">Novel tidak ditemukan.</p>'}
                 </div>
-              ` : '<p class="text-xs text-mut">Buat novel terlebih dahulu melalui tab 1. Pustaka Realm.</p>'}
+              ` : '<p class="text-xs text-mut">Buat novel terlebih dahulu melalui tab 1. Realm Library.</p>'}
             </div>
 
             <div class="pt-3 mt-1 border-t border-sub space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <div class="text-xs font-bold">Manage Bab List</div>
-                  <div class="text-[10px] text-mut">${novelBabs.length} bab · tampil ${filteredUbahorBabs.length ? (editorHalaman - 1) * editorHalamanSize + 1 : 0}–${Math.min(editorHalaman * editorHalamanSize, filteredUbahorBabs.length)}</div>
+                  <div class="text-xs font-bold">Manage Chapter List</div>
+                  <div class="text-[10px] text-mut">${novelChapters.length} bab · tampil ${filteredEditorChapters.length ? (editorHalaman - 1) * editorHalamanSize + 1 : 0}–${Math.min(editorHalaman * editorHalamanSize, filteredEditorChapters.length)}</div>
                 </div>
-                <button type="button" data-action="editor-new-chapter" class="px-3 py-2 rounded-lg btn-accent text-[11px] font-semibold whitespace-nowrap">＋ New Bab</button>
+                <button type="button" data-action="editor-new-chapter" class="px-3 py-2 rounded-lg btn-accent text-[11px] font-semibold whitespace-nowrap">＋ New Chapter</button>
               </div>
-              <input type="search" id="editor-chapter-list-search" value="${escapeHtml(state.editorBabListQuery || "")}" placeholder="Cari nomor atau judul chapter..." class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-xs" />
+              <input type="search" id="editor-chapter-list-search" value="${escapeHtml(state.editorChapterListQuery || "")}" placeholder="Cari nomor atau judul bab..." class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-xs" />
               <div class="space-y-1.5">
-                ${novelBabs.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Belum ada chapter pada novel ini.</div>` : ""}
-                ${novelBabs.length > 0 && filteredUbahorBabs.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Bab tidak ditemukan. Coba kata kunci lain.</div>` : ""}
-                ${editorHalamanBabs.map(ch => `
-                  <div class="flex items-center gap-2 p-2.5 rounded-lg border ${editingBab?.id === ch.id ? 'border-str bg-ele' : 'border-sub bg-pri'}">
+                ${novelChapters.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Belum ada bab pada novel ini.</div>` : ""}
+                ${novelChapters.length > 0 && filteredEditorChapters.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Chapter tidak ditemukan. Coba kata kunci lain.</div>` : ""}
+                ${editorHalamanChapters.map(ch => `
+                  <div class="flex items-center gap-2 p-2.5 rounded-lg border ${editingChapter?.id === ch.id ? 'border-str bg-ele' : 'border-sub bg-pri'}">
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="text-xs font-bold">Bab ${escapeHtml(String(ch.number))}</span>
+                        <span class="text-xs font-bold">Chapter ${escapeHtml(String(ch.number))}</span>
                         ${ch.isDraft ? `<span class="px-1.5 py-0.5 rounded bg-ele text-[9px] text-mut">Draf</span>` : ""}
-                        ${editingBab?.id === ch.id ? `<span class="text-[9px] font-semibold text-acc">Ubahing</span>` : ""}
+                        ${editingChapter?.id === ch.id ? `<span class="text-[9px] font-semibold text-acc">Editing</span>` : ""}
                       </div>
                       <div class="text-[11px] text-sec truncate">${escapeHtml(ch.title || "Tanpa judul")}</div>
                     </div>
@@ -5255,14 +5255,14 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
 
           <div class="p-4 rounded-xl surface space-y-3.5">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-literary text-lg font-bold">${editingBab ? `Ubah Bab ${editingBab.number}` : 'Tulis Bab Baru'}</h3>
+              <h3 class="font-literary text-lg font-bold">${editingChapter ? `Ubah Chapter ${editingChapter.number}` : 'Tulis Chapter Baru'}</h3>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-action="editor-preview-chapter" class="px-3 py-1.5 rounded-lg btn-accent text-[11px] font-semibold">
                   👁 Pratinjau Langsung
                 </button>
-                ${editingBab ? `
-                  <button type="button" data-action="editor-delete-chapter" data-chapter-id="${editingBab.id}" class="px-2.5 py-1.5 rounded-lg border border-sub text-[11px] font-semibold" style="color:var(--danger);">
-                    Hapus
+                ${editingChapter ? `
+                  <button type="button" data-action="editor-delete-chapter" data-chapter-id="${editingChapter.id}" class="px-2.5 py-1.5 rounded-lg border border-sub text-[11px] font-semibold" style="color:var(--danger);">
+                    Delete
                   </button>
                 ` : ""}
               </div>
@@ -5271,11 +5271,11 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             <div class="grid grid-cols-3 gap-2.5">
               <div>
                 <label class="block text-xs font-semibold mb-1">Nomor Bab</label>
-                <input type="number" inputmode="decimal" step="any" min="0" id="editor-chap-number" value="${escapeHtml(String(editorBabDraftBuffer.number))}" placeholder="1" class="w-full py-2 px-3 rounded-lg border border-str bg-pri font-code text-xs" />
+                <input type="number" inputmode="decimal" step="any" min="0" id="editor-chap-number" value="${escapeHtml(String(editorChapterDraftBuffer.number))}" placeholder="1" class="w-full py-2 px-3 rounded-lg border border-str bg-pri font-code text-xs" />
               </div>
               <div class="col-span-2">
                 <label class="block text-xs font-semibold mb-1">Judul Bab (Diisi Manual)</label>
-                <input type="text" id="editor-chap-title" value="${escapeHtml(editorBabDraftBuffer.title)}" placeholder="Contoh: Bab 4: Shadow Behind the Curtain" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
+                <input type="text" id="editor-chap-title" value="${escapeHtml(editorChapterDraftBuffer.title)}" placeholder="Contoh: Chapter 4: Shadow Behind the Curtain" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
               </div>
             </div>
             <p class="text-[10px] text-mut -mt-2">Urutan bab di daftar novel & halaman baca otomatis tersusun naik berdasarkan Nomor Bab (mendukung desimal seperti 1994.5).</p>
@@ -5284,7 +5284,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               <label class="block text-xs font-semibold mb-1">Kategori Bab</label>
               <div class="grid grid-cols-3 gap-2">
                 ${["Tidak Ada", "Cerita Sampingan", "Spin-off"].map(cat => {
-                  const currentCat = editorBabDraftBuffer.category || "Tidak Ada";
+                  const currentCat = editorChapterDraftBuffer.category || "Tidak Ada";
                   return `
                     <label class="flex items-center justify-center gap-1.5 p-2 rounded-lg border border-sub bg-pri text-xs cursor-pointer">
                       <input type="radio" name="editor-chap-cat" value="${cat}" ${currentCat === cat ? 'checked' : ''} />
@@ -5313,8 +5313,8 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 <button type="button" data-action="rte-trigger-image-upload" title="Unggah Foto di Posisi Kursor" class="px-2 py-1 rounded btn-accent text-[10px] font-semibold">🖼 Foto</button>
               </div>
               <div class="flex flex-wrap items-center gap-1 pt-1 border-t border-sub">
-                <button type="button" data-action="rte-insert-box" data-box="sistem" class="px-2 py-0.5 rounded border border-str bg-pri text-[10px] font-code font-semibold">System Box</button>
-                <button type="button" data-action="rte-insert-box" data-box="biasa" class="px-2 py-0.5 rounded border border-str bg-pri text-[10px] italic">Quote Box</button>
+                <button type="button" data-action="rte-insert-box" data-box="sistem" class="px-2 py-0.5 rounded border border-str bg-pri text-[10px] font-code font-semibold">Kotak Sistem</button>
+                <button type="button" data-action="rte-insert-box" data-box="biasa" class="px-2 py-0.5 rounded border border-str bg-pri text-[10px] italic">Kotak Kutipan</button>
                 <button type="button" data-action="rte-insert-footnote" class="px-2 py-0.5 rounded btn-accent text-[10px] font-semibold">+ Catatan Kaki</button>
               </div>
               <div class="flex flex-wrap items-center gap-1 pt-1 border-t border-sub">
@@ -5323,7 +5323,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 <button type="button" data-action="rte-highlight" data-hl="hl-biru" class="px-1.5 py-0.5 rounded text-[10px] font-semibold hl-biru">Biru</button>
                 <button type="button" data-action="rte-textcolor" data-tc="txt-merah" title="Teks Merah" class="px-1.5 py-0.5 rounded border border-sub bg-pri text-[10px] font-bold txt-merah">A</button>
                 <button type="button" data-action="rte-textcolor" data-tc="txt-biru" title="Teks Biru" class="px-1.5 py-0.5 rounded border border-sub bg-pri text-[10px] font-bold txt-biru">A</button>
-                <button type="button" data-action="rte-textcolor" data-tc="txt-dongker" title="Teks Biru Dongker" class="px-1.5 py-0.5 rounded border border-sub bg-pri text-[10px] font-bold txt-dongker">A</button>
+                <button type="button" data-action="rte-textcolor" data-tc="txt-dongker" title="Teks Biru Navy" class="px-1.5 py-0.5 rounded border border-sub bg-pri text-[10px] font-bold txt-dongker">A</button>
                 <button type="button" data-action="rte-textcolor" data-tc="txt-abu" title="Teks Abu-abu" class="px-1.5 py-0.5 rounded border border-sub bg-pri text-[10px] font-bold txt-abu">A</button>
               </div>
             </div>
@@ -5349,12 +5349,12 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                   <button type="button" data-action="img-align" data-align="center" class="px-2 py-0.5 rounded border border-sub bg-pri text-[10px]">Tengah</button>
                   <button type="button" data-action="img-align" data-align="right" class="px-2 py-0.5 rounded border border-sub bg-pri text-[10px]">Kanan</button>
                 </div>
-                <button type="button" data-action="img-delete-selected" class="px-2 py-0.5 rounded border border-sub text-[10px] font-semibold" style="color:var(--danger);">Hapus Image</button>
+                <button type="button" data-action="img-delete-selected" class="px-2 py-0.5 rounded border border-sub text-[10px] font-semibold" style="color:var(--danger);">Hapus Gambar</button>
               </div>
             </div>
 
             <div id="footnote-inline-modal" class="hidden p-3 rounded-xl border border-str bg-ele space-y-2">
-              <div class="text-xs font-bold text-acc">Sisipkan Catatan Kaki di Posisi Kursor</div>
+              <div class="text-xs font-bold text-acc">Sisipkan Catatan Kaki at Cursor</div>
               <input type="text" id="footnote-input-text" placeholder="Masukkan isi catatan kaki..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
               <div class="flex justify-end gap-2">
                 <button type="button" data-action="footnote-cancel" class="px-3 py-1 rounded-lg border border-sub text-xs">Batal</button>
@@ -5363,17 +5363,17 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Naskah Bab (Mendukung Paragraf Kosong, Kotak Teks, Catatan Kaki, dan Gambar)</label>
+              <label class="block text-xs font-semibold mb-1">Naskah Bab (Supports Blank Paragraphs, Boxes, Catatan Kakis & Images)</label>
               <div
                 id="chapter-rte-canvas"
                 contenteditable="true"
                 class="editor-no-callout min-h-[240px] p-3.5 rounded-xl border border-str bg-pri font-reading-serif text-sm focus:outline-none overflow-y-auto"
-              >${editorBabDraftBuffer.bodyHtml}</div>
+              >${editorChapterDraftBuffer.bodyHtml}</div>
             </div>
 
             <div>
               <label class="block text-xs font-semibold mb-1">Catatan Penerjemah (TN)</label>
-              <textarea id="editor-tn-note" rows="2" placeholder="Catatan tambahan penerjemah di akhir bab..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs">${escapeHtml(editorBabDraftBuffer.translatorNote)}</textarea>
+              <textarea id="editor-tn-note" rows="2" placeholder="Catatan tambahan penerjemah di akhir chapter..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs">${escapeHtml(editorChapterDraftBuffer.translatorNote)}</textarea>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 pt-2">
@@ -5409,7 +5409,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h3 class="font-literary text-lg font-bold">Kelola Notifikasi</h3>
-                <p class="text-[11px] text-mut">Notifikasi dibuat otomatis saat ada novel, bab, pengumuman, atau balasan komentar baru.</p>
+                <p class="text-[11px] text-mut">Notifikasi dibuat otomatis saat ada novel, chapter, pengumuman, atau balasan komentar baru.</p>
               </div>
               <span class="text-[10px] text-mut">${state.adminNotifikasi.length} notifikasi</span>
             </div>
@@ -5437,7 +5437,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Judul Pengumuman</label>
-              <input type="text" id="admin-ann-title" placeholder="Contoh: Perubahan Jadwal atau Catatan Rilis..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
+              <input type="text" id="admin-ann-title" placeholder="Contoh: Schedule Change atau Release Note..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Isi Pengumuman</label>
@@ -5464,7 +5464,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             <h3 class="font-literary text-lg font-bold">Comment Moderation</h3>
             <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
             <div class="space-y-2 max-h-64 overflow-y-auto pt-3 border-t border-sub pr-1">
-              <div class="text-[11px] font-semibold text-mut">Komentar Bab dan Paragraf (${state.chapterKomentar.length})</div>
+              <div class="text-[11px] font-semibold text-mut">Komentar Chapter dan Paragraf (${state.chapterKomentar.length})</div>
               ${state.chapterKomentar.length === 0 ? `<p class="text-xs text-mut">Belum ada komentar chapter.</p>` : ""}
               ${state.chapterKomentar.map(c => {
                 const nov = state.novels.find(n => n.id === c.novelId);
@@ -5473,7 +5473,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                   <div class="p-2.5 rounded-lg border border-sub bg-pri space-y-1.5 text-xs">
                     <div class="flex items-start justify-between gap-2">
                       <div class="min-w-0">
-                        <div class="text-[10px] font-semibold text-acc truncate">${escapeHtml(nov?.title || 'Novel')} • ${escapeHtml(ch?.title || 'Bab')}</div>
+                        <div class="text-[10px] font-semibold text-acc truncate">${escapeHtml(nov?.title || 'Novel')} • ${escapeHtml(ch?.title || 'Chapter')}</div>
                         <span class="font-bold">${escapeHtml(c.authorName)}:</span>
                         <span class="text-sec">${escapeHtml(c.text)}</span>
                       </div>
@@ -5517,18 +5517,18 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
     }
 
     function renderReader() {
-      const chap = state.chapters.find(c => c.id === state.selectedBabId);
+      const chap = state.chapters.find(c => c.id === state.selectedChapterId);
       if (!chap) {
-        return `<main class="p-6 text-center"><p class="text-xs text-mut">Bab tidak ditemukan.</p><button data-action="nav" data-tab="katalog" class="mt-3 px-4 py-2 rounded-lg btn-accent text-xs">Back to The Grand Archive</button></main>`;
+        return `<main class="p-6 text-center"><p class="text-xs text-mut">Chapter tidak ditemukan.</p><button data-action="nav" data-tab="katalog" class="mt-3 px-4 py-2 rounded-lg btn-accent text-xs">Back to The Grand Archive</button></main>`;
       }
       if (chap.contentLoaded !== true) {
         if (chap.contentLoadError) {
-          return `<main class="min-h-screen flex items-center justify-center p-8 text-center"><div class="space-y-3 max-w-sm"><div class="text-acc text-sm font-semibold">Unable to Load Bab</div><p class="text-xs text-mut">${escapeHtml(chap.contentLoadError)}</p><button data-action="retry-chapter-content" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Coba Lagi</button></div></main>`;
+          return `<main class="min-h-screen flex items-center justify-center p-8 text-center"><div class="space-y-3 max-w-sm"><div class="text-acc text-sm font-semibold">Unable to Load Chapter</div><p class="text-xs text-mut">${escapeHtml(chap.contentLoadError)}</p><button data-action="retry-chapter-content" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Coba Lagi</button></div></main>`;
         }
-        return `<main class="min-h-screen flex items-center justify-center p-8 text-center"><div class="space-y-2"><div class="text-acc text-sm font-semibold">Opening Bab...</div><p class="text-xs text-mut">Memverifikasi akses dan memuat naskah.</p></div></main>`;
+        return `<main class="min-h-screen flex items-center justify-center p-8 text-center"><div class="space-y-2"><div class="text-acc text-sm font-semibold">Opening Chapter...</div><p class="text-xs text-mut">Memverifikasi akses dan memuat naskah.</p></div></main>`;
       }
       const novel = state.novels.find(n => n.id === chap.novelId);
-      const siblingChaps = getSortedBabsForNovel(chap.novelId, false);
+      const siblingChaps = getSortedChaptersForNovel(chap.novelId, false);
       const isSideStoryVolume = String(chap.novelId) === "nov_1796281171377";
       const readerDrawerGroups = isSideStoryVolume
         ? ["Cerita Sampingan", "Spin-off"].map(groupName => ({
@@ -5536,7 +5536,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             chapters: siblingChaps
               .filter(item => String(item.category || "").toLowerCase() === groupName.toLowerCase())
               .sort((a, b) => {
-                const direction = state.detailBabSort === "terlama" ? 1 : -1;
+                const direction = state.detailChapterSort === "terlama" ? 1 : -1;
                 return direction * ((Number(a.number) || 0) - (Number(b.number) || 0));
               })
           })).filter(group => group.chapters.length)
@@ -5568,8 +5568,8 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
         : 0;
 
       const isLawsOfTheHunt = String(novel?.title || "").trim().toLowerCase() === "the laws of the hunt";
-      const formatDisplayedBabTitle = title => isLawsOfTheHunt
-        ? String(title || "").replace(/^bab\b/i, "Bab")
+      const formatDisplayedChapterTitle = title => isLawsOfTheHunt
+        ? String(title || "").replace(/^bab\b/i, "Chapter")
         : String(title || "");
       const displayPublishDate = chap.publishedAt ? formatShortDate(chap.publishedAt) : chap.publishDate;
 
@@ -5582,7 +5582,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 <span>Back</span>
               </button>
               <div class="inline-flex items-center rounded-xl border border-sub bg-sur shadow-sm overflow-hidden divide-x divide-[var(--border-subtle)] shrink-0">
-                <button data-action="toggle-reader-chapters" aria-label="Bab List" title="Bab List" class="w-10 h-9 flex items-center justify-center transition-colors ${ui.showReaderBabDrawer ? 'btn-accent' : 'text-pri'}">
+                <button data-action="toggle-reader-chapters" aria-label="Chapter List" title="Chapter List" class="w-10 h-9 flex items-center justify-center transition-colors ${ui.showReaderChapterDrawer ? 'btn-accent' : 'text-pri'}">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
                 </button>
                 <button data-action="toggle-reader-typo" aria-label="Typography Settings" title="Typography Settings" class="w-10 h-9 text-xs font-bold flex items-center justify-center transition-colors ${ui.showReaderTypoPopover ? 'btn-accent' : 'text-pri'}">Aa</button>
@@ -5624,12 +5624,12 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
 
           </header>
 
-          ${ui.showReaderBabDrawer ? `
+          ${ui.showReaderChapterDrawer ? `
             <div class="fixed inset-0 z-50 bg-black/50 flex justify-end" data-action="close-reader-drawer">
               <div data-action="reader-drawer-panel" class="w-[82%] max-w-[330px] h-full bg-sur border-l border-str p-4 flex flex-col">
                 <div class="flex items-center justify-between pb-3 border-b border-sub">
                   <div>
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-acc">Bab List</div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-acc">Chapter List</div>
                     <div class="font-literary text-base font-bold line-clamp-1">${escapeHtml(novel?.title || '')}</div>
                   </div>
                   <button data-action="close-reader-drawer" class="p-1.5 rounded border border-sub text-xs">✕</button>
@@ -5637,15 +5637,15 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 <div class="flex-1 overflow-y-auto mt-2">
                   ${readerDrawerGroups.map(group => `
                     <section class="mb-3">
-                      ${group.name ? `<div class="sticky top-0 z-10 px-2 py-2 bg-sur border-b border-sub flex items-center justify-between"><span class="text-[10px] font-bold uppercase tracking-wider text-acc">${group.name}</span><span class="text-[9px] text-mut">${group.chapters.length} Babs</span></div>` : ""}
+                      ${group.name ? `<div class="sticky top-0 z-10 px-2 py-2 bg-sur border-b border-sub flex items-center justify-between"><span class="text-[10px] font-bold uppercase tracking-wider text-acc">${group.name}</span><span class="text-[9px] text-mut">${group.chapters.length} Chapters</span></div>` : ""}
                       <div class="divide-y divide-[var(--border-subtle)]">
                         ${group.chapters.map((sc, index) => {
                           const isCurrent = sc.id === chap.id;
-                          const isRead = state.user.readBabIds.includes(sc.id);
+                          const isRead = state.user.readChapterIds.includes(sc.id);
                           return `
                             <button data-action="open-reader" data-chapter-id="${sc.id}" aria-current="${isCurrent ? "page" : "false"}" class="w-full text-left py-2.5 px-2 flex items-center gap-2 ${isCurrent ? 'bg-ele font-bold text-acc' : (isRead ? 'text-mut' : 'text-pri font-medium')}">
                               <span class="text-[9px] text-mut font-mono w-5 shrink-0">${index + 1}.</span>
-                              <span class="text-xs leading-snug break-words flex-1 min-w-0">${escapeHtml(formatDisplayedBabTitle(sc.title))}</span>
+                              <span class="text-xs leading-snug break-words flex-1 min-w-0">${escapeHtml(formatDisplayedChapterTitle(sc.title))}</span>
                               ${isCurrent ? `<span class="text-[9px] uppercase shrink-0">Active</span>` : (isRead ? `<span class="text-[9px] text-mut shrink-0">Read</span>` : "")}
                             </button>
                           `;
@@ -5711,11 +5711,11 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               <button data-action="open-novel" data-novel-id="${novel?.id}" class="reader-novel-link text-[11px] font-semibold uppercase tracking-widest text-acc">
                 ${escapeHtml(novel?.title || '')}
               </button>
-              <h1 class="font-literary text-2xl font-bold leading-snug">${escapeHtml(formatDisplayedBabTitle(chap.title))}</h1>
+              <h1 class="font-literary text-2xl font-bold leading-snug">${escapeHtml(formatDisplayedChapterTitle(chap.title))}</h1>
               <div class="text-[11px] text-mut">Diterbitkan ${escapeHtml(displayPublishDate)} • Ketuk paragraf untuk berdiskusi</div>
             </header>
 
-            ${renderUnifiedBabBody(chap.paragraphs, {
+            ${renderUnifiedChapterBody(chap.paragraphs, {
               mode: "reader",
               chapterId: chap.id,
               activeParagraphId: ui.activeParagraphId,
@@ -5737,7 +5737,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 <div class="text-xs font-bold">Translation Appreciation</div>
                 <div class="text-[11px] text-mut">Beri apresiasi pada chapter ini untuk menyemangati penerjemah.</div>
               </div>
-              <button data-action="appreciate-chapter" data-chapter-id="${chap.id}" ${state.user.appreciatedBabIds.includes(chap.id) ? "disabled" : ""} class="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${state.user.appreciatedBabIds.includes(chap.id) ? "bg-ele border border-str text-acc opacity-85 cursor-default" : "btn-accent"}">
+              <button data-action="appreciate-chapter" data-chapter-id="${chap.id}" ${state.user.appreciatedChapterIds.includes(chap.id) ? "disabled" : ""} class="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${state.user.appreciatedChapterIds.includes(chap.id) ? "bg-ele border border-str text-acc opacity-85 cursor-default" : "btn-accent"}">
                 <span>♥</span>
                 <span>${chap.appreciations}</span>
               </button>
@@ -5748,7 +5748,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 ← Sebelumnya
               </button>
               <button data-action="open-novel" data-novel-id="${novel?.id}" class="py-3 px-2 rounded-xl border border-sub bg-ele text-xs font-semibold">
-                Bab List
+                Chapter List
               </button>
               <button ${nextChap ? `data-action="open-reader" data-chapter-id="${nextChap.id}"` : 'disabled'} class="py-3 px-2 rounded-xl btn-accent text-xs font-semibold disabled:opacity-35">
                 Lanjut →
@@ -5757,7 +5757,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
 
             <section class="chapter-reading-column pt-6 border-t border-sub space-y-4">
               <div>
-                <h2 class="font-literary text-xl font-bold">Diskusi Bab (${chapKomentar.length})</h2>
+                <h2 class="font-literary text-xl font-bold">Diskusi Chapter (${chapKomentar.length})</h2>
                 <p class="text-[11px] text-mut">Bagikan pendapatmu tentang chapter ini.</p>
               </div>
 
@@ -5781,7 +5781,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
 
           <div id="reader-floating-bar" class="reader-floating-bar fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] z-30 p-2 rounded-xl surface border-str shadow-xl flex items-center justify-between gap-1.5">
             <button ${prevChap ? `data-action="open-reader" data-chapter-id="${prevChap.id}"` : 'disabled'} class="px-3 py-2 rounded-lg border border-sub bg-pri text-xs font-semibold disabled:opacity-35">‹ Previous</button>
-            <button data-action="toggle-reader-chapters" class="px-3 py-2 rounded-lg border border-sub bg-pri text-xs font-semibold flex-1 truncate">Bab List</button>
+            <button data-action="toggle-reader-chapters" class="px-3 py-2 rounded-lg border border-sub bg-pri text-xs font-semibold flex-1 truncate">Chapter List</button>
             <button data-action="toggle-reader-typo" class="px-3 py-2 rounded-lg border border-sub bg-pri text-xs font-bold">Aa</button>
             <button ${nextChap ? `data-action="open-reader" data-chapter-id="${nextChap.id}"` : 'disabled'} class="px-3 py-2 rounded-lg btn-accent text-xs font-semibold disabled:opacity-35">Next ›</button>
           </div>
@@ -5792,7 +5792,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
     function renderCommentReply(c, r, replyPath, depth = 1) {
       const children = Array.isArray(r.replies) ? r.replies : [];
       const key = `${c.id}:${replyPath}`;
-      const isUbahing = !!ui.editingCommentTargets?.[`reply:${key}`];
+      const isEditing = !!ui.editingCommentTargets?.[`reply:${key}`];
       const canModify = state.isAdminUnlocked || (state.user.isRegistered && r.authorName === state.user.penName);
       const isCollapsed = !!ui.collapsedCommentReplies[key];
       const relTime = r.createdAt ? formatRelativeTime(r.createdAt, r.timestamp) : r.timestamp;
@@ -5807,7 +5807,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             </div>
             <span data-live-ts="${r.createdAt || ''}" data-live-mode="relative" class="text-[9px] text-mut shrink-0">${escapeHtml(relTime)}</span>
           </div>
-          ${isUbahing ? `
+          ${isEditing ? `
             <form class="edit-comment-form space-y-1.5 pt-1" data-comment-id="${c.id}" data-reply-path="${escapeHtml(replyPath)}">
               <input type="text" name="text" value="${escapeHtml(r.text)}" class="w-full py-1.5 px-2 rounded border border-str bg-pri text-xs" required />
               <div class="flex justify-end gap-1.5">
@@ -5843,7 +5843,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
       const commentRelTime = c.createdAt ? formatRelativeTime(c.createdAt, c.timestamp) : c.timestamp;
       const replies = Array.isArray(c.replies) ? c.replies : [];
       const isRepliesCollapsed = !!ui.collapsedCommentReplies[c.id];
-      const isUbahingMain = !!ui.editingCommentTargets?.[`comment:${c.id}`] || (ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && !ui.editingCommentTarget.replyId);
+      const isEditingMain = !!ui.editingCommentTargets?.[`comment:${c.id}`] || (ui.editingCommentTarget && ui.editingCommentTarget.commentId === c.id && !ui.editingCommentTarget.replyId);
       const canModifyMain = state.isAdminUnlocked || (state.user.isRegistered && c.authorName === state.user.penName);
       return `
         <div class="p-3.5 rounded-xl surface space-y-2.5">
@@ -5859,7 +5859,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           </div>
           ${c.isSpoiler && !isRevealed ? `
             <div data-action="reveal-spoiler" data-comment-id="${c.id}" class="p-2.5 rounded-lg bg-ele border border-str text-center cursor-pointer"><span class="text-[11px] font-semibold text-acc">⚠ Spoiler — Ketuk untuk melihat</span></div>
-          ` : isUbahingMain ? `
+          ` : isEditingMain ? `
             <form class="edit-comment-form space-y-2" data-comment-id="${c.id}">
               <textarea name="text" rows="2" class="w-full py-2 px-2.5 rounded-lg border border-str bg-pri text-xs" required>${escapeHtml(c.text)}</textarea>
               <div class="flex items-center justify-between gap-2">
@@ -5943,18 +5943,18 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
         `;
       }
 
-      if (ui.confirmHapusModal) {
+      if (ui.confirmDeleteModal) {
         html += `
           <div class="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4" data-action="close-modals">
             <div class="w-full max-w-[340px] p-5 rounded-2xl surface border-str space-y-3.5">
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-widest" style="color:var(--danger);">Confirm Deletion</div>
-                <h3 class="font-literary text-xl font-bold mt-0.5">${escapeHtml(ui.confirmHapusModal.title)}</h3>
-                <p class="text-xs text-sec mt-1.5 leading-relaxed">${escapeHtml(ui.confirmHapusModal.message)}</p>
+                <h3 class="font-literary text-xl font-bold mt-0.5">${escapeHtml(ui.confirmDeleteModal.title)}</h3>
+                <p class="text-xs text-sec mt-1.5 leading-relaxed">${escapeHtml(ui.confirmDeleteModal.message)}</p>
               </div>
               <div class="flex justify-end gap-2 pt-1">
                 <button type="button" data-action="close-modals" class="px-3.5 py-2 rounded-lg border border-sub text-xs font-semibold">Batal</button>
-                <button type="button" data-action="confirm-delete-execute" class="px-4 py-2 rounded-lg text-xs font-semibold text-white" style="background-color:var(--danger);">Yes, Hapus Permanently</button>
+                <button type="button" data-action="confirm-delete-execute" class="px-4 py-2 rounded-lg text-xs font-semibold text-white" style="background-color:var(--danger);">Yes, Delete Permanently</button>
               </div>
             </div>
           </div>
@@ -5999,7 +5999,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             <div class="sticky top-0 z-10 px-4 py-3 border-b border-str bg-sur/95 backdrop-blur-md flex items-center justify-between gap-2">
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-widest text-acc">LIVE PREVIEW · READER VIEW</div>
-                <div class="text-xs font-bold truncate">${escapeHtml(previewNovel?.title || 'Novel')} • Bab ${lp.number}</div>
+                <div class="text-xs font-bold truncate">${escapeHtml(previewNovel?.title || 'Novel')} • Chapter ${lp.number}</div>
               </div>
             </div>
 
@@ -6013,7 +6013,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 <div class="text-[11px] text-mut">Pratinjau naskah dengan tampilan yang sama seperti versi terbit.</div>
               </header>
 
-              ${renderUnifiedBabBody(lp.paragraphs, {
+              ${renderUnifiedChapterBody(lp.paragraphs, {
                 mode: "preview",
                 fontFamilyCss: currentFont,
                 fontSizePx: fontSize,
@@ -6029,7 +6029,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
 
               <div class="chapter-reading-column pt-4 border-t border-sub flex justify-center">
                 <button type="button" data-action="editor-preview-back" class="px-5 py-2.5 rounded-xl btn-accent text-xs font-semibold shadow-sm">
-                  ← Back to Bab Ubahor
+                  ← Back to Chapter Editor
                 </button>
               </div>
             </article>
@@ -6129,9 +6129,9 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
 
       content += renderModals();
       app.innerHTML = content;
-      updateUbahorSelectionCarousel(false);
+      updateEditorSelectionCarousel(false);
       attachDynamicListeners();
-      if (isReader && state.selectedBabId) ensureReaderBabContent(state.selectedBabId);
+      if (isReader && state.selectedChapterId) ensureReaderChapterContent(state.selectedChapterId);
       syncViewportComposer();
       // Seluruh render ulang pada halaman yang sama harus mempertahankan posisi.
       requestAnimationFrame(() => window.scrollTo({ top: previousScrollY, behavior: "instant" }));
@@ -6154,7 +6154,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
         reader.onload = () => {
           tempUpcomingRealmImageDataUrl = String(reader.result || "");
           const preview = document.getElementById("admin-realm-image-preview");
-          if (preview) { preview.classList.remove("hidden"); preview.innerHTML = `<img src="${tempUpcomingRealmImageDataUrl}" alt="Preview Upcoming Realm" class="w-full max-h-40 object-contain object-right rounded-lg border border-sub" style="background:var(--bg-primary)" />`; }
+          if (preview) { preview.classList.remove("hidden"); preview.innerHTML = `<img src="${tempUpcomingRealmImageDataUrl}" alt="Pratinjau Realm Mendatang" class="w-full max-h-40 object-contain object-right rounded-lg border border-sub" style="background:var(--bg-primary)" />`; }
           showToast("Gambar siap diunggah saat proyek disimpan.");
         };
         reader.onerror = () => showToast("Gagal membaca file gambar.");
@@ -6215,12 +6215,12 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
         });
       }
 
-      const editorBabSearch = document.getElementById("editor-chapter-list-search");
-      if (editorBabSearch) {
-        editorBabSearch.addEventListener("input", (e) => {
+      const editorChapterSearch = document.getElementById("editor-chapter-list-search");
+      if (editorChapterSearch) {
+        editorChapterSearch.addEventListener("input", (e) => {
           const pos = e.target.selectionStart;
-          state.editorBabListQuery = e.target.value;
-          state.editorBabListHalaman = 1;
+          state.editorChapterListQuery = e.target.value;
+          state.editorChapterListHalaman = 1;
           render();
           const next = document.getElementById("editor-chapter-list-search");
           if (next) { next.focus(); next.setSelectionRange(pos, pos); }
@@ -6271,7 +6271,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           try {
             const response = await fetch(`${NOCTERRA_API_URL}/members/profile`, {
               method: "POST",
-              headers: { "Content-Type": "application/json", Authorization: `Bearer ${currentAuthSession.access_token}` },
+              headers: { "Content-Type": "application/json", Penulisization: `Bearer ${currentAuthSession.access_token}` },
               body: JSON.stringify({ pen_name: name, emblem: selectedRegEmblem })
             });
             const result = await response.json().catch(() => ({}));
@@ -6280,7 +6280,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             registrationPenNameDraft = "";
             state.user.isRegistered = true; state.user.penName = result.member.pen_name; state.user.emblem = result.member.emblem || selectedRegEmblem;
             state.user.bookmarks = Array.isArray(result.member.bookmarks) ? result.member.bookmarks : [];
-            state.user.readBabIds = Array.isArray(result.member.read_chapter_ids) ? result.member.read_chapter_ids : [];
+            state.user.readChapterIds = Array.isArray(result.member.read_chapter_ids) ? result.member.read_chapter_ids : [];
             saveState(); render(); showToast(`Selamat datang di NOCTERRA, ${name}.`);
           } catch (error) { console.error("Member registration error:", error); showToast(error.message || "Failed to register member."); }
         });
@@ -6298,7 +6298,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           try {
             const response = await fetch(`${NOCTERRA_API_URL}/members/profile`, {
               method: "PATCH",
-              headers: { "Content-Type": "application/json", Authorization: `Bearer ${currentAuthSession.access_token}` },
+              headers: { "Content-Type": "application/json", Penulisization: `Bearer ${currentAuthSession.access_token}` },
               body: JSON.stringify({ pen_name: name, emblem: selectedProfileeEmblem || state.user.emblem || "quill" })
             });
             const result = await response.json().catch(() => ({}));
@@ -6327,7 +6327,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             showToast("Silakan masuk sebagai member melalui tab Account sebelum mengirim komentar.");
             return;
           }
-          const chap = state.chapters.find(c => c.id === state.selectedBabId);
+          const chap = state.chapters.find(c => c.id === state.selectedChapterId);
           if (!chap) return;
           try {
             const result = await readerApi("/reader/comments", {
@@ -6356,7 +6356,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             showToast("Silakan masuk sebagai member melalui tab Account sebelum mengirim komentar paragraf.");
             return;
           }
-          const chap = state.chapters.find(c => c.id === state.selectedBabId);
+          const chap = state.chapters.find(c => c.id === state.selectedChapterId);
           if (!chap) return;
           try {
             const result = await readerApi("/reader/comments", {
@@ -6505,7 +6505,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             showToast("Ukuran sampul terlalu besar (maksimal 2 MB).");
             return;
           }
-          captureCurrentNovelUbahorFields();
+          captureCurrentNovelEditorFields();
           const reader = new FileReader();
           reader.onload = async () => {
             try {
@@ -6538,10 +6538,10 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               const uploadedUrl = await uploadMediaToStorage(reader.result, "chapters");
               const canvas = document.getElementById("chapter-rte-canvas");
               if (!canvas) return;
-              const range = restoreBabCursorRange();
+              const range = restoreChapterCursorRange();
               const img = document.createElement("img");
               img.src = uploadedUrl;
-              img.alt = file.name || "Bab Illustration";
+              img.alt = file.name || "Chapter Illustration";
               img.className = "story-inline-img";
               img.setAttribute("data-img-width", "100");
               img.setAttribute("data-img-align", "left");
@@ -6556,13 +6556,13 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 const sel = window.getSelection();
                 sel.removeAllRanges();
                 sel.addRange(afterRange);
-                savedBabSelectionRange = afterRange.cloneRange();
+                savedChapterSelectionRange = afterRange.cloneRange();
               } else {
                 canvas.appendChild(img);
               }
 
-              captureCurrentBabUbahorFields();
-              selectImageInUbahor(img);
+              captureCurrentChapterEditorFields();
+              selectImageInEditor(img);
               showToast("Foto diunggah ke Storage & disisipkan. Pilih persen ukuran di bilah.");
             } catch (err) {
               showToast(err.message || "Failed to upload illustration.");
@@ -6576,7 +6576,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
       const rteCanvas = document.getElementById("chapter-rte-canvas");
       if (rteCanvas) {
         rteCanvas.addEventListener("input", () => {
-          captureCurrentBabUbahorFields();
+          captureCurrentChapterEditorFields();
           updateImageResizeToolbar();
         });
         rteCanvas.addEventListener("keydown", (e) => {
@@ -6589,8 +6589,8 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           if (!box || !rteCanvas.contains(box)) return;
           e.preventDefault();
           document.execCommand("insertLineBreak");
-          saveBabCursorRange();
-          captureCurrentBabUbahorFields();
+          saveChapterCursorRange();
+          captureCurrentChapterEditorFields();
         });
         rteCanvas.addEventListener("paste", (e) => {
           const sel = window.getSelection();
@@ -6604,12 +6604,12 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           if (box && rteCanvas.contains(box)) {
             e.preventDefault();
             document.execCommand("insertText", false, plain);
-            saveBabCursorRange();
-            captureCurrentBabUbahorFields();
+            saveChapterCursorRange();
+            captureCurrentChapterEditorFields();
             return;
           }
           e.preventDefault();
-          const fragment = buildUbahorPasteFragment(clipboard?.getData("text/html") || "", plain);
+          const fragment = buildEditorPasteFragment(clipboard?.getData("text/html") || "", plain);
           const insertedNodes = Array.from(fragment.childNodes);
           range.deleteContents();
           range.insertNode(fragment);
@@ -6619,41 +6619,41 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             caret.collapse(true);
             sel.removeAllRanges();
             sel.addRange(caret);
-            savedBabSelectionRange = caret.cloneRange();
+            savedChapterSelectionRange = caret.cloneRange();
           }
-          clearSelectedUbahorImage();
-          saveBabCursorRange();
-          captureCurrentBabUbahorFields();
+          clearSelectedEditorImage();
+          saveChapterCursorRange();
+          captureCurrentChapterEditorFields();
           updateImageResizeToolbar();
         });
         rteCanvas.addEventListener("keyup", () => {
-          saveBabCursorRange();
+          saveChapterCursorRange();
           updateFloatingSelectionToolbars();
         });
         rteCanvas.addEventListener("mouseup", () => {
-          saveBabCursorRange();
+          saveChapterCursorRange();
           updateFloatingSelectionToolbars();
         });
         rteCanvas.addEventListener("touchend", () => {
           setTimeout(() => {
-            saveBabCursorRange();
+            saveChapterCursorRange();
             updateFloatingSelectionToolbars();
           }, 50);
         });
         rteCanvas.addEventListener("click", (e) => {
           const clickedImg = e.target.closest("img.story-inline-img");
           if (clickedImg && rteCanvas.contains(clickedImg)) {
-            selectImageInUbahor(clickedImg);
+            selectImageInEditor(clickedImg);
           } else {
-            clearSelectedUbahorImage();
+            clearSelectedEditorImage();
           }
-          saveBabCursorRange();
+          saveChapterCursorRange();
         });
       }
 
       const synCanvas = document.getElementById("admin-novel-synopsis");
       if (synCanvas) {
-        synCanvas.addEventListener("input", captureCurrentNovelUbahorFields);
+        synCanvas.addEventListener("input", captureCurrentNovelEditorFields);
         synCanvas.addEventListener("keyup", updateFloatingSelectionToolbars);
         synCanvas.addEventListener("mouseup", updateFloatingSelectionToolbars);
         synCanvas.addEventListener("touchend", () => setTimeout(updateFloatingSelectionToolbars, 50));
@@ -6720,19 +6720,19 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
     document.addEventListener("pointerdown", (e) => {
       const footnoteButton = e.target.closest('[data-action="rte-insert-footnote"]');
       if (footnoteButton && state.isAdminUnlocked && currentServerIsAdmin === true) {
-        saveBabCursorRange();
+        saveChapterCursorRange();
       }
     }, true);
 
     document.addEventListener("selectionchange", () => {
       if (state.isAdminUnlocked && currentServerIsAdmin === true) {
-        saveBabCursorRange();
+        saveChapterCursorRange();
         updateFloatingSelectionToolbars();
       }
     });
 
     window.addEventListener("scroll", () => {
-      if (state.isAdminUnlocked && currentServerIsAdmin === true && selectedUbahorImgEl) {
+      if (state.isAdminUnlocked && currentServerIsAdmin === true && selectedEditorImgEl) {
         updateImageResizeToolbar();
       }
     }, { passive: true });
@@ -6759,8 +6759,8 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
       const newRange = document.createRange();
       newRange.selectNodeContents(span);
       sel.addRange(newRange);
-      saveBabCursorRange();
-      captureCurrentBabUbahorFields();
+      saveChapterCursorRange();
+      captureCurrentChapterEditorFields();
       updateFloatingSelectionToolbars();
     }
 
@@ -6955,14 +6955,14 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             return;
           }
           case "retry-chapter-content": {
-            const chapter = state.chapters.find(item => String(item.id) === String(state.selectedBabId));
+            const chapter = state.chapters.find(item => String(item.id) === String(state.selectedChapterId));
             if (chapter) chapter.contentLoadError = null;
             render();
             return;
           }
           case "open-reader": {
             const chapterId = actionEl.getAttribute("data-chapter-id");
-            if (!canOpenBabAsVisitor(chapterId)) return;
+            if (!canOpenChapterAsVisitor(chapterId)) return;
             const chapter = state.chapters.find(item => String(item.id) === String(chapterId));
             if (chapter) recordNovelReadEvent(chapter.novelId, "read", chapterId);
             navigateTo("reader", { chapterId, paragraphId: actionEl.getAttribute("data-paragraph-id") || null });
@@ -6990,7 +6990,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           case "set-detail-chapter-sort": {
             const nextSort = actionEl.getAttribute("data-sort");
             if (nextSort === "terbaru" || nextSort === "terlama") {
-              state.detailBabSort = nextSort;
+              state.detailChapterSort = nextSort;
               saveState();
               render();
             }
@@ -7034,7 +7034,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             return;
           case "toggle-reader-typo":
             ui.showReaderTypoPopover = !ui.showReaderTypoPopover;
-            ui.showReaderBabDrawer = false;
+            ui.showReaderChapterDrawer = false;
             render();
             return;
           case "reader-font-size": {
@@ -7061,7 +7061,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             render();
             return;
           case "toggle-reader-chapters":
-            ui.showReaderBabDrawer = !ui.showReaderBabDrawer;
+            ui.showReaderChapterDrawer = !ui.showReaderChapterDrawer;
             ui.showReaderTypoPopover = false;
             render();
             return;
@@ -7069,7 +7069,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             // Menahan klik pada area panel tanpa memutus event delegation tombol bab.
             return;
           case "close-reader-drawer":
-            ui.showReaderBabDrawer = false;
+            ui.showReaderChapterDrawer = false;
             render();
             return;
           case "close-footnote":
@@ -7092,7 +7092,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               showToast("Please sign in as a member in the Account tab before giving appreciation.");
               return;
             }
-            if (state.user.appreciatedBabIds.includes(cid)) {
+            if (state.user.appreciatedChapterIds.includes(cid)) {
               showToast("Kamu sudah mengapresiasi bab ini.");
               return;
             }
@@ -7104,16 +7104,16 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               if (Object.hasOwn(result, "appreciations")) {
                 ch.appreciations = Number(result.appreciations) || 0;
               }
-              if (!state.user.appreciatedBabIds.includes(cid)) {
-                state.user.appreciatedBabIds.push(cid);
+              if (!state.user.appreciatedChapterIds.includes(cid)) {
+                state.user.appreciatedChapterIds.push(cid);
               }
               saveState();
               render();
               showToast("Your appreciation has been recorded for the translator!");
             } catch (error) {
               if (error.message && error.message.toLowerCase().includes("sudah")) {
-                if (!state.user.appreciatedBabIds.includes(cid)) {
-                  state.user.appreciatedBabIds.push(cid);
+                if (!state.user.appreciatedChapterIds.includes(cid)) {
+                  state.user.appreciatedChapterIds.push(cid);
                   saveState();
                   render();
                 }
@@ -7185,7 +7185,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             const commentId = actionEl.getAttribute("data-comment-id");
             const replyPath = actionEl.getAttribute("data-reply-path") || actionEl.getAttribute("data-reply-id") || null;
             if (!commentId) return;
-            if (!window.confirm(replyPath ? "Hapus this reply and its nested replies permanently?" : "Hapus this comment and its replies?")) return;
+            if (!window.confirm(replyPath ? "Delete this reply and its nested replies permanently?" : "Delete this comment and its replies?")) return;
             try {
               const endpoint = replyPath ? `/reader/comments/${encodeURIComponent(commentId)}/replies/${encodeURIComponent(replyPath)}` : (state.isAdminUnlocked ? `/admin/reader/comments/${encodeURIComponent(commentId)}` : `/reader/comments/${encodeURIComponent(commentId)}`);
               const result = await readerApi(endpoint, { method: "DELETE" });
@@ -7205,7 +7205,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             ui.showComplaintModal = false;
             ui.previewModalHtml = null;
             ui.chapterLivePreview = null;
-            ui.confirmHapusModal = null;
+            ui.confirmDeleteModal = null;
             ui.adminReplyModal = null;
             ui.publicMemberProfilee = null;
             ui.publicMemberProfileeLoading = false;
@@ -7215,21 +7215,21 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           case "lock-admin":
             state.isAdminUnlocked = false;
             ui.editingNotificationId = null;
-            editorBabDraftBuffer.loadedKey = null;
+            editorChapterDraftBuffer.loadedKey = null;
             editorNovelDraftBuffer.loadedKey = null;
-            clearSelectedUbahorImage();
+            clearSelectedEditorImage();
             saveState();
             render();
             showToast("Admin Room has been locked again.");
             return;
           case "set-admin-tab":
             actionEl.closest(".admin-menu-drawer")?.removeAttribute("open");
-            if (state.adminSubTab === "editor") captureCurrentBabUbahorFields();
-            if (state.adminSubTab === "novels") captureCurrentNovelUbahorFields();
-            clearSelectedUbahorImage();
+            if (state.adminSubTab === "editor") captureCurrentChapterEditorFields();
+            if (state.adminSubTab === "novels") captureCurrentNovelEditorFields();
+            clearSelectedEditorImage();
             state.adminSubTab = actionEl.getAttribute("data-subtab");
             if (state.adminSubTab === "schedule") {
-              loadLibraryFromServer().then(() => loadReleaseScheduleData(true)).then(() => render()).catch(error => showToast(error.message || "Gagal memuat Jadwal Rilis."));
+              loadLibraryFromServer().then(() => loadReleaseScheduleData(true)).then(() => render()).catch(error => showToast(error.message || "Gagal memuat Release Schedule."));
               return;
             }
             if (state.adminSubTab === "stats") {
@@ -7237,7 +7237,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               return;
             }
             if (state.adminSubTab === "realms") {
-              loadLibraryFromServer().then(() => render()).catch(error => showToast(error.message || "Failed to load Realm Mendatang."));
+              loadLibraryFromServer().then(() => render()).catch(error => showToast(error.message || "Failed to load Upcoming Realms."));
               return;
             }
             saveState();
@@ -7259,14 +7259,14 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           case "admin-schedule-chapter": {
             const chapterId=document.getElementById("release-chapter-id")?.value||"",v=document.getElementById("release-chapter-time")?.value||"",scheduledAt=v?new Date(v):null;
             if(!chapterId||!scheduledAt||!Number.isFinite(scheduledAt.getTime())){showToast("Pilih chapter dan waktu publikasi.");return;}
-            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Bab added to the automatic publishing queue.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}return;
+            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Chapter added to the automatic publishing queue.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}return;
           }
           case "admin-schedule-next-slot": {
             const chapterId=document.getElementById("release-chapter-id")?.value||"",chapter=state.chapters.find(item=>String(item.id)===String(chapterId));
             if(!chapterId||!chapter){showToast("Pilih chapter draft terlebih dahulu.");return;}
             const scheduledAt=getNextNovelReleaseSlot(chapter.novelId,chapter.id);
             if(!scheduledAt){showToast("Novel ini belum memiliki jadwal mingguan aktif.");return;}
-            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Bab dijadwalkan ke slot rilis novel berikutnya.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}
+            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Chapter dijadwalkan ke slot rilis novel berikutnya.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}
             return;
           }
           case "admin-reschedule-chapter": {
@@ -7308,7 +7308,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           }
           case "admin-delete-upcoming-realm": {
             const id = actionEl.getAttribute("data-realm-id");
-            if (!id || !confirm("Hapus this Upcoming Realm project?")) return;
+            if (!id || !confirm("Delete this Upcoming Realm project?")) return;
             try { await readerApi(`/admin/upcoming-realms/${encodeURIComponent(id)}`, { method: "DELETE" }); state.upcomingRealms = state.upcomingRealms.filter(item => item.id !== id); if (state.editingUpcomingRealmId === id) state.editingUpcomingRealmId = null; saveState(); render(); showToast("Project deleted."); } catch (error) { showToast(error.message || "Failed to delete project."); }
             return;
           }
@@ -7349,18 +7349,18 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             const nid = actionEl.getAttribute("data-novel-id");
             const targetNovel = state.novels.find(n => n.id === nid);
             if (!targetNovel) return;
-            ui.confirmHapusModal = {
+            ui.confirmDeleteModal = {
               type: "novel",
               id: nid,
-              title: `Hapus "${targetNovel.title}"?`,
+              title: `Delete "${targetNovel.title}"?`,
               message: "This novel, along with its full chapter list, announcements, and related comments, will be permanently deleted from the library."
             };
             render();
             return;
           }
           case "confirm-delete-execute": {
-            if (!ui.confirmHapusModal) return;
-            const { type, id } = ui.confirmHapusModal;
+            if (!ui.confirmDeleteModal) return;
+            const { type, id } = ui.confirmDeleteModal;
             if (type === "novel") {
               try {
                 await libraryApi(`/admin/novels/${encodeURIComponent(id)}`, { method: "DELETE" });
@@ -7374,9 +7374,9 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 }
                 if (state.editorSelectedNovelId === id) {
                   state.editorSelectedNovelId = state.novels[0]?.id || null;
-                  editorBabDraftBuffer.loadedKey = null;
+                  editorChapterDraftBuffer.loadedKey = null;
                 }
-                ui.confirmHapusModal = null;
+                ui.confirmDeleteModal = null;
                 saveState();
                 render();
                 showToast("Novel and all its chapters have been deleted from the server.");
@@ -7388,14 +7388,14 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 await libraryApi(`/admin/chapters/${encodeURIComponent(id)}`, { method: "DELETE" });
                 state.chapters = state.chapters.filter(c => c.id !== id);
                 state.chapterKomentar = state.chapterKomentar.filter(c => c.chapterId !== id);
-                if (state.editingBabId === id) {
-                  state.editingBabId = null;
-                  editorBabDraftBuffer.loadedKey = null;
+                if (state.editingChapterId === id) {
+                  state.editingChapterId = null;
+                  editorChapterDraftBuffer.loadedKey = null;
                 }
-                ui.confirmHapusModal = null;
+                ui.confirmDeleteModal = null;
                 saveState();
                 render();
-                showToast("Bab deleted from the server.");
+                showToast("Chapter deleted from the server.");
               } catch (error) {
                 showToast(error.message || "Failed to delete chapter on the server.");
               }
@@ -7403,7 +7403,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             return;
           }
           case "admin-add-tag": {
-            captureCurrentNovelUbahorFields();
+            captureCurrentNovelEditorFields();
             const tagInput = document.getElementById("admin-tag-input");
             const val = tagInput?.value.trim();
             if (val && !tempNovelTags.includes(val)) {
@@ -7413,7 +7413,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             return;
           }
           case "admin-remove-tag": {
-            captureCurrentNovelUbahorFields();
+            captureCurrentNovelEditorFields();
             const idx = Number(actionEl.getAttribute("data-tag-idx"));
             tempNovelTags.splice(idx, 1);
             render();
@@ -7425,17 +7425,17 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             if (synEl) {
               synEl.focus();
               document.execCommand(cmd, false, null);
-              captureCurrentNovelUbahorFields();
+              captureCurrentNovelEditorFields();
               updateFloatingSelectionToolbars();
             }
             return;
           }
           case "admin-preview-novel": {
-            captureCurrentNovelUbahorFields();
-            const title = editorNovelDraftBuffer.title.trim() || "Novel Title";
-            const author = editorNovelDraftBuffer.author.trim() || "Author";
+            captureCurrentNovelEditorFields();
+            const title = editorNovelDraftBuffer.title.trim() || "Judul Novel";
+            const author = editorNovelDraftBuffer.author.trim() || "Penulis";
             const status = editorNovelDraftBuffer.status.trim() || "Ongoing";
-            const synHtml = editorNovelDraftBuffer.synopsis || "Synopsis novel...";
+            const synHtml = editorNovelDraftBuffer.synopsis || "Sinopsis novel...";
             ui.previewModalHtml = `
               <div class="space-y-3">
                 <div class="flex gap-3">
@@ -7453,7 +7453,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             return;
           }
           case "admin-save-novel": {
-            captureCurrentNovelUbahorFields();
+            captureCurrentNovelEditorFields();
             const isDraft = actionEl.getAttribute("data-draft") === "true";
             const title = editorNovelDraftBuffer.title.trim();
             const author = editorNovelDraftBuffer.author.trim();
@@ -7476,7 +7476,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                     status,
                     schedule: schedule || "Setiap Minggu",
                     categories: [...tempNovelTags],
-                    synopsis: synopsis || "Synopsis belum ditambahkan.",
+                    synopsis: synopsis || "Sinopsis belum ditambahkan.",
                     loreDesignation: isKnownRealmDesignation(existingNovel?.loreDesignation) ? existingNovel.loreDesignation : generateRealmDesignation({ id: state.editingNovelId, title, categories: tempNovelTags, synopsis }),
                     customCover: tempNovelCoverDataUrl,
                     isDraft,
@@ -7510,7 +7510,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                     status,
                     schedule: schedule || "Setiap Minggu",
                     categories: [...tempNovelTags],
-                    synopsis: synopsis || "Synopsis belum ditambahkan.",
+                    synopsis: synopsis || "Sinopsis belum ditambahkan.",
                     loreDesignation: generateRealmDesignation({ id: newId, title, categories: tempNovelTags, synopsis }),
                     customCover: tempNovelCoverDataUrl,
                     isDraft,
@@ -7555,7 +7555,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           }
 
           case "editor-chapter-page": {
-            state.editorBabListHalaman = Math.max(1, Number(actionEl.getAttribute("data-page")) || 1);
+            state.editorChapterListHalaman = Math.max(1, Number(actionEl.getAttribute("data-page")) || 1);
             render();
             return;
           }
@@ -7564,13 +7564,13 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             state.editorSelectedNovelId = nid;
             saveState();
             state.editorNovelSearchQuery = "";
-            state.editorBabListHalaman = 1;
-            state.editorBabListQuery = "";
-            state.editingBabId = null;
-            clearSelectedUbahorImage();
-            editorBabDraftBuffer = {
+            state.editorChapterListHalaman = 1;
+            state.editorChapterListQuery = "";
+            state.editingChapterId = null;
+            clearSelectedEditorImage();
+            editorChapterDraftBuffer = {
               loadedKey: `__new_chapter_${nid}__`,
-              number: getNextBabNumber(nid),
+              number: getNextChapterNumber(nid),
               title: "",
               category: "Tidak Ada",
               bodyHtml: `<div>Tuliskan naskah terjemahan bab di sini. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
@@ -7581,11 +7581,11 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           }
           case "editor-new-chapter": {
             const targetNid = state.editorSelectedNovelId || state.novels[0]?.id || "";
-            state.editingBabId = null;
-            clearSelectedUbahorImage();
-            editorBabDraftBuffer = {
+            state.editingChapterId = null;
+            clearSelectedEditorImage();
+            editorChapterDraftBuffer = {
               loadedKey: `__new_chapter_${targetNid}__`,
-              number: getNextBabNumber(targetNid),
+              number: getNextChapterNumber(targetNid),
               title: "",
               category: "Tidak Ada",
               bodyHtml: `<div>Tuliskan naskah terjemahan bab di sini. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
@@ -7609,21 +7609,21 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                     }
                     Object.assign(ch, result.chapter, { contentLoaded: true });
                   }
-                  state.editingBabId = ch.id;
+                  state.editingChapterId = ch.id;
                   state.editorSelectedNovelId = ch.novelId;
                   saveState();
-                  clearSelectedUbahorImage();
-                  editorBabDraftBuffer = {
+                  clearSelectedEditorImage();
+                  editorChapterDraftBuffer = {
                     loadedKey: ch.id,
                     number: ch.number,
                     title: ch.title || "",
                     category: ch.category || "Tidak Ada",
-                    bodyHtml: paragraphsToUbahorHtml(ch.paragraphs, ch.novelId),
+                    bodyHtml: paragraphsToEditorHtml(ch.paragraphs, ch.novelId),
                     translatorNote: ch.translatorNote || ""
                   };
                   render();
                 } catch (error) {
-                  console.error("Ubahor chapter content load:", error);
+                  console.error("Editor chapter content load:", error);
                   showToast(error.message || "Naskah chapter gagal dimuat. Coba lagi.");
                 }
               })();
@@ -7634,25 +7634,25 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             const cid = actionEl.getAttribute("data-chapter-id");
             const targetChap = state.chapters.find(c => c.id === cid);
             if (!targetChap) return;
-            ui.confirmHapusModal = {
+            ui.confirmDeleteModal = {
               type: "chapter",
               id: cid,
               title: `Hapus Bab ${targetChap.number}?`,
-              message: `Bab "${targetChap.title}" akan dihapus secara permanen dari novel ini.`
+              message: `Chapter "${targetChap.title}" akan dihapus secara permanen dari novel ini.`
             };
             render();
             return;
           }
           case "editor-preview-chapter": {
-            captureCurrentBabUbahorFields();
+            captureCurrentChapterEditorFields();
             const targetNid = state.editorSelectedNovelId || state.novels[0]?.id;
             const canvas = document.getElementById("chapter-rte-canvas");
-            const paragraphs = serializeUbahorCanvasToParagraphs(canvas);
-            const rawNum = Number(editorBabDraftBuffer.number);
-            const num = !Number.isNaN(rawNum) && rawNum >= 0 ? rawNum : getNextBabNumber(targetNid);
-            const title = (editorBabDraftBuffer.title || "").trim() || `Bab ${num}`;
-            const cat = editorBabDraftBuffer.category || "Tidak Ada";
-            const tn = (editorBabDraftBuffer.translatorNote || "").trim();
+            const paragraphs = serializeEditorCanvasToParagraphs(canvas);
+            const rawNum = Number(editorChapterDraftBuffer.number);
+            const num = !Number.isNaN(rawNum) && rawNum >= 0 ? rawNum : getNextChapterNumber(targetNid);
+            const title = (editorChapterDraftBuffer.title || "").trim() || `Chapter ${num}`;
+            const cat = editorChapterDraftBuffer.category || "Tidak Ada";
+            const tn = (editorChapterDraftBuffer.translatorNote || "").trim();
 
             ui.chapterLivePreview = {
               novelId: targetNid,
@@ -7672,7 +7672,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             const cmd = actionEl.getAttribute("data-cmd");
             const canvas = document.getElementById("chapter-rte-canvas");
             if (canvas) {
-              restoreBabCursorRange();
+              restoreChapterCursorRange();
               const sel = window.getSelection();
               const anchor = sel && sel.rangeCount ? sel.getRangeAt(0).commonAncestorContainer : null;
               const anchorEl = anchor?.nodeType === Node.ELEMENT_NODE ? anchor : anchor?.parentElement;
@@ -7686,14 +7686,14 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               } else {
                 document.execCommand(cmd, false, null);
               }
-              saveBabCursorRange();
-              captureCurrentBabUbahorFields();
+              saveChapterCursorRange();
+              captureCurrentChapterEditorFields();
               updateFloatingSelectionToolbars();
             }
             return;
           }
           case "editor-preview-back": {
-            captureCurrentBabUbahorFields();
+            captureCurrentChapterEditorFields();
             ui.chapterLivePreview = null;
             render();
             return;
@@ -7701,13 +7701,13 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
           case "rte-box-style": {
             const canvas = document.getElementById("chapter-rte-canvas");
             if (!canvas) return;
-            restoreBabCursorRange();
+            restoreChapterCursorRange();
             const sel = window.getSelection();
             const anchor = sel && sel.rangeCount ? sel.getRangeAt(0).commonAncestorContainer : null;
             const anchorEl = anchor?.nodeType === Node.ELEMENT_NODE ? anchor : anchor?.parentElement;
             const box = anchorEl?.closest?.(".kotak-sistem, .kotak-biasa");
             if (!box || !canvas.contains(box)) {
-              showToast("Place your cursor inside a System Box or Regular Box first.");
+              showToast("Place your cursor inside a Kotak Sistem or Regular Box first.");
               return;
             }
             const prop = actionEl.getAttribute("data-style");
@@ -7730,8 +7730,8 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             } else if (prop === "font-size" && ["12px", "14px", "16px"].includes(value)) {
               box.style.setProperty("font-size", value, "important");
             }
-            captureCurrentBabUbahorFields();
-            saveBabCursorRange();
+            captureCurrentChapterEditorFields();
+            saveChapterCursorRange();
             showToast("Settings applied within the same box.");
             return;
           }
@@ -7739,7 +7739,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             const boxType = actionEl.getAttribute("data-box");
             const canvas = document.getElementById("chapter-rte-canvas");
             if (canvas) {
-              restoreBabCursorRange();
+              restoreChapterCursorRange();
               const cls = boxType === "sistem" ? "kotak-sistem" : "kotak-biasa";
               const label = boxType === "sistem" ? "[NOTIFIKASI SISTEM] Tulis pesan sistem di sini..." : "Tulis kutipan / catatan khusus di sini...";
               const selection = window.getSelection();
@@ -7771,52 +7771,52 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               caret.collapse(false);
               if (selection) { selection.removeAllRanges(); selection.addRange(caret); }
               canvas.focus();
-              saveBabCursorRange();
-              captureCurrentBabUbahorFields();
+              saveChapterCursorRange();
+              captureCurrentChapterEditorFields();
               updateFloatingSelectionToolbars();
             }
             return;
           }
           case "rte-trigger-image-upload": {
-            saveBabCursorRange();
-            captureCurrentBabUbahorFields();
+            saveChapterCursorRange();
+            captureCurrentChapterEditorFields();
             const imgInput = document.getElementById("rte-inline-image");
             if (imgInput) imgInput.click();
             return;
           }
           case "img-resize-step": {
-            if (!selectedUbahorImgEl) return;
+            if (!selectedEditorImgEl) return;
             const delta = Number(actionEl.getAttribute("data-delta")) || 0;
-            const currentPct = getImgWidthPercent(selectedUbahorImgEl);
-            setImgWidthPercent(selectedUbahorImgEl, currentPct + delta);
+            const currentPct = getImgWidthPercent(selectedEditorImgEl);
+            setImgWidthPercent(selectedEditorImgEl, currentPct + delta);
             return;
           }
           case "img-resize-preset": {
-            if (!selectedUbahorImgEl) return;
+            if (!selectedEditorImgEl) return;
             const pct = Number(actionEl.getAttribute("data-pct")) || 100;
-            setImgWidthPercent(selectedUbahorImgEl, pct);
+            setImgWidthPercent(selectedEditorImgEl, pct);
             return;
           }
           case "img-align": {
-            if (!selectedUbahorImgEl) return;
+            if (!selectedEditorImgEl) return;
             const align = actionEl.getAttribute("data-align") || "left";
             const canvas = document.getElementById("chapter-rte-canvas");
-            if (!canvas || !canvas.contains(selectedUbahorImgEl)) return;
+            if (!canvas || !canvas.contains(selectedEditorImgEl)) return;
 
-            selectedUbahorImgEl.setAttribute("data-img-align", align);
-            selectedUbahorImgEl.style.display = "block";
+            selectedEditorImgEl.setAttribute("data-img-align", align);
+            selectedEditorImgEl.style.display = "block";
             if (align === "center") {
-              selectedUbahorImgEl.style.marginKiri = "auto";
-              selectedUbahorImgEl.style.marginKanan = "auto";
+              selectedEditorImgEl.style.marginKiri = "auto";
+              selectedEditorImgEl.style.marginKanan = "auto";
             } else if (align === "right") {
-              selectedUbahorImgEl.style.marginKiri = "auto";
-              selectedUbahorImgEl.style.marginKanan = "0";
+              selectedEditorImgEl.style.marginKiri = "auto";
+              selectedEditorImgEl.style.marginKanan = "0";
             } else {
-              selectedUbahorImgEl.style.marginKiri = "0";
-              selectedUbahorImgEl.style.marginKanan = "auto";
+              selectedEditorImgEl.style.marginKiri = "0";
+              selectedEditorImgEl.style.marginKanan = "auto";
             }
 
-            let wrapper = selectedUbahorImgEl.parentElement;
+            let wrapper = selectedEditorImgEl.parentElement;
             const parentIsSimpleBlock = wrapper && wrapper !== canvas &&
               (wrapper.tagName === "DIV" || wrapper.tagName === "P") &&
               wrapper.querySelectorAll("img").length === 1 &&
@@ -7827,33 +7827,33 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             } else if (!wrapper?.classList.contains("story-image-align-wrapper")) {
               wrapper = document.createElement("div");
               wrapper.className = "story-image-align-wrapper";
-              selectedUbahorImgEl.parentNode.insertBefore(wrapper, selectedUbahorImgEl);
-              wrapper.appendChild(selectedUbahorImgEl);
+              selectedEditorImgEl.parentNode.insertBefore(wrapper, selectedEditorImgEl);
+              wrapper.appendChild(selectedEditorImgEl);
             }
             wrapper.style.textAlign = align;
             wrapper.style.display = "block";
             wrapper.style.width = "100%";
 
-            captureCurrentBabUbahorFields();
+            captureCurrentChapterEditorFields();
             updateImageResizeToolbar();
             showToast(`Posisi foto diatur rata ${align === "center" ? "tengah" : align === "right" ? "kanan" : "kiri"}.`);
             return;
           }
           case "img-delete-selected": {
-            if (!selectedUbahorImgEl) return;
-            const toRemove = selectedUbahorImgEl;
-            clearSelectedUbahorImage();
+            if (!selectedEditorImgEl) return;
+            const toRemove = selectedEditorImgEl;
+            clearSelectedEditorImage();
             toRemove.remove();
-            captureCurrentBabUbahorFields();
-            showToast("Foto removed from the chapter canvas.");
+            captureCurrentChapterEditorFields();
+            showToast("Photo removed from the chapter canvas.");
             return;
           }
           case "img-close-toolbar": {
-            clearSelectedUbahorImage();
+            clearSelectedEditorImage();
             return;
           }
           case "rte-insert-footnote": {
-            saveBabCursorRange();
+            saveChapterCursorRange();
             const modal = document.getElementById("footnote-inline-modal");
             if (modal) {
               modal.classList.remove("hidden");
@@ -7871,7 +7871,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             if (!fnText) return;
             const canvas = document.getElementById("chapter-rte-canvas");
             if (canvas) {
-              const range = restoreBabCursorRange();
+              const range = restoreChapterCursorRange();
               if (!range || !canvas.contains(range.commonAncestorContainer)) {
                 showToast("Cursor position not found. Place your cursor in the manuscript and try again.");
                 return;
@@ -7894,10 +7894,10 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               const selection = window.getSelection();
               selection.removeAllRanges();
               selection.addRange(caret);
-              savedBabSelectionRange = caret.cloneRange();
+              savedChapterSelectionRange = caret.cloneRange();
               canvas.focus();
-              saveBabCursorRange();
-              captureCurrentBabUbahorFields();
+              saveChapterCursorRange();
+              captureCurrentChapterEditorFields();
             }
             if (fnInput) fnInput.value = "";
             document.getElementById("footnote-inline-modal")?.classList.add("hidden");
@@ -7922,26 +7922,26 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
             const rawNumberStr = document.getElementById("editor-chap-number")?.value.trim();
             const parsedNum = Number(rawNumberStr);
             if (!rawNumberStr || Number.isNaN(parsedNum) || parsedNum < 0) {
-              showToast("Bab number is required and must be a valid number (example: 1 or 1994.5).");
+              showToast("Chapter number is required and must be a valid number (example: 1 or 1994.5).");
               return;
             }
             const title = document.getElementById("editor-chap-title")?.value.trim();
             if (!title) {
-              showToast("Bab title is required.");
+              showToast("Chapter title is required.");
               return;
             }
             const cat = document.querySelector("input[name='editor-chap-cat']:checked")?.value || "Tidak Ada";
             const tn = document.getElementById("editor-tn-note")?.value.trim() || "";
             const canvas = document.getElementById("chapter-rte-canvas");
-            const paragraphs = serializeUbahorCanvasToParagraphs(canvas);
+            const paragraphs = serializeEditorCanvasToParagraphs(canvas);
 
             const nowTs = Date.now();
             const dateStr = formatShortDate(nowTs);
             const nov = state.novels.find(n => n.id === targetNid);
 
             try {
-              if (state.editingBabId) {
-                const existing = state.chapters.find(c => c.id === state.editingBabId);
+              if (state.editingChapterId) {
+                const existing = state.chapters.find(c => c.id === state.editingChapterId);
                 const wasDraft = existing?.isDraft === true;
                 // Revisions must retain the original publication timestamp/date.
                 // Only a draft being published for the first time receives a new publish date.
@@ -7956,7 +7956,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 const publishDate = wasDraft
                   ? (isDraft ? "Draf" : dateStr)
                   : (originalPublishDate || "Draf");
-                const result = await libraryApi(`/admin/chapters/${encodeURIComponent(state.editingBabId)}`, {
+                const result = await libraryApi(`/admin/chapters/${encodeURIComponent(state.editingChapterId)}`, {
                   method: "PATCH",
                   body: JSON.stringify({
                     novelId: targetNid,
@@ -7978,7 +7978,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                     state.notifications.unshift({
                       id: "notif_" + nowTs,
                       type: "chapter",
-                      title: `Bab Baru: ${nov?.title || 'Novel'}`,
+                      title: `Chapter Baru: ${nov?.title || 'Novel'}`,
                       body: `${title} telah diterbitkan.`,
                       createdAt: nowTs,
                       time: formatRelativeTime(nowTs),
@@ -8015,7 +8015,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                     state.notifications.unshift({
                       id: "notif_" + nowTs,
                       type: "chapter",
-                      title: `Bab Baru: ${nov?.title || 'Novel'}`,
+                      title: `Chapter Baru: ${nov?.title || 'Novel'}`,
                       body: `${title} telah diterbitkan.`,
                       createdAt: nowTs,
                       time: formatRelativeTime(nowTs),
@@ -8027,11 +8027,11 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
                 }
               }
 
-              state.editingBabId = null;
-              clearSelectedUbahorImage();
-              editorBabDraftBuffer = {
+              state.editingChapterId = null;
+              clearSelectedEditorImage();
+              editorChapterDraftBuffer = {
                 loadedKey: `__new_chapter_${targetNid}__`,
-                number: getNextBabNumber(targetNid),
+                number: getNextChapterNumber(targetNid),
                 title: "",
                 category: "Tidak Ada",
                 bodyHtml: `<div>Tuliskan naskah terjemahan bab di sini. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
@@ -8039,7 +8039,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
               };
               saveState();
               render();
-              showToast(isDraft ? "Bab saved as a draft on the server." : `Bab ${parsedNum} berhasil diterbitkan ke halaman baca!`);
+              showToast(isDraft ? "Chapter saved as a draft on the server." : `Chapter ${parsedNum} berhasil diterbitkan ke halaman baca!`);
             } catch (error) {
               showToast(error.message || "Failed to save chapter to the server.");
             }
@@ -8209,7 +8209,7 @@ ${state.adminSubTab === "editor" ? renderAdminBabUbahorModule(editingBab, active
         if (!rawTs || Number.isNaN(rawTs)) return;
         const mode = el.getAttribute("data-live-mode");
         if (mode === "chapter") {
-          el.textContent = formatBabListTime(rawTs);
+          el.textContent = formatChapterListTime(rawTs);
         } else {
           el.textContent = formatRelativeTime(rawTs);
         }
