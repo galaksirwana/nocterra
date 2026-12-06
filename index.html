@@ -3897,12 +3897,6 @@ footer { background:transparent !important; }
       `;
     }
 
-    function getNovelPopularity(novelId) {
-      return state.chapters
-        .filter(c => c.novelId === novelId && !c.isDraft)
-        .reduce((total, chapter) => total + (Number(chapter.appreciations) || 0), 0);
-    }
-
     function getNovelLatestTimestamp(novelId) {
       return state.chapters
         .filter(c => c.novelId === novelId && !c.isDraft)
@@ -3928,7 +3922,6 @@ footer { background:transparent !important; }
         return matchesQuery && matchesGenre && matchesStatus;
       });
       filteredNovels = filteredNovels.slice().sort((a, b) => {
-        if (sortMode === "populer") return getNovelPopularity(b.id) - getNovelPopularity(a.id) || getNovelLatestTimestamp(b.id) - getNovelLatestTimestamp(a.id);
         if (sortMode === "judul") return String(a.title || "").localeCompare(String(b.title || ""), "id");
         return getNovelLatestTimestamp(b.id) - getNovelLatestTimestamp(a.id) || String(b.title || "").localeCompare(String(a.title || ""), "id");
       });
@@ -3956,7 +3949,7 @@ footer { background:transparent !important; }
               <select id="catalog-status-filter" class="w-full py-2.5 px-2.5 rounded-lg border border-str bg-sur text-xs"><option value="All">All Statuses</option>${statuses.map(st => `<option value="${escapeHtml(st)}" ${statusFilter === st ? "selected" : ""}>${escapeHtml(st)}</option>`).join("")}</select>
             </label>
             <label class="block space-y-1 col-span-2"><span class="text-[10px] font-semibold text-mut">SORT BY</span>
-              <select id="catalog-sort" class="w-full py-2.5 px-2.5 rounded-lg border border-str bg-sur text-xs"><option value="terbaru" ${sortMode === "terbaru" ? "selected" : ""}>Latest Releases</option><option value="populer" ${sortMode === "populer" ? "selected" : ""}>Most Popular</option><option value="judul" ${sortMode === "judul" ? "selected" : ""}>Title A–Z</option></select>
+              <select id="catalog-sort" class="w-full py-2.5 px-2.5 rounded-lg border border-str bg-sur text-xs"><option value="terbaru" ${sortMode === "terbaru" ? "selected" : ""}>Latest Releases</option><option value="judul" ${sortMode === "judul" ? "selected" : ""}>Title A–Z</option></select>
             </label>
           </div>
 
@@ -3966,7 +3959,6 @@ footer { background:transparent !important; }
             ${filteredNovels.map(novel => {
               const chapCount = state.chapters.filter(c => c.novelId === novel.id && !c.isDraft).length;
               const hasUnreadAnn = (novel.announcements || []).some(a => a.unread);
-              const popularity = getNovelPopularity(novel.id);
               return `
                 <div data-action="open-novel" data-novel-id="${novel.id}" class="p-3.5 rounded-xl surface flex gap-3.5 cursor-pointer hover:bg-ele transition-colors">
                   ${renderNovelCover(novel, "w-20 h-28")}
@@ -3974,7 +3966,7 @@ footer { background:transparent !important; }
                     <div class="flex items-center justify-between gap-2"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-acc-soft text-acc">${escapeHtml(novel.status || "Realm")}</span>${hasUnreadAnn ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold" style="color:var(--danger);">NEW UPDATE</span>` : ""}</div>
                     <div class="realm-novel-mark mt-1">${escapeHtml(getNovelRealmMark(novel))}</div><h2 class="font-literary text-lg font-bold leading-snug mt-1 line-clamp-2">${escapeHtml(novel.title)}</h2><p class="text-xs text-sec mt-0.5">Author: ${escapeHtml(novel.author)}</p>
                     <div class="flex flex-wrap gap-1 mt-1.5">${(novel.categories || []).slice(0,3).map(cat => `<span class="px-1.5 py-0.5 rounded bg-ele border border-sub text-[9px] text-sec">${escapeHtml(cat)}</span>`).join("")}</div>
-                  </div><div class="pt-2 mt-2 border-t border-sub flex items-center justify-between text-[10px] text-mut"><span>${chapCount} Chapter</span><span>${popularity} Appreciation</span></div></div>
+                  </div><div class="pt-2 mt-2 border-t border-sub text-[10px] text-mut"><span>${chapCount} Chapter</span></div></div>
                 </div>`;
             }).join("")}
           </div>
@@ -4032,7 +4024,7 @@ footer { background:transparent !important; }
             <div class="realm-detail-meta">
               <span>${escapeHtml(statusLabel)}</span><span class="realm-detail-meta-dot">•</span>
               <span>${allChaps.length.toLocaleString("id-ID")} Chapters</span><span class="realm-detail-meta-dot">•</span>
-              <span>${Number(state.novelReaderCounts?.[String(novel.id)] || 0).toLocaleString("id-ID")} Readers</span>
+              <span class="inline-flex items-center gap-1.5" role="img" aria-label="${Number(state.novelReaderCounts?.[String(novel.id)] || 0).toLocaleString("id-ID")} kali dibaca" title="Jumlah pembaca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>${Number(state.novelReaderCounts?.[String(novel.id)] || 0).toLocaleString("id-ID")}</span></span>
             </div>
           </section>
 
@@ -4050,7 +4042,7 @@ footer { background:transparent !important; }
 
           ${(() => {
             const currentGenres = tags;
-            const related = state.novels.filter(n => n.id !== novel.id && !n.isDraft && isUploadedNovel(n)).map(n => ({ novel: n, score: (Array.isArray(n.categories) ? n.categories : []).filter(cat => currentGenres.includes(cat)).length })).filter(item => item.score > 0).sort((a, b) => b.score - a.score || getNovelPopularity(b.novel.id) - getNovelPopularity(a.novel.id)).slice(0, 3);
+            const related = state.novels.filter(n => n.id !== novel.id && !n.isDraft && isUploadedNovel(n)).map(n => ({ novel: n, score: (Array.isArray(n.categories) ? n.categories : []).filter(cat => currentGenres.includes(cat)).length })).filter(item => item.score > 0).sort((a, b) => b.score - a.score || getNovelLatestTimestamp(b.novel.id) - getNovelLatestTimestamp(a.novel.id)).slice(0, 3);
             if (!related.length) return "";
             return `<section class="surface rounded-2xl border border-sub p-3.5 space-y-3"><div><div class="realm-small-kicker">WANDERERS’ SELECTION</div><h2 class="font-literary text-base font-bold text-acc">Related Realms</h2><p class="text-[10px] text-sec">Jelajahi Realm lain dengan genre yang serupa.</p></div><div class="grid grid-cols-3 gap-2.5">${related.map(item => `<div data-action="open-novel" data-novel-id="${item.novel.id}" class="min-w-0 cursor-pointer">${renderNovelCover(item.novel, "w-full aspect-[2/3] object-cover rounded-lg")}<div class="text-[10px] font-semibold mt-1.5 line-clamp-2">${escapeHtml(item.novel.title)}</div><div class="text-[9px] text-mut mt-0.5 line-clamp-1">${escapeHtml(item.novel.author || "")}</div></div>`).join("")}</div></section>`;
           })()}
