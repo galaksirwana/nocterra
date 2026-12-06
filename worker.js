@@ -458,7 +458,39 @@ async function isPublishedChapter(env, chapterId) {
   return rows.length > 0 && rows[0].is_draft === false;
 }
 
+function findNestedReaderReply(replies, replyPath) {
+  const ids = String(replyPath || "").split(".").filter(Boolean);
+  if (!ids.length) return null;
+  let list = Array.isArray(replies) ? replies : [];
+  let found = null;
+  for (const id of ids) {
+    found = list.find(item => String(item?.id || "") === id) || null;
+    if (!found) return null;
+    list = Array.isArray(found.replies) ? found.replies : [];
+  }
+  return found;
+}
+
 function mapReaderComment(row, currentUserId = null) {
+  const mapReply = reply => {
+    const replyLikes = Array.isArray(reply.likes) ? reply.likes : [];
+    const ownerId = reply.authorUserId || reply.author_user_id || null;
+    return {
+      id: reply.id,
+      authorName: reply.authorName || "Pembaca_Anonim",
+      authorEmblem: reply.authorEmblem || "quill",
+      authorTier: Number(reply.authorTier || 0),
+      authorUserId: ownerId,
+      text: reply.text || "",
+      isMine: !!currentUserId && ownerId === currentUserId,
+      isSpoiler: reply.isSpoiler === true || reply.is_spoiler === true,
+      likesCount: replyLikes.length,
+      isLiked: !!currentUserId && replyLikes.includes(currentUserId),
+      createdAt: Number(reply.createdAt || (reply.created_at ? new Date(reply.created_at).getTime() : 0)) || Date.now(),
+      timestamp: reply.timestamp || reply.timestamp_label || "",
+      replies: (Array.isArray(reply.replies) ? reply.replies : []).map(mapReply)
+    };
+  };
   const rootLikes = Array.isArray(row.likes) ? row.likes : [];
   return {
     id: row.id,
@@ -476,24 +508,7 @@ function mapReaderComment(row, currentUserId = null) {
     isMine: !!currentUserId && row.author_user_id === currentUserId,
     likesCount: rootLikes.length,
     isLiked: !!currentUserId && rootLikes.includes(currentUserId),
-    replies: (Array.isArray(row.replies) ? row.replies : []).map(reply => {
-      const replyLikes = Array.isArray(reply.likes) ? reply.likes : [];
-      const ownerId = reply.authorUserId || reply.author_user_id || null;
-      return {
-        id: reply.id,
-        authorName: reply.authorName || "Pembaca_Anonim",
-        authorEmblem: reply.authorEmblem || "quill",
-        authorTier: Number(reply.authorTier || 0),
-        authorUserId: ownerId,
-        text: reply.text || "",
-        isMine: !!currentUserId && ownerId === currentUserId,
-        isSpoiler: reply.isSpoiler === true || reply.is_spoiler === true,
-        likesCount: replyLikes.length,
-        isLiked: !!currentUserId && replyLikes.includes(currentUserId),
-        createdAt: Number(reply.createdAt || (reply.created_at ? new Date(reply.created_at).getTime() : 0)) || Date.now(),
-        timestamp: reply.timestamp || reply.timestamp_label || ""
-      };
-    })
+    replies: (Array.isArray(row.replies) ? row.replies : []).map(mapReply)
   };
 }
 
@@ -1919,7 +1934,45 @@ export default {
       }
     }
 
-    if (path.startsWith("/reader/comments/") && request.method === "POST" && path.endsWith("/reply")) {
+    const nestedReplyCreateMatch = path.match(/^\\/reader\\/comments\\/([^/]+)\\/replies\\/([^/]+)\\/reply$/);
+    if (nestedReplyCreateMatch && request.method === "POST") {
+      const auth = await requireMember(request, env);
+      if (auth.error) return withCors(auth.error, headers);
+      try {
+        const commentId = decodeURIComponent(nestedReplyCreateMatch[1]);
+        const replyPath = decodeURIComponent(nestedReplyCreateMatch[2]);
+        const body = await request.json().catch(() => null);
+        const text = String(body?.text || "").trim();
+        if (!text || text.length > 2000) return json({ error: "Balasan wajib diisi (maksimal 2000 karakter)." }, 400, headers);
+        const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
+        if (!rows.length || !(await isPublishedChapter(env, rows[0].chapter_id))) return json({ error: "Komentar utama tidak ditemukan." }, 404, headers);
+        if (!findNestedReaderReply(rows[0].replies, replyPath)) return json({ error: "Balasan tujuan tidak ditemukan." }, 404, headers);
+        const member = await findMember(env, auth.user.id);
+        const reply = {
+          id: "rep_" + crypto.randomUUID(),
+          authorName: member?.pen_name || "Pembaca_Anonim",
+          authorEmblem: member?.emblem || "quill",
+          authorTier: tierFromReadCount(Number(member?.read_count || 0)),
+          authorUserId: auth.user.id,
+          text,
+          isSpoiler: body?.isSpoiler === true,
+          likes: [],
+          replies: [],
+          createdAt: Date.now(),
+          timestamp: "Baru saja"
+        };
+        const updatedRow = await mutateReaderComment(env, {
+          p_comment_id: commentId, p_action: "add_nested_reply", p_actor_id: auth.user.id,
+          p_reply: reply, p_reply_id: replyPath, p_text: null, p_is_spoiler: null
+        });
+        if (!updatedRow) return json({ error: "Balasan tujuan tidak ditemukan." }, 404, headers);
+        return json({ comment: mapReaderComment(updatedRow, auth.user.id) }, 200, headers);
+      } catch (error) {
+        return json({ error: "Gagal mengirim balasan.", detail: String(error.message || "") }, 502, headers);
+      }
+    }
+
+    if (path.match(/^\\/reader\\/comments\\/[^/]+\\/reply$/) && request.method === "POST") {
       try {
         const commentId = decodeURIComponent(path.slice("/reader/comments/".length, -"/reply".length));
         const body = await request.json().catch(() => null);
@@ -2015,7 +2068,7 @@ export default {
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
         if (!rows.length || !(await isPublishedChapter(env, rows[0].chapter_id))) return json({ error: "Komentar utama tidak ditemukan." }, 404, headers);
         const replies = Array.isArray(rows[0].replies) ? rows[0].replies : [];
-        const existingReply = replies.find(reply => String(reply.id) === replyId);
+        const existingReply = findNestedReaderReply(replies, replyId);
         if (!existingReply) return json({ error: "Balasan tidak ditemukan." }, 404, headers);
         let action, nextText = null, nextSpoiler = null;
         if (replyActionMatch[3] === "like") {
@@ -2039,7 +2092,7 @@ export default {
           p_reply: null, p_reply_id: replyId, p_text: nextText, p_is_spoiler: nextSpoiler
         });
         if (!updatedRow) return json({ error: "Balasan tidak ditemukan." }, 404, headers);
-        const updatedReply = (Array.isArray(updatedRow.replies) ? updatedRow.replies : []).find(reply => String(reply.id) === replyId);
+        const updatedReply = findNestedReaderReply(updatedRow.replies, replyId);
         const liked = action === "toggle_reply_like" && (Array.isArray(updatedReply?.likes) ? updatedReply.likes : []).includes(auth.user.id);
         return json({ comment: mapReaderComment(updatedRow, auth.user.id), ...(action === "toggle_reply_like" ? { liked } : {}) }, 200, headers);
       } catch (error) { return json({ error: "Operasi balasan gagal.", detail: String(error.message || "") }, 502, headers); }
