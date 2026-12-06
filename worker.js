@@ -617,20 +617,30 @@ async function processScheduledReleases(env, now = new Date()) {
   const claimedRules = claimedRulesText ? JSON.parse(claimedRulesText) : [];
 
   for (const rule of claimedRules) {
-    const drafts = await readRows(env, "chapters",
-      `novel_id=eq.${encodeURIComponent(rule.novel_id)}&is_draft=eq.true&select=id&order=number.asc,created_at.asc&limit=100`);
-    if (!drafts.length) continue;
-    const chapterIds = drafts.map(row => String(row.id));
-    const existing = await readRows(env, "chapter_release_schedules",
-      `chapter_id=in.(${chapterIds.map(id => encodeURIComponent(id)).join(",")})&select=chapter_id&limit=100`);
-    const alreadyScheduled = new Set(existing.map(row => String(row.chapter_id)));
-    const nextDraft = drafts.find(row => !alreadyScheduled.has(String(row.id)));
-    if (!nextDraft) continue;
-    await writeRow(env, "chapter_release_schedules", "POST", {
-      chapter_id: nextDraft.id,
-      scheduled_at: nowIso,
-      status: "pending"
-    });
+    try {
+      const drafts = await readRows(env, "chapters",
+        `novel_id=eq.${encodeURIComponent(rule.novel_id)}&is_draft=eq.true&select=id&order=number.asc,created_at.asc&limit=100`);
+      if (!drafts.length) continue;
+      const chapterIds = drafts.map(row => String(row.id));
+      const existing = await readRows(env, "chapter_release_schedules",
+        `chapter_id=in.(${chapterIds.map(id => encodeURIComponent(id)).join(",")})&select=chapter_id&limit=100`);
+      const alreadyScheduled = new Set(existing.map(row => String(row.chapter_id)));
+      const nextDraft = drafts.find(row => !alreadyScheduled.has(String(row.id)));
+      if (!nextDraft) continue;
+      await writeRow(env, "chapter_release_schedules", "POST", {
+        chapter_id: nextDraft.id,
+        scheduled_at: nowIso,
+        status: "pending"
+      });
+    } catch (error) {
+      await supabaseRequest(env,
+        `/rest/v1/novel_release_schedules?novel_id=eq.${encodeURIComponent(rule.novel_id)}&last_scheduled_at=eq.${encodeURIComponent(nowIso)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ last_scheduled_at: null })
+        }).catch(() => {});
+      console.error("NOCTERRA weekly release enqueue failed:", rule.novel_id, error);
+    }
   }
 
   const stale = await readRows(env, "chapter_release_schedules",
@@ -1121,6 +1131,11 @@ export default {
 
     if (path === "/novel-read-events" && request.method === "POST") {
       try {
+        if (env.NOCTERRA_RATE_LIMITER && typeof env.NOCTERRA_RATE_LIMITER.limit === "function") {
+          const rateKey = `novel-read-event:${request.headers.get("CF-Connecting-IP") || "unknown"}`;
+          const rate = await env.NOCTERRA_RATE_LIMITER.limit({ key: rateKey });
+          if (rate?.success !== true) return json({ error: "Terlalu banyak aktivitas dalam waktu singkat. Coba lagi sebentar." }, 429, headers);
+        }
         const parsed = await readJsonWithLimit(request, 8192);
         if (parsed.error) return json({ error: parsed.error }, 413, headers);
         const body = parsed.body && typeof parsed.body === "object" && !Array.isArray(parsed.body) ? parsed.body : {};
