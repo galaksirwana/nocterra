@@ -1527,36 +1527,19 @@ footer { background:transparent !important; }
       const normalized = [];
       const blockTags = new Set(["div", "p", "blockquote", "pre", "h1", "h2", "h3", "h4", "h5", "h6"]);
       const specialSelector = ".kotak-sistem, .kotak-biasa, .story-image-align-wrapper, [data-scene-break], [data-scene-separator], .scene-break, .scene-divider, .scene-separator, .divider, .separator";
-      const append = (html, baseId) => {
-        const id = String(baseId || `story_p_${normalized.length}`);
-        normalized.push({ id, html: String(html || "") });
-      };
+      const append = (html, baseId) => normalized.push({ id: String(baseId || `story_p_${normalized.length}`), html: String(html || "") });
+      const serializeInlineNode = node => node.nodeType === Node.TEXT_NODE ? escapeHtml(node.textContent) : node.nodeType === Node.ELEMENT_NODE ? node.outerHTML : "";
       const walk = (node, baseId) => {
-        if (node.nodeType === Node.TEXT_NODE) {
-          if (node.textContent.trim()) append(escapeHtml(node.textContent), baseId);
-          return;
-        }
         if (node.nodeType !== Node.ELEMENT_NODE) return;
         const tag = node.tagName.toLowerCase();
         if (node.matches(specialSelector) || tag === "hr" || ["ul", "ol", "img", "table"].includes(tag)) {
           append(node.outerHTML, baseId);
           return;
         }
-        const childBlocks = Array.from(node.children).some(child => blockTags.has(child.tagName.toLowerCase()));
-        if (blockTags.has(tag) && childBlocks) {
-          let directText = "";
-          Array.from(node.childNodes).forEach((child, index) => {
-            if (child.nodeType === Node.TEXT_NODE) {
-              directText += child.textContent;
-            } else {
-              if (directText.trim()) {
-                append(escapeHtml(directText), `${baseId || "story"}__text${index}`);
-              }
-              directText = "";
-              walk(child, `${baseId || "story"}__${index}`);
-            }
-          });
-          if (directText.trim()) append(escapeHtml(directText), `${baseId || "story"}__tail`);
+        const children = Array.from(node.childNodes);
+        const hasNestedBlocks = children.some(child => child.nodeType === Node.ELEMENT_NODE && blockTags.has(child.tagName.toLowerCase()));
+        if (blockTags.has(tag) && hasNestedBlocks) {
+          walkChildren(node, baseId);
           return;
         }
         if (blockTags.has(tag) && !node.textContent.trim() && !node.querySelector("img,hr")) {
@@ -1565,13 +1548,39 @@ footer { background:transparent !important; }
         }
         append(node.outerHTML, baseId);
       };
+      const walkChildren = (container, baseId) => {
+        const children = Array.from(container.childNodes);
+        const hasBlocks = children.some(child => child.nodeType === Node.ELEMENT_NODE && blockTags.has(child.tagName.toLowerCase()));
+        if (!hasBlocks) {
+          const html = container.innerHTML;
+          if (html.trim()) append(html, baseId);
+          else append("", baseId);
+          return;
+        }
+        let inlineHtml = "";
+        let inlineIndex = 0;
+        const flushInline = () => {
+          if (inlineHtml.trim()) append(inlineHtml, `${baseId || "story"}__inline${inlineIndex}`);
+          inlineHtml = "";
+          inlineIndex++;
+        };
+        children.forEach((child, index) => {
+          if (child.nodeType === Node.ELEMENT_NODE && blockTags.has(child.tagName.toLowerCase())) {
+            flushInline();
+            walk(child, `${baseId || "story"}__${index}`);
+          } else {
+            inlineHtml += serializeInlineNode(child);
+          }
+        });
+        flushInline();
+      };
 
       (Array.isArray(records) ? records : []).forEach((record, index) => {
         const baseId = record?.id || `story_p_${index}`;
         const wrapper = document.createElement("div");
         wrapper.innerHTML = typeof record?.html === "string" ? sanitizeHtml(record.html) : "";
         const before = normalized.length;
-        Array.from(wrapper.childNodes).forEach((node, childIndex) => walk(node, childIndex === 0 ? baseId : `${baseId}__${childIndex}`));
+        walkChildren(wrapper, baseId);
         if (normalized.length === before) append("", baseId);
       });
       return normalized;
