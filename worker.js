@@ -440,6 +440,18 @@ function tierFromReadCount(count) {
   return 0;                // Ashen Wanderer
 }
 
+async function mutateReaderComment(env, payload) {
+  const response = await supabaseRequest(env, "/rest/v1/rpc/nocterra_mutate_reader_comment", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const raw = await response.text();
+  if (!response.ok) throw new Error(`reader_comment_mutation_${response.status}: ${raw.slice(0, 300)}`);
+  const row = raw ? JSON.parse(raw) : null;
+  return row && typeof row === "object" ? row : null;
+}
+
 async function isPublishedChapter(env, chapterId) {
   if (!chapterId) return false;
   const rows = await readRows(env, "chapters", `id=eq.${encodeURIComponent(chapterId)}&select=id,is_draft&limit=1`);
@@ -1923,9 +1935,8 @@ export default {
         }
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
         if (!rows.length || !(await isPublishedChapter(env, rows[0].chapter_id))) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
-        const replies = Array.isArray(rows[0].replies) ? rows[0].replies : [];
         const memberReadCount = Number(member?.read_count ?? (Array.isArray(member?.read_chapter_ids) ? member.read_chapter_ids.length : 0));
-        replies.push({
+        const reply = {
           id: "rep_" + crypto.randomUUID(),
           authorName: admin ? "Nocterra Kurator" : (member?.pen_name || "Pembaca_Anonim"),
           authorEmblem: admin ? "quill" : (member?.emblem || "quill"),
@@ -1936,14 +1947,12 @@ export default {
           likes: [],
           createdAt: Date.now(),
           timestamp: "Baru saja"
+        };
+        const updatedRow = await mutateReaderComment(env, {
+          p_comment_id: commentId, p_action: "add_reply", p_actor_id: user?.id || null,
+          p_reply: reply, p_reply_id: null, p_text: null, p_is_spoiler: null
         });
-        const updated = await supabaseRequest(env, `/rest/v1/reader_comments?id=eq.${encodeURIComponent(commentId)}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json", Prefer: "return=representation" },
-          body: JSON.stringify({ replies })
-        });
-        const raw = await updated.text();
-        if (!updated.ok) throw new Error(`comment_reply_${updated.status}: ${raw.slice(0, 300)}`);
+        if (!updatedRow) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
 
         const commentOwnerId = rows[0].author_user_id || null;
         if (commentOwnerId && commentOwnerId !== (user?.id || null)) {
@@ -1964,7 +1973,7 @@ export default {
           } catch (notificationError) {}
         }
 
-        return json({ comment: mapReaderComment(JSON.parse(raw)[0], user?.id || null) }, 200, headers);
+        return json({ comment: mapReaderComment(updatedRow, user?.id || null) }, 200, headers);
       } catch (error) {
         return json({ error: "Gagal mengirim balasan.", detail: String(error.message || "") }, 502, headers);
       }
@@ -1978,13 +1987,14 @@ export default {
       try {
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
         if (!rows.length || !(await isPublishedChapter(env, rows[0].chapter_id))) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
-        const likes = Array.isArray(rows[0].likes) ? rows[0].likes : [];
-        const liked = likes.includes(auth.user.id);
-        const nextLikes = liked ? likes.filter(id => id !== auth.user.id) : [...likes, auth.user.id];
-        const updated = await supabaseRequest(env, `/rest/v1/reader_comments?id=eq.${encodeURIComponent(commentId)}`, { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify({ likes: nextLikes }) });
-        const raw = await updated.text();
-        if (!updated.ok) throw new Error(`comment_like_${updated.status}: ${raw.slice(0, 250)}`);
-        return json({ comment: mapReaderComment(JSON.parse(raw)[0], auth.user.id), liked: !liked }, 200, headers);
+        const wasLiked = (Array.isArray(rows[0].likes) ? rows[0].likes : []).includes(auth.user.id);
+        const updatedRow = await mutateReaderComment(env, {
+          p_comment_id: commentId, p_action: "toggle_comment_like", p_actor_id: auth.user.id,
+          p_reply: null, p_reply_id: null, p_text: null, p_is_spoiler: null
+        });
+        if (!updatedRow) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
+        const isLiked = (Array.isArray(updatedRow.likes) ? updatedRow.likes : []).includes(auth.user.id);
+        return json({ comment: mapReaderComment(updatedRow, auth.user.id), liked: isLiked }, 200, headers);
       } catch (error) { return json({ error: "Gagal memperbarui apresiasi komentar.", detail: String(error.message || "") }, 502, headers); }
     }
 
@@ -2005,34 +2015,33 @@ export default {
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
         if (!rows.length || !(await isPublishedChapter(env, rows[0].chapter_id))) return json({ error: "Komentar utama tidak ditemukan." }, 404, headers);
         const replies = Array.isArray(rows[0].replies) ? rows[0].replies : [];
-        const index = replies.findIndex(reply => String(reply.id) === replyId);
-        if (index < 0) return json({ error: "Balasan tidak ditemukan." }, 404, headers);
-        const reply = replies[index];
-        if (replyActionMatch[3] === "like" && request.method !== "POST") return json({ error: "Metode permintaan tidak diizinkan." }, 405, headers);
-        if (replyActionMatch[3] === "like" && request.method === "POST") {
-          const likes = Array.isArray(reply.likes) ? reply.likes : [];
-          const liked = likes.includes(auth.user.id);
-          replies[index] = { ...reply, authorUserId: reply.authorUserId || reply.author_user_id || null, likes: liked ? likes.filter(id => id !== auth.user.id) : [...likes, auth.user.id] };
+        const existingReply = replies.find(reply => String(reply.id) === replyId);
+        if (!existingReply) return json({ error: "Balasan tidak ditemukan." }, 404, headers);
+        let action, nextText = null, nextSpoiler = null;
+        if (replyActionMatch[3] === "like") {
+          if (request.method !== "POST") return json({ error: "Metode permintaan tidak diizinkan." }, 405, headers);
+          action = "toggle_reply_like";
         } else {
-          if ((reply.authorUserId || reply.author_user_id || null) !== auth.user.id) return json({ error: "Kamu hanya dapat mengubah balasan milikmu sendiri." }, 403, headers);
+          if ((existingReply.authorUserId || existingReply.author_user_id || null) !== auth.user.id) return json({ error: "Kamu hanya dapat mengubah balasan milikmu sendiri." }, 403, headers);
           if (request.method === "PATCH") {
+            action = "edit_reply";
             const body = await request.json().catch(() => null);
-            const next = { ...reply, authorUserId: auth.user.id };
             if (Object.prototype.hasOwnProperty.call(body || {}, "text")) {
-              const text = String(body?.text || "").trim();
-              if (!text || text.length > 2000) return json({ error: "Balasan wajib diisi (maksimal 2000 karakter)." }, 400, headers);
-              next.text = text;
+              nextText = String(body?.text || "").trim();
+              if (!nextText || nextText.length > 2000) return json({ error: "Balasan wajib diisi (maksimal 2000 karakter)." }, 400, headers);
             }
-            if (Object.prototype.hasOwnProperty.call(body || {}, "isSpoiler")) next.isSpoiler = body.isSpoiler === true;
-            replies[index] = next;
-          } else if (request.method === "DELETE") {
-            replies.splice(index, 1);
-          } else return json({ error: "Metode permintaan tidak diizinkan." }, 405, headers);
+            if (Object.prototype.hasOwnProperty.call(body || {}, "isSpoiler")) nextSpoiler = body.isSpoiler === true;
+          } else if (request.method === "DELETE") action = "delete_reply";
+          else return json({ error: "Metode permintaan tidak diizinkan." }, 405, headers);
         }
-        const updated = await supabaseRequest(env, `/rest/v1/reader_comments?id=eq.${encodeURIComponent(commentId)}`, { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify({ replies }) });
-        const raw = await updated.text();
-        if (!updated.ok) throw new Error(`reply_update_${updated.status}: ${raw.slice(0, 250)}`);
-        return json({ comment: mapReaderComment(JSON.parse(raw)[0], auth.user.id), ...(replyActionMatch[3] === "like" ? { liked: !((Array.isArray(reply.likes) ? reply.likes : []).includes(auth.user.id)) } : {}) }, 200, headers);
+        const updatedRow = await mutateReaderComment(env, {
+          p_comment_id: commentId, p_action: action, p_actor_id: auth.user.id,
+          p_reply: null, p_reply_id: replyId, p_text: nextText, p_is_spoiler: nextSpoiler
+        });
+        if (!updatedRow) return json({ error: "Balasan tidak ditemukan." }, 404, headers);
+        const updatedReply = (Array.isArray(updatedRow.replies) ? updatedRow.replies : []).find(reply => String(reply.id) === replyId);
+        const liked = action === "toggle_reply_like" && (Array.isArray(updatedReply?.likes) ? updatedReply.likes : []).includes(auth.user.id);
+        return json({ comment: mapReaderComment(updatedRow, auth.user.id), ...(action === "toggle_reply_like" ? { liked } : {}) }, 200, headers);
       } catch (error) { return json({ error: "Operasi balasan gagal.", detail: String(error.message || "") }, 502, headers); }
     }
 
