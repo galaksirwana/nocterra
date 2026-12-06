@@ -2392,7 +2392,7 @@ footer { background:transparent !important; }
       if (sourceHtml) {
         template.innerHTML = sourceHtml;
         template.content.querySelectorAll("script,style,meta,link,iframe,object,embed").forEach(el => el.remove());
-        const allowedClasses = /^(kotak-sistem|kotak-biasa|box-centered-bold|hl-[\\w-]+|txt-[\\w-]+|footnote-ref|story-image-align-wrapper|story-inline-img)$/;
+        const allowedClasses = /^(kotak-sistem|kotak-biasa|box-centered-bold|hl-[\w-]+|txt-[\w-]+|footnote-ref|story-image-align-wrapper|story-inline-img)$/;
         template.content.querySelectorAll("*").forEach(el => {
           Array.from(el.attributes).forEach(attr => {
             const name = attr.name.toLowerCase();
@@ -2408,7 +2408,7 @@ footer { background:transparent !important; }
               return;
             }
             if (name === "class") {
-              const kept = attr.value.split(/\\s+/).filter(cls => allowedClasses.test(cls));
+              const kept = attr.value.split(/\s+/).filter(cls => allowedClasses.test(cls));
               if (kept.length) el.setAttribute("class", kept.join(" "));
               else el.removeAttribute("class");
               return;
@@ -2417,12 +2417,10 @@ footer { background:transparent !important; }
               el.removeAttribute(attr.name);
               return;
             }
-            if (name === "src" && el.tagName === "IMG" && !/^(https?:|data:image\\/)/i.test(attr.value)) el.removeAttribute("src");
+            if (name === "src" && el.tagName === "IMG" && !/^(https?:|data:image\/)/i.test(attr.value)) el.removeAttribute("src");
             if (name === "href" && !/^(https?:|mailto:|#)/i.test(attr.value)) el.removeAttribute("href");
           });
         });
-        // Word/Docs paragraphs often arrive with large inline margins. Convert
-        // paragraph-like roots to the same editable block structure as the editor.
         Array.from(template.content.childNodes).forEach(node => {
           if (node.nodeType !== Node.ELEMENT_NODE) return;
           if (/^(P|H1|H2|H3|H4|H5|H6)$/.test(node.tagName)) {
@@ -2436,10 +2434,9 @@ footer { background:transparent !important; }
         });
         if (template.content.childNodes.length) return template.content;
       }
-      const text = String(plainText || "").replace(/\\r\\n?/g, "\\n");
+      const text = String(plainText || "").replace(/\r\n?/g, "\n");
       const fragment = document.createDocumentFragment();
-      const lines = text.split("\\n");
-      lines.forEach(line => {
+      text.split("\n").forEach(line => {
         const block = document.createElement("div");
         if (line.length) block.textContent = line;
         else block.appendChild(document.createElement("br"));
