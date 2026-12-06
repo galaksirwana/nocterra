@@ -5027,48 +5027,6 @@ footer { background:transparent !important; }
               </div>
             </div>
 
-            <div class="space-y-2 p-2.5 rounded-xl bg-ele border border-sub">
-              <div class="text-[10px] font-semibold uppercase tracking-wider text-mut">Manuscript Formatting Tools</div>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-action="rte-cmd" data-cmd="bold" class="px-2.5 py-1.5 rounded border border-str bg-sur text-xs font-bold">B</button>
-                <button type="button" data-action="rte-cmd" data-cmd="italic" class="px-2.5 py-1.5 rounded border border-str bg-sur text-xs italic">I</button>
-                <button type="button" data-action="rte-cmd" data-cmd="underline" class="px-2.5 py-1.5 rounded border border-str bg-sur text-xs underline">U</button>
-                <button type="button" data-action="rte-cmd" data-cmd="strikeThrough" class="px-2.5 py-1.5 rounded border border-str bg-sur text-xs line-through">S</button>
-                <button type="button" data-action="rte-cmd" data-cmd="justifyLeft" title="Align Left" class="px-2.5 py-1.5 rounded border border-str bg-sur text-[11px] font-semibold">Left</button>
-                <button type="button" data-action="rte-cmd" data-cmd="justifyCenter" title="Align Center" class="px-2.5 py-1.5 rounded border border-str bg-sur text-[11px] font-semibold">Center</button>
-                <button type="button" data-action="rte-cmd" data-cmd="justifyRight" title="Align Right" class="px-2.5 py-1.5 rounded border border-str bg-sur text-[11px] font-semibold">Right</button>
-                <button type="button" data-action="rte-insert-box" data-box="sistem" class="px-2.5 py-1.5 rounded border border-str bg-sur text-[11px] font-code font-semibold">System Box</button>
-                <button type="button" data-action="rte-insert-box" data-box="biasa" class="px-2.5 py-1.5 rounded border border-str bg-sur text-[11px] italic">Quote Box</button>
-                <span class="text-[10px] text-mut ml-1">Box Content (one box):</span>
-                <button type="button" data-action="rte-box-style" data-style="text-align" data-value="left" class="px-2 py-1.5 rounded border border-str bg-sur text-[10px] font-semibold">Left</button>
-                <button type="button" data-action="rte-box-style" data-style="text-align" data-value="center" class="px-2 py-1.5 rounded border border-str bg-sur text-[10px] font-semibold">Center</button>
-                <button type="button" data-action="rte-box-style" data-style="text-align" data-value="right" class="px-2 py-1.5 rounded border border-str bg-sur text-[10px] font-semibold">Right</button>
-                <button type="button" data-action="rte-box-style" data-style="preset" data-value="panel-center" class="px-2 py-1.5 rounded border border-str bg-sur text-[10px] font-bold">Center Panel</button>
-                <button type="button" data-action="rte-insert-footnote" class="px-2.5 py-1.5 rounded btn-accent text-[11px] font-semibold">+ Footnote</button>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-sub">
-                <span class="text-[10px] text-mut">Highlight:</span>
-                <button type="button" data-action="rte-highlight" data-hl="hl-kuning" class="px-2 py-1 rounded text-[10px] font-semibold hl-kuning">Yellow</button>
-                <button type="button" data-action="rte-highlight" data-hl="hl-merah" class="px-2 py-1 rounded text-[10px] font-semibold hl-merah">Red</button>
-                <button type="button" data-action="rte-highlight" data-hl="hl-biru" class="px-2 py-1 rounded text-[10px] font-semibold hl-biru">Blue</button>
-
-                <span class="text-[10px] text-mut ml-1">Teks:</span>
-                <button type="button" data-action="rte-textcolor" data-tc="txt-merah" class="px-2 py-1 rounded border border-sub bg-sur text-[10px] font-bold txt-merah">Red</button>
-                <button type="button" data-action="rte-textcolor" data-tc="txt-biru" class="px-2 py-1 rounded border border-sub bg-sur text-[10px] font-bold txt-biru">Blue</button>
-                <button type="button" data-action="rte-textcolor" data-tc="txt-dongker" class="px-2 py-1 rounded border border-sub bg-sur text-[10px] font-bold txt-dongker">Navy</button>
-                <button type="button" data-action="rte-textcolor" data-tc="txt-abu" class="px-2 py-1 rounded border border-sub bg-sur text-[10px] font-bold txt-abu">Gray</button>
-              </div>
-
-              <div class="pt-1 border-t border-sub flex items-center justify-between gap-2">
-                <button type="button" data-action="rte-trigger-image-upload" class="text-[11px] font-semibold text-sec cursor-pointer px-2.5 py-1.5 rounded border border-str bg-sur inline-flex items-center gap-1.5">
-                  <span>🖼 Upload Image</span>
-                </button>
-                <input type="file" id="rte-inline-image" accept="image/*" class="hidden" />
-                <span class="text-[10px] text-mut">Ketuk gambar pada kanvas untuk mengatur posisi dan ukuran.</span>
-              </div>
-            </div>
-
             <div id="floating-rte-toolbar" onmousedown="event.preventDefault()" class="hidden fixed z-50 p-2 rounded-xl surface border-str shadow-xl space-y-1.5 max-w-[calc(100vw-24px)]">
               <div class="flex flex-wrap items-center gap-1">
                 <button type="button" data-action="rte-cmd" data-cmd="bold" class="px-2 py-1 rounded border border-str bg-pri text-xs font-bold">B</button>
