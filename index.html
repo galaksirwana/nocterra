@@ -4832,7 +4832,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
     function localDateTimeInput(value) {
       const date=new Date(value);return Number.isFinite(date.getTime())?new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16):"";
     }
-    function getNextNovelReleaseSlot(novelId) {
+    function getNextNovelReleaseSlot(novelId, chapterId = null) {
       const rule=state.novelReleaseSchedules.find(item=>String(item.novelId)===String(novelId)&&item.isActive);
       if(!rule||!rule.weekdays.length)return null;
       const offset=rule.timezone==="Asia/Makassar"?480:rule.timezone==="Asia/Jayapura"?540:420;
@@ -4841,7 +4841,8 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         const weekday=(local.getUTCDay()+ahead)%7;
         if(!rule.weekdays.includes(weekday))continue;
         const utc=Date.UTC(local.getUTCFullYear(),local.getUTCMonth(),local.getUTCDate()+ahead,parts[0],parts[1])-offset*60000;
-        if(utc>now+30000)return new Date(utc);
+        const occupied=state.releaseSchedules.some(item=>String(item.novel?.id)===String(novelId)&&String(item.chapterId)!==String(chapterId)&&!["cancelled","failed"].includes(item.status)&&Math.abs(Date.parse(item.scheduledAt)-utc)<60000);
+        if(utc>now+30000&&!occupied)return new Date(utc);
       }
       return null;
     }
@@ -7048,7 +7049,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           case "admin-schedule-next-slot": {
             const chapterId=document.getElementById("release-chapter-id")?.value||"",chapter=state.chapters.find(item=>String(item.id)===String(chapterId));
             if(!chapterId||!chapter){showToast("Pilih chapter draft terlebih dahulu.");return;}
-            const scheduledAt=getNextNovelReleaseSlot(chapter.novelId);
+            const scheduledAt=getNextNovelReleaseSlot(chapter.novelId,chapter.id);
             if(!scheduledAt){showToast("Novel ini belum memiliki jadwal mingguan aktif.");return;}
             try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Chapter dijadwalkan ke slot rilis novel berikutnya.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}
             return;
