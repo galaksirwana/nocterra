@@ -2052,6 +2052,113 @@ export default {
       }
     }
 
+    // Admin release scheduling API.
+    if (path === "/admin/release-schedules" && request.method === "GET") {
+      const auth = await requireAdmin(request, env);
+      if (auth.error) return withCors(auth.error, headers);
+      try {
+        const rows = await readRows(env, "chapter_release_schedules",
+          "select=id,chapter_id,scheduled_at,status,attempts,last_error,published_at,chapters(id,novel_id,number,title,is_draft,novels(id,title,custom_cover))&order=scheduled_at.asc&limit=1000");
+        const schedules = rows.filter(row => row.chapters).map(row => {
+          const c = row.chapters, n = c.novels || null;
+          return { id: row.id, chapterId: row.chapter_id, scheduledAt: row.scheduled_at,
+            status: row.status || "pending", timezone: "Asia/Jakarta", attempts: Number(row.attempts || 0),
+            lastError: row.last_error || "", publishedAt: row.published_at || null,
+            chapter: { id: c.id, novelId: c.novel_id, number: Number(c.number || 1), title: c.title || "" },
+            novel: n ? { id: n.id, title: n.title || "Unknown Realm", customCover: n.custom_cover || "" } : null };
+        });
+        const rules = await readRows(env, "novel_release_schedules",
+          "select=novel_id,weekdays,release_time,timezone,is_active,novels(id,title)&order=updated_at.desc&limit=1000");
+        const novelSchedules = rules.map(r => ({ novelId: r.novel_id,
+          weekdays: Array.isArray(r.weekdays) ? r.weekdays.map(Number) : [],
+          releaseTime: String(r.release_time || "08:00").slice(0, 5), timezone: r.timezone || "Asia/Jakarta",
+          isActive: r.is_active === true, novel: r.novels ? { id: r.novels.id, title: r.novels.title || "Novel" } : null }));
+        return json({ schedules, novelSchedules }, 200, headers);
+      } catch (error) { return json({ error: "Gagal memuat jadwal admin.", detail: String(error.message || "") }, 502, headers); }
+    }
+
+    if (path === "/admin/release-schedules" && request.method === "POST") {
+      const auth = await requireAdmin(request, env);
+      if (auth.error) return withCors(auth.error, headers);
+      try {
+        const body = await request.json().catch(() => null), chapterId = String(body?.chapterId || "").trim();
+        const scheduledAt = new Date(body?.scheduledAt || "");
+        if (!chapterId || !Number.isFinite(scheduledAt.getTime())) return json({ error: "Chapter dan waktu rilis wajib valid." }, 400, headers);
+        if (scheduledAt.getTime() <= Date.now()) return json({ error: "Waktu rilis harus di masa depan." }, 400, headers);
+        const chapters = await readRows(env, "chapters", `id=eq.${encodeURIComponent(chapterId)}&select=id,novel_id,is_draft&limit=1`);
+        if (!chapters.length || chapters[0].is_draft !== true) return json({ error: "Hanya chapter draft yang dapat dijadwalkan." }, 400, headers);
+        const existing = await readRows(env, "chapter_release_schedules", `chapter_id=eq.${encodeURIComponent(chapterId)}&status=in.(pending,processing)&select=id&limit=1`);
+        if (existing.length) return json({ error: "Chapter ini sudah ada di antrean aktif." }, 409, headers);
+        const rows = await writeRow(env, "chapter_release_schedules", "POST", { chapter_id: chapterId, scheduled_at: scheduledAt.toISOString(), status: "pending" });
+        return json({ scheduleId: rows[0]?.id || null }, 201, headers);
+      } catch (error) { return json({ error: "Gagal menjadwalkan chapter.", detail: String(error.message || "") }, 502, headers); }
+    }
+
+    if (path.startsWith("/admin/release-schedules/") && ["PATCH", "DELETE"].includes(request.method)) {
+      const auth = await requireAdmin(request, env);
+      if (auth.error) return withCors(auth.error, headers);
+      const id = decodeURIComponent(path.slice("/admin/release-schedules/".length));
+      if (!id || id.includes("/")) return json({ error: "ID jadwal tidak valid." }, 400, headers);
+      try {
+        if (request.method === "DELETE") {
+          const res = await supabaseRequest(env, `/rest/v1/chapter_release_schedules?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+          if (!res.ok) throw new Error(`schedule_delete_${res.status}`);
+          return json({ success: true }, 200, headers);
+        }
+        const body = await request.json().catch(() => null), patch = {};
+        if (Object.hasOwn(body || {}, "scheduledAt")) {
+          const date = new Date(body.scheduledAt);
+          if (!Number.isFinite(date.getTime()) || date.getTime() <= Date.now()) return json({ error: "Waktu rilis harus valid dan di masa depan." }, 400, headers);
+          patch.scheduled_at = date.toISOString();
+        }
+        if (Object.hasOwn(body || {}, "status")) {
+          const status = String(body.status || "");
+          if (!["pending", "delayed", "cancelled"].includes(status)) return json({ error: "Status jadwal tidak valid." }, 400, headers);
+          patch.status = status;
+        }
+        if (!Object.keys(patch).length) return json({ error: "Tidak ada perubahan jadwal." }, 400, headers);
+        const res = await supabaseRequest(env, `/rest/v1/chapter_release_schedules?id=eq.${encodeURIComponent(id)}`, {
+          method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify(patch) });
+        const raw = await res.text();
+        if (!res.ok) throw new Error(`schedule_update_${res.status}: ${raw.slice(0, 250)}`);
+        const rows = raw ? JSON.parse(raw) : [];
+        return rows.length ? json({ success: true }, 200, headers) : json({ error: "Jadwal tidak ditemukan." }, 404, headers);
+      } catch (error) { return json({ error: "Gagal memperbarui jadwal.", detail: String(error.message || "") }, 502, headers); }
+    }
+
+    if (path === "/admin/novel-release-schedules" && request.method === "POST") {
+      const auth = await requireAdmin(request, env);
+      if (auth.error) return withCors(auth.error, headers);
+      try {
+        const body = await request.json().catch(() => null), novelId = String(body?.novelId || "").trim();
+        const weekdays = Array.isArray(body?.weekdays) ? [...new Set(body.weekdays.map(Number))] : [];
+        const releaseTime = String(body?.releaseTime || ""), timezone = String(body?.timezone || "Asia/Jakarta");
+        if (!novelId || !weekdays.length || weekdays.some(d => !Number.isInteger(d) || d < 0 || d > 6) ||
+            !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(releaseTime) ||
+            !["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"].includes(timezone))
+          return json({ error: "Novel, hari, jam, atau zona waktu tidak valid." }, 400, headers);
+        const novels = await readRows(env, "novels", `id=eq.${encodeURIComponent(novelId)}&select=id,is_draft&limit=1`);
+        if (!novels.length || novels[0].is_draft === true) return json({ error: "Novel tidak ditemukan atau masih draft." }, 404, headers);
+        const rows = await writeRow(env, "novel_release_schedules", "POST",
+          { novel_id: novelId, weekdays, release_time: releaseTime, timezone, is_active: true });
+        return json({ success: true, novelId: rows[0]?.novel_id || novelId }, 201, headers);
+      } catch (error) {
+        if (String(error.message || "").includes("23505")) return json({ error: "Novel ini sudah memiliki jadwal mingguan." }, 409, headers);
+        return json({ error: "Gagal menyimpan jadwal mingguan.", detail: String(error.message || "") }, 502, headers);
+      }
+    }
+
+    if (path.startsWith("/admin/novel-release-schedules/") && request.method === "DELETE") {
+      const auth = await requireAdmin(request, env);
+      if (auth.error) return withCors(auth.error, headers);
+      const novelId = decodeURIComponent(path.slice("/admin/novel-release-schedules/".length));
+      try {
+        const res = await supabaseRequest(env, `/rest/v1/novel_release_schedules?novel_id=eq.${encodeURIComponent(novelId)}`, { method: "DELETE" });
+        if (!res.ok) throw new Error(`novel_schedule_delete_${res.status}`);
+        return json({ success: true }, 200, headers);
+      } catch (error) { return json({ error: "Gagal menghapus jadwal mingguan.", detail: String(error.message || "") }, 502, headers); }
+    }
+
     // Public release calendar used by the homepage and Release Schedule page.
     if (path === "/release-schedule" && request.method === "GET") {
       try {
