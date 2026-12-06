@@ -1431,11 +1431,41 @@ footer { background:transparent !important; }
       return plainText.length > 0;
     }
 
-    function paragraphsToEditorHtml(paragraphs) {
+    function paragraphsToEditorHtml(paragraphs, novelId = null) {
       if (!Array.isArray(paragraphs) || paragraphs.length === 0) {
         return `<div data-noct-paragraph-id="p_empty_editor"><br/></div>`;
       }
-      return paragraphs.map((p, index) => {
+
+      const importedNovelIds = new Set(["nov_1796168730017", "nov_1796281171377"]);
+      const normalizeImportedBlocks = importedNovelIds.has(String(novelId));
+      let editorBlocks = paragraphs.map((p, index) => {
+        const raw = (p && typeof p.html === "string") ? p.html : "";
+        const paragraphId = String(p?.id || `p_legacy_${index}_${Date.now()}`);
+        if (!normalizeImportedBlocks || !raw.trim()) return { id: paragraphId, html: raw };
+
+        const template = document.createElement("template");
+        template.innerHTML = raw;
+        const nestedParagraphs = template.content.querySelectorAll("p");
+        if (nestedParagraphs.length <= 1) return { id: paragraphId, html: raw };
+
+        return Array.from(nestedParagraphs).map((paragraph, paragraphIndex) => ({
+          id: paragraphIndex === 0 ? paragraphId : `${paragraphId}__${paragraphIndex}`,
+          html: paragraph.outerHTML
+        }));
+      }).flat();
+
+      // Match the reader's imported-novel spacing: add one editable blank block
+      // between paragraphs only when the chapter has no explicit blank blocks.
+      if (normalizeImportedBlocks && editorBlocks.length > 1 && !editorBlocks.some(block => !blockHasMeaningfulContent(block.html))) {
+        const spacedBlocks = [];
+        editorBlocks.forEach((block, index) => {
+          if (index > 0) spacedBlocks.push({ id: `${block.id}__spacing`, html: "" });
+          spacedBlocks.push(block);
+        });
+        editorBlocks = spacedBlocks;
+      }
+
+      return editorBlocks.map((p, index) => {
         const paragraphId = String(p?.id || `p_legacy_${index}_${Date.now()}`);
         const raw = (p && typeof p.html === "string") ? p.html : "";
         const trimmed = raw.trim();
@@ -4708,7 +4738,7 @@ footer { background:transparent !important; }
           title: editingChapter?.title || "",
           category: editingChapter?.category || "None",
           bodyHtml: editingChapter
-            ? paragraphsToEditorHtml(editingChapter.paragraphs)
+            ? paragraphsToEditorHtml(editingChapter.paragraphs, editingChapter.novelId)
             : `<div>Tuliskan naskah terjemahan bab di sini. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
           translatorNote: editingChapter?.translatorNote || ""
         };
@@ -7247,7 +7277,7 @@ footer { background:transparent !important; }
                 number: ch.number,
                 title: ch.title || "",
                 category: ch.category || "None",
-                bodyHtml: paragraphsToEditorHtml(ch.paragraphs),
+                bodyHtml: paragraphsToEditorHtml(ch.paragraphs, ch.novelId),
                 translatorNote: ch.translatorNote || ""
               };
               render();
