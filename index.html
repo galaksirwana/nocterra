@@ -7236,7 +7236,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             clearSelectedEditorImage();
             state.adminSubTab = actionEl.getAttribute("data-subtab");
             if (state.adminSubTab === "schedule") {
-              loadLibraryFromServer().then(() => loadReleaseScheduleData(true)).then(() => render()).catch(error => showToast(error.message || "Gagal memuat Release Schedule."));
+              loadReleaseScheduleData(true).then(() => render()).catch(error => showToast(error.message || "Gagal memuat jadwal rilis."));
               return;
             }
             if (state.adminSubTab === "stats") {
@@ -7244,7 +7244,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               return;
             }
             if (state.adminSubTab === "realms") {
-              loadLibraryFromServer().then(() => render()).catch(error => showToast(error.message || "Failed to load Upcoming Realms."));
+              render();
               return;
             }
             saveState();
@@ -8294,6 +8294,16 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           console.warn("NOCTERRA leaderboard load:", error);
         })
       ];
+      // The first library request is intentionally public so guests are not blocked
+      // by auth initialization. Re-fetch once with the verified admin session so
+      // draft novels and chapters are included after a hard refresh.
+      if (currentServerIsAdmin && currentAuthSession?.access_token) {
+        backgroundLoads.push(
+          loadLibraryFromServer().then(() => loadReleaseScheduleData(true)).catch(error => {
+            console.warn("NOCTERRA admin library load:", error);
+          })
+        );
+      }
       await Promise.all(backgroundLoads);
 
       if (state.user.isRegistered) {
