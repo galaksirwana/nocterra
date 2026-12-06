@@ -9,7 +9,7 @@
       const escapeHtml = context.escapeHtml;
       const localDateTimeInput = context.localDateTimeInput;
 
-      const novels=state.novels.filter(n=>!n.isDraft),registeredIds=new Set(state.novelReleaseSchedules.map(r=>String(r.novelId))),availableNovels=novels.filter(n=>!registeredIds.has(String(n.id))),drafts=state.chapters.filter(c=>c.isDraft&&novels.some(n=>String(n.id)===String(c.novelId))),days=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+      const novels=state.novels.filter(n=>!n.isDraft),allNovelIds=new Set(state.novels.map(n=>String(n.id))),registeredIds=new Set(state.novelReleaseSchedules.map(r=>String(r.novelId))),availableNovels=novels.filter(n=>!registeredIds.has(String(n.id))),drafts=state.chapters.filter(c=>c.isDraft&&allNovelIds.has(String(c.novelId))),days=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
       return `<section class="space-y-4">
         <div class="p-4 rounded-xl surface space-y-1"><div class="home-kicker">PUBLIKASI OTOMATIS</div><h2 class="font-literary text-xl font-bold">Kendali Jadwal Rilis</h2><p class="text-xs text-sec">Atur jadwal rutin dan antrean bab. Cloudflare akan menerbitkan bab secara otomatis meskipun dasbor ditutup.</p><div class="text-[10px] text-acc pt-1">● Pemicu Cron · setiap menit</div></div>
         <div class="p-4 rounded-xl surface space-y-3"><h3 class="text-sm font-bold">Jadwal Mingguan Novel</h3>
