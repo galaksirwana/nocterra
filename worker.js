@@ -618,18 +618,27 @@ async function processScheduledReleases(env, now = new Date()) {
 
   for (const rule of claimedRules) {
     const drafts = await readRows(env, "chapters",
-      `novel_id=eq.${encodeURIComponent(rule.novel_id)}&is_draft=eq.true&select=id&order=number.asc,created_at.asc&limit=1`);
+      `novel_id=eq.${encodeURIComponent(rule.novel_id)}&is_draft=eq.true&select=id&order=number.asc,created_at.asc&limit=100`);
     if (!drafts.length) continue;
-    try {
-      await writeRow(env, "chapter_release_schedules", "POST", {
-        chapter_id: drafts[0].id,
-        scheduled_at: nowIso,
-        status: "pending"
-      });
-    } catch (error) {
-      // A chapter with any existing schedule is protected by the unique chapter_id index.
-      if (!String(error.message || "").includes("23505")) throw error;
-    }
+    const chapterIds = drafts.map(row => String(row.id));
+    const existing = await readRows(env, "chapter_release_schedules",
+      `chapter_id=in.(${chapterIds.map(id => encodeURIComponent(id)).join(",")})&select=chapter_id&limit=100`);
+    const alreadyScheduled = new Set(existing.map(row => String(row.chapter_id)));
+    const nextDraft = drafts.find(row => !alreadyScheduled.has(String(row.id)));
+    if (!nextDraft) continue;
+    await writeRow(env, "chapter_release_schedules", "POST", {
+      chapter_id: nextDraft.id,
+      scheduled_at: nowIso,
+      status: "pending"
+    });
+  }
+
+  const stale = await readRows(env, "chapter_release_schedules",
+    `select=id&status=eq.processing&started_at=lt.${encodeURIComponent(new Date(now.getTime() - 5 * 60 * 1000).toISOString())}&limit=25`);
+  for (const item of stale) {
+    await updateReleaseSchedule(env, item.id, "processing", {
+      status: "pending", started_at: null, last_error: "Proses sebelumnya terhenti; jadwal dimasukkan kembali ke antrean."
+    });
   }
 
   const due = await readRows(env, "chapter_release_schedules",
