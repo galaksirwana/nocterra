@@ -1134,9 +1134,11 @@ export default {
         }
 
         let authorized = false;
+        let adminAccess = false;
         const authUser = request.headers.get("Authorization") ? await authenticate(request, env) : null;
         if (authUser) {
-          if (await isAdmin(env, authUser.id)) {
+          adminAccess = await isAdmin(env, authUser.id);
+          if (adminAccess) {
             authorized = true;
           } else {
             const member = await findMember(env, authUser.id);
@@ -1150,7 +1152,7 @@ export default {
           `id=eq.${encodeURIComponent(chapterId)}&select=id,novel_id,number,title,category,publish_date,published_at,is_draft,appreciations,translator_note,paragraphs&limit=1`
         );
         const chapterRow = chapterRows[0];
-        if (!chapterRow || chapterRow.is_draft === true) {
+        if (!chapterRow || (chapterRow.is_draft === true && !adminAccess)) {
           return json({ error: "Chapter tidak ditemukan atau belum diterbitkan." }, 404, headers);
         }
 
@@ -1316,7 +1318,7 @@ export default {
         const upcomingRows = await readRows(env, "upcoming_realms", "select=id,title,description,image,status,created_at,updated_at&order=created_at.asc").catch(() => []);
         return json({
           novels: novelRows.map(mapNovel),
-          chapters: chapterRows.map(row => mapChapter(row, admin)),
+          chapters: chapterRows.map(row => mapChapter(row, false)),
           upcomingRealms: upcomingRows.map(row => ({ id: row.id, title: row.title, description: row.description || "", image: row.image || "", status: row.status || "Coming Soon", createdAt: row.created_at || null, updatedAt: row.updated_at || null }))
         }, 200, headers);
       } catch (error) {
