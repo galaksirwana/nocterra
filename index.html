@@ -4270,7 +4270,9 @@ footer { background:transparent !important; }
           <div class="space-y-3">
             ${filteredNovels.length === 0 ? `<div class="p-6 rounded-xl surface text-center space-y-2"><div class="font-literary text-lg font-bold">No Realms Found</div><p class="text-xs text-sec leading-relaxed">Tidak ada Realm yang cocok dengan pencarian atau filter yang dipilih.</p><button type="button" data-action="reset-catalog-filters" class="mt-1 px-3 py-1.5 rounded-lg border border-str bg-pri text-xs font-semibold">Show All Realms</button></div>` : ""}
             ${filteredNovels.map(novel => {
-              const chapCount = state.chapters.filter(c => c.novelId === novel.id && !c.isDraft).length;
+              const publishedChapters = getSortedChaptersForNovel(novel.id, false);
+              const chapCount = publishedChapters.length;
+              const latestChapter = publishedChapters[publishedChapters.length - 1] || null;
               const hasUnreadAnn = (novel.announcements || []).some(a => a.unread);
               return `
                 <div data-action="open-novel" data-novel-id="${novel.id}" class="p-3.5 rounded-xl surface flex gap-3.5 cursor-pointer hover:bg-ele transition-colors">
@@ -4279,7 +4281,7 @@ footer { background:transparent !important; }
                     <div class="flex items-center justify-between gap-2"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-acc-soft text-acc">${escapeHtml(novel.status || "Realm")}</span>${hasUnreadAnn ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold" style="color:var(--danger);">NEW UPDATE</span>` : ""}</div>
                     <div class="realm-novel-mark mt-1">${escapeHtml(getNovelRealmMark(novel))}</div><h2 class="font-literary text-lg font-bold leading-snug mt-1 line-clamp-2">${escapeHtml(novel.title)}</h2><p class="text-xs text-sec mt-0.5">Penulis: ${escapeHtml(novel.author)}</p>
                     <div class="flex flex-wrap gap-1 mt-1.5">${(novel.categories || []).slice(0,3).map(cat => `<span class="px-1.5 py-0.5 rounded bg-ele border border-sub text-[9px] text-sec">${escapeHtml(cat)}</span>`).join("")}</div>
-                  </div><div class="pt-2 mt-2 border-t border-sub flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-mut"><span>${chapCount} Chapters</span><span class="inline-flex items-center gap-1" title="Total kali dibaca, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>${getNovelTotalActivity(novel.id).toLocaleString("id-ID")} Reads</span></div></div>
+                  </div><div class="pt-2 mt-2 border-t border-sub flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-mut"><span>${chapCount} Chapters</span><span>${latestChapter ? `Latest: Chapter ${escapeHtml(String(latestChapter.number))}` : "No published chapter"}</span><span class="inline-flex items-center gap-1" title="Total kali dibaca, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>${getNovelTotalActivity(novel.id).toLocaleString("id-ID")} Reads</span></div></div>
                 </div>`;
             }).join("")}
           </div>
@@ -7250,19 +7252,19 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             if (state.adminSubTab === "novels") captureCurrentNovelEditorFields();
             clearSelectedEditorImage();
             state.adminSubTab = actionEl.getAttribute("data-subtab");
+            saveState();
             if (state.adminSubTab === "schedule") {
-              loadReleaseScheduleData(true).then(() => render()).catch(error => showToast(error.message || "Gagal memuat jadwal rilis."));
+              render();
+              loadReleaseScheduleData(true).then(() => render()).catch(error => {
+                render();
+                showToast(error.message || "Gagal memuat jadwal rilis.");
+              });
               return;
             }
             if (state.adminSubTab === "stats") {
               loadAdminStats();
               return;
             }
-            if (state.adminSubTab === "realms") {
-              render();
-              return;
-            }
-            saveState();
             render();
             return;
           case "admin-delete-novel-release-rule": {
