@@ -1,0 +1,79 @@
+/* NOCTERRA Design System — Phase 1 foundation
+   Semantic aliases intentionally reference the existing theme variables so
+   the current dark/frost theme switching and feature styles remain intact. */
+:root {
+  --noct-bg: var(--bg-primary, #09090D);
+  --noct-surface: var(--bg-surface, #111117);
+  --noct-elevated: var(--bg-elevated, #191720);
+  --noct-border: var(--border-subtle, #302633);
+  --noct-border-strong: var(--border-strong, #765A2A);
+  --noct-text: var(--text-primary, #F0EDF4);
+  --noct-text-secondary: var(--text-secondary, #C4BDCA);
+  --noct-text-muted: var(--text-muted, #918997);
+  --noct-accent: var(--accent-primary, #D0A843);
+  --noct-accent-contrast: var(--accent-contrast, #100D08);
+  --noct-accent-soft: var(--accent-soft, #302514);
+
+  --noct-font-display: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  --noct-font-reading: var(--font-body-serif, 'Lora', Georgia, serif);
+  --noct-font-ui: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  --noct-font-mono: var(--font-mono, 'JetBrains Mono', monospace);
+
+  --noct-text-xs: 0.6875rem;
+  --noct-text-sm: 0.8125rem;
+  --noct-text-base: 0.9375rem;
+  --noct-text-lg: 1.0625rem;
+  --noct-text-xl: 1.25rem;
+  --noct-text-2xl: 1.5rem;
+  --noct-text-3xl: clamp(1.75rem, 3vw, 2.25rem);
+  --noct-text-display: clamp(2.25rem, 5vw, 3.25rem);
+
+  --noct-space-1: 0.25rem;
+  --noct-space-2: 0.5rem;
+  --noct-space-3: 0.75rem;
+  --noct-space-4: 1rem;
+  --noct-space-5: 1.25rem;
+  --noct-space-6: 1.5rem;
+  --noct-space-8: 2rem;
+  --noct-space-10: 2.5rem;
+  --noct-space-12: 3rem;
+
+  --noct-radius-sm: 0.5rem;
+  --noct-radius-md: 0.875rem;
+  --noct-radius-lg: 1.25rem;
+  --noct-radius-xl: 1.5rem;
+  --noct-radius-pill: 999px;
+
+  --noct-shadow-card: 0 8px 28px rgba(0, 0, 0, 0.16);
+  --noct-shadow-overlay: 0 18px 52px rgba(0, 0, 0, 0.28);
+  --noct-motion-fast: 140ms ease;
+  --noct-motion-standard: 220ms ease;
+}
+
+/* Shared foundations only: avoid broad component overrides in this pass. */
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--noct-accent);
+  outline-offset: 3px;
+}
+
+:where(img) {
+  height: auto;
+}
+
+::selection {
+  color: var(--noct-accent-contrast);
+  background: var(--noct-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(*, *::before, *::after) {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
