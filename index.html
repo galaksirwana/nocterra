@@ -1472,6 +1472,18 @@ footer { background:transparent !important; }
       });
 
       const childNodes = Array.from(clone.childNodes);
+      const usedParagraphIds = new Set();
+      const makeUniqueParagraphId = (candidate, index) => {
+        let id = String(candidate || `p_${Date.now()}_${index}`);
+        if (usedParagraphIds.has(id)) {
+          const base = id;
+          let suffix = 1;
+          while (usedParagraphIds.has(`${base}_${suffix}`)) suffix++;
+          id = `${base}_${suffix}`;
+        }
+        usedParagraphIds.add(id);
+        return id;
+      };
       childNodes.forEach((node, idx) => {
         if (node.nodeType === Node.ELEMENT_NODE) {
           const tag = node.tagName.toUpperCase();
@@ -1508,7 +1520,7 @@ footer { background:transparent !important; }
             blockHtml = node.outerHTML;
           }
           paragraphs.push({
-            id: existingParagraphId || ("p_" + Date.now() + "_" + idx),
+            id: makeUniqueParagraphId(existingParagraphId, idx),
             html: blockHtml
           });
         } else if (node.nodeType === Node.TEXT_NODE) {
