@@ -592,6 +592,97 @@ async function sha256Hex(value) {
   return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
+
+async function updateReleaseSchedule(env, id, expectedStatus, patch) {
+  const response = await supabaseRequest(env,
+    `/rest/v1/chapter_release_schedules?id=eq.${encodeURIComponent(id)}&status=eq.${encodeURIComponent(expectedStatus)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+      body: JSON.stringify(patch)
+    });
+  const raw = await response.text();
+  if (!response.ok) throw new Error(`release_schedule_update_${response.status}: ${raw.slice(0, 300)}`);
+  return raw ? JSON.parse(raw) : [];
+}
+
+async function processScheduledReleases(env, now = new Date()) {
+  const nowIso = now.toISOString();
+  const claimedRulesResponse = await supabaseRequest(env, "/rest/v1/rpc/nocterra_claim_due_novel_release_schedules", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ p_now: nowIso })
+  });
+  const claimedRulesText = await claimedRulesResponse.text();
+  if (!claimedRulesResponse.ok) throw new Error(`weekly_release_claim_${claimedRulesResponse.status}: ${claimedRulesText.slice(0, 300)}`);
+  const claimedRules = claimedRulesText ? JSON.parse(claimedRulesText) : [];
+
+  for (const rule of claimedRules) {
+    const drafts = await readRows(env, "chapters",
+      `novel_id=eq.${encodeURIComponent(rule.novel_id)}&is_draft=eq.true&select=id&order=number.asc,created_at.asc&limit=1`);
+    if (!drafts.length) continue;
+    try {
+      await writeRow(env, "chapter_release_schedules", "POST", {
+        chapter_id: drafts[0].id,
+        scheduled_at: nowIso,
+        status: "pending"
+      });
+    } catch (error) {
+      // A chapter with any existing schedule is protected by the unique chapter_id index.
+      if (!String(error.message || "").includes("23505")) throw error;
+    }
+  }
+
+  const due = await readRows(env, "chapter_release_schedules",
+    `select=id,chapter_id,scheduled_at,attempts&status=eq.pending&scheduled_at=lte.${encodeURIComponent(nowIso)}&order=scheduled_at.asc&limit=25`);
+  let published = 0, failed = 0;
+  for (const item of due) {
+    const attempts = Number(item.attempts || 0) + 1;
+    const claimed = await updateReleaseSchedule(env, item.id, "pending", {
+      status: "processing", attempts, started_at: nowIso, last_error: null
+    });
+    if (!claimed.length) continue;
+
+    try {
+      const chapters = await readRows(env, "chapters",
+        `id=eq.${encodeURIComponent(item.chapter_id)}&select=id,novel_id,title,is_draft&limit=1`);
+      const chapter = chapters[0];
+      if (!chapter) throw new Error("Bab tidak ditemukan.");
+      if (chapter.is_draft === true) {
+        const publishDate = now.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+        const updated = await supabaseRequest(env, `/rest/v1/chapters?id=eq.${encodeURIComponent(chapter.id)}&is_draft=eq.true`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+          body: JSON.stringify({ is_draft: false, published_at: nowIso, publish_date: publishDate })
+        });
+        const raw = await updated.text();
+        if (!updated.ok) throw new Error(`chapter_publish_${updated.status}: ${raw.slice(0, 300)}`);
+        const rows = raw ? JSON.parse(raw) : [];
+        if (!rows.length) throw new Error("Status bab berubah saat proses publikasi.");
+        const novels = await readRows(env, "novels", `id=eq.${encodeURIComponent(chapter.novel_id)}&select=id,title&limit=1`).catch(() => []);
+        await createPublicNotification(env, {
+          type: "release",
+          title: `Bab Baru: ${novels[0]?.title || "Novel"}`,
+          body: `${chapter.title || "Bab baru"} telah diterbitkan.`,
+          novelId: chapter.novel_id,
+          chapterId: chapter.id
+        });
+      }
+      const completed = await updateReleaseSchedule(env, item.id, "processing", {
+        status: "published", published_at: nowIso, last_error: null
+      });
+      if (completed.length) published++;
+    } catch (error) {
+      const message = String(error?.message || error).slice(0, 1000);
+      const nextStatus = attempts >= 5 ? "failed" : "pending";
+      await updateReleaseSchedule(env, item.id, "processing", {
+        status: nextStatus, started_at: null, last_error: message
+      }).catch(() => {});
+      failed++;
+    }
+  }
+  return { claimedWeeklyRules: claimedRules.length, checked: due.length, published, failed };
+}
+
 export default {
   async fetch(request, env) {
     const headers = corsHeaders(request);
@@ -1019,22 +1110,77 @@ export default {
       }
     }
 
+    if (path === "/novel-read-events" && request.method === "POST") {
+      try {
+        const parsed = await readJsonWithLimit(request, 8192);
+        if (parsed.error) return json({ error: parsed.error }, 413, headers);
+        const body = parsed.body && typeof parsed.body === "object" && !Array.isArray(parsed.body) ? parsed.body : {};
+        const novelId = String(body.novelId || "").trim();
+        const eventType = String(body.eventType || "");
+        const chapterId = body.chapterId ? String(body.chapterId).trim() : null;
+        const sessionKey = String(body.sessionKey || "").trim();
+        if (!novelId || novelId.length > 160 || !["visit", "read"].includes(eventType) ||
+            !/^[a-f0-9]{36,128}$/i.test(sessionKey) || (eventType === "read" && !chapterId)) {
+          return json({ error: "Data aktivitas baca tidak valid." }, 400, headers);
+        }
+
+        const novels = await readRows(env, "novels",
+          `id=eq.${encodeURIComponent(novelId)}&select=id,is_draft&limit=1`);
+        if (!novels.length || novels[0].is_draft === true) return json({ error: "Novel tidak ditemukan." }, 404, headers);
+        if (chapterId) {
+          const chapters = await readRows(env, "chapters",
+            `id=eq.${encodeURIComponent(chapterId)}&novel_id=eq.${encodeURIComponent(novelId)}&select=id,is_draft&limit=1`);
+          if (!chapters.length || chapters[0].is_draft === true) return json({ error: "Bab tidak ditemukan." }, 404, headers);
+        }
+
+        let userId = null;
+        if (request.headers.get("Authorization")) {
+          const user = await authenticate(request, env);
+          if (!user) return json({ error: "Sesi login tidak valid." }, 401, headers);
+          userId = user.id;
+        }
+        const identity = userId ? `user:${userId}` : `session:${sessionKey}`;
+        const dedupeKey = await sha256Hex([eventType, novelId, chapterId || "", identity].join("|"));
+        const response = await supabaseRequest(env,
+          "/rest/v1/novel_read_events?on_conflict=dedupe_key", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Prefer: "resolution=ignore-duplicates,return=representation"
+            },
+            body: JSON.stringify({
+              novel_id: novelId, chapter_id: chapterId, event_type: eventType,
+              session_key: sessionKey, user_id: userId, dedupe_key: dedupeKey
+            })
+          });
+        const raw = await response.text();
+        if (!response.ok) throw new Error(`novel_read_event_${response.status}: ${raw.slice(0, 300)}`);
+        const rows = raw ? JSON.parse(raw) : [];
+        return json({ success: true, recorded: rows.length > 0 }, rows.length ? 201 : 200, headers);
+      } catch (error) {
+        return json({ error: "Gagal mencatat aktivitas baca.", detail: String(error.message || "") }, 502, headers);
+      }
+    }
+
     if (path === "/novel-reader-counts" && request.method === "GET") {
       try {
-        const [chapters, reads] = await Promise.all([
-          readRowsPaged(env, "chapters", "select=id,novel_id,is_draft&is_draft=eq.false&order=id.asc"),
-          readRowsPaged(env, "member_read_chapters", "select=user_id,chapter_id&order=user_id.asc,chapter_id.asc")
-        ]);
-        const chapterToNovel = new Map(chapters.map(row => [String(row.id), String(row.novel_id)]));
-        const readersByNovel = new Map();
-        for (const row of reads) {
-          const novelId = chapterToNovel.get(String(row.chapter_id));
-          if (!novelId || !row.user_id) continue;
-          if (!readersByNovel.has(novelId)) readersByNovel.set(novelId, new Set());
-          readersByNovel.get(novelId).add(String(row.user_id));
+        const events = await readRowsPaged(env, "novel_read_events",
+          "select=novel_id,event_type,user_id,session_key&order=id.asc");
+        const counts = {};
+        for (const event of events) {
+          const id = String(event.novel_id || "");
+          if (!id) continue;
+          if (!counts[id]) counts[id] = { reads: 0, visits: 0, uniqueReaders: 0, _readers: new Set() };
+          if (event.event_type === "read") counts[id].reads++;
+          if (event.event_type === "visit") counts[id].visits++;
+          const identity = event.user_id ? `user:${event.user_id}` : (event.session_key ? `session:${event.session_key}` : "");
+          if (identity) counts[id]._readers.add(identity);
         }
-        const counts = Object.fromEntries([...readersByNovel.entries()].map(([id, readers]) => [id, readers.size]));
-        return json({ counts }, 200, { ...headers, "Cache-Control": "public, max-age=300" });
+        for (const metric of Object.values(counts)) {
+          metric.uniqueReaders = metric._readers.size;
+          delete metric._readers;
+        }
+        return json({ counts }, 200, { ...headers, "Cache-Control": "public, max-age=60" });
       } catch (error) {
         return json({ error: "Gagal memuat jumlah pembaca novel.", detail: String(error.message || "") }, 502, headers);
       }
@@ -2181,5 +2327,12 @@ export default {
     }
 
     return json({ error: "Endpoint tidak ditemukan." }, 404, headers);
+  },
+
+  async scheduled(controller, env, ctx) {
+    if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return;
+    ctx.waitUntil(processScheduledReleases(env).catch(error => {
+      console.error("NOCTERRA scheduled release processing failed:", error);
+    }));
   }
 };
