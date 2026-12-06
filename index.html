@@ -1110,7 +1110,7 @@ footer { background:transparent !important; }
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Penulisization: `Bearer ${currentAuthSession.access_token}`
+          Authorization: `Bearer ${currentAuthSession.access_token}`
         },
         body: JSON.stringify({ dataUrl, folder })
       });
@@ -1709,7 +1709,7 @@ footer { background:transparent !important; }
     async function libraryApi(path, options = {}) {
       const headers = { ...(options.body != null ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) };
       if (state.isAdminUnlocked && currentAuthSession?.access_token) {
-        headers.Penulisization = `Bearer ${currentAuthSession.access_token}`;
+        headers.Authorization = `Bearer ${currentAuthSession.access_token}`;
       }
       const response = await fetch(`${NOCTERRA_API_URL}${path}`, { ...options, headers });
       const result = await response.json().catch(() => ({}));
@@ -1719,7 +1719,7 @@ footer { background:transparent !important; }
 
     async function readerApi(path, options = {}) {
       const headers = { ...(options.body != null ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) };
-      if (currentAuthSession?.access_token) headers.Penulisization = `Bearer ${currentAuthSession.access_token}`;
+      if (currentAuthSession?.access_token) headers.Authorization = `Bearer ${currentAuthSession.access_token}`;
       const response = await fetch(`${NOCTERRA_API_URL}${path}`, { ...options, headers, credentials: "include" });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -1960,7 +1960,7 @@ footer { background:transparent !important; }
         return;
       }
       const response = await fetch(`${NOCTERRA_API_URL}/auth/me`, {
-        headers: { Penulisization: `Bearer ${currentAuthSession.access_token}` }
+        headers: { Authorization: `Bearer ${currentAuthSession.access_token}` }
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.authenticated) throw new Error(result.error || "Verifikasi akun gagal.");
@@ -1975,7 +1975,7 @@ footer { background:transparent !important; }
         state.user.readChapterIds = Array.isArray(currentServerMember.read_chapter_ids) ? currentServerMember.read_chapter_ids : [];
         state.user.readingSeconds = Math.max(0, Number(currentServerMember.reading_seconds || 0));
         try {
-          const honoursResponse = await fetch(`${NOCTERRA_API_URL}/members/honours`, { headers: { Penulisization: `Bearer ${currentAuthSession.access_token}` } });
+          const honoursResponse = await fetch(`${NOCTERRA_API_URL}/members/honours`, { headers: { Authorization: `Bearer ${currentAuthSession.access_token}` } });
           const honoursResult = await honoursResponse.json().catch(() => ({}));
           if (honoursResponse.ok && honoursResult.success) currentServerHonours = honoursResult;
           else console.warn("NOCTERRA member honours:", honoursResult.error || honoursResponse.status);
@@ -6271,7 +6271,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           try {
             const response = await fetch(`${NOCTERRA_API_URL}/members/profile`, {
               method: "POST",
-              headers: { "Content-Type": "application/json", Penulisization: `Bearer ${currentAuthSession.access_token}` },
+              headers: { "Content-Type": "application/json", Authorization: `Bearer ${currentAuthSession.access_token}` },
               body: JSON.stringify({ pen_name: name, emblem: selectedRegEmblem })
             });
             const result = await response.json().catch(() => ({}));
@@ -6298,7 +6298,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           try {
             const response = await fetch(`${NOCTERRA_API_URL}/members/profile`, {
               method: "PATCH",
-              headers: { "Content-Type": "application/json", Penulisization: `Bearer ${currentAuthSession.access_token}` },
+              headers: { "Content-Type": "application/json", Authorization: `Bearer ${currentAuthSession.access_token}` },
               body: JSON.stringify({ pen_name: name, emblem: selectedProfileeEmblem || state.user.emblem || "quill" })
             });
             const result = await response.json().catch(() => ({}));
