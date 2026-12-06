@@ -1442,6 +1442,10 @@ footer { background:transparent !important; }
 
     function blockHasMeaningfulContent(html) {
       if (!html) return false;
+      // Keep authored scene separators as real content, including graphic HRs
+      // and empty semantic divider elements from imported manuscripts.
+      if (/<hr\b/i.test(html) || /data-scene-(break|separator)/i.test(html) ||
+          /class=["'][^"']*(scene[-_ ]?(break|divider|separator)|(?:^|\\s)(divider|separator)(?:\\s|$))[^"']*["']/i.test(html)) return true;
       if (/<img\b/i.test(html)) return true;
       if (/<div\b[^>]*class=["'][^"']*(kotak-sistem|kotak-biasa)[^"']*["']/i.test(html)) return true;
       const plainText = html
@@ -1652,20 +1656,9 @@ footer { background:transparent !important; }
         }
       });
 
-      // Standardize blank-line spacing for every novel: exactly one visual
-      // blank line between content blocks, regardless of source/import format.
-      const contentBlocks = list.filter(block => {
-        const html = block && typeof block.html === "string" ? sanitizeHtml(block.html) : "";
-        return blockHasMeaningfulContent(html);
-      });
-      if (contentBlocks.length > 1) {
-        const spacedList = [];
-        contentBlocks.forEach((block, index) => {
-          if (index > 0) spacedList.push({ id: `${block.id || "chapter"}__spacing`, html: "" });
-          spacedList.push(block);
-        });
-        list.splice(0, list.length, ...spacedList);
-      }
+      // Do not manufacture or discard blank blocks here. Authored blank lines
+      // and scene separators remain intact; the reader CSS supplies the same
+      // standard paragraph gap between ordinary content blocks for every novel.
 
       const blocksHtml = list.map((p, idx) => {
         const htmlContent = (p && typeof p.html === "string") ? sanitizeHtml(p.html) : "";
