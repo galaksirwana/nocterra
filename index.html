@@ -1707,6 +1707,11 @@ footer { background:transparent !important; }
       }
     }
 
+    function getNovelTotalActivity(novelId) {
+      const metrics = state.novelReaderCounts?.[String(novelId)] || {};
+      return Number(metrics.reads || 0) + Number(metrics.visits || 0) + Number(metrics.uniqueReaders || 0);
+    }
+
     const readerContentRequests = new Set();
     async function ensureReaderChapterContent(chapterId) {
       const chapter = state.chapters.find(item => String(item.id) === String(chapterId));
@@ -3978,7 +3983,7 @@ footer { background:transparent !important; }
         return matchesQuery && matchesGenre && matchesStatus;
       });
       filteredNovels = filteredNovels.slice().sort((a, b) => {
-        if (sortMode === "popular") return Number(state.novelReaderCounts?.[String(b.id)]?.reads || 0) - Number(state.novelReaderCounts?.[String(a.id)]?.reads || 0) || getNovelLatestTimestamp(b.id) - getNovelLatestTimestamp(a.id);
+        if (sortMode === "popular") return getNovelTotalActivity(b.id) - getNovelTotalActivity(a.id) || getNovelLatestTimestamp(b.id) - getNovelLatestTimestamp(a.id);
         if (sortMode === "judul") return String(a.title || "").localeCompare(String(b.title || ""), "id");
         return getNovelLatestTimestamp(b.id) - getNovelLatestTimestamp(a.id) || String(b.title || "").localeCompare(String(a.title || ""), "id");
       });
@@ -4023,7 +4028,7 @@ footer { background:transparent !important; }
                     <div class="flex items-center justify-between gap-2"><span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-acc-soft text-acc">${escapeHtml(novel.status || "Realm")}</span>${hasUnreadAnn ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold" style="color:var(--danger);">NEW UPDATE</span>` : ""}</div>
                     <div class="realm-novel-mark mt-1">${escapeHtml(getNovelRealmMark(novel))}</div><h2 class="font-literary text-lg font-bold leading-snug mt-1 line-clamp-2">${escapeHtml(novel.title)}</h2><p class="text-xs text-sec mt-0.5">Author: ${escapeHtml(novel.author)}</p>
                     <div class="flex flex-wrap gap-1 mt-1.5">${(novel.categories || []).slice(0,3).map(cat => `<span class="px-1.5 py-0.5 rounded bg-ele border border-sub text-[9px] text-sec">${escapeHtml(cat)}</span>`).join("")}</div>
-                  </div><div class="pt-2 mt-2 border-t border-sub flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-mut"><span>${chapCount} Chapters</span><span class="inline-flex items-center gap-1" title="Total pembacaan, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>${Number(state.novelReaderCounts?.[String(novel.id)]?.reads || 0).toLocaleString("id-ID")} Reads</span><span class="inline-flex items-center gap-1" title="Total kunjungan halaman novel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>${Number(state.novelReaderCounts?.[String(novel.id)]?.visits || 0).toLocaleString("id-ID")} Visits</span><span>${Number(state.novelReaderCounts?.[String(novel.id)]?.uniqueReaders || 0).toLocaleString("id-ID")} Readers</span></div></div>
+                  </div><div class="pt-2 mt-2 border-t border-sub flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-mut"><span>${chapCount} Chapters</span><span class="inline-flex items-center gap-1" title="Total pembacaan, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>${getNovelTotalActivity(novel.id).toLocaleString("id-ID")} Reads</span></div></div>
                 </div>`;
             }).join("")}
           </div>
@@ -4081,9 +4086,7 @@ footer { background:transparent !important; }
             <div class="realm-detail-meta">
               <span>${escapeHtml(statusLabel)}</span><span class="realm-detail-meta-dot">•</span>
               <span>${allChaps.length.toLocaleString("id-ID")} Chapters</span><span class="realm-detail-meta-dot">•</span>
-              <span class="inline-flex items-center gap-1.5" role="img" aria-label="${Number(state.novelReaderCounts?.[String(novel.id)]?.reads || 0).toLocaleString("id-ID")} kali dibaca" title="Total pembacaan, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>${Number(state.novelReaderCounts?.[String(novel.id)]?.reads || 0).toLocaleString("id-ID")}</span></span>
-              <span class="text-[10px] text-mut" title="Total kunjungan halaman novel">${Number(state.novelReaderCounts?.[String(novel.id)]?.visits || 0).toLocaleString("id-ID")} visits</span>
-              <span class="text-[10px] text-mut" title="Pembaca unik terdaftar">${Number(state.novelReaderCounts?.[String(novel.id)]?.uniqueReaders || 0).toLocaleString("id-ID")} readers</span>
+              <span class="inline-flex items-center gap-1.5" role="img" aria-label="${getNovelTotalActivity(novel.id).toLocaleString("id-ID")} kali dibaca" title="Total pembacaan, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>${getNovelTotalActivity(novel.id).toLocaleString("id-ID")}</span></span>
             </div>
           </section>
 
