@@ -1070,7 +1070,7 @@ footer { background:transparent !important; }
 :root[data-noct-theme="frost"] #reader-story-article .kotak-biasa strong {
   color:#243A52 !important;
 }
-</style>
+input[name="release-weekday"]:checked + span{color:var(--accent)!important} label:has(>input[name="release-weekday"]:checked){background:rgba(190,150,65,.16)!important;border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent)}</style>
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
@@ -1923,7 +1923,8 @@ footer { background:transparent !important; }
       state.novels = Array.isArray(result.novels) ? result.novels : [];
       state.chapters = Array.isArray(result.chapters) ? result.chapters : [];
       state.upcomingRealms = Array.isArray(result.upcomingRealms) ? result.upcomingRealms : [];
-      await loadReleaseScheduleData(false).catch(error => console.warn("NOCTERRA release schedule:", error));
+      // Jadwal bukan prasyarat untuk menampilkan katalog/reader. Muat di latar belakang agar API jadwal yang lambat tidak menahan konten utama.
+      loadReleaseScheduleData(false).catch(error => console.warn("NOCTERRA release schedule:", error));
       saveState();
       return result;
     }
@@ -4854,7 +4855,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         <div class="p-4 rounded-xl surface space-y-1"><div class="home-kicker">AUTOMATED PUBLICATION</div><h2 class="font-literary text-xl font-bold">Release Schedule Control</h2><p class="text-xs text-sec">Atur jadwal rutin dan antrekan chapter. Cloudflare menerbitkan chapter otomatis meskipun dashboard ditutup.</p><div class="text-[10px] text-acc pt-1">● Cron Trigger · setiap menit</div></div>
         <div class="p-4 rounded-xl surface space-y-3"><h3 class="text-sm font-bold">Weekly Novel Schedule</h3>
           <select id="release-rule-novel" class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-xs">${novels.map(n=>`<option value="${escapeHtml(n.id)}">${escapeHtml(n.title)}</option>`).join("")}</select>
-          <div class="grid grid-cols-7 gap-1">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,i)=>`<label class="text-center rounded-lg border border-sub bg-pri py-2"><input class="sr-only" type="checkbox" name="release-weekday" value="${[1,2,3,4,5,6,0][i]}"><span class="text-[9px] font-semibold text-sec">${d}</span></label>`).join("")}</div>
+          <div class="grid grid-cols-7 gap-1">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,i)=>`<label class="relative block text-center rounded-lg border border-sub bg-pri py-2 cursor-pointer select-none transition-colors"><input class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" type="checkbox" name="release-weekday" value="${[1,2,3,4,5,6,0][i]}" aria-label="${d}"><span class="block text-[9px] font-semibold text-sec pointer-events-none">${d}</span></label>`).join("")}</div>
           <div class="grid grid-cols-2 gap-2"><label class="text-[10px] text-mut">Release Time<input id="release-rule-time" type="time" value="08:00" class="w-full mt-1 py-2.5 px-3 rounded-lg border border-str bg-pri text-xs text-pri"></label><label class="text-[10px] text-mut">Timezone<select id="release-rule-zone" class="w-full mt-1 py-2.5 px-3 rounded-lg border border-str bg-pri text-xs text-pri"><option value="Asia/Jakarta">WIB</option><option value="Asia/Makassar">WITA</option><option value="Asia/Jayapura">WIT</option></select></label></div>
           <button data-action="admin-save-novel-release-rule" class="w-full py-2.5 rounded-lg btn-accent text-xs font-bold" ${novels.length?"":"disabled"}>Save Weekly Schedule</button>
           <div class="border-t border-sub pt-2 space-y-2"><div class="text-[10px] uppercase tracking-wider text-mut font-bold">Registered Rules</div>${state.novelReleaseSchedules.length?state.novelReleaseSchedules.map(r=>`<div class="p-2.5 rounded-lg bg-pri border border-sub"><div class="text-xs font-semibold">${escapeHtml(r.novel?.title||"Novel")}</div><div class="text-[10px] text-mut">${r.weekdays.map(d=>days[d]).join(" · ")} · ${escapeHtml(r.releaseTime)} · ${r.timezone==="Asia/Jakarta"?"WIB":r.timezone==="Asia/Makassar"?"WITA":"WIT"}</div></div>`).join(""):`<p class="text-[11px] text-mut">Belum ada jadwal mingguan.</p>`}</div>
