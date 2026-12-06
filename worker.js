@@ -2052,6 +2052,27 @@ export default {
       }
     }
 
+    // Public release calendar used by the homepage and Release Schedule page.
+    if (path === "/release-schedule" && request.method === "GET") {
+      try {
+        const rows = await readRows(env, "chapter_release_schedules",
+          "select=id,chapter_id,scheduled_at,status,chapters(id,novel_id,number,title,is_draft,novels(id,title,custom_cover))&order=scheduled_at.asc&limit=1000");
+        const schedules = rows.filter(row => row.chapters && row.chapters.is_draft !== true).map(row => {
+          const chapter = row.chapters;
+          const novel = chapter.novels || null;
+          return {
+            id: row.id, chapterId: row.chapter_id, scheduledAt: row.scheduled_at,
+            status: row.status || "pending", timezone: "Asia/Jakarta",
+            chapter: { id: chapter.id, novelId: chapter.novel_id, number: Number(chapter.number || 1), title: chapter.title || "" },
+            novel: novel ? { id: novel.id, title: novel.title || "Unknown Realm", customCover: novel.custom_cover || "" } : null
+          };
+        });
+        return json({ schedules, novelSchedules: [] }, 200, headers);
+      } catch (error) {
+        return json({ error: "Gagal memuat jadwal rilis.", detail: String(error.message || "") }, 502, headers);
+      }
+    }
+
     return json({ error: "Endpoint tidak ditemukan." }, 404, headers);
   }
 };
