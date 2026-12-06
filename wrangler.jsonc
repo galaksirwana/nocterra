@@ -16,5 +16,10 @@
   "workers_dev": true,
   "vars": {
     "SUPABASE_URL": "https://ksjsfxlmmvpnfuunzsrs.supabase.co"
+  },
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
   }
 }
