@@ -3658,6 +3658,27 @@ footer { background:transparent !important; }
     function updateEditorSelectionCarousel(advance = false) {
       const carousel = document.querySelector("[data-editor-carousel]");
       if (!carousel) return;
+      if (!carousel.dataset.swipeBound) {
+        carousel.dataset.swipeBound = "true";
+        let swipeStart = null;
+        carousel.addEventListener("pointerdown", event => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          swipeStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+        });
+        carousel.addEventListener("pointerup", event => {
+          if (!swipeStart || swipeStart.pointerId !== event.pointerId) return;
+          const deltaX = event.clientX - swipeStart.x;
+          const deltaY = event.clientY - swipeStart.y;
+          swipeStart = null;
+          if (Math.abs(deltaX) < 42 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) return;
+          const slides = carousel.querySelectorAll("[data-editor-slide]");
+          if (slides.length < 2) return;
+          const current = Math.max(0, Math.min(slides.length - 1, Number(carousel.dataset.activeIndex) || 0));
+          carousel.dataset.activeIndex = String((current + (deltaX < 0 ? 1 : slides.length - 1)) % slides.length);
+          updateEditorSelectionCarousel(false);
+        });
+        carousel.addEventListener("pointercancel", () => { swipeStart = null; });
+      }
       if (advance && (carousel.matches(":hover") || carousel.contains(document.activeElement))) return;
       const slides = Array.from(carousel.querySelectorAll("[data-editor-slide]"));
       if (!slides.length) return;
