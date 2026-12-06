@@ -7920,25 +7920,39 @@ footer { background:transparent !important; }
     (async () => {
       checkScheduleReminders(null, false);
       render();
-      await initNocterraAuth();
+
+      // Public library data does not depend on authentication. Start both tasks
+      // together so Guest visitors are not blocked by Supabase session lookup.
+      const authInitPromise = initNocterraAuth();
       try {
         await loadLibraryFromServer();
         applyRouteFromUrl();
         render();
       } catch (error) { console.warn("NOCTERRA library load:", error); }
-      try {
-        await loadReaderDataFromServer();
-        if (state.user.isRegistered) await loadReadingHistoryFromServer();
-        if (currentServerIsAdmin) {
+
+      // Resolve auth before loading member/admin-specific data.
+      await authInitPromise;
+      const backgroundLoads = [
+        loadReaderDataFromServer().catch(error => {
+          console.warn("NOCTERRA reader data load:", error);
+        }),
+        loadLeaderboardFromServer().catch(error => {
+          console.warn("NOCTERRA leaderboard load:", error);
+        })
+      ];
+      await Promise.all(backgroundLoads);
+
+      if (state.user.isRegistered) {
+        try { await loadReadingHistoryFromServer(); }
+        catch (error) { console.warn("NOCTERRA reading history:", error); }
+      }
+      if (currentServerIsAdmin) {
+        try {
           await loadComplaintsFromServer();
           await loadAdminNotificationsFromServer();
-        }
-        render();
-      } catch (error) { console.warn("NOCTERRA reader data load:", error); }
-      try {
-        await loadLeaderboardFromServer();
-        render();
-      } catch (error) { console.warn("NOCTERRA leaderboard load:", error); }
+        } catch (error) { console.warn("NOCTERRA admin data load:", error); }
+      }
+      render();
       // Pulihkan setelah data halaman selesai dimuat agar tinggi konten sudah stabil.
       restorePageScroll(getSavedPageScroll());
     })();
