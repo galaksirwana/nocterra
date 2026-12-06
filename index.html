@@ -1703,7 +1703,7 @@ footer { background:transparent !important; }
     }
 
     async function libraryApi(path, options = {}) {
-      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      const headers = { ...(options.body != null ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) };
       if (state.isAdminUnlocked && currentAuthSession?.access_token) {
         headers.Authorization = `Bearer ${currentAuthSession.access_token}`;
       }
@@ -1714,7 +1714,7 @@ footer { background:transparent !important; }
     }
 
     async function readerApi(path, options = {}) {
-      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      const headers = { ...(options.body != null ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) };
       if (currentAuthSession?.access_token) headers.Authorization = `Bearer ${currentAuthSession.access_token}`;
       const response = await fetch(`${NOCTERRA_API_URL}${path}`, { ...options, headers, credentials: "include" });
       const result = await response.json().catch(() => ({}));
