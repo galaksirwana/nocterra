@@ -7970,7 +7970,8 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                     appreciations: existing?.appreciations || 0
                   })
                 });
-                if (result.chapter) {
+                if (!result.chapter) throw new Error("Server tidak mengonfirmasi penyimpanan chapter. Naskah tetap di editor; coba lagi.");
+                {
                   state.chapters = state.chapters.map(item => item.id === result.chapter.id ? result.chapter : item);
                   if (wasDraft && !isDraft) {
                     state.notifications.unshift({
@@ -8006,7 +8007,8 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                     paragraphs
                   })
                 });
-                if (result.chapter) {
+                if (!result.chapter) throw new Error("Server tidak mengonfirmasi penyimpanan chapter. Naskah tetap di editor; coba lagi.");
+                {
                   state.chapters.push(result.chapter);
                   if (!isDraft) {
                     state.notifications.unshift({
