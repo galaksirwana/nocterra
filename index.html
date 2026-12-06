@@ -7245,6 +7245,7 @@ footer { background:transparent !important; }
           case "editor-select-novel": {
             const nid = actionEl.getAttribute("data-novel-id");
             state.editorSelectedNovelId = nid;
+            saveState();
             state.editorNovelSearchQuery = "";
             state.editorChapterListPage = 1;
             state.editorChapterListQuery = "";
@@ -7280,18 +7281,35 @@ footer { background:transparent !important; }
             const cid = actionEl.getAttribute("data-chapter-id");
             const ch = state.chapters.find(c => c.id === cid);
             if (ch) {
-              state.editingChapterId = ch.id;
-              state.editorSelectedNovelId = ch.novelId;
-              clearSelectedEditorImage();
-              editorChapterDraftBuffer = {
-                loadedKey: ch.id,
-                number: ch.number,
-                title: ch.title || "",
-                category: ch.category || "None",
-                bodyHtml: paragraphsToEditorHtml(ch.paragraphs, ch.novelId),
-                translatorNote: ch.translatorNote || ""
-              };
-              render();
+              (async () => {
+                try {
+                  // /library intentionally returns chapter metadata without manuscript bodies.
+                  // Fetch the protected full chapter payload before opening it in the editor.
+                  if (ch.contentLoaded !== true || !Array.isArray(ch.paragraphs)) {
+                    const result = await readerApi(`/chapters/${encodeURIComponent(ch.id)}/content`);
+                    if (!result.chapter || !Array.isArray(result.chapter.paragraphs)) {
+                      throw new Error("Naskah chapter tidak ditemukan pada respons server.");
+                    }
+                    Object.assign(ch, result.chapter, { contentLoaded: true });
+                  }
+                  state.editingChapterId = ch.id;
+                  state.editorSelectedNovelId = ch.novelId;
+                  saveState();
+                  clearSelectedEditorImage();
+                  editorChapterDraftBuffer = {
+                    loadedKey: ch.id,
+                    number: ch.number,
+                    title: ch.title || "",
+                    category: ch.category || "None",
+                    bodyHtml: paragraphsToEditorHtml(ch.paragraphs, ch.novelId),
+                    translatorNote: ch.translatorNote || ""
+                  };
+                  render();
+                } catch (error) {
+                  console.error("Editor chapter content load:", error);
+                  showToast(error.message || "Naskah chapter gagal dimuat. Coba lagi.");
+                }
+              })();
             }
             return;
           }
