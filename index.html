@@ -1652,6 +1652,20 @@ footer { background:transparent !important; }
         }
       });
 
+      // Use the same paragraph separation for every novel. If the source has
+      // no authored blank blocks, insert one standard blank line between blocks.
+      if (list.length > 1 && !list.some(block => {
+        const html = block && typeof block.html === "string" ? sanitizeHtml(block.html) : "";
+        return !blockHasMeaningfulContent(html);
+      })) {
+        const spacedList = [];
+        list.forEach((block, index) => {
+          if (index > 0) spacedList.push({ id: `${block.id || "chapter"}__spacing`, html: "" });
+          spacedList.push(block);
+        });
+        list.splice(0, list.length, ...spacedList);
+      }
+
       const blocksHtml = list.map((p, idx) => {
         const htmlContent = (p && typeof p.html === "string") ? sanitizeHtml(p.html) : "";
         const hasContent = blockHasMeaningfulContent(htmlContent);
