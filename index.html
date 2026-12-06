@@ -2386,6 +2386,68 @@ footer { background:transparent !important; }
       }
     }
 
+    function buildEditorPasteFragment(html, plainText) {
+      const template = document.createElement("template");
+      const sourceHtml = String(html || "").trim();
+      if (sourceHtml) {
+        template.innerHTML = sourceHtml;
+        template.content.querySelectorAll("script,style,meta,link,iframe,object,embed").forEach(el => el.remove());
+        const allowedClasses = /^(kotak-sistem|kotak-biasa|box-centered-bold|hl-[\\w-]+|txt-[\\w-]+|footnote-ref|story-image-align-wrapper|story-inline-img)$/;
+        template.content.querySelectorAll("*").forEach(el => {
+          Array.from(el.attributes).forEach(attr => {
+            const name = attr.name.toLowerCase();
+            if (name.startsWith("on") || name === "contenteditable" || name === "id") {
+              el.removeAttribute(attr.name);
+              return;
+            }
+            if (name === "style") {
+              const style = el.style;
+              ["margin","margin-top","margin-right","margin-bottom","margin-left","line-height","font-size","font-family","padding","padding-top","padding-right","padding-bottom","padding-left","mso-line-height-rule","mso-margin-top-alt","mso-margin-bottom-alt"].forEach(prop => style.removeProperty(prop));
+              if (style.length) el.setAttribute("style", style.cssText);
+              else el.removeAttribute("style");
+              return;
+            }
+            if (name === "class") {
+              const kept = attr.value.split(/\\s+/).filter(cls => allowedClasses.test(cls));
+              if (kept.length) el.setAttribute("class", kept.join(" "));
+              else el.removeAttribute("class");
+              return;
+            }
+            if (name.startsWith("data-") && !["data-footnote","data-img-width","data-img-align"].includes(name)) {
+              el.removeAttribute(attr.name);
+              return;
+            }
+            if (name === "src" && el.tagName === "IMG" && !/^(https?:|data:image\\/)/i.test(attr.value)) el.removeAttribute("src");
+            if (name === "href" && !/^(https?:|mailto:|#)/i.test(attr.value)) el.removeAttribute("href");
+          });
+        });
+        // Word/Docs paragraphs often arrive with large inline margins. Convert
+        // paragraph-like roots to the same editable block structure as the editor.
+        Array.from(template.content.childNodes).forEach(node => {
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          if (/^(P|H1|H2|H3|H4|H5|H6)$/.test(node.tagName)) {
+            const block = document.createElement("div");
+            while (node.firstChild) block.appendChild(node.firstChild);
+            if (node.hasAttribute("align")) block.setAttribute("align", node.getAttribute("align"));
+            const align = node.style?.textAlign;
+            if (align) block.style.textAlign = align;
+            node.replaceWith(block);
+          }
+        });
+        if (template.content.childNodes.length) return template.content;
+      }
+      const text = String(plainText || "").replace(/\\r\\n?/g, "\\n");
+      const fragment = document.createDocumentFragment();
+      const lines = text.split("\\n");
+      lines.forEach(line => {
+        const block = document.createElement("div");
+        if (line.length) block.textContent = line;
+        else block.appendChild(document.createElement("br"));
+        fragment.appendChild(block);
+      });
+      return fragment;
+    }
+
     function restoreChapterCursorRange() {
       const canvas = document.getElementById("chapter-rte-canvas");
       if (!canvas) return null;
@@ -6408,15 +6470,36 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         rteCanvas.addEventListener("paste", (e) => {
           const sel = window.getSelection();
           if (!sel || !sel.rangeCount) return;
-          const node = sel.getRangeAt(0).commonAncestorContainer;
+          const range = sel.getRangeAt(0);
+          const node = range.commonAncestorContainer;
           const nodeEl = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
           const box = nodeEl?.closest?.(".kotak-sistem, .kotak-biasa");
-          if (!box || !rteCanvas.contains(box)) return;
+          const clipboard = e.clipboardData || window.clipboardData;
+          const plain = clipboard?.getData("text/plain") || "";
+          if (box && rteCanvas.contains(box)) {
+            e.preventDefault();
+            document.execCommand("insertText", false, plain);
+            saveChapterCursorRange();
+            captureCurrentChapterEditorFields();
+            return;
+          }
           e.preventDefault();
-          const plain = (e.clipboardData || window.clipboardData)?.getData("text/plain") || "";
-          document.execCommand("insertText", false, plain);
+          const fragment = buildEditorPasteFragment(clipboard?.getData("text/html") || "", plain);
+          const insertedNodes = Array.from(fragment.childNodes);
+          range.deleteContents();
+          range.insertNode(fragment);
+          if (insertedNodes.length) {
+            const caret = document.createRange();
+            caret.setStartAfter(insertedNodes[insertedNodes.length - 1]);
+            caret.collapse(true);
+            sel.removeAllRanges();
+            sel.addRange(caret);
+            savedChapterSelectionRange = caret.cloneRange();
+          }
+          clearSelectedEditorImage();
           saveChapterCursorRange();
           captureCurrentChapterEditorFields();
+          updateImageResizeToolbar();
         });
         rteCanvas.addEventListener("keyup", () => {
           saveChapterCursorRange();
