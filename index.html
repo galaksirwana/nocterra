@@ -1613,12 +1613,21 @@ footer { background:transparent !important; }
           }
           if (node.nodeType !== Node.ELEMENT_NODE) return;
           const tag = node.tagName.toLowerCase();
+          const marker = [
+            node.getAttribute("class") || "",
+            node.getAttribute("data-type") || "",
+            node.getAttribute("data-kind") || "",
+            node.getAttribute("aria-label") || ""
+          ].join(" ").toLowerCase();
+          const isSceneSeparator = tag === "hr" ||
+            /scene[-_ ]?(break|divider|separator)|(?:^|\\s)(divider|separator)(?:\\s|$)/.test(marker) ||
+            node.hasAttribute("data-scene-break") ||
+            node.hasAttribute("data-scene-separator");
           const hasNestedBlocks = tag === "div" && Array.from(node.children).some(child => ["div", "p"].includes(child.tagName.toLowerCase()));
-          if (hasNestedBlocks) {
+          if (hasNestedBlocks && !isSceneSeparator) {
             collectParagraphNodes(node, output);
-          } else if (["div", "p"].includes(tag)) {
-            output.push(node.outerHTML);
           } else {
+            // Keep scene separators and intentional blank blocks as authored.
             output.push(node.outerHTML);
           }
         });
