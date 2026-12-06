@@ -1074,14 +1074,15 @@ footer { background:transparent !important; }
   <link rel="stylesheet" href="/nocterra-design-system.css" />
 
 <style id="nocterra-editor-dark-text-contrast">
-/* Office/Word HTML often carries explicit black inline text colors.
-   Keep that imported text readable on the dark manuscript canvas. */
-#chapter-rte-canvas [style*="color: black"],
-#chapter-rte-canvas [style*="color:black"],
-#chapter-rte-canvas [style*="color: #000"],
-#chapter-rte-canvas [style*="color:#000"],
-#chapter-rte-canvas [style*="color: rgb(0, 0, 0)"],
-#chapter-rte-canvas [style*="color:rgb(0,0,0)"] {
+/* Manuscript foreground colors must remain legible across editor, preview,
+   and reader. Only normalize imported pure-black text in dark themes;
+   intentional semantic colors/highlights remain untouched. */
+:root:not([data-noct-theme="frost"]) :is(#chapter-rte-canvas, .story-flow-identical) :is(
+  [style*="color: black"], [style*="color:black"],
+  [style*="color: #000"], [style*="color:#000"],
+  [style*="color: rgb(0, 0, 0)"], [style*="color:rgb(0,0,0)"],
+  [style*="color: rgba(0, 0, 0, 1)"], [style*="color:rgba(0,0,0,1)"]
+) {
   color: var(--text-primary) !important;
 }
 </style>
