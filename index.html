@@ -3931,8 +3931,12 @@ footer { background:transparent !important; }
               <p class="text-[11px] text-mut">Belum ada chapter yang diterbitkan. Rilisan terbaru akan muncul di sini setelah tersedia.</p>
             </div>
           </section>`}
-          <section class="noct-panel space-y-3"><div class="flex items-center justify-between gap-2"><div><div class="home-kicker">THE NEXT ARRIVALS</div><h2 class="font-literary text-xl font-bold">Release Schedule Today</h2><p class="text-[11px] text-mut mt-1">Chapter yang akan hadir dan jadwal rilis rutin hari ini.</p></div><button data-action="nav" data-tab="release-schedule" class="shrink-0 px-3 py-2 rounded-lg border border-sub bg-sur text-[10px] font-semibold text-acc">Full Calendar →</button></div>
-          ${(()=>{const actual=state.releaseSchedules.filter(x=>releaseWeekdayInZone(x.scheduledAt,x.timezone)===releaseWeekdayInZone(Date.now(),x.timezone)&&!["cancelled","failed"].includes(x.status)),ids=new Set(actual.map(x=>String(x.novel?.id||""))),rules=state.novelReleaseSchedules.filter(x=>x.isActive&&x.weekdays.includes(releaseWeekdayInZone(Date.now(),x.timezone))&&!ids.has(String(x.novelId))),entries=[...actual.map(x=>({novel:x.novel,chapter:x.chapter,time:new Date(x.scheduledAt).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:x.timezone||"Asia/Jakarta"}),timezone:x.timezone||"Asia/Jakarta",status:x.status})),...rules.map(x=>({novel:x.novel,chapter:null,time:x.releaseTime,timezone:x.timezone,status:"pending"}))].sort((a,b)=>a.time.localeCompare(b.time)).slice(0,3);return entries.length?`<div class="space-y-2">${entries.map(x=>`<div class="flex items-center gap-3 p-2.5 rounded-lg bg-pri border border-sub"><div class="w-12 text-center"><div class="text-sm font-bold text-acc">${escapeHtml(x.time)}</div><div class="text-[8px] text-mut">LOCAL</div></div><div class="min-w-0 flex-1"><div class="text-xs font-semibold truncate">${escapeHtml(x.novel?.title||"Novel")}</div><div class="text-[10px] text-mut">${x.chapter?`Chapter ${escapeHtml(String(x.chapter.number))}`:"Next Chapter"} · ${x.status==="published"?"Released":x.status==="delayed"?"Delayed":"Scheduled"}</div></div><span class="text-acc">✦</span></div>`).join("")}</div>`:`<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Belum ada jadwal rilis yang tercatat untuk hari ini.</div>`;})()}</section>
+          <section class="noct-panel space-y-3">
+            <div class="flex items-center justify-between gap-2"><div><div class="home-kicker">THE NEXT ARRIVALS</div><h2 class="font-literary text-xl font-bold">Upcoming Releases</h2><p class="text-[11px] text-mut mt-1">Jadwal terdekat, kapan pun chapter berikutnya tiba.</p></div><button data-action="nav" data-tab="release-schedule" class="shrink-0 px-3 py-2 rounded-lg border border-sub bg-sur text-[10px] font-semibold text-acc">Full Schedule →</button></div>
+            ${(()=>{const entries=getUpcomingReleaseEntries(30).slice(0,3);if(entries.length)return `<div class="space-y-2">${entries.map(entry=>{const time=entry.scheduledAt.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:entry.timezone}),date=formatReleaseDate(entry.scheduledAt,entry.timezone,{weekday:"short",day:"numeric",month:"short"});return `<div class="flex items-center gap-3 p-2.5 rounded-lg bg-pri border border-sub"><div class="w-14 shrink-0 text-center"><div class="text-xs font-bold text-acc">${escapeHtml(date)}</div><div class="text-[10px] text-mut mt-0.5">${escapeHtml(time)} · ${entry.timezone==="Asia/Jayapura"?"WIT":entry.timezone==="Asia/Makassar"?"WITA":"WIB"}</div></div><div class="min-w-0 flex-1"><div class="text-xs font-semibold truncate">${escapeHtml(entry.novel?.title||"Novel")}</div><div class="text-[10px] text-mut">${entry.chapter?`Chapter ${escapeHtml(String(entry.chapter.number))}`:"Next Chapter"} · ${entry.status==="delayed"?"Delayed":"Scheduled"}</div></div><span class="text-acc">✦</span></div>`;}).join("")}</div>`;
+              const publishedNovelIds=new Set(state.novels.filter(n=>!n.isDraft&&isUploadedNovel(n)).map(n=>String(n.id))),recent=state.chapters.filter(ch=>!ch.isDraft&&publishedNovelIds.has(String(ch.novelId))).sort((a,b)=>(Number(b.publishedAt)||Date.parse(b.publishDate||"")||0)-(Number(a.publishedAt)||Date.parse(a.publishDate||"")||0)).slice(0,3);
+              return recent.length?`<div class="space-y-2"><div class="text-[9px] uppercase tracking-wider text-mut font-bold">RECENTLY UNSEALED · Rilisan terbaru</div>${recent.map(ch=>{const novel=state.novels.find(n=>String(n.id)===String(ch.novelId));return novel?`<div data-action="open-reader" data-chapter-id="${escapeHtml(ch.id)}" class="flex items-center gap-3 p-2.5 rounded-lg bg-pri border border-sub cursor-pointer">${renderNovelCover(novel,"w-9 h-12")}<div class="min-w-0 flex-1"><div class="text-xs font-semibold truncate">${escapeHtml(novel.title)}</div><div class="text-[10px] text-mut truncate">Chapter ${escapeHtml(String(ch.number))} · ${escapeHtml(ch.title||"Untitled Chapter")}</div></div><span class="text-acc">→</span></div>`: "";}).join("")}</div>`:`<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Belum ada jadwal berikutnya. Nantikan pembukaan chapter baru di The Grand Archive.</div>`;})()}
+          </section>
           <section class="noct-panel space-y-3" id="upcoming-realms">
             <div class="home-section-heading mb-0">
               <div>
@@ -4068,14 +4072,57 @@ footer { background:transparent !important; }
     }
 
     function renderReleaseSchedulePage() {
-      const days=[1,2,3,4,5,6,0],selected=days.includes(Number(state.selectedScheduleDay))?Number(state.selectedScheduleDay):new Date().getDay(),labels=["MON","TUE","WED","THU","FRI","SAT","SUN"],idx=days.indexOf(selected);
-      const actual=state.releaseSchedules.filter(x=>releaseWeekdayInZone(x.scheduledAt,x.timezone)===selected&&!["cancelled","failed"].includes(x.status)),ids=new Set(actual.map(x=>String(x.novel?.id||"")));
-      const rules=state.novelReleaseSchedules.filter(x=>x.isActive&&x.weekdays.includes(selected)&&!ids.has(String(x.novelId)));
-      const entries=[...actual.map(x=>({novel:x.novel,chapter:x.chapter,time:new Date(x.scheduledAt).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:x.timezone||"Asia/Jakarta"}),status:x.status})),...rules.map(x=>({novel:x.novel,chapter:null,time:x.releaseTime,status:"pending"}))].sort((a,b)=>a.time.localeCompare(b.time));
-      return `<main class="px-3 sm:px-4 pt-4 pb-24 space-y-4 flex-1 max-w-3xl mx-auto w-full"><div class="flex items-center justify-between gap-2"><div><div class="home-kicker">THE CHRONICLE OF ARRIVALS</div><h1 class="font-literary text-2xl font-bold">Release Schedule</h1><p class="text-[11px] text-mut mt-1">Jadwal rilis mingguan seluruh Realm di NOCTERRA.</p></div><span class="text-[10px] text-acc border border-sub rounded-lg px-2 py-1">WIB · WITA · WIT</span></div>
-        <div class="grid grid-cols-7 gap-1 p-1 rounded-xl border border-sub bg-sur">${days.map((d,i)=>`<button data-action="select-schedule-day" data-day="${d}" class="min-w-0 py-2.5 rounded-lg text-[9px] sm:text-[10px] font-bold ${selected===d?"btn-accent":"text-mut"}">${labels[i]}</button>`).join("")}</div>
-        <div class="flex items-center justify-between"><div><div class="text-[10px] uppercase tracking-widest text-acc font-bold">${labels[idx]}</div><h2 class="font-literary text-lg font-bold">${new Date(Date.now()-((new Date().getDay()-selected+7)%7)*86400000).toLocaleDateString("id-ID",{day:"numeric",month:"long"})}</h2></div><span class="text-[10px] text-mut">${entries.length} release slots</span></div>
-        ${entries.length?`<div class="space-y-2.5">${entries.map(x=>{const status=x.status==="published"?"Released":x.status==="delayed"?"Delayed":"Scheduled",tone=x.status==="published"?"text-emerald-400":x.status==="delayed"?"text-amber-400":"text-acc";return `<article class="p-3 rounded-xl surface border border-sub flex items-center gap-3">${x.novel?.customCover?`<img src="${escapeHtml(x.novel.customCover)}" alt="" class="w-12 h-[68px] object-cover rounded-lg border border-sub shrink-0">`:`<div class="w-12 h-[68px] rounded-lg bg-ele border border-sub flex items-center justify-center text-acc shrink-0">✧</div>`}<div class="min-w-0 flex-1"><div class="text-[10px] uppercase tracking-wider text-acc font-semibold truncate">${escapeHtml(x.novel?.title||"Unknown Realm")}</div><div class="text-sm font-semibold mt-0.5">${x.chapter?`Chapter ${escapeHtml(String(x.chapter.number))}`:"Next Chapter"}</div><div class="flex items-center gap-2 mt-1.5 text-[10px]"><span class="font-bold">${escapeHtml(x.time)}</span><span class="${tone} font-semibold">● ${status}</span></div></div>${x.status==="published"&&x.chapter?`<button data-action="open-reader" data-chapter-id="${escapeHtml(x.chapter.id)}" class="px-3 py-2 rounded-lg btn-accent text-[10px] font-bold">Read</button>`:`<button data-action="nav" data-tab="katalog" class="px-3 py-2 rounded-lg border border-sub text-[10px]">View</button>`}</article>`;}).join("")}</div>`:`<div class="p-6 rounded-xl surface border border-dashed border-sub text-center space-y-2"><div class="text-2xl text-acc">◷</div><div class="text-sm font-semibold">No Releases Scheduled</div><p class="text-[11px] text-mut">Belum ada chapter atau jadwal rutin untuk hari ini.</p></div>`}<p class="text-[10px] text-mut text-center">Publikasi otomatis berjalan di server, bukan di perangkat pembaca.</p></main>${renderFooter()}`;
+      const entries = getUpcomingReleaseEntries(30);
+      const grouped = [];
+      entries.forEach(entry => {
+        const key = new Intl.DateTimeFormat("en-CA", { timeZone: entry.timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(entry.scheduledAt);
+        let group = grouped.find(item => item.key === key);
+        if (!group) {
+          group = { key, date: entry.scheduledAt, timezone: entry.timezone, entries: [] };
+          grouped.push(group);
+        }
+        group.entries.push(entry);
+      });
+      const publishedNovelIds = new Set(state.novels.filter(n => !n.isDraft && isUploadedNovel(n)).map(n => String(n.id)));
+      const recent = state.chapters
+        .filter(chapter => !chapter.isDraft && publishedNovelIds.has(String(chapter.novelId)))
+        .sort((a, b) => (Number(b.publishedAt) || Date.parse(b.publishDate || "") || 0) - (Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0))
+        .slice(0, 3);
+
+      return `<main class="px-3 sm:px-4 pt-4 pb-24 space-y-4 flex-1 max-w-3xl mx-auto w-full">
+        <header class="space-y-1">
+          <div class="home-kicker">THE CHRONICLE OF ARRIVALS</div>
+          <div class="flex items-start justify-between gap-2">
+            <div><h1 class="font-literary text-2xl font-bold">Release Schedule</h1><p class="text-[11px] text-mut mt-1">Agenda rilis berikutnya dari seluruh Realm. Tidak ada kewajiban rilis setiap hari.</p></div>
+            <span class="text-[9px] text-acc border border-sub rounded-lg px-2 py-1 shrink-0">NEXT 30 DAYS</span>
+          </div>
+        </header>
+        <section class="p-3 rounded-xl surface border border-sub flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-ele border border-sub flex items-center justify-center text-xl text-acc">◷</div>
+          <div class="min-w-0 flex-1"><div class="text-xs font-semibold">${entries.length ? `${entries.length} upcoming release slots` : "No upcoming release planned"}</div><p class="text-[10px] text-mut mt-0.5">${entries.length ? "Jadwal ditampilkan sesuai tanggal dan zona waktu masing-masing." : "Saat jadwal baru ditetapkan, tanggalnya akan muncul di sini."}</p></div>
+        </section>
+        ${grouped.length ? grouped.map(group => `
+          <section class="space-y-2">
+            <div class="flex items-center justify-between gap-2 px-1"><h2 class="font-literary text-base font-bold capitalize">${escapeHtml(formatReleaseDate(group.date, group.timezone))}</h2><span class="text-[9px] text-mut">${group.entries.length} release${group.entries.length===1?"":"s"}</span></div>
+            <div class="space-y-2">${group.entries.map(entry => {
+              const status = entry.status === "published" ? "Released" : entry.status === "delayed" ? "Delayed" : entry.status === "processing" ? "Publishing" : "Scheduled";
+              const tone = entry.status === "published" ? "text-emerald-400" : entry.status === "delayed" ? "text-amber-400" : "text-acc";
+              const time = entry.scheduledAt.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: entry.timezone });
+              return `<article class="p-3 rounded-xl surface border border-sub flex items-center gap-3">
+                ${entry.novel?.customCover ? `<img src="${escapeHtml(entry.novel.customCover)}" alt="" class="w-11 h-[62px] object-cover rounded-lg border border-sub shrink-0">` : `<div class="w-11 h-[62px] rounded-lg bg-ele border border-sub flex items-center justify-center text-acc shrink-0">✧</div>`}
+                <div class="min-w-0 flex-1"><div class="text-[10px] uppercase tracking-wider text-acc font-semibold truncate">${escapeHtml(entry.novel?.title || "Unknown Realm")}</div><div class="text-xs font-semibold mt-0.5">${entry.chapter ? `Chapter ${escapeHtml(String(entry.chapter.number))} · ${escapeHtml(entry.chapter.title || "")}` : "Next Chapter"}</div><div class="flex items-center gap-2 mt-1.5 text-[10px]"><span class="font-bold">${escapeHtml(time)}</span><span class="text-mut">${entry.timezone==="Asia/Jayapura"?"WIT":entry.timezone==="Asia/Makassar"?"WITA":"WIB"}</span><span class="${tone} font-semibold">● ${status}</span></div></div>
+                ${entry.status==="published" && entry.chapter ? `<button data-action="open-reader" data-chapter-id="${escapeHtml(entry.chapter.id)}" class="px-3 py-2 rounded-lg btn-accent text-[10px] font-bold">Read</button>` : `<button data-action="nav" data-tab="katalog" class="px-3 py-2 rounded-lg border border-sub text-[10px]">View</button>`}
+              </article>`;
+            }).join("")}</div>
+          </section>`).join("") : `
+          <section class="p-5 rounded-xl surface border border-dashed border-sub text-center space-y-2">
+            <div class="text-2xl text-acc">⌑</div><div class="text-sm font-semibold">The Archive Is Quiet</div>
+            <p class="text-[11px] text-mut">Belum ada jadwal mendatang. Sambil menunggu chapter berikutnya, jelajahi rilisan terbaru dari Grand Archive.</p>
+          </section>
+          ${recent.length ? `<section class="space-y-2"><div class="home-kicker">RECENTLY UNSEALED</div>${recent.map(chapter => { const novel = state.novels.find(item => String(item.id) === String(chapter.novelId)); return novel ? `<article data-action="open-reader" data-chapter-id="${escapeHtml(chapter.id)}" class="p-3 rounded-xl surface border border-sub flex items-center gap-3 cursor-pointer">${renderNovelCover(novel, "w-10 h-14")}<div class="min-w-0 flex-1"><div class="text-[10px] text-acc font-semibold truncate">${escapeHtml(novel.title)}</div><div class="text-xs font-semibold truncate">${escapeHtml(chapter.title || "Untitled Chapter")}</div><div class="text-[10px] text-mut mt-1">Chapter ${escapeHtml(String(chapter.number))} · ${escapeHtml(chapter.publishedAt ? formatRelativeTime(chapter.publishedAt, chapter.publishDate) : chapter.publishDate || "Published")}</div></div><span class="text-acc">→</span></article>` : ""; }).join("")}</section>` : ""}
+        `}
+        <p class="text-[10px] text-mut text-center">Publikasi otomatis berjalan di server, bukan di perangkat pembaca.</p>
+      </main>${renderFooter()}`;
     }
 
     function renderPrivacyPage() {
@@ -4909,6 +4956,58 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       const day=new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:timezone}).format(new Date(value));
       return ({Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6})[day];
     }
+
+    function getUpcomingReleaseEntries(daysAhead = 30) {
+      const now = Date.now();
+      const entries = state.releaseSchedules
+        .filter(item => !["cancelled", "failed"].includes(item.status) && Date.parse(item.scheduledAt) > now)
+        .map(item => ({
+          novel: item.novel,
+          chapter: item.chapter,
+          scheduledAt: new Date(item.scheduledAt),
+          timezone: item.timezone || "Asia/Jakarta",
+          status: item.status || "pending",
+          source: "queue"
+        }));
+
+      // Expand recurring rules into real calendar dates; a rule is not a promise of a daily release.
+      state.novelReleaseSchedules.filter(rule => rule.isActive && Array.isArray(rule.weekdays) && rule.weekdays.length)
+        .forEach(rule => {
+          const timezone = rule.timezone || "Asia/Jakarta";
+          const offset = timezone === "Asia/Makassar" ? 480 : timezone === "Asia/Jayapura" ? 540 : 420;
+          const localNow = new Date(now + offset * 60000);
+          const [hour, minute] = String(rule.releaseTime || "08:00").split(":").map(Number);
+          for (let ahead = 0; ahead <= daysAhead; ahead++) {
+            const weekday = (localNow.getUTCDay() + ahead) % 7;
+            if (!rule.weekdays.includes(weekday)) continue;
+            const timestamp = Date.UTC(localNow.getUTCFullYear(), localNow.getUTCMonth(), localNow.getUTCDate() + ahead, hour, minute) - offset * 60000;
+            if (timestamp <= now + 30000) continue;
+            const alreadyQueued = entries.some(entry =>
+              String(entry.novel?.id || "") === String(rule.novelId) &&
+              Math.abs(entry.scheduledAt.getTime() - timestamp) < 60000
+            );
+            if (alreadyQueued) continue;
+            entries.push({
+              novel: rule.novel,
+              chapter: null,
+              scheduledAt: new Date(timestamp),
+              timezone,
+              status: "pending",
+              source: "rule"
+            });
+          }
+        });
+
+      return entries.sort((a, b) => a.scheduledAt - b.scheduledAt).slice(0, 30);
+    }
+
+    function formatReleaseDate(value, timezone = "Asia/Jakarta", options = {}) {
+      return new Intl.DateTimeFormat("id-ID", {
+        weekday: "long", day: "numeric", month: "long",
+        ...options, timeZone: timezone
+      }).format(new Date(value));
+    }
+
     function renderAdminReleaseScheduleModule() {
       return window.NOCTERRAAdminRelease.render({ state, escapeHtml, localDateTimeInput });
     }
