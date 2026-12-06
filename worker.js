@@ -1294,7 +1294,7 @@ export default {
           chapterRows = await readRows(
             env,
             "chapters",
-            `select=*&novel_id=in.(${encodeURIComponent(ids)})${chapterFilter}&order=number.asc`
+            `select=id,novel_id,number,title,category,publish_date,published_at,is_draft,appreciations,created_at&novel_id=in.(${encodeURIComponent(ids)})${chapterFilter}&order=number.asc`
           );
         }
 
