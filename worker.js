@@ -2008,7 +2008,7 @@ export default {
       const commentId = decodeURIComponent(path.slice("/reader/comments/".length));
       try {
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
-        if (!rows.length) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
+        if (!rows.length || !(await isPublishedChapter(env, rows[0].chapter_id))) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
         if (rows[0].author_user_id !== auth.user.id) return json({ error: "Kamu hanya dapat mengubah komentar milikmu sendiri." }, 403, headers);
         if (request.method === "PATCH") {
           const body = await request.json().catch(() => null);
