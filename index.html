@@ -495,7 +495,7 @@
     #reader-story-article .story-paragraph-content > :is(p,div,blockquote,pre,h1,h2,h3,h4,h5,h6){ margin:0 !important; padding:0 !important; }
     /* Imported chapters may still arrive as one record containing sibling
        block elements. Apply the same reader gap between those inner blocks. */
-    #reader-story-article .story-paragraph-content > :is(div,p,blockquote,pre) + :is(div,p,blockquote,pre){
+    #reader-story-article .story-paragraph-content :is(div,p,blockquote,pre) + :is(div,p,blockquote,pre){
       margin-top:var(--reader-paragraph-gap,12px) !important;
     }
     #reader-story-article .story-paragraph-content{ display:block !important; }
