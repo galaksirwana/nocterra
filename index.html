@@ -1662,7 +1662,7 @@ footer { background:transparent !important; }
         const result = await readerApi("/novel-reader-counts");
         state.novelReaderCounts = result.counts && typeof result.counts === "object" ? result.counts : {};
         state.novelReaderCountsLoaded = true;
-        if (state.activeTab === "detail") render();
+        if (state.activeTab === "detail" || state.activeTab === "katalog") render();
       } catch (error) {
         console.warn("Novel reader counts unavailable:", error);
         state.novelReaderCounts = state.novelReaderCounts || {};
@@ -3924,6 +3924,7 @@ footer { background:transparent !important; }
     }
 
     function renderCatalog() {
+      ensureNovelReaderCounts();
       const publishedNovels = state.novels.filter(n => !n.isDraft && isUploadedNovel(n));
       const q = (state.catalogSearchQuery || "").trim().toLowerCase();
       const genreFilter = state.catalogGenreFilter || "All";
@@ -4047,6 +4048,7 @@ footer { background:transparent !important; }
               <span>${allChaps.length.toLocaleString("id-ID")} Chapters</span><span class="realm-detail-meta-dot">•</span>
               <span class="inline-flex items-center gap-1.5" role="img" aria-label="${Number(state.novelReaderCounts?.[String(novel.id)]?.reads || 0).toLocaleString("id-ID")} kali dibaca" title="Total pembacaan, termasuk baca ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>${Number(state.novelReaderCounts?.[String(novel.id)]?.reads || 0).toLocaleString("id-ID")}</span></span>
               <span class="text-[10px] text-mut" title="Total kunjungan halaman novel">${Number(state.novelReaderCounts?.[String(novel.id)]?.visits || 0).toLocaleString("id-ID")} visits</span>
+              <span class="text-[10px] text-mut" title="Pembaca unik terdaftar">${Number(state.novelReaderCounts?.[String(novel.id)]?.uniqueReaders || 0).toLocaleString("id-ID")} readers</span>
             </div>
           </section>
 
