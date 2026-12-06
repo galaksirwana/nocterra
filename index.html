@@ -5275,7 +5275,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               </div>
               <div class="col-span-2">
                 <label class="block text-xs font-semibold mb-1">Judul Bab (Diisi Manual)</label>
-                <input type="text" id="editor-chap-title" value="${escapeHtml(editorChapterDraftBuffer.title)}" placeholder="Contoh: Chapter 4: Shadow Behind the Curtain" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
+                <input type="text" id="editor-chap-title" value="${escapeHtml(editorChapterDraftBuffer.title)}" placeholder="Contoh: Bab 4: Bayangan di Balik Tirai" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
               </div>
             </div>
             <p class="text-[10px] text-mut -mt-2">Urutan bab di daftar novel & halaman baca otomatis tersusun naik berdasarkan Nomor Bab (mendukung desimal seperti 1994.5).</p>
@@ -5437,7 +5437,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Judul Pengumuman</label>
-              <input type="text" id="admin-ann-title" placeholder="Contoh: Schedule Change atau Release Note..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
+              <input type="text" id="admin-ann-title" placeholder="Contoh: Perubahan Jadwal atau Catatan Rilis..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Isi Pengumuman</label>
@@ -6282,7 +6282,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             state.user.bookmarks = Array.isArray(result.member.bookmarks) ? result.member.bookmarks : [];
             state.user.readChapterIds = Array.isArray(result.member.read_chapter_ids) ? result.member.read_chapter_ids : [];
             saveState(); render(); showToast(`Selamat datang di NOCTERRA, ${name}.`);
-          } catch (error) { console.error("Member registration error:", error); showToast(error.message || "Failed to register member."); }
+          } catch (error) { console.error("Member registration error:", error); showToast(error.message || "Gagal mendaftarkan anggota."); }
         });
       }
 
@@ -6302,13 +6302,13 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               body: JSON.stringify({ pen_name: name, emblem: selectedProfileeEmblem || state.user.emblem || "quill" })
             });
             const result = await response.json().catch(() => ({}));
-            if (!response.ok || !result.member) { showToast(result.error || "Failed to update profile."); return; }
+            if (!response.ok || !result.member) { showToast(result.error || "Gagal memperbarui profil."); return; }
             currentServerMember = result.member;
             state.user.penName = result.member.pen_name;
             state.user.emblem = result.member.emblem || selectedProfileeEmblem;
             saveState(); render();
             showToast(nameChanged ? "Pen name and profile emblem updated." : "Lambang profil berhasil diperbarui.");
-          } catch (error) { console.error("Profilee update error:", error); showToast(error.message || "Failed to update profile."); }
+          } catch (error) { console.error("Profilee update error:", error); showToast(error.message || "Gagal memperbarui profil."); }
         });
       }
 
@@ -6339,7 +6339,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             render();
             showToast("Komentar berhasil dikirim.");
           } catch (error) {
-            showToast(error.message || "Failed to send comment.");
+            showToast(error.message || "Gagal mengirim komentar.");
           }
         });
       }
@@ -6368,7 +6368,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             render();
             showToast("Komentar paragraf berhasil dikirim.");
           } catch (error) {
-            showToast(error.message || "Failed to send paragraph comment.");
+            showToast(error.message || "Gagal mengirim komentar paragraf.");
           }
         });
       }
@@ -6418,7 +6418,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             render();
             showToast(replyPath ? "Balasan berhasil diperbarui." : "Komentar berhasil diperbarui.");
           } catch (error) {
-            showToast(error.message || "Failed to update comment.");
+            showToast(error.message || "Gagal memperbarui komentar.");
           }
         });
       });
@@ -6514,7 +6514,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               render();
               showToast("Sampul novel berhasil diunggah ke cloud.");
             } catch (err) {
-              showToast(err.message || "Failed to upload cover.");
+              showToast(err.message || "Gagal mengunggah sampul.");
             }
           };
           reader.readAsDataURL(file);
@@ -6565,7 +6565,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               selectImageInEditor(img);
               showToast("Foto diunggah ke Storage & disisipkan. Pilih persen ukuran di bilah.");
             } catch (err) {
-              showToast(err.message || "Failed to upload illustration.");
+              showToast(err.message || "Gagal mengunggah ilustrasi.");
             }
           };
           reader.readAsDataURL(file);
@@ -6745,7 +6745,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       if (!canvas.contains(range.commonAncestorContainer)) return;
 
       if (range.collapsed) {
-        showToast("Select text in the editor first to apply color/highlight.");
+        showToast("Pilih teks di editor terlebih dahulu untuk menerapkan warna atau sorotan.");
         return;
       }
       const span = document.createElement("span");
@@ -6878,7 +6878,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               } : null;
             } catch (error) {
               ui.publicMemberProfilee = null;
-              showToast(error.message || "Member profile not found.");
+              showToast(error.message || "Profil anggota tidak ditemukan.");
             } finally {
               ui.publicMemberProfileeLoading = false;
               render();
@@ -7089,7 +7089,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             const ch = state.chapters.find(c => c.id === cid);
             if (!ch) return;
             if (!state.user.isRegistered || !currentAuthSession?.access_token) {
-              showToast("Please sign in as a member in the Account tab before giving appreciation.");
+              showToast("Masuk sebagai anggota melalui tab Akun sebelum memberikan apresiasi.");
               return;
             }
             if (state.user.appreciatedChapterIds.includes(cid)) {
@@ -7130,7 +7130,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               if (result.comment) state.chapterKomentar = state.chapterKomentar.map(item => item.id === cid ? result.comment : item);
               saveState();
               render();
-            } catch (error) { showToast(error.message || "Failed to like comment."); }
+            } catch (error) { showToast(error.message || "Gagal menyukai komentar."); }
             return;
           }
           case "toggle-reply-like": {
@@ -7141,7 +7141,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               const result = await readerApi(`/reader/comments/${encodeURIComponent(cid)}/replies/${encodeURIComponent(replyPath)}/like`, { method: "POST" });
               if (result.comment) state.chapterKomentar = state.chapterKomentar.map(item => item.id === cid ? result.comment : item);
               saveState(); render();
-            } catch (error) { showToast(error.message || "Failed to like reply."); }
+            } catch (error) { showToast(error.message || "Gagal menyukai balasan."); }
             return;
           }
           case "reveal-spoiler": {
@@ -7220,7 +7220,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             clearSelectedEditorImage();
             saveState();
             render();
-            showToast("Admin Room has been locked again.");
+            showToast("Ruang admin berhasil dikunci kembali.");
             return;
           case "set-admin-tab":
             actionEl.closest(".admin-menu-drawer")?.removeAttribute("open");
@@ -7732,7 +7732,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             }
             captureCurrentChapterEditorFields();
             saveChapterCursorRange();
-            showToast("Settings applied within the same box.");
+            showToast("Pengaturan berhasil diterapkan pada kotak yang sama.");
             return;
           }
           case "rte-insert-box": {
