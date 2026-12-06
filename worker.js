@@ -25,6 +25,29 @@ async function allowComplaintSubmission(request, env) {
   return current.count <= 5;
 }
 
+// Batasi seluruh mutasi komentar per alamat IP. Binding Cloudflare menjadi limiter utama.
+const readerCommentRateBuckets = new Map();
+async function allowReaderCommentMutation(request, env) {
+  const key = `reader-comment:${request.headers.get("CF-Connecting-IP") || "unknown"}`;
+  if (env.NOCTERRA_RATE_LIMITER && typeof env.NOCTERRA_RATE_LIMITER.limit === "function") {
+    const result = await env.NOCTERRA_RATE_LIMITER.limit({ key });
+    return result?.success === true;
+  }
+  const now = Date.now();
+  const current = readerCommentRateBuckets.get(key);
+  if (!current || now - current.startedAt >= 60_000) {
+    if (readerCommentRateBuckets.size > 5000) {
+      for (const [bucketKey, bucket] of readerCommentRateBuckets) {
+        if (now - bucket.startedAt >= 60_000) readerCommentRateBuckets.delete(bucketKey);
+      }
+    }
+    readerCommentRateBuckets.set(key, { startedAt: now, count: 1 });
+    return true;
+  }
+  current.count += 1;
+  return current.count <= 8;
+}
+
 const ALLOWED_EMBLEMS = new Set([
   "quill", "lantern", "crescent", "tome",
   "teacup", "compass", "seal", "hourglass", "star", "rose", "butterfly", "fox",
@@ -726,6 +749,17 @@ export default {
     }
 
     const path = url.pathname.replace(/\/+$/, "") || "/";
+
+    if ((path === "/reader/comments" || path.startsWith("/reader/comments/")) && request.method !== "GET") {
+      try {
+        if (!(await allowReaderCommentMutation(request, env))) {
+          return json({ error: "Terlalu banyak aktivitas komentar. Coba lagi sebentar." }, 429, { ...headers, "Retry-After": "60" });
+        }
+      } catch (error) {
+        console.error("Reader comment rate limiter:", error);
+        return json({ error: "Pembatasan aktivitas komentar sedang bermasalah. Coba lagi sebentar." }, 503, headers);
+      }
+    }
 
     // ==========================================
     // UPLOAD MEDIA KE SUPABASE STORAGE (ADMIN)
