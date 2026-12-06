@@ -4264,7 +4264,7 @@ footer { background:transparent !important; }
       const chapterSort = state.detailChapterSort || "terbaru";
       const isLawsOfTheHunt = String(novel.title || "").trim().toLowerCase() === "the laws of the hunt";
       const formatDisplayedChapterTitle = title => isLawsOfTheHunt
-        ? String(title || "").replace(/^bab\\b/i, "Chapter")
+        ? String(title || "").replace(/^bab\b/i, "Chapter")
         : String(title || "");
       const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
       const allChaps = getSortedChaptersForNovel(novel.id, false).sort((a, b) => {
@@ -5556,7 +5556,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
       const isLawsOfTheHunt = String(novel?.title || "").trim().toLowerCase() === "the laws of the hunt";
       const formatDisplayedChapterTitle = title => isLawsOfTheHunt
-        ? String(title || "").replace(/^bab\\b/i, "Chapter")
+        ? String(title || "").replace(/^bab\b/i, "Chapter")
         : String(title || "");
       const displayPublishDate = chap.publishedAt ? formatShortDate(chap.publishedAt) : chap.publishDate;
 
