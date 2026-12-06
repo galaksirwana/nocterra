@@ -1956,6 +1956,18 @@ footer { background:transparent !important; }
       if (error) throw error;
       currentAuthSession = data.session || null;
       currentAuthUser = currentAuthSession?.user || null;
+      const nextAuthUserId = currentAuthUser?.id || null;
+      const previousAuthUserId = state.user.authUserId || null;
+      if (previousAuthUserId !== nextAuthUserId) {
+        state.user.readingHistory = [];
+        state.user.lastRead = null;
+        state.user.readChapterIds = [];
+        state.user.bookmarks = [];
+        state.user.readingSeconds = 0;
+        state.user.appreciatedChapterIds = [];
+        state.user.authUserId = nextAuthUserId;
+        saveState();
+      }
       currentServerMember = null;
       currentServerHonours = null;
       currentServerIsAdmin = false;
@@ -6946,6 +6958,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             if (sc) sc.scrollBy({ left: 240, behavior: "smooth" });
             return;
           }
+          case "toggle-bookmark":
+            toggleBookmarks(actionEl.getAttribute("data-novel-id"));
+            return;
           case "toggle-reminder":
             toggleReminder(actionEl.getAttribute("data-novel-id"));
             return;
