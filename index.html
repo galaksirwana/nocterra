@@ -296,6 +296,13 @@
       padding: 0 !important;
       line-height: 1.78 !important;
       min-height: 1.5em;
+    }.story-flow-identical > .story-block-item{
+      /* The normalized paragraph wrapper owns the reader gap; source HTML
+         tags and generic div rules must never change paragraph spacing. */
+      margin: 0 0 var(--reader-paragraph-gap, 12px) 0 !important;
+      padding: 0 !important;
+      min-height: 0 !important;
+      line-height: 1.78 !important;
     }.story-flow-identical > div:last-child,
     .story-flow-identical > p:last-child,
     .story-flow-identical > .story-block-item:last-child{
