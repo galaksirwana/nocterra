@@ -1667,11 +1667,9 @@ export default {
           const validNovelIds = new Set(novelRows.map(novel => String(novel.id)));
           row.bookmarks = requestedBookmarks.filter(id => validNovelIds.has(id));
         }
-        if (Object.hasOwn(body || {}, "readChapterIds")) {
-          const uniqueIds = Array.isArray(body.readChapterIds) ? [...new Set(body.readChapterIds.map(String))] : [];
-          row.read_chapter_ids = uniqueIds;
-          row.read_count = uniqueIds.length;
-        }
+        // Reading progress is canonical in member_read_chapters. Its database trigger
+        // owns members.read_chapter_ids and members.read_count; never overwrite
+        // those derived fields from a potentially stale browser snapshot.
         if (Object.hasOwn(body || {}, "readingSeconds")) {
           const seconds = Number(body.readingSeconds);
           if (!Number.isFinite(seconds) || seconds < 0) {
