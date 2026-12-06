@@ -417,6 +417,12 @@ function tierFromReadCount(count) {
   return 0;                // Ashen Wanderer
 }
 
+async function isPublishedChapter(env, chapterId) {
+  if (!chapterId) return false;
+  const rows = await readRows(env, "chapters", `id=eq.${encodeURIComponent(chapterId)}&select=id,is_draft&limit=1`);
+  return rows.length > 0 && rows[0].is_draft === false;
+}
+
 function mapReaderComment(row, currentUserId = null) {
   const rootLikes = Array.isArray(row.likes) ? row.likes : [];
   return {
@@ -1785,10 +1791,18 @@ export default {
       try {
         const chapterId = url.searchParams.get("chapter_id");
         const filter = chapterId ? `&chapter_id=eq.${encodeURIComponent(chapterId)}` : "";
+        let publishedChapterIds;
+        if (chapterId) {
+          publishedChapterIds = await isPublishedChapter(env, chapterId) ? new Set([String(chapterId)]) : new Set();
+        } else {
+          const chapters = await readRowsPaged(env, "chapters", "select=id&is_draft=eq.false", 1000);
+          publishedChapterIds = new Set(chapters.map(chapter => String(chapter.id)));
+        }
         const rows = await readRows(env, "reader_comments", `select=*&order=created_at.asc${filter}`);
-        const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+        const visibleRows = rows.filter(row => publishedChapterIds.has(String(row.chapter_id)));
+        const token = (request.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "").trim();
         const viewer = token ? await authenticate(request, env) : null;
-        return json({ comments: rows.map(row => mapReaderComment(row, viewer?.id || null)) }, 200, headers);
+        return json({ comments: visibleRows.map(row => mapReaderComment(row, viewer?.id || null)) }, 200, headers);
       } catch (error) {
         return json({ error: "Gagal memuat komentar.", detail: String(error.message || "") }, 502, headers);
       }
@@ -1808,8 +1822,8 @@ export default {
           admin = await isAdmin(env, user.id);
           if (!admin) member = await findMember(env, user.id);
         }
-        const chapterRows = await readRows(env, "chapters", `id=eq.${encodeURIComponent(chapterId)}&select=id,novel_id&limit=1`);
-        if (!chapterRows.length) return json({ error: "Chapter tidak ditemukan." }, 404, headers);
+        const chapterRows = await readRows(env, "chapters", `id=eq.${encodeURIComponent(chapterId)}&select=id,novel_id,is_draft&limit=1`);
+        if (!chapterRows.length || chapterRows[0].is_draft !== false) return json({ error: "Chapter tidak ditemukan." }, 404, headers);
         const now = new Date().toISOString();
         const memberReadCount = Number(member?.read_count ?? (Array.isArray(member?.read_chapter_ids) ? member.read_chapter_ids.length : 0));
         const row = {
@@ -1874,7 +1888,7 @@ export default {
           if (!admin) member = await findMember(env, user.id);
         }
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
-        if (!rows.length) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
+        if (!rows.length || !(await isPublishedChapter(env, rows[0].chapter_id))) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
         const replies = Array.isArray(rows[0].replies) ? rows[0].replies : [];
         const memberReadCount = Number(member?.read_count ?? (Array.isArray(member?.read_chapter_ids) ? member.read_chapter_ids.length : 0));
         replies.push({
@@ -1929,7 +1943,7 @@ export default {
       const commentId = decodeURIComponent(path.slice("/reader/comments/".length, -"/like".length));
       try {
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
-        if (!rows.length) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
+        if (!rows.length || !(await isPublishedChapter(env, rows[0].chapter_id))) return json({ error: "Komentar tidak ditemukan." }, 404, headers);
         const likes = Array.isArray(rows[0].likes) ? rows[0].likes : [];
         const liked = likes.includes(auth.user.id);
         const nextLikes = liked ? likes.filter(id => id !== auth.user.id) : [...likes, auth.user.id];
@@ -1955,7 +1969,7 @@ export default {
       const replyId = decodeURIComponent(replyActionMatch[2]);
       try {
         const rows = await readRows(env, "reader_comments", `id=eq.${encodeURIComponent(commentId)}&select=*&limit=1`);
-        if (!rows.length) return json({ error: "Komentar utama tidak ditemukan." }, 404, headers);
+        if (!rows.length || !(await isPublishedChapter(env, rows[0].chapter_id))) return json({ error: "Komentar utama tidak ditemukan." }, 404, headers);
         const replies = Array.isArray(rows[0].replies) ? rows[0].replies : [];
         const index = replies.findIndex(reply => String(reply.id) === replyId);
         if (index < 0) return json({ error: "Balasan tidak ditemukan." }, 404, headers);
