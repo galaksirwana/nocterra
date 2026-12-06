@@ -2134,7 +2134,7 @@ export default {
         const weekdays = Array.isArray(body?.weekdays) ? [...new Set(body.weekdays.map(Number))] : [];
         const releaseTime = String(body?.releaseTime || ""), timezone = String(body?.timezone || "Asia/Jakarta");
         if (!novelId || !weekdays.length || weekdays.some(d => !Number.isInteger(d) || d < 0 || d > 6) ||
-            !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(releaseTime) ||
+            !/^([01]\d|2[0-3]):[0-5]\d$/.test(releaseTime) ||
             !["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"].includes(timezone))
           return json({ error: "Novel, hari, jam, atau zona waktu tidak valid." }, 400, headers);
         const novels = await readRows(env, "novels", `id=eq.${encodeURIComponent(novelId)}&select=id,is_draft&limit=1`);
