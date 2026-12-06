@@ -1607,15 +1607,19 @@ export default {
         const row = chapterPatchToRow(body || {});
         if (Object.hasOwn(row, "is_draft")) {
           if (row.is_draft === true) {
+            // Mengubah bab terbit menjadi draf memang melepas status publikasinya.
             row.published_at = null;
-          } else {
-            // Catat waktu aktual ketika bab dipublikasikan, bukan saat draf dibuat.
+            row.publish_date = "Draf";
+          } else if (beforeChapter?.is_draft === true) {
+            // Timestamp baru hanya diberikan saat draf pertama kali diterbitkan.
             row.published_at = new Date().toISOString();
-            if (row.published_at) {
-              row.publish_date = new Date(row.published_at).toLocaleDateString("id-ID", {
-                day: "numeric", month: "short", year: "numeric"
-              });
-            }
+            row.publish_date = new Date(row.published_at).toLocaleDateString("id-ID", {
+              day: "numeric", month: "short", year: "numeric"
+            });
+          } else {
+            // Revisi bab yang sudah terbit bukan rilisan baru: pertahankan tanggal publikasi asli.
+            delete row.published_at;
+            delete row.publish_date;
           }
         }
 
