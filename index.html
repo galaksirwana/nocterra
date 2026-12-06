@@ -1931,14 +1931,21 @@ footer { background:transparent !important; }
       return result;
     }
 
-    // Sinkronkan kronologi rilisan ketika tabel chapters menerima publikasi/perubahan baru.
+    // Notifikasi publik menjadi sinyal realtime yang aman untuk pembaca.
+    // RLS hanya mengirim notifikasi publik atau notifikasi milik user aktif.
     if (supabaseClient) {
-      supabaseClient.channel("nocterra-release-chronicle")
-        .on("postgres_changes", { event: "*", schema: "public", table: "chapters" }, async () => {
+      supabaseClient.channel("nocterra-reader-live-updates")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "reader_notifications" }, async (payload) => {
           try {
-            await loadLibraryFromServer();
-            if (["beranda", "rilisan", "archive-record"].includes(state.activeTab)) render();
-          } catch (error) { console.warn("NOCTERRA release sync:", error); }
+            const notificationType = payload.new?.type || "";
+            const refreshesLibrary = notificationType === "release" || notificationType === "novel";
+            const tasks = [loadReaderDataFromServer()];
+            if (refreshesLibrary) tasks.push(loadLibraryFromServer());
+            await Promise.all(tasks);
+            render();
+          } catch (error) {
+            console.warn("NOCTERRA realtime update:", error);
+          }
         })
         .subscribe();
     }
