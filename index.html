@@ -1072,6 +1072,20 @@ footer { background:transparent !important; }
 }
 .release-weekday-checkbox{cursor:pointer;touch-action:manipulation}.release-weekday-checkbox:checked+span{color:var(--accent-primary)!important;font-weight:800}label:has(>.release-weekday-checkbox:checked){background:rgba(190,150,65,.16)!important;border-color:var(--accent-primary)!important;box-shadow:inset 0 0 0 1px var(--accent-primary)}</style>
   <link rel="stylesheet" href="/nocterra-design-system.css" />
+
+<style id="nocterra-editor-dark-text-contrast">
+/* Office/Word HTML often carries explicit black inline text colors.
+   Keep that imported text readable on the dark manuscript canvas. */
+#chapter-rte-canvas [style*="color: black"],
+#chapter-rte-canvas [style*="color:black"],
+#chapter-rte-canvas [style*="color: #000"],
+#chapter-rte-canvas [style*="color:#000"],
+#chapter-rte-canvas [style*="color: rgb(0, 0, 0)"],
+#chapter-rte-canvas [style*="color:rgb(0,0,0)"] {
+  color: var(--text-primary) !important;
+}
+</style>
+
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
