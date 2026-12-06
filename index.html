@@ -900,7 +900,7 @@ footer { background:transparent !important; }
 </style>
 
 <style id="nocterra-admin-editor-refresh">
-/* Chapter Editor: workspace layout */
+/* Editor Bab: workspace layout */
 #admin-editor-novel-list{
   display:flex!important;flex-direction:row!important;gap:8px!important;
   max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;
@@ -4860,7 +4860,7 @@ footer { background:transparent !important; }
         <div class="flex items-center justify-between gap-2"><div><h2 class="font-literary text-lg font-bold">Ringkasan Anggota NOCTERRA</h2><p class="text-[10px] text-mut">Diperbarui ${escapeHtml(formatRelativeTime(new Date(stats.generatedAt).getTime()))}</p></div><button data-action="admin-refresh-stats" class="px-3 py-2 rounded-lg border border-str text-[11px] font-semibold">↻ Muat Ulang</button></div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${cards.map(([label,value,icon]) => `<div class="p-3 rounded-xl surface space-y-1"><div class="text-[10px] text-mut">${label}</div><div class="font-literary text-2xl font-bold text-acc">${Number(value).toLocaleString("id-ID")}</div></div>`).join("")}</div>
         <div class="p-4 rounded-xl surface space-y-3"><h3 class="font-literary text-base font-bold">Aktivitas Membaca · 7 Days</h3><div class="grid grid-cols-7 gap-2 items-end h-32">${daily.map(day => `<div class="flex flex-col items-center justify-end h-full gap-1"><div class="text-[9px] text-sec">${Number(day.reads || 0)}</div><div class="w-full rounded-t-md" style="height:${Math.max(4, Math.round((Number(day.reads || 0)/maxReads)*76))}%;background:var(--accent-primary);opacity:.85"></div><div class="text-[8px] text-mut whitespace-nowrap">${escapeHtml(day.date || "")}</div></div>`).join("")}</div></div>
-        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Realm Paling Banyak Dibaca</h3>${(stats.topNovels || []).length ? stats.topNovels.map((novel,index) => `<div class="flex items-center gap-2 py-2 border-b border-sub last:border-0"><span class="text-xs font-bold text-acc w-5">${index+1}.</span><span class="text-xs flex-1">${escapeHtml(novel.title)}</span><strong class="text-xs">${Number(novel.reads || 0).toLocaleString("id-ID")} kali dibaca</strong></div>`).join("") : `<p class="text-xs text-mut">Belum ada catatan kali dibaca.</p>`}</div>
+        <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Realm Paling Banyak Dibaca</h3>${(stats.topNovels || []).length ? stats.topNovels.map((novel,index) => `<div class="flex items-center gap-2 py-2 border-b border-sub last:border-0"><span class="text-xs font-bold text-acc w-5">${index+1}.</span><span class="text-xs flex-1">${escapeHtml(novel.title)}</span><strong class="text-xs">${Number(novel.reads || 0).toLocaleString("id-ID")} kali dibaca</strong></div>`).join("") : `<p class="text-xs text-mut">Belum ada data pembacaan.</p>`}</div>
         <div class="p-4 rounded-xl surface space-y-2"><h3 class="font-literary text-base font-bold">Aktivitas Pembaca Terkini</h3>${(stats.recentActivity || []).length ? stats.recentActivity.map(item => `<div class="py-2 border-b border-sub last:border-0"><div class="text-xs font-semibold">${escapeHtml(item.penName || "Members")}</div><div class="text-[10px] text-sec">Membaca ${escapeHtml(item.novelTitle || "Novel")} · ${escapeHtml(formatRelativeTime(new Date(item.readAt).getTime()))}</div></div>`).join("") : `<p class="text-xs text-mut">Belum ada aktivitas membaca.</p>`}</div>
       </section>`;
     }
@@ -4920,14 +4920,14 @@ footer { background:transparent !important; }
                 <div class="admin-menu-group">
                   <div class="admin-menu-label">PENGELOLAAN KONTEN</div>
                   <button data-action="set-admin-tab" data-subtab="novels" class="admin-menu-item ${state.adminSubTab === 'novels' ? 'is-active' : ''}"><span class="admin-menu-icon">▤</span><span><b>Realm Library</b><small>Kelola novel terdaftar</small></span><span class="admin-menu-arrow">›</span></button>
-                  <button data-action="set-admin-tab" data-subtab="editor" class="admin-menu-item ${state.adminSubTab === 'editor' ? 'is-active' : ''}"><span class="admin-menu-icon">✎</span><span><b>Chapter Editor</b><small>Tulis dan kelola bab</small></span><span class="admin-menu-arrow">›</span></button>
-                  <button data-action="set-admin-tab" data-subtab="schedule" class="admin-menu-item ${state.adminSubTab === 'schedule' ? 'is-active' : ''}"><span class="admin-menu-icon">◷</span><span><b>Release Schedule</b><small>Atur dan otomatisasi jadwal rilis bab</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="editor" class="admin-menu-item ${state.adminSubTab === 'editor' ? 'is-active' : ''}"><span class="admin-menu-icon">✎</span><span><b>Editor Bab</b><small>Tulis dan kelola bab</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="schedule" class="admin-menu-item ${state.adminSubTab === 'schedule' ? 'is-active' : ''}"><span class="admin-menu-icon">◷</span><span><b>Jadwal Rilis</b><small>Atur dan otomatisasi jadwal rilis bab</small></span><span class="admin-menu-arrow">›</span></button>
                   <button data-action="set-admin-tab" data-subtab="realms" class="admin-menu-item ${state.adminSubTab === 'realms' ? 'is-active' : ''}"><span class="admin-menu-icon">✧</span><span><b>Upcoming Realms</b><small>Kelola proyek mendatang</small></span><span class="admin-menu-arrow">›</span></button>
                 </div>
                 <div class="admin-menu-group">
                   <div class="admin-menu-label">OPERASIONAL SITUS</div>
-                  <button data-action="set-admin-tab" data-subtab="manage" class="admin-menu-item ${state.adminSubTab === 'manage' ? 'is-active' : ''}"><span class="admin-menu-icon">⚙</span><span><b>Site Settings</b><small>Pengumuman dan moderasi</small></span><span class="admin-menu-arrow">›</span></button>
-                  <button data-action="set-admin-tab" data-subtab="stats" class="admin-menu-item ${state.adminSubTab === 'stats' ? 'is-active' : ''}"><span class="admin-menu-icon">▥</span><span><b>Statistics</b><small>Anggota dan aktivitas arsip</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="manage" class="admin-menu-item ${state.adminSubTab === 'manage' ? 'is-active' : ''}"><span class="admin-menu-icon">⚙</span><span><b>Pengaturan Situs</b><small>Pengumuman dan moderasi</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="stats" class="admin-menu-item ${state.adminSubTab === 'stats' ? 'is-active' : ''}"><span class="admin-menu-icon">▥</span><span><b>Statistik</b><small>Anggota dan aktivitas arsip</small></span><span class="admin-menu-arrow">›</span></button>
                 </div>
                 <div class="admin-menu-footer">
                   <button data-action="switch-account-mode" data-mode="reader"><span>◫</span> Mode Pembaca</button>
@@ -5225,7 +5225,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             <div class="pt-3 mt-1 border-t border-sub space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <div class="text-xs font-bold">Manage Chapter List</div>
+                  <div class="text-xs font-bold">Kelola Daftar Bab</div>
                   <div class="text-[10px] text-mut">${novelChapters.length} bab · tampil ${filteredEditorChapters.length ? (editorHalaman - 1) * editorHalamanSize + 1 : 0}–${Math.min(editorHalaman * editorHalamanSize, filteredEditorChapters.length)}</div>
                 </div>
                 <button type="button" data-action="editor-new-chapter" class="px-3 py-2 rounded-lg btn-accent text-[11px] font-semibold whitespace-nowrap">＋ New Chapter</button>
@@ -6029,7 +6029,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
               <div class="chapter-reading-column pt-4 border-t border-sub flex justify-center">
                 <button type="button" data-action="editor-preview-back" class="px-5 py-2.5 rounded-xl btn-accent text-xs font-semibold shadow-sm">
-                  ← Back to Chapter Editor
+                  ← Back to Editor Bab
                 </button>
               </div>
             </article>
