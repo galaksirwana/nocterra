@@ -5282,7 +5282,17 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                   </div>
                 `).join("")}
               </div>
-              ${editorHalamanCount > 1 ? `<div class="flex items-center justify-between gap-2 pt-1"><button type="button" data-action="editor-chapter-page" data-page="${Math.max(1, editorHalaman - 1)}" ${editorHalaman <= 1 ? "disabled" : ""} class="px-3 py-2 rounded-lg border border-sub text-[11px] font-semibold disabled:opacity-40">← Sebelumnya</button><span class="text-[10px] text-mut">Halaman ${editorHalaman} / ${editorHalamanCount}</span><button type="button" data-action="editor-chapter-page" data-page="${Math.min(editorHalamanCount, editorHalaman + 1)}" ${editorHalaman >= editorHalamanCount ? "disabled" : ""} class="px-3 py-2 rounded-lg border border-sub text-[11px] font-semibold disabled:opacity-40">Lanjut →</button></div>` : ""}
+              ${editorHalamanCount > 1 ? `<div class="flex items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="editor-chapter-page" data-page="1" ${editorHalaman <= 1 ? "disabled" : ""} aria-label="Halaman pertama" title="Halaman pertama" class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-sub text-base font-semibold disabled:opacity-35">«</button>
+                  <button type="button" data-action="editor-chapter-page" data-page="${Math.max(1, editorHalaman - 1)}" ${editorHalaman <= 1 ? "disabled" : ""} aria-label="Halaman sebelumnya" title="Halaman sebelumnya" class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-sub text-base font-semibold disabled:opacity-35">‹</button>
+                </div>
+                <span class="text-[10px] text-mut tabular-nums">Halaman ${editorHalaman} / ${editorHalamanCount}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="editor-chapter-page" data-page="${Math.min(editorHalamanCount, editorHalaman + 1)}" ${editorHalaman >= editorHalamanCount ? "disabled" : ""} aria-label="Halaman berikutnya" title="Halaman berikutnya" class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-sub text-base font-semibold disabled:opacity-35">›</button>
+                  <button type="button" data-action="editor-chapter-page" data-page="${editorHalamanCount}" ${editorHalaman >= editorHalamanCount ? "disabled" : ""} aria-label="Halaman terakhir" title="Halaman terakhir" class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-sub text-base font-semibold disabled:opacity-35">»</button>
+                </div>
+              </div>` : ""}
             </div>
           </div>
 
