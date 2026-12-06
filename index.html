@@ -3849,7 +3849,8 @@ footer { background:transparent !important; }
         .sort((a, b) => {
           const aTime = Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0;
           const bTime = Number(b.publishedAt) || Date.parse(b.publishDate || "") || 0;
-          if (String(a.novelId) === "nov_1796281171377" && String(b.novelId) === "nov_1796281171377") {
+          const ghostStoryVolumeIds = new Set(["nov_1795573022663", "nov_1795244769555"]);
+          if (ghostStoryVolumeIds.has(String(a.novelId)) && String(a.novelId) === String(b.novelId)) {
             const aNumber = Number(a.number);
             const bNumber = Number(b.number);
             if (Number.isFinite(aNumber) && Number.isFinite(bNumber) && aNumber !== bNumber) return bNumber - aNumber;
