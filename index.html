@@ -918,9 +918,11 @@ footer { background:transparent !important; }
   padding:12px!important;font-size:14px!important;line-height:1.7!important;
   color:var(--text-primary)!important;
   overflow-wrap:anywhere;overscroll-behavior:contain;
+  -webkit-touch-callout:default!important;
+  -webkit-user-select:text!important;user-select:text!important;
 }
 #chapter-rte-canvas:focus{border-color:var(--accent-primary)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-primary) 15%,transparent)}
-#chapter-rte-canvas p,#chapter-rte-canvas div{margin-bottom:.8em}
+#chapter-rte-canvas p,#chapter-rte-canvas div{margin-bottom:.78em!important}
 #chapter-rte-canvas :is(p,div):empty,
 #chapter-rte-canvas :is(p,div):has(> br:only-child){
   display:block!important;height:1.2em!important;min-height:1.2em!important;
@@ -2294,10 +2296,6 @@ footer { background:transparent !important; }
         e.preventDefault();
         showToast("Manuscript text is protected. Tap a paragraph directly to open discussion for that section.");
         return;
-      }
-      const inEditorCanvas = e.target.closest(".editor-no-callout");
-      if (inEditorCanvas) {
-        e.preventDefault();
       }
     });
 
