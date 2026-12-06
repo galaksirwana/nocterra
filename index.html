@@ -2359,7 +2359,7 @@ footer { background:transparent !important; }
       showReaderHeader: false,
       showReaderTypoPopover: false,
       showReaderChapterDrawer: false,
-      activeCatatan KakiText: null,
+      activeFootnoteText: null,
       activeParagraphId: null,
       commentReplyToId: null,
       replyingCommentIds: {},
@@ -2666,7 +2666,7 @@ footer { background:transparent !important; }
       ui.showReaderTypoPopover = false;
       ui.showReaderChapterDrawer = false;
       ui.chapterLivePreview = null;
-      ui.activeCatatan KakiText = null;
+      ui.activeFootnoteText = null;
       ui.activeParagraphId = extra.paragraphId || null;
       const resumeParagraphId = extra.paragraphId || (
         extra.chapterId && state.user.lastRead?.chapterId === extra.chapterId
@@ -5658,14 +5658,14 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             </div>
           ` : ""}
 
-          ${ui.activeCatatan KakiText ? `
+          ${ui.activeFootnoteText ? `
             <div class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" data-action="close-footnote">
               <div class="w-full max-w-[360px] p-4 rounded-xl surface border-str space-y-2.5" onclick="event.stopPropagation()">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-acc">Translator's Catatan Kakis</span>
                   <button data-action="close-footnote" class="text-xs text-mut px-1.5 py-0.5 rounded border border-sub">✕</button>
                 </div>
-                <p class="text-xs text-pri leading-relaxed font-reading-serif">${escapeHtml(ui.activeCatatan KakiText)}</p>
+                <p class="text-xs text-pri leading-relaxed font-reading-serif">${escapeHtml(ui.activeFootnoteText)}</p>
               </div>
             </div>
           ` : ""}
@@ -6788,7 +6788,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       if (fnBtn && state.activeTab === "reader") {
         e.stopPropagation();
         const noteText = fnBtn.getAttribute("data-footnote") || "Catatan penerjemah.";
-        ui.activeCatatan KakiText = noteText;
+        ui.activeFootnoteText = noteText;
         render();
         return;
       }
@@ -7073,7 +7073,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             render();
             return;
           case "close-footnote":
-            ui.activeCatatan KakiText = null;
+            ui.activeFootnoteText = null;
             render();
             return;
           case "close-para-drawer":
