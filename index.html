@@ -5425,6 +5425,18 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       }
       const novel = state.novels.find(n => n.id === chap.novelId);
       const siblingChaps = getSortedChaptersForNovel(chap.novelId, false);
+      const isSideStoryVolume = String(chap.novelId) === "nov_1796281171377";
+      const readerDrawerGroups = isSideStoryVolume
+        ? ["Side Story", "Spin-off"].map(groupName => ({
+            name: groupName,
+            chapters: siblingChaps
+              .filter(item => String(item.category || "").toLowerCase() === groupName.toLowerCase())
+              .sort((a, b) => {
+                const direction = state.detailChapterSort === "terlama" ? 1 : -1;
+                return direction * ((Number(a.number) || 0) - (Number(b.number) || 0));
+              })
+          })).filter(group => group.chapters.length)
+        : [{ name: "", chapters: siblingChaps }];
       const currentIndex = siblingChaps.findIndex(c => c.id === chap.id);
       const prevChap = currentIndex > 0 ? siblingChaps[currentIndex - 1] : null;
       const nextChap = currentIndex < siblingChaps.length - 1 ? siblingChaps[currentIndex + 1] : null;
@@ -5514,17 +5526,25 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                   </div>
                   <button data-action="close-reader-drawer" class="p-1.5 rounded border border-sub text-xs">✕</button>
                 </div>
-                <div class="flex-1 overflow-y-auto divide-y divide-[var(--border-subtle)] mt-2">
-                  ${siblingChaps.map(sc => {
-                    const isCurrent = sc.id === chap.id;
-                    const isRead = state.user.readChapterIds.includes(sc.id);
-                    return `
-                      <button data-action="open-reader" data-chapter-id="${sc.id}" class="w-full text-left py-2.5 px-2 flex items-center justify-between gap-2 ${isCurrent ? 'bg-ele font-bold text-acc' : (isRead ? 'text-mut' : 'text-pri font-medium')}">
-                        <span class="text-xs truncate">${escapeHtml(sc.title)}</span>
-                        ${isCurrent ? `<span class="text-[9px] uppercase shrink-0">Active</span>` : ""}
-                      </button>
-                    `;
-                  }).join("")}
+                <div class="flex-1 overflow-y-auto mt-2">
+                  ${readerDrawerGroups.map(group => `
+                    <section class="mb-3">
+                      ${group.name ? `<div class="sticky top-0 z-10 px-2 py-2 bg-sur border-b border-sub flex items-center justify-between"><span class="text-[10px] font-bold uppercase tracking-wider text-acc">${group.name}</span><span class="text-[9px] text-mut">${group.chapters.length} Chapters</span></div>` : ""}
+                      <div class="divide-y divide-[var(--border-subtle)]">
+                        ${group.chapters.map((sc, index) => {
+                          const isCurrent = sc.id === chap.id;
+                          const isRead = state.user.readChapterIds.includes(sc.id);
+                          return `
+                            <button data-action="open-reader" data-chapter-id="${sc.id}" aria-current="${isCurrent ? "page" : "false"}" class="w-full text-left py-2.5 px-2 flex items-center gap-2 ${isCurrent ? 'bg-ele font-bold text-acc' : (isRead ? 'text-mut' : 'text-pri font-medium')}">
+                              <span class="text-[9px] text-mut font-mono w-5 shrink-0">${index + 1}.</span>
+                              <span class="text-xs leading-snug break-words flex-1 min-w-0">${escapeHtml(sc.title)}</span>
+                              ${isCurrent ? `<span class="text-[9px] uppercase shrink-0">Active</span>` : (isRead ? `<span class="text-[9px] text-mut shrink-0">Read</span>` : "")}
+                            </button>
+                          `;
+                        }).join("")}
+                      </div>
+                    </section>
+                  `).join("")}
                 </div>
               </div>
             </div>
