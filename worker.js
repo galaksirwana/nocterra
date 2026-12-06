@@ -2442,7 +2442,7 @@ export default {
       try {
         const rows = await readRows(env, "chapter_release_schedules",
           "select=id,chapter_id,scheduled_at,status,chapters(id,novel_id,number,title,is_draft,novels(id,title,custom_cover))&order=scheduled_at.asc&limit=1000");
-        const schedules = rows.filter(row => row.chapters && row.chapters.is_draft !== true).map(row => {
+        const schedules = rows.filter(row => row.chapters).map(row => {
           const chapter = row.chapters;
           const novel = chapter.novels || null;
           return {
