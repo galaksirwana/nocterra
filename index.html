@@ -1433,18 +1433,29 @@ footer { background:transparent !important; }
 
     function paragraphsToEditorHtml(paragraphs) {
       if (!Array.isArray(paragraphs) || paragraphs.length === 0) {
-        return `<div><br/></div>`;
+        return `<div data-noct-paragraph-id="p_empty_editor"><br/></div>`;
       }
-      return paragraphs.map(p => {
+      return paragraphs.map((p, index) => {
+        const paragraphId = String(p?.id || `p_legacy_${index}_${Date.now()}`);
         const raw = (p && typeof p.html === "string") ? p.html : "";
         const trimmed = raw.trim();
         if (!trimmed || trimmed === "<br>" || trimmed === "<br/>" || trimmed === "<br />") {
-          return `<div><br/></div>`;
+          return `<div data-noct-paragraph-id="${escapeHtml(paragraphId)}"><br/></div>`;
         }
-        if (/^<(div|p)\b/i.test(trimmed) && !/<(div|p)\b[\s\S]*<\/(div|p)>[\s\S]+<(div|p)\b/i.test(trimmed)) {
-          return trimmed;
+
+        // Keep the database paragraph ID on the editable root block. The ID is
+        // editor metadata only and is stripped again when chapter HTML is saved.
+        const template = document.createElement("template");
+        template.innerHTML = raw;
+        const nodes = Array.from(template.content.childNodes).filter(node =>
+          node.nodeType === Node.ELEMENT_NODE ||
+          (node.nodeType === Node.TEXT_NODE && node.textContent.trim())
+        );
+        if (nodes.length === 1 && nodes[0].nodeType === Node.ELEMENT_NODE) {
+          nodes[0].setAttribute("data-noct-paragraph-id", paragraphId);
+          return nodes[0].outerHTML;
         }
-        return `<div>${raw}</div>`;
+        return `<div data-noct-paragraph-id="${escapeHtml(paragraphId)}">${raw}</div>`;
       }).join("");
     }
 
@@ -1471,6 +1482,9 @@ footer { background:transparent !important; }
             });
             return;
           }
+          const existingParagraphId = node.getAttribute("data-noct-paragraph-id");
+          // Never persist editor-only anchor metadata inside the story HTML.
+          node.removeAttribute("data-noct-paragraph-id");
           const isBlockElement = ["DIV", "P", "BLOCKQUOTE", "PRE", "UL", "OL", "H1", "H2", "H3", "H4"].includes(tag);
           let blockHtml = "";
           if (isBlockElement) {
@@ -1494,7 +1508,7 @@ footer { background:transparent !important; }
             blockHtml = node.outerHTML;
           }
           paragraphs.push({
-            id: "p_" + Date.now() + "_" + idx,
+            id: existingParagraphId || ("p_" + Date.now() + "_" + idx),
             html: blockHtml
           });
         } else if (node.nodeType === Node.TEXT_NODE) {
