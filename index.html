@@ -1732,18 +1732,18 @@ footer { background:transparent !important; }
       // Preserve authored hue while moving pale/dark ink toward the active theme's readable text color.
       const isFrost = document.documentElement.dataset.noctTheme === "frost";
       const targetInk = isFrost ? "#172536" : "#FAFAFC";
-      // In dark mode, prioritize legibility: retain a hint of authored hue,
-      // but blend most of the ink toward near-white so muted source colors
-      // cannot disappear against the reader's dark background.
+      // Keep semantic color hints, but make muted source colors readable in the Reader.
       const authoredShare = isFrost ? "55%" : "24%";
-      return String(html || "").replace(/style=(["'])([\s\S]*?)\1/gi, (attribute, quote, declarations) => {
-        const readable = declarations.replace(/(^|;)\s*color\s*:\s*([^;]+)/gi, (match, prefix, rawColor) => {
-          const color = rawColor.trim();
-          if (!color || /^(inherit|initial|unset|revert|currentcolor)$/i.test(color) || /^color-mix\(/i.test(color)) return match;
-          return prefix + "color:color-mix(in srgb, " + color + " " + authoredShare + ", " + targetInk + ")";
-        });
-        return "style=" + quote + readable + quote;
+      const template = document.createElement("template");
+      template.innerHTML = String(html || "");
+      template.content.querySelectorAll("[style]").forEach(element => {
+        const style = element.style;
+        const color = style.getPropertyValue("color").trim();
+        if (!color || /^(inherit|initial|unset|revert|currentcolor)$/i.test(color) || /^color-mix\(/i.test(color)) return;
+        const priority = style.getPropertyPriority("color");
+        style.setProperty("color", `color-mix(in srgb, ${color} ${authoredShare}, ${targetInk})`, priority);
       });
+      return template.innerHTML;
     }
 
     function renderUnifiedChapterBody(paragraphs, options = {}) {
