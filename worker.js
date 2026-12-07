@@ -1308,10 +1308,14 @@ export default {
 
           const chapterFilter = admin ? "" : "&is_draft=eq.false";
 
-          chapterRows = await readRows(
+          // Admin must see the complete chapter catalogue, including drafts.
+          // Use explicit Range pagination so Supabase/PostgREST max_rows settings
+          // cannot silently truncate the admin editor to the first few chapters.
+          chapterRows = await readRowsPaged(
             env,
             "chapters",
-            `select=id,novel_id,number,title,category,publish_date,published_at,is_draft,appreciations,created_at&novel_id=in.(${encodeURIComponent(ids)})${chapterFilter}&order=number.asc`
+            `select=id,novel_id,number,title,category,publish_date,published_at,is_draft,appreciations,created_at&novel_id=in.(${encodeURIComponent(ids)})${chapterFilter}&order=number.asc`,
+            1000
           );
         }
 
