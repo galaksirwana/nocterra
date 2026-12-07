@@ -1850,7 +1850,8 @@ footer { background:transparent !important; }
       } catch (error) {
         console.warn("Novel reader counts unavailable:", error);
         state.novelReaderCounts = state.novelReaderCounts || {};
-        state.novelReaderCountsLoaded = true;
+        // Jangan kunci status loaded saat request gagal; render berikutnya boleh mencoba lagi.
+        state.novelReaderCountsLoaded = false;
       } finally {
         state.novelReaderCountsLoading = false;
       }
