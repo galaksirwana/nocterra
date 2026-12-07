@@ -1111,24 +1111,24 @@ footer { background:transparent !important; }
   color:#243A52 !important;
 }
 .release-weekday-checkbox{cursor:pointer;touch-action:manipulation}.release-weekday-checkbox:checked+span{color:var(--accent-primary)!important;font-weight:800}label:has(>.release-weekday-checkbox:checked){background:rgba(190,150,65,.16)!important;border-color:var(--accent-primary)!important;box-shadow:inset 0 0 0 1px var(--accent-primary)}
-/* Callout breathing room: prevent paragraph/editor reset rules from zeroing box padding. */
-#reader-story-article .story-paragraph-content > .kotak-sistem,
-#reader-story-article .story-paragraph-content > .kotak-biasa,
-#reader-story-article .story-block-item > .story-paragraph-content > .kotak-sistem,
-#reader-story-article .story-block-item > .story-paragraph-content > .kotak-biasa,
-#chapter-rte-canvas > .kotak-sistem,
-#chapter-rte-canvas > .kotak-biasa {
-  padding: 18px 20px !important;
+/* Callout breathing room: target every box regardless of paragraph/wrapper nesting. */
+#reader-story-article .kotak-sistem,
+#reader-story-article .kotak-biasa,
+#chapter-rte-canvas .kotak-sistem,
+#chapter-rte-canvas .kotak-biasa,
+.story-flow-identical .kotak-sistem,
+.story-flow-identical .kotak-biasa {
+  padding: 22px 24px !important;
   box-sizing: border-box !important;
 }
 @media (max-width: 560px) {
-  #reader-story-article .story-paragraph-content > .kotak-sistem,
-  #reader-story-article .story-paragraph-content > .kotak-biasa,
-  #reader-story-article .story-block-item > .story-paragraph-content > .kotak-sistem,
-  #reader-story-article .story-block-item > .story-paragraph-content > .kotak-biasa,
-  #chapter-rte-canvas > .kotak-sistem,
-  #chapter-rte-canvas > .kotak-biasa {
-    padding: 16px 17px !important;
+  #reader-story-article .kotak-sistem,
+  #reader-story-article .kotak-biasa,
+  #chapter-rte-canvas .kotak-sistem,
+  #chapter-rte-canvas .kotak-biasa,
+  .story-flow-identical .kotak-sistem,
+  .story-flow-identical .kotak-biasa {
+    padding: 20px 21px !important;
   }
 }
 </style>
