@@ -949,7 +949,7 @@ footer { background:transparent !important; }
 }
 #chapter-rte-canvas > :is(p,div,blockquote,pre,ul,ol,h1,h2,h3,h4,h5,h6):last-child{margin-bottom:0!important}
 #chapter-rte-canvas :is(p,div):empty,
-#chapter-rte-canvas :is(p,div):has(> br:only-child){min-height:1.78em!important;line-height:1.78!important;margin-bottom:0!important}
+#chapter-rte-canvas :is(p,div):has(> br:only-child){min-height:1.78em!important;height:1.78em!important;line-height:1.78!important;margin:0!important;padding:0!important}
 #chapter-rte-canvas > :is(p,div):has(+ :is(p,div):empty),
 #chapter-rte-canvas > :is(p,div):has(+ :is(p,div):has(> br:only-child)){margin-bottom:0!important}
 #chapter-rte-canvas img{max-width:100%;height:auto}
@@ -1695,22 +1695,8 @@ footer { background:transparent !important; }
         novelId = null
       } = options;
 
-      const sourceList = normalizeStoryParagraphRecords(paragraphs);
-      // One blank line is the standard paragraph separator. Treat a single
-      // empty record as that delimiter; preserve only additional blank lines.
-      const list = [];
-      for (let i = 0; i < sourceList.length;) {
-        const item = sourceList[i];
-        if (blockHasMeaningfulContent(String(item?.html || ""))) {
-          list.push(item); i++; continue;
-        }
-        let count = 0;
-        while (i < sourceList.length && !blockHasMeaningfulContent(String(sourceList[i]?.html || ""))) { count++; i++; }
-        const hasPrevious = list.length > 0 && blockHasMeaningfulContent(String(list[list.length - 1]?.html || ""));
-        const hasNext = i < sourceList.length && blockHasMeaningfulContent(String(sourceList[i]?.html || ""));
-        const extraBlankCount = hasPrevious && hasNext ? Math.max(0, count - 1) : count;
-        for (let blank = 0; blank < extraBlankCount; blank++) list.push({ id: `spacing_${i}_${blank}`, html: "" });
-      }
+      // Preserve every authored blank paragraph exactly as stored.
+      const list = normalizeStoryParagraphRecords(paragraphs);
 
       const blocksHtml = list.map((p, idx) => {
         const htmlContent = (p && typeof p.html === "string") ? sanitizeHtml(p.html) : "";
