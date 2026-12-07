@@ -1698,10 +1698,10 @@ footer { background:transparent !important; }
       // Keep authored color formatting, but lift dark ink colors so they remain
       // legible against Noct Terra's charcoal Reader background.
       if (document.documentElement.dataset.noctTheme === "frost") return String(html || "");
-      return String(html || "").replace(/style=(["'])([\\s\\S]*?)\\1/gi, (attribute, quote, declarations) => {
-        const readable = declarations.replace(/(^|;)\\s*color\\s*:\\s*([^;]+)/gi, (match, prefix, rawColor) => {
+      return String(html || "").replace(/style=(["'])([\s\S]*?)\1/gi, (attribute, quote, declarations) => {
+        const readable = declarations.replace(/(^|;)\s*color\s*:\s*([^;]+)/gi, (match, prefix, rawColor) => {
           const color = rawColor.trim();
-          if (!color || /^(inherit|initial|unset|revert|currentcolor)$/i.test(color) || /^color-mix\\(/i.test(color)) return match;
+          if (!color || /^(inherit|initial|unset|revert|currentcolor)$/i.test(color) || /^color-mix\(/i.test(color)) return match;
           return prefix + "color:color-mix(in srgb, " + color + " 48%, #F0EDF4)";
         });
         return "style=" + quote + readable + quote;
