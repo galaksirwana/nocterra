@@ -2488,7 +2488,11 @@ footer { background:transparent !important; }
     function buildEditorPasteFragment(html, plainText) {
       const template = document.createElement("template");
       const sourceHtml = String(html || "").trim();
-      if (sourceHtml) {
+      // When clipboard plain text contains line breaks, use it as the structural source:
+      // some mobile apps expose a flattened HTML fragment while text/plain still
+      // preserves paragraph boundaries. Keep rich HTML only for single-line rich pastes.
+      const normalizedPlainText = String(plainText || "").replace(/\\r\\n?/g, "\\n");
+      if (sourceHtml && !normalizedPlainText.includes("\\n")) {
         template.innerHTML = sourceHtml;
         template.content.querySelectorAll("script,style,meta,link,iframe,object,embed").forEach(el => el.remove());
         const allowedClasses = /^(kotak-sistem|kotak-biasa|box-centered-bold|hl-[\w-]+|txt-[\w-]+|footnote-ref|story-image-align-wrapper|story-inline-img)$/;
