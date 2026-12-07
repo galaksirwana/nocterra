@@ -2492,7 +2492,10 @@ footer { background:transparent !important; }
       // some mobile apps expose a flattened HTML fragment while text/plain still
       // preserves paragraph boundaries. Keep rich HTML only for single-line rich pastes.
       const normalizedPlainText = String(plainText || "").replace(/\r\n?/g, "\n");
-      if (sourceHtml && !normalizedPlainText.includes("\n")) {
+      // Prefer rich clipboard HTML whenever it carries semantic or inline formatting.
+      // Falling back to text/plain in that case strips bold/italic marks from mobile pastes.
+      const hasRichFormatting = /<(?:b|strong|i|em|u|s|del|mark|span)\b/i.test(sourceHtml);
+      if (sourceHtml && (!normalizedPlainText.includes("\n") || hasRichFormatting)) {
         template.innerHTML = sourceHtml;
         template.content.querySelectorAll("script,style,meta,link,iframe,object,embed").forEach(el => el.remove());
         const allowedClasses = /^(kotak-sistem|kotak-biasa|box-centered-bold|hl-[\w-]+|txt-[\w-]+|footnote-ref|story-image-align-wrapper|story-inline-img)$/;
