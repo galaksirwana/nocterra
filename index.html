@@ -375,6 +375,12 @@
     .story-flow-identical [style*="text-align: justify"],
     .story-flow-identical [style*="text-align:justify"]{
       text-align: justify !important;
+    }#chapter-rte-canvas{
+      line-height: 1.5 !important;
+    }#chapter-rte-canvas > :is(div,blockquote,pre,ul,ol){
+      margin: 0 !important;
+      padding: 0 !important;
+      line-height: 1.5 !important;
     }.editor-no-callout{
       -webkit-touch-callout: none !important;
       line-height: 1.5 !important;
@@ -2509,16 +2515,16 @@ footer { background:transparent !important; }
             if (name === "href" && !/^(https?:|mailto:|#)/i.test(attr.value)) el.removeAttribute("href");
           });
         });
-        Array.from(template.content.childNodes).forEach(node => {
-          if (node.nodeType !== Node.ELEMENT_NODE) return;
-          if (/^(P|H1|H2|H3|H4|H5|H6)$/.test(node.tagName)) {
-            const block = document.createElement("div");
-            while (node.firstChild) block.appendChild(node.firstChild);
-            if (node.hasAttribute("align")) block.setAttribute("align", node.getAttribute("align"));
-            const align = node.style?.textAlign;
-            if (align) block.style.textAlign = align;
-            node.replaceWith(block);
-          }
+        // Convert paragraph/heading markup at every nesting level, not only
+        // at the clipboard root. This prevents source-app <p> margins from
+        // changing the editor's own paragraph rhythm after paste.
+        template.content.querySelectorAll("p,h1,h2,h3,h4,h5,h6").forEach(node => {
+          const block = document.createElement("div");
+          while (node.firstChild) block.appendChild(node.firstChild);
+          if (node.hasAttribute("align")) block.setAttribute("align", node.getAttribute("align"));
+          const align = node.style?.textAlign;
+          if (align) block.style.textAlign = align;
+          node.replaceWith(block);
         });
         if (template.content.childNodes.length) return template.content;
       }
