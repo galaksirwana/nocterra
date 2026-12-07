@@ -5942,7 +5942,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             <div class="flex items-center gap-1.5 min-w-0">
               <div class="w-5 h-5 rounded-full border border-sub bg-pri p-0.5 text-acc shrink-0">${getEmblemSvg(r.authorEmblem)}</div>
               <button type="button" data-action="open-member-profile" data-pen-name="${escapeHtml(r.authorName)}" class="font-bold text-acc text-left truncate">${escapeHtml(r.authorName)}</button>
-              <span class="text-[9px] text-sec shrink-0">Tier ${r.authorTier || 0}</span>
+              <span class="text-[9px] text-sec shrink-0">Tier ${r.authorName === "Nocterra Kurator" ? 9 : (r.authorTier || 0)}</span>
             </div>
             <span data-live-ts="${r.createdAt || ''}" data-live-mode="relative" class="text-[9px] text-mut shrink-0">${escapeHtml(relTime)}</span>
           </div>
@@ -5991,7 +5991,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <button type="button" data-action="open-member-profile" data-pen-name="${escapeHtml(c.authorName)}" class="text-xs font-bold truncate text-left">${escapeHtml(c.authorName)}</button>
-                <span class="px-1.5 py-0.2 rounded bg-ele border border-sub text-[9px] text-sec shrink-0">Tier ${currentServerIsAdmin === true && c.authorName === state.user.penName ? 9 : c.authorTier}</span>
+                <span class="px-1.5 py-0.2 rounded bg-ele border border-sub text-[9px] text-sec shrink-0">Tier ${c.authorName === "Nocterra Kurator" ? 9 : c.authorTier}</span>
               </div>
               <div data-live-ts="${c.createdAt || ''}" data-live-mode="relative" class="text-[10px] text-mut">${escapeHtml(commentRelTime)}</div>
             </div>
