@@ -497,7 +497,8 @@
     #reader-story-article .story-flow-identical :is(p,div,span,strong,em,b,i,u,s,a,blockquote,li,ul,ol,h1,h2,h3,h4,h5,h6,small,mark,code){
       font-family:inherit !important; font-size:inherit !important; line-height:inherit !important;
     }
-    #reader-story-article .story-block-item{ display:block; position:relative; margin:0 0 var(--reader-paragraph-gap,12px) !important; padding:0 !important; line-height:1.78 !important; }
+    #reader-story-article .story-block-item{ display:block; position:relative; margin:0 0 1.78em 0 !important; padding:0 !important; line-height:1.78 !important; }
+    #reader-story-article .story-block-item:last-child{margin-bottom:0!important}
     #reader-story-article .story-paragraph-content > :is(p,div,blockquote,pre,h1,h2,h3,h4,h5,h6){ margin:0 !important; padding:0 !important; }
     /* Imported chapters may still arrive as one record containing sibling
        block elements. Apply the same reader gap between those inner blocks. */
@@ -935,19 +936,18 @@ footer { background:transparent !important; }
 #editor-chapter-list-search{min-height:44px;font-size:13px!important}
 #chapter-rte-canvas{
   min-height:55vh!important;max-height:72vh;overflow-y:auto!important;
-  padding:12px!important;font-size:14px!important;line-height:1.7!important;
-  color:var(--text-primary)!important;
-  overflow-wrap:anywhere;overscroll-behavior:contain;
-  -webkit-touch-callout:default!important;
-  -webkit-user-select:text!important;user-select:text!important;
+  padding:12px!important;font-size:14px!important;line-height:1.78!important;
+  color:var(--text-primary)!important;overflow-wrap:anywhere;overscroll-behavior:contain;
+  -webkit-touch-callout:default!important;-webkit-user-select:text!important;user-select:text!important;
 }
 #chapter-rte-canvas:focus{border-color:var(--accent-primary)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-primary) 15%,transparent)}
-/* Editor paragraphs follow the same single-gap rhythm as the reader.
-   A blank clipboard line is a paragraph delimiter, not an extra spacer. */
-#chapter-rte-canvas > :is(p,div,blockquote,pre){margin:0 0 12px 0!important;padding:0!important;line-height:1.78!important}
-#chapter-rte-canvas > :is(p,div,blockquote,pre):last-child{margin-bottom:0!important}
+/* Canonical manuscript spacing: one blank line between paragraphs. */
+#chapter-rte-canvas > :is(p,div,blockquote,pre,ul,ol,h1,h2,h3,h4,h5,h6){
+  margin:0 0 1.78em 0!important;padding:0!important;line-height:1.78!important;
+}
+#chapter-rte-canvas > :is(p,div,blockquote,pre,ul,ol,h1,h2,h3,h4,h5,h6):last-child{margin-bottom:0!important}
 #chapter-rte-canvas :is(p,div):empty,
-#chapter-rte-canvas :is(p,div):has(> br:only-child){display:none!important}
+#chapter-rte-canvas :is(p,div):has(> br:only-child){min-height:1.78em!important;line-height:1.78!important}
 #chapter-rte-canvas img{max-width:100%;height:auto}
 #editor-tn-note{font-size:14px!important;line-height:1.6;min-height:76px}
 #editor-chap-number,#editor-chap-title{min-height:46px;font-size:14px!important}
@@ -1691,7 +1691,22 @@ footer { background:transparent !important; }
         novelId = null
       } = options;
 
-      const list = normalizeStoryParagraphRecords(paragraphs);
+      const sourceList = normalizeStoryParagraphRecords(paragraphs);
+      // One blank line is the standard paragraph separator. Treat a single
+      // empty record as that delimiter; preserve only additional blank lines.
+      const list = [];
+      for (let i = 0; i < sourceList.length;) {
+        const item = sourceList[i];
+        if (blockHasMeaningfulContent(String(item?.html || ""))) {
+          list.push(item); i++; continue;
+        }
+        let count = 0;
+        while (i < sourceList.length && !blockHasMeaningfulContent(String(sourceList[i]?.html || ""))) { count++; i++; }
+        const hasPrevious = list.length > 0 && blockHasMeaningfulContent(String(list[list.length - 1]?.html || ""));
+        const hasNext = i < sourceList.length && blockHasMeaningfulContent(String(sourceList[i]?.html || ""));
+        const extraBlankCount = hasPrevious && hasNext ? Math.max(0, count - 1) : count;
+        for (let blank = 0; blank < extraBlankCount; blank++) list.push({ id: `spacing_${i}_${blank}`, html: "" });
+      }
 
       const blocksHtml = list.map((p, idx) => {
         const htmlContent = (p && typeof p.html === "string") ? sanitizeHtml(p.html) : "";
@@ -1713,7 +1728,7 @@ footer { background:transparent !important; }
       return `
         <div
           class="story-flow-identical chapter-reading-column ${mode === 'reader' ? 'protected-story' : ''} ${extraClass}"
-          style="font-family:${fontFamilyCss}; font-size:${fontSizePx}px; --reader-paragraph-gap:${Math.max(4, Math.min(32, Number(paragraphSpacingPx) || 12))}px;"
+          style="font-family:${fontFamilyCss}; font-size:${fontSizePx}px;"
         >${blocksHtml}</div>
       `;
     }
@@ -5703,12 +5718,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                   </div>
                 </div>
                 <div class="space-y-2">
-                  <div class="text-xs text-sec font-medium">Paragraph Spacing</div>
-                  <div class="grid grid-cols-3 gap-1.5">
-                    ${[8,12,16,20,24,28].map(value => "<button data-action=\"reader-paragraph-spacing\" data-spacing=\""+value+"\" class=\"py-2 rounded-lg border text-[11px] font-semibold "+(Number(state.readerSettings.paragraphSpacing) === value ? "btn-accent" : "border-sub bg-pri text-sec")+"\">"+value+"px</button>").join("")}
-                  </div>
-                </div>
-                <div class="space-y-2">
                   <div class="text-xs text-sec font-medium">Font Family</div>
                   <div class="grid grid-cols-1 gap-1.5">
                     ${[
@@ -7134,15 +7143,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             state.readerSettings.fontSize = nextSize;
             saveState();
             render();
-            return;
-          }
-          case "reader-paragraph-spacing": {
-            const spacing = Number(actionEl.getAttribute("data-spacing"));
-            if ([8, 12, 16, 20, 24, 28].includes(spacing)) {
-              state.readerSettings.paragraphSpacing = spacing;
-              saveState();
-              render();
-            }
             return;
           }
           case "reader-font-family":
