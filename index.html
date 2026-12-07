@@ -167,11 +167,11 @@
 
 
     /* Shared card breathing room: keep content off every panel edge. */
-    :where(.surface,.elevated,.member-profile-panel,.member-detail-panel,.member-section,.member-stat,.reader-settings-panel,.reader-appreciation-card,.realm-detail-hero,.realm-detail-page > section:not(.realm-detail-hero)) {
+    :is(.surface,.elevated,.member-profile-panel,.member-detail-panel,.member-section,.member-stat,.reader-settings-panel,.reader-appreciation-card,.realm-detail-hero,.realm-detail-page > section:not(.realm-detail-hero)) {
       padding: clamp(14px, 2.8vw, 20px) !important;
     }
     @media (max-width: 560px) {
-      :where(.surface,.elevated,.member-profile-panel,.member-detail-panel,.member-section,.member-stat,.reader-settings-panel,.reader-appreciation-card,.realm-detail-hero,.realm-detail-page > section:not(.realm-detail-hero)) {
+      :is(.surface,.elevated,.member-profile-panel,.member-detail-panel,.member-section,.member-stat,.reader-settings-panel,.reader-appreciation-card,.realm-detail-hero,.realm-detail-page > section:not(.realm-detail-hero)) {
         padding: 14px !important;
       }
     }
