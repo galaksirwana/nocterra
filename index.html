@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-noct-theme="frost">
 <head><style>
 :where(html) { font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
 :where(code,pre,kbd,samp) { font-family:'JetBrains Mono',ui-monospace,monospace; }
@@ -3084,9 +3084,7 @@ footer { background:transparent !important; }
             <a href="https://saweria.co/nocterrars" target="_blank" rel="noopener noreferrer" aria-label="Support NOCTERRA" title="Support NOCTERRA" class="p-2.5 rounded-lg border border-sub bg-sur hover:bg-ele transition-colors text-acc">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>
             </a>
-            <button data-action="toggle-appearance" aria-label="Switch appearance" title="Switch appearance" class="p-2.5 rounded-lg border border-sub bg-sur hover:bg-ele transition-colors text-acc">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-            </button>
+
           </div>
         </header>
         ${ui.showNotifikasi ? renderNotifikasiDropdown() : ""}
@@ -7094,14 +7092,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             }
             return;
           }
-          case "toggle-appearance": {
-            const nextTheme = document.documentElement.dataset.noctTheme === "frost" ? "charcoal" : "frost";
-            if (nextTheme === "charcoal") delete document.documentElement.dataset.noctTheme;
-            else document.documentElement.dataset.noctTheme = nextTheme;
-            try { localStorage.setItem("nocterra_appearance", nextTheme); } catch (error) {}
-            render();
-            return;
-          }
           case "toggle-notifications":
             ui.showNotifikasi = !ui.showNotifikasi;
             render();
@@ -8460,12 +8450,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         }
       });
     }
-
-    try {
-      const savedAppearance = localStorage.getItem("nocterra_appearance");
-      if (savedAppearance === "frost") document.documentElement.dataset.noctTheme = "frost";
-      else delete document.documentElement.dataset.noctTheme;
-    } catch (error) {}
 
     (async () => {
       checkScheduleReminders(null, false);
