@@ -1940,23 +1940,35 @@ footer { background:transparent !important; }
       }
     }
 
-    async function loadReadingHistoryFromServer() {
-      if (!state.user.isRegistered || !currentAuthSession?.access_token) return;
-      const result = await readerApi("/members/reading-history");
-      const rows = Array.isArray(result.history) ? result.history : [];
-      const history = rows.map(row => {
-        const chapter = state.chapters.find(ch => ch.id === row.chapter_id);
-        if (!chapter) return null;
-        const ts = row.read_at ? new Date(row.read_at).getTime() : Date.now();
-        return {
-          novelId: chapter.novelId,
-          chapterId: chapter.id,
-          paragraphId: row.paragraph_id || null,
-          readAt: ts,
-          timestamp: formatRelativeTime(ts)
-        };
-      }).filter(Boolean);
-      state.user.readingHistory = history.slice(0, 25);
+    let readingHistoryOffset = 0;
+    let readingHistoryHasMore = false;
+    let readingHistoryLoadingMore = false;
+
+    async function loadReadingHistoryFromServer(loadMore = false) {
+      if (!state.user.isRegistered || !currentAuthSession?.access_token || readingHistoryLoadingMore) return;
+      if (!loadMore) readingHistoryOffset = 0;
+      readingHistoryLoadingMore = true;
+      try {
+        const pageSize = 25;
+        const result = await readerApi(`/members/reading-history?offset=${readingHistoryOffset}&limit=${pageSize}`);
+        const rows = Array.isArray(result.history) ? result.history : [];
+        const history = rows.map(row => {
+          const chapter = state.chapters.find(ch => ch.id === row.chapter_id);
+          if (!chapter) return null;
+          const ts = row.read_at ? new Date(row.read_at).getTime() : Date.now();
+          return {
+            novelId: chapter.novelId,
+            chapterId: chapter.id,
+            paragraphId: row.paragraph_id || null,
+            readAt: ts,
+            timestamp: formatRelativeTime(ts)
+          };
+        }).filter(Boolean);
+        state.user.readingHistory = loadMore
+          ? [...state.user.readingHistory.filter(item => !history.some(next => next.chapterId === item.chapterId)), ...history]
+          : history;
+        readingHistoryOffset += rows.length;
+        readingHistoryHasMore = rows.length === pageSize;
       const latest = history[0];
       if (latest) {
         const chapter = state.chapters.find(ch => ch.id === latest.chapterId);
@@ -1976,6 +1988,10 @@ footer { background:transparent !important; }
         }
       }
       saveState();
+      } finally {
+        readingHistoryLoadingMore = false;
+        if (state.activeTab === "akun" && accountSubTab === "history") render();
+      }
     }
 
     async function loadComplaintsFromServer() {
@@ -4971,6 +4987,7 @@ footer { background:transparent !important; }
                   </section>
                 `).join("");
               })()}
+              ${readingHistoryHasMore ? `<div class="flex justify-center py-3"><button type="button" data-action="load-more-reading-history" ${readingHistoryLoadingMore ? "disabled" : ""} class="px-5 py-2.5 rounded-xl border border-sub text-xs font-semibold text-sec">${readingHistoryLoadingMore ? "Memuat..." : "Muat Lebih Banyak"}</button></div>` : ""}
             ` : ""}
 
             ${accountSubTab === "comments" ? `
@@ -6997,6 +7014,13 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             return;
           case "reader-jump-bottom":
             window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+            return;
+          case "load-more-reading-history":
+            loadReadingHistoryFromServer(true).catch(error => {
+              readingHistoryLoadingMore = false;
+              showToast(error.message || "Gagal memuat riwayat berikutnya.");
+              render();
+            });
             return;
           case "select-schedule-day":
             state.selectedScheduleDay=Number(actionEl.getAttribute("data-day")); render(); return;
