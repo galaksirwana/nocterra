@@ -10,6 +10,11 @@
     html, body { width:100%; max-width:100%; overflow-x:hidden; }
     #app, #main-app, .app-shell { min-width:0; max-width:100%; }
 
+    .reader-jump-controls{background:color-mix(in srgb,var(--bg-surface) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:1;transform:translateY(0);transition:opacity .2s ease,transform .2s ease;will-change:opacity,transform}
+    .reader-jump-controls.is-hidden{opacity:0;transform:translateY(9px);pointer-events:none}
+    .reader-jump-button{width:38px;height:34px;display:grid;place-items:center;color:var(--text-secondary);font-size:17px;font-weight:600;line-height:1;background:transparent}
+    .reader-jump-button:active{background:var(--bg-elevated)}
+    .reader-jump-divider{height:17px;width:1px;background:var(--border-subtle)}
     .realm-detail-page { max-width: 980px; width: 100%; margin-inline: auto; }
     .realm-folio-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; letter-spacing: .035em; font-weight: 650; color: var(--accent-primary); }
     .realm-detail-hero { background: radial-gradient(ellipse at 12% 8%, color-mix(in srgb, var(--accent-primary) 10%, transparent), transparent 55%), var(--bg-surface); }
@@ -5918,9 +5923,10 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             </section>
           </article>
 
-          <div id="reader-jump-controls" class="fixed right-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] z-40 flex flex-col gap-2">
-            <button type="button" data-action="reader-jump-top" aria-label="Ke awal chapter" title="Ke awal chapter" class="w-10 h-10 rounded-full surface border border-str shadow-lg text-pri text-lg font-bold">↑</button>
-            <button type="button" data-action="reader-jump-bottom" aria-label="Ke akhir chapter" title="Ke akhir chapter" class="w-10 h-10 rounded-full surface border border-str shadow-lg text-pri text-lg font-bold">↓</button>
+          <div id="reader-jump-controls" class="reader-jump-controls fixed right-3 bottom-[calc(5.7rem+env(safe-area-inset-bottom,0px))] z-40 flex items-center overflow-hidden rounded-full border border-str shadow-lg" aria-label="Navigasi cepat chapter">
+            <button type="button" data-action="reader-jump-top" aria-label="Ke awal chapter" title="Ke awal chapter" class="reader-jump-button">↑</button>
+            <span class="reader-jump-divider" aria-hidden="true"></span>
+            <button type="button" data-action="reader-jump-bottom" aria-label="Ke akhir chapter" title="Ke akhir chapter" class="reader-jump-button">↓</button>
           </div>
 
           <div id="reader-floating-bar" class="reader-floating-bar fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] z-30 p-2 rounded-xl surface border-str shadow-xl flex items-center justify-between gap-1.5">
@@ -8313,10 +8319,22 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
     });
 
 
-    // Simpan posisi untuk semua halaman, bukan hanya Reader.
+    // Simpan posisi dan tampilkan navigasi cepat hanya saat arah scroll ke atas.
+    let readerLastScrollY = window.scrollY || 0;
     document.addEventListener("scroll", () => {
       saveCurrentHalamanScroll();
-      if (state.activeTab === "reader") persistCurrentReadingPosition();
+      if (state.activeTab === "reader") {
+        persistCurrentReadingPosition();
+        const currentY = window.scrollY || 0;
+        const delta = currentY - readerLastScrollY;
+        if (Math.abs(delta) > 7) {
+          const jumpControls = document.getElementById("reader-jump-controls");
+          if (jumpControls) jumpControls.classList.toggle("is-hidden", delta > 0);
+          readerLastScrollY = currentY;
+        }
+      } else {
+        readerLastScrollY = window.scrollY || 0;
+      }
     }, { passive: true, capture: true });
 
     window.addEventListener("pagehide", saveCurrentHalamanScroll);
