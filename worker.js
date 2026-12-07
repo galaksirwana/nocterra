@@ -2394,6 +2394,10 @@ export default {
       if (!id || id.includes("/")) return json({ error: "ID jadwal tidak valid." }, 400, headers);
       try {
         if (request.method === "DELETE") {
+          const existing = await readRows(env, "chapter_release_schedules",
+            `id=eq.${encodeURIComponent(id)}&select=id,status&limit=1`);
+          if (!existing.length) return json({ error: "Entri jadwal tidak ditemukan." }, 404, headers);
+          if (existing[0].status === "processing") return json({ error: "Jadwal sedang diproses dan tidak dapat dihapus." }, 409, headers);
           const res = await supabaseRequest(env, `/rest/v1/chapter_release_schedules?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
           if (!res.ok) throw new Error(`schedule_delete_${res.status}`);
           return json({ success: true }, 200, headers);
