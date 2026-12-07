@@ -5387,8 +5387,8 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-literary text-lg font-bold">${editingChapter ? `Ubah Chapter ${editingChapter.number}` : 'Tulis Chapter Baru'}</h3>
               <div class="flex items-center gap-1.5">
-                <button type="button" data-action="editor-preview-chapter" class="px-3 py-1.5 rounded-lg btn-accent text-[11px] font-semibold">
-                  👁 Pratinjau Langsung
+                <button type="button" data-action="admin-save-chapter" data-draft="false" class="px-3.5 py-2 rounded-lg btn-accent text-[11px] font-bold shadow-sm">
+                  Terbitkan Bab
                 </button>
                 ${editingChapter ? `
                   <button type="button" data-action="editor-delete-chapter" data-chapter-id="${editingChapter.id}" class="px-2.5 py-1.5 rounded-lg border border-sub text-[11px] font-semibold" style="color:var(--danger);">
