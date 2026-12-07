@@ -942,12 +942,12 @@ footer { background:transparent !important; }
   -webkit-user-select:text!important;user-select:text!important;
 }
 #chapter-rte-canvas:focus{border-color:var(--accent-primary)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-primary) 15%,transparent)}
-#chapter-rte-canvas p,#chapter-rte-canvas div{margin-bottom:.78em!important}
+/* Editor paragraphs follow the same single-gap rhythm as the reader.
+   A blank clipboard line is a paragraph delimiter, not an extra spacer. */
+#chapter-rte-canvas > :is(p,div,blockquote,pre){margin:0 0 12px 0!important;padding:0!important;line-height:1.78!important}
+#chapter-rte-canvas > :is(p,div,blockquote,pre):last-child{margin-bottom:0!important}
 #chapter-rte-canvas :is(p,div):empty,
-#chapter-rte-canvas :is(p,div):has(> br:only-child){
-  display:block!important;height:1.2em!important;min-height:1.2em!important;
-  margin:0 0 .6em 0!important;padding:0!important;line-height:1.78!important;
-}
+#chapter-rte-canvas :is(p,div):has(> br:only-child){display:none!important}
 #chapter-rte-canvas img{max-width:100%;height:auto}
 #editor-tn-note{font-size:14px!important;line-height:1.6;min-height:76px}
 #editor-chap-number,#editor-chap-title{min-height:46px;font-size:14px!important}
@@ -2530,10 +2530,11 @@ footer { background:transparent !important; }
       }
       const text = String(plainText || "").replace(/\r\n?/g, "\n");
       const fragment = document.createDocumentFragment();
-      text.split("\n").forEach(line => {
+      // In pasted prose, a single blank line separates paragraphs. Do not
+      // turn that delimiter into a second, oversized empty paragraph.
+      text.split("\n").filter(line => line.trim().length > 0).forEach(line => {
         const block = document.createElement("div");
-        if (line.length) block.textContent = line;
-        else block.appendChild(document.createElement("br"));
+        block.textContent = line;
         fragment.appendChild(block);
       });
       return fragment;
