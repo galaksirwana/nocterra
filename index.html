@@ -211,10 +211,10 @@
       --accent-soft: #302514;
       --danger: #B91C1C;
       --success: #15803D;
-      --txt-merah: #B91C1C;
-      --txt-abu: #52525B;
-      --txt-biru: #1D4ED8;
-      --txt-dongker: #172554;
+      --txt-merah: #FF8585;
+      --txt-abu: #C4C1CA;
+      --txt-biru: #83BFFF;
+      --txt-dongker: #B0C4FF;
       --hl-kuning-bg: #FEF08A;
       --hl-kuning-fg: #161513;
       --hl-merah-bg: #FECACA;
@@ -1694,6 +1694,20 @@ footer { background:transparent !important; }
       return normalizeStoryParagraphRecords(paragraphs);
     }
 
+    function adaptReaderInlineColorsForTheme(html) {
+      // Keep authored color formatting, but lift dark ink colors so they remain
+      // legible against Noct Terra's charcoal Reader background.
+      if (document.documentElement.dataset.noctTheme === "frost") return String(html || "");
+      return String(html || "").replace(/style=(["'])([\\s\\S]*?)\\1/gi, (attribute, quote, declarations) => {
+        const readable = declarations.replace(/(^|;)\\s*color\\s*:\\s*([^;]+)/gi, (match, prefix, rawColor) => {
+          const color = rawColor.trim();
+          if (!color || /^(inherit|initial|unset|revert|currentcolor)$/i.test(color) || /^color-mix\\(/i.test(color)) return match;
+          return prefix + "color:color-mix(in srgb, " + color + " 48%, #F0EDF4)";
+        });
+        return "style=" + quote + readable + quote;
+      });
+    }
+
     function renderUnifiedChapterBody(paragraphs, options = {}) {
       const {
         mode = "reader",
@@ -1710,7 +1724,7 @@ footer { background:transparent !important; }
       const list = normalizeStoryParagraphRecords(paragraphs);
 
       const blocksHtml = list.map((p, idx) => {
-        const htmlContent = (p && typeof p.html === "string") ? sanitizeHtml(p.html) : "";
+        const htmlContent = (p && typeof p.html === "string") ? adaptReaderInlineColorsForTheme(sanitizeHtml(p.html)) : "";
         const hasContent = blockHasMeaningfulContent(htmlContent);
         if (!hasContent) {
           return `<div class="story-empty-line" aria-hidden="true"></div>`;
