@@ -5918,6 +5918,11 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             </section>
           </article>
 
+          <div id="reader-jump-controls" class="fixed right-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] z-40 flex flex-col gap-2">
+            <button type="button" data-action="reader-jump-top" aria-label="Ke awal chapter" title="Ke awal chapter" class="w-10 h-10 rounded-full surface border border-str shadow-lg text-pri text-lg font-bold">↑</button>
+            <button type="button" data-action="reader-jump-bottom" aria-label="Ke akhir chapter" title="Ke akhir chapter" class="w-10 h-10 rounded-full surface border border-str shadow-lg text-pri text-lg font-bold">↓</button>
+          </div>
+
           <div id="reader-floating-bar" class="reader-floating-bar fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] z-30 p-2 rounded-xl surface border-str shadow-xl flex items-center justify-between gap-1.5">
             <button ${prevChap ? `data-action="open-reader" data-chapter-id="${prevChap.id}"` : 'disabled'} class="px-3 py-2 rounded-lg border border-sub bg-pri text-xs font-semibold disabled:opacity-35">‹ Previous</button>
             <button data-action="toggle-reader-chapters" class="px-3 py-2 rounded-lg border border-sub bg-pri text-xs font-semibold flex-1 truncate">Chapter List</button>
@@ -6938,11 +6943,17 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         // Klik pada ruang kosong di dalam modal tidak menutup modal;
         // tombol di dalamnya tetap diteruskan ke handler delegasi.
         if ((action === "close-modals" || action === "close-para-drawer") && e.target !== actionEl) return;
-        if (action !== "open-reader" && action !== "appreciate-chapter" && action !== "reader-back" && action !== "toggle-reader-chapters" && action !== "toggle-reader-typo") {
+        if (action !== "open-reader" && action !== "appreciate-chapter" && action !== "reader-back" && action !== "toggle-reader-chapters" && action !== "toggle-reader-typo" && action !== "reader-jump-top" && action !== "reader-jump-bottom") {
           e.stopPropagation();
         }
 
         switch (action) {
+          case "reader-jump-top":
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+          case "reader-jump-bottom":
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+            return;
           case "select-schedule-day":
             state.selectedScheduleDay=Number(actionEl.getAttribute("data-day")); render(); return;
           case "nav": {
