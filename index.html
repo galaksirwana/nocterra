@@ -5706,16 +5706,19 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       const paragraphSpacing = Math.min(28, Math.max(8, Number(state.readerSettings.paragraphSpacing) || 12));
 
       const chapKomentar = state.chapterKomentar.filter(c => c.chapterId === chap.id && !c.paragraphId);
+      // Use the same normalized paragraph records as the Reader renderer.
+      // Normalization can split nested block markup and assign derived paragraph IDs.
+      const readerParagraphs = normalizeStoryParagraphRecords(chap.paragraphs);
       const activeParaObj = ui.activeParagraphId
-        ? chap.paragraphs.find(p => String(p.id) === String(ui.activeParagraphId))
+        ? readerParagraphs.find(p => String(p.id) === String(ui.activeParagraphId))
         : null;
       const activeParaKomentar = ui.activeParagraphId
         ? state.chapterKomentar.filter(c => String(c.chapterId) === String(chap.id) && String(c.paragraphId) === String(ui.activeParagraphId))
         : [];
       const activeParaNumber = ui.activeParagraphId
-        ? chap.paragraphs
+        ? readerParagraphs
             .filter(p => blockHasMeaningfulContent(p.html))
-            .findIndex(p => p.id === ui.activeParagraphId) + 1
+            .findIndex(p => String(p.id) === String(ui.activeParagraphId)) + 1
         : 0;
 
       const isLawsOfTheHunt = String(novel?.title || "").trim().toLowerCase() === "the laws of the hunt";
