@@ -7478,6 +7478,13 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             const id=actionEl.getAttribute("data-schedule-id"),status=actionEl.getAttribute("data-status");if(!id||!status)return;
             try{await readerApi(`/admin/release-schedules/${encodeURIComponent(id)}`,{method:"PATCH",body:JSON.stringify({status})});await loadReleaseScheduleData(true);render();showToast("Status jadwal rilis berhasil diperbarui.");}catch(error){showToast(error.message||"Gagal memperbarui status jadwal.");}return;
           }
+          case "admin-delete-release-schedule": {
+            const id=actionEl.getAttribute("data-schedule-id");
+            if(!id||!confirm("Hapus entri jadwal ini dari antrean? Chapter dan isi draft tidak akan dihapus."))return;
+            try{await readerApi("/admin/release-schedules/"+encodeURIComponent(id),{method:"DELETE"});await loadReleaseScheduleData(true);render();showToast("Entri jadwal berhasil dihapus. Chapter tetap aman.");}
+            catch(error){showToast(error.message||"Gagal menghapus entri jadwal.");}
+            return;
+          }
           case "admin-refresh-stats":
             loadAdminStats();
             return;
