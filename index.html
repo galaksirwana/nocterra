@@ -1731,8 +1731,11 @@ footer { background:transparent !important; }
     function adaptReaderInlineColorsForTheme(html) {
       // Preserve authored hue while moving pale/dark ink toward the active theme's readable text color.
       const isFrost = document.documentElement.dataset.noctTheme === "frost";
-      const targetInk = isFrost ? "#172536" : "#F0EDF4";
-      const authoredShare = isFrost ? "55%" : "48%";
+      const targetInk = isFrost ? "#172536" : "#FAFAFC";
+      // In dark mode, prioritize legibility: retain a hint of authored hue,
+      // but blend most of the ink toward near-white so muted source colors
+      // cannot disappear against the reader's dark background.
+      const authoredShare = isFrost ? "55%" : "24%";
       return String(html || "").replace(/style=(["'])([\s\S]*?)\1/gi, (attribute, quote, declarations) => {
         const readable = declarations.replace(/(^|;)\s*color\s*:\s*([^;]+)/gi, (match, prefix, rawColor) => {
           const color = rawColor.trim();
