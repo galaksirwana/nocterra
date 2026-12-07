@@ -1503,8 +1503,8 @@ footer { background:transparent !important; }
         }));
       }).flat();
 
-      // Match the reader's imported-novel spacing: add one editable blank block
-      // between paragraphs only when the chapter has no explicit blank blocks.
+      // Keep the existing imported-novel spacing behavior, but never depend on
+      // it to create paragraph boundaries: every saved paragraph is a block.
       if (normalizeImportedBlocks && editorBlocks.length > 1 && !editorBlocks.some(block => !blockHasMeaningfulContent(block.html))) {
         const spacedBlocks = [];
         editorBlocks.forEach((block, index) => {
@@ -1514,6 +1514,7 @@ footer { background:transparent !important; }
         editorBlocks = spacedBlocks;
       }
 
+      const blockTags = new Set(["div", "p", "blockquote", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "table"]);
       return editorBlocks.map((p, index) => {
         const paragraphId = String(p?.id || `p_legacy_${index}_${Date.now()}`);
         const raw = (p && typeof p.html === "string") ? p.html : "";
@@ -1522,17 +1523,22 @@ footer { background:transparent !important; }
           return `<div data-noct-paragraph-id="${escapeHtml(paragraphId)}"><br/></div>`;
         }
 
-        // Keep the database paragraph ID on the editable root block. The ID is
-        // editor metadata only and is stripped again when chapter HTML is saved.
         const template = document.createElement("template");
         template.innerHTML = raw;
         const nodes = Array.from(template.content.childNodes).filter(node =>
           node.nodeType === Node.ELEMENT_NODE ||
           (node.nodeType === Node.TEXT_NODE && node.textContent.trim())
         );
+
+        // Inline-only records (for example <span>, <i>, or <b>) must be
+        // wrapped in a block. Otherwise adjacent database records concatenate
+        // into one long visual paragraph when a draft is reopened.
         if (nodes.length === 1 && nodes[0].nodeType === Node.ELEMENT_NODE) {
-          nodes[0].setAttribute("data-noct-paragraph-id", paragraphId);
-          return nodes[0].outerHTML;
+          const root = nodes[0];
+          if (blockTags.has(root.tagName.toLowerCase())) {
+            root.setAttribute("data-noct-paragraph-id", paragraphId);
+            return root.outerHTML;
+          }
         }
         return `<div data-noct-paragraph-id="${escapeHtml(paragraphId)}">${raw}</div>`;
       }).join("");
