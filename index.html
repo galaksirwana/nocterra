@@ -499,6 +499,8 @@
     }
     #reader-story-article .story-block-item{ display:block; position:relative; margin:0 0 1.78em 0 !important; padding:0 !important; line-height:1.78 !important; }
     #reader-story-article .story-block-item:last-child{margin-bottom:0!important}
+    #reader-story-article .story-block-item:has(+ .story-empty-line){margin-bottom:0!important}
+    #reader-story-article .story-empty-line{margin:0!important}
     #reader-story-article .story-paragraph-content > :is(p,div,blockquote,pre,h1,h2,h3,h4,h5,h6){ margin:0 !important; padding:0 !important; }
     /* Imported chapters may still arrive as one record containing sibling
        block elements. Apply the same reader gap between those inner blocks. */
@@ -947,7 +949,9 @@ footer { background:transparent !important; }
 }
 #chapter-rte-canvas > :is(p,div,blockquote,pre,ul,ol,h1,h2,h3,h4,h5,h6):last-child{margin-bottom:0!important}
 #chapter-rte-canvas :is(p,div):empty,
-#chapter-rte-canvas :is(p,div):has(> br:only-child){min-height:1.78em!important;line-height:1.78!important}
+#chapter-rte-canvas :is(p,div):has(> br:only-child){min-height:1.78em!important;line-height:1.78!important;margin-bottom:0!important}
+#chapter-rte-canvas > :is(p,div):has(+ :is(p,div):empty),
+#chapter-rte-canvas > :is(p,div):has(+ :is(p,div):has(> br:only-child)){margin-bottom:0!important}
 #chapter-rte-canvas img{max-width:100%;height:auto}
 #editor-tn-note{font-size:14px!important;line-height:1.6;min-height:76px}
 #editor-chap-number,#editor-chap-title{min-height:46px;font-size:14px!important}
