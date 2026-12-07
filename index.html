@@ -1023,8 +1023,10 @@ footer { background:transparent !important; }
   color-scheme:light;
   --bg-primary:#EDF1F5; --bg-surface:#FFFFFF; --bg-elevated:#E2E8EF;
   --border-subtle:#D2DAE3; --border-strong:#9AAABD;
-  --text-primary:#202B38; --text-secondary:#465568; --text-muted:#718096;
-  --accent-primary:#557A9F; --accent-contrast:#FFFFFF; --accent-soft:#DCE7F1;
+  --text-primary:#172536; --text-secondary:#35465A; --text-muted:#59697C;
+  --accent-primary:#426B91; --accent-contrast:#FFFFFF; --accent-soft:#DCE7F1;
+  /* Rich-text preset colors tuned for contrast on pale Frost surfaces. */
+  --txt-merah:#B42332; --txt-abu:#526174; --txt-biru:#1769AA; --txt-dongker:#344F9A;
 }
 :root[data-noct-theme="frost"] html,
 :root[data-noct-theme="frost"] body,
@@ -1727,14 +1729,15 @@ footer { background:transparent !important; }
     }
 
     function adaptReaderInlineColorsForTheme(html) {
-      // Keep authored color formatting, but lift dark ink colors so they remain
-      // legible against Noct Terra's charcoal Reader background.
-      if (document.documentElement.dataset.noctTheme === "frost") return String(html || "");
+      // Preserve authored hue while moving pale/dark ink toward the active theme's readable text color.
+      const isFrost = document.documentElement.dataset.noctTheme === "frost";
+      const targetInk = isFrost ? "#172536" : "#F0EDF4";
+      const authoredShare = isFrost ? "55%" : "48%";
       return String(html || "").replace(/style=(["'])([\s\S]*?)\1/gi, (attribute, quote, declarations) => {
         const readable = declarations.replace(/(^|;)\s*color\s*:\s*([^;]+)/gi, (match, prefix, rawColor) => {
           const color = rawColor.trim();
           if (!color || /^(inherit|initial|unset|revert|currentcolor)$/i.test(color) || /^color-mix\(/i.test(color)) return match;
-          return prefix + "color:color-mix(in srgb, " + color + " 48%, #F0EDF4)";
+          return prefix + "color:color-mix(in srgb, " + color + " " + authoredShare + ", " + targetInk + ")";
         });
         return "style=" + quote + readable + quote;
       });
