@@ -6463,7 +6463,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           const isSpoiler = document.getElementById("chapter-spoiler-check")?.checked || false;
           const text = input?.value.trim();
           if (!text) return;
-          if (!state.user.isRegistered || !currentAuthSession?.access_token) {
+          if ((!state.user.isRegistered && currentServerIsAdmin !== true) || !currentAuthSession?.access_token) {
             showToast("Silakan masuk sebagai member melalui tab Account sebelum mengirim komentar.");
             return;
           }
