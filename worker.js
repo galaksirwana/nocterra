@@ -1773,10 +1773,15 @@ export default {
       try {
         const auth = await requireMember(request, env);
         if (auth.error) return withCors(auth.error, headers);
+        const url = new URL(request.url);
+        const rawOffset = Number(url.searchParams.get("offset") || 0);
+        const rawLimit = Number(url.searchParams.get("limit") || 25);
+        const offset = Number.isFinite(rawOffset) ? Math.max(0, Math.floor(rawOffset)) : 0;
+        const limit = Number.isFinite(rawLimit) ? Math.min(50, Math.max(1, Math.floor(rawLimit))) : 25;
         const rows = await readRows(
           env,
           "member_read_chapters",
-          `select=id,chapter_id,read_at,paragraph_id&user_id=eq.${encodeURIComponent(auth.user.id)}&order=read_at.desc&limit=25`
+          `select=id,chapter_id,read_at,paragraph_id&user_id=eq.${encodeURIComponent(auth.user.id)}&order=read_at.desc&limit=${limit}&offset=${offset}`
         );
         return json({ history: rows }, 200, headers);
       } catch (error) {
