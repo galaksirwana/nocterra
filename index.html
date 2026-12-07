@@ -6921,7 +6921,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
     document.addEventListener("click", (e) => {
       if (state.activeTab !== "reader") return;
       const target = e.target instanceof Element ? e.target : null;
-      if (!target || target.closest("#reader-top-header, #reader-floating-bar, .footnote-ref")) return;
+      if (!target || target.closest("#reader-top-header, #reader-floating-bar, .footnote-ref, button, [data-action], a, input, textarea, select, label")) return;
       const paragraph = target.closest("[data-para-block]");
       if (!paragraph) return;
       const paragraphId = paragraph.getAttribute("data-para-block");
