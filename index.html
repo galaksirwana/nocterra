@@ -2535,13 +2535,39 @@ footer { background:transparent !important; }
       }
       const text = String(plainText || "").replace(/\r\n?/g, "\n");
       const fragment = document.createDocumentFragment();
-      // In pasted prose, a single blank line separates paragraphs. Do not
-      // turn that delimiter into a second, oversized empty paragraph.
-      text.split("\n").filter(line => line.trim().length > 0).forEach(line => {
+      // Plain-text clipboard: blank lines delimit paragraphs. Keep wrapped
+      // lines within the same paragraph, and retain only additional blank
+      // lines beyond the single delimiter as deliberate extra spacing.
+      const lines = text.split("\n");
+      while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+      let paragraphLines = [];
+      const flushParagraph = () => {
+        if (!paragraphLines.length) return;
         const block = document.createElement("div");
-        block.textContent = line;
+        paragraphLines.forEach((line, index) => {
+          if (index) block.appendChild(document.createElement("br"));
+          block.appendChild(document.createTextNode(line));
+        });
         fragment.appendChild(block);
-      });
+        paragraphLines = [];
+      };
+      let blankRun = 0;
+      for (const line of lines) {
+        if (line.trim()) {
+          if (blankRun) {
+            flushParagraph();
+            // First blank line is the normal paragraph delimiter and is
+            // represented by the standard paragraph margin. Extra blanks
+            // remain explicit empty blocks.
+            for (let i = 1; i < blankRun; i++) fragment.appendChild(document.createElement("div"));
+            blankRun = 0;
+          }
+          paragraphLines.push(line);
+        } else {
+          blankRun++;
+        }
+      }
+      flushParagraph();
       return fragment;
     }
 
