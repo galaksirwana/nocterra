@@ -3158,6 +3158,14 @@ footer { background:transparent !important; }
       { id: "midnight", name: "Midnight", type: "Gelap", colors: ["#0A1424", "#14243A", "#75B8F2"] }
     ];
 
+    // Restore the visitor's selected palette before the first application render.
+    try {
+      const savedTheme = localStorage.getItem("nocterra_appearance");
+      if (NOCTERRA_THEMES.some(theme => theme.id === savedTheme)) {
+        document.documentElement.dataset.noctTheme = savedTheme;
+      }
+    } catch (error) {}
+
     function applyNoctTheme(themeId) {
       const theme = NOCTERRA_THEMES.find(item => item.id === themeId);
       if (!theme) return;
