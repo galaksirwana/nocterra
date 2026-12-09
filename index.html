@@ -4250,7 +4250,7 @@ footer { background:transparent !important; }
               <p class="text-[11px] text-mut">Chapter terbaru dari setiap Realm di dalam arsip.</p>
             </div>
             <div class="space-y-3">
-              ${latestChapterByNovel.map(chap => {
+              ${latestChapterByNovel.slice(0, 3).map(chap => {
                 const novel = publishedNovels.find(n => String(n.id) === String(chap.novelId));
                 if (!novel) return "";
                 const relTime = chap.publishedAt ? formatRelativeTime(chap.publishedAt, chap.publishDate) : chap.publishDate;
