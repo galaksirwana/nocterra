@@ -2856,6 +2856,8 @@ footer { background:transparent !important; }
       imgBar.style.top = `${Math.max(12, top)}px`;
     }
 
+    let editorChapterOrderDraft = null;
+
     let editorChapterDraftBuffer = {
       loadedKey: null,
       number: 1,
@@ -5528,7 +5530,16 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
     function renderAdminChapterEditorModule(editingChapter, activeNovelId) {
       const selectedNovelId = editingChapter ? editingChapter.novelId : activeNovelId;
-      const novelChapters = getSortedChaptersForNovel(selectedNovelId, true);
+      let novelChapters = getSortedChaptersForNovel(selectedNovelId, true);
+      const currentChapterIds = novelChapters.map(ch => String(ch.id));
+      if (!editorChapterOrderDraft || String(editorChapterOrderDraft.novelId) !== String(selectedNovelId) ||
+          editorChapterOrderDraft.ids.length !== currentChapterIds.length ||
+          currentChapterIds.some(id => !editorChapterOrderDraft.ids.includes(id))) {
+        editorChapterOrderDraft = { novelId: selectedNovelId, ids: [...currentChapterIds] };
+      }
+      const orderIndex = new Map(editorChapterOrderDraft.ids.map((id, index) => [id, index]));
+      novelChapters = novelChapters.slice().sort((a, b) => (orderIndex.get(String(a.id)) ?? 999999) - (orderIndex.get(String(b.id)) ?? 999999));
+      const chapterOrderChanged = novelChapters.some((ch, index) => String(ch.id) !== editorChapterOrderDraft.ids[index]);
       const chapterQuery = String(state.editorChapterListQuery || "").trim().toLocaleLowerCase("id-ID");
       const filteredEditorChapters = novelChapters.filter(ch => {
         const haystack = `bab ${ch.number} ${ch.title || ""}`.toLocaleLowerCase("id-ID");
@@ -5577,12 +5588,22 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 </div>
                 <button type="button" data-action="editor-new-chapter" class="px-3 py-2 rounded-lg btn-accent text-[11px] font-semibold whitespace-nowrap">＋ New Chapter</button>
               </div>
+              <div class="rounded-lg border border-sub bg-ele p-2.5 space-y-2">
+                <div class="text-[10px] text-sec">Atur urutan dengan tombol ↑ ↓. Nomor semua chapter akan disusun ulang otomatis setelah disimpan.</div>
+                <button type="button" data-action="editor-save-chapter-order" ${chapterOrderChanged ? "" : "disabled"} class="w-full px-3 py-2 rounded-lg btn-accent text-[11px] font-bold disabled:opacity-40">Simpan Urutan Chapter</button>
+              </div>
               <input type="search" id="editor-chapter-list-search" value="${escapeHtml(state.editorChapterListQuery || "")}" placeholder="Cari nomor atau judul bab..." class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-xs" />
               <div class="space-y-1.5">
                 ${novelChapters.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Belum ada bab pada novel ini.</div>` : ""}
                 ${novelChapters.length > 0 && filteredEditorChapters.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Chapter tidak ditemukan. Coba kata kunci lain.</div>` : ""}
-                ${editorHalamanChapters.map(ch => `
+                ${editorHalamanChapters.map(ch => {
+                  const position = editorChapterOrderDraft.ids.indexOf(String(ch.id));
+                  return `
                   <div class="flex items-center gap-2 p-2.5 rounded-lg border ${editingChapter?.id === ch.id ? 'border-str bg-ele' : 'border-sub bg-pri'}">
+                    <div class="flex flex-col gap-1 shrink-0">
+                      <button type="button" data-action="editor-move-chapter" data-chapter-id="${escapeHtml(ch.id)}" data-direction="-1" ${position <= 0 ? "disabled" : ""} aria-label="Naikkan chapter" class="w-7 h-7 rounded border border-sub text-xs font-bold disabled:opacity-30">↑</button>
+                      <button type="button" data-action="editor-move-chapter" data-chapter-id="${escapeHtml(ch.id)}" data-direction="1" ${position < 0 || position >= editorChapterOrderDraft.ids.length - 1 ? "disabled" : ""} aria-label="Turunkan chapter" class="w-7 h-7 rounded border border-sub text-xs font-bold disabled:opacity-30">↓</button>
+                    </div>
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="text-xs font-bold">Chapter ${escapeHtml(String(ch.number))}</span>
@@ -5594,7 +5615,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                     <button type="button" data-action="editor-load-chapter" data-chapter-id="${ch.id}" class="shrink-0 px-3 py-2 rounded-lg border border-sub text-[10px] font-semibold">Ubah</button>
                     <button type="button" data-action="editor-delete-chapter" data-chapter-id="${ch.id}" aria-label="Hapus Bab ${ch.number}" class="shrink-0 w-9 h-9 rounded-lg border border-sub text-sm font-bold" style="color:var(--danger);">✕</button>
                   </div>
-                `).join("")}
+                `; }).join("")}
               </div>
               ${editorHalamanCount > 1 ? `<div class="flex items-center justify-between gap-2 pt-1">
                 <div class="flex items-center gap-1.5">
@@ -7910,6 +7931,44 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             return;
           }
 
+          case "editor-move-chapter": {
+            const chapterId = String(actionEl.getAttribute("data-chapter-id") || "");
+            const direction = Number(actionEl.getAttribute("data-direction"));
+            if (!editorChapterOrderDraft || !chapterId || ![-1, 1].includes(direction)) return;
+            const index = editorChapterOrderDraft.ids.indexOf(chapterId);
+            const target = index + direction;
+            if (index < 0 || target < 0 || target >= editorChapterOrderDraft.ids.length) return;
+            [editorChapterOrderDraft.ids[index], editorChapterOrderDraft.ids[target]] = [editorChapterOrderDraft.ids[target], editorChapterOrderDraft.ids[index]];
+            render();
+            return;
+          }
+          case "editor-save-chapter-order": {
+            if (!editorChapterOrderDraft?.novelId || !editorChapterOrderDraft.ids.length) return;
+            const novelId = editorChapterOrderDraft.novelId;
+            const orderedIds = [...editorChapterOrderDraft.ids];
+            if (!confirm("Simpan urutan baru? Nomor seluruh chapter dalam novel ini akan disusun ulang dari 1. Isi dan data interaksi chapter tidak dihapus.")) return;
+            actionEl.disabled = true;
+            try {
+              const result = await libraryApi("/admin/chapters/reorder", {
+                method: "PATCH",
+                body: JSON.stringify({ novelId, chapterIds: orderedIds })
+              });
+              if (!Array.isArray(result.chapters) || result.chapters.length !== orderedIds.length) throw new Error("Server belum mengonfirmasi seluruh urutan chapter.");
+              const numbers = new Map(result.chapters.map(ch => [String(ch.id), Number(ch.number)]));
+              state.chapters = state.chapters.map(ch => numbers.has(String(ch.id)) ? { ...ch, number: numbers.get(String(ch.id)) } : ch);
+              if (state.editingChapterId && numbers.has(String(state.editingChapterId))) {
+                editorChapterDraftBuffer.number = numbers.get(String(state.editingChapterId));
+              }
+              editorChapterOrderDraft = { novelId, ids: orderedIds };
+              saveState();
+              render();
+              showToast("Urutan chapter berhasil disimpan dan nomor telah disusun ulang.");
+            } catch (error) {
+              showToast(error.message || "Gagal menyimpan urutan chapter.");
+              render();
+            }
+            return;
+          }
           case "editor-chapter-page": {
             state.editorChapterListHalaman = Math.max(1, Number(actionEl.getAttribute("data-page")) || 1);
             render();
