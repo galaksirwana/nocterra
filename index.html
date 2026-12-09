@@ -4635,7 +4635,7 @@ footer { background:transparent !important; }
         : String(title || "");
       const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
       const allChaps = getSortedChaptersForNovel(novel.id, false).sort((a, b) => {
-        if (isGhostStoryVolume || novel.id === "nov_1796281171377") {
+        if (isGhostStoryVolume || novel.id === "nov_1796183030363" || novel.id === "nov_1796281171377") {
           const an = Number(a.number) || 0;
           const bn = Number(b.number) || 0;
           return chapterSort === "terlama" ? an - bn : bn - an;
