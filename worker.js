@@ -1566,6 +1566,53 @@ export default {
       }
     }
 
+    if (path === "/admin/chapters/reorder" && request.method === "PATCH") {
+      const auth = await requireAdmin(request, env);
+      if (auth.error) return withCors(auth.error, headers);
+      try {
+        const body = await request.json().catch(() => null);
+        const novelId = String(body?.novelId || "").trim();
+        const chapterIds = Array.isArray(body?.chapterIds) ? body.chapterIds.map(id => String(id || "").trim()) : [];
+        if (!novelId || !chapterIds.length || chapterIds.length > 10000 || chapterIds.some(id => !id) || new Set(chapterIds).size !== chapterIds.length) {
+          return json({ error: "Daftar urutan chapter tidak valid." }, 400, headers);
+        }
+        const existing = await readRows(env, "chapters",
+          `novel_id=eq.${encodeURIComponent(novelId)}&select=id,number&order=number.asc&limit=10000`);
+        const existingIds = new Set(existing.map(row => String(row.id)));
+        if (existing.length !== chapterIds.length || chapterIds.some(id => !existingIds.has(id))) {
+          return json({ error: "Daftar chapter berubah. Muat ulang Editor sebelum menyimpan urutan." }, 409, headers);
+        }
+        const originalNumbers = new Map(existing.map(row => [String(row.id), Number(row.number || 0)]));
+        const maxNumber = Math.max(0, ...existing.map(row => Number(row.number || 0)));
+        const temporaryBase = Math.ceil(maxNumber) + chapterIds.length + 10000;
+        const patchNumber = async (id, number) => {
+          const response = await supabaseRequest(env,
+            `/rest/v1/chapters?id=eq.${encodeURIComponent(id)}&novel_id=eq.${encodeURIComponent(novelId)}`, {
+              method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ number })
+            });
+          if (!response.ok) throw new Error(`chapter_reorder_${response.status}: ${(await response.text()).slice(0, 250)}`);
+        };
+        try {
+          for (let index = 0; index < chapterIds.length; index++) {
+            await patchNumber(chapterIds[index], temporaryBase + index);
+          }
+          for (let index = 0; index < chapterIds.length; index++) {
+            await patchNumber(chapterIds[index], index + 1);
+          }
+        } catch (error) {
+          for (const [id, number] of originalNumbers) {
+            await patchNumber(id, number).catch(() => {});
+          }
+          throw error;
+        }
+        const reordered = await readRows(env, "chapters",
+          `novel_id=eq.${encodeURIComponent(novelId)}&select=id,novel_id,number,title,category,publish_date,published_at,is_draft,appreciations&order=number.asc&limit=10000`);
+        return json({ chapters: reordered.map(row => mapChapter(row)) }, 200, headers);
+      } catch (error) {
+        return json({ error: "Gagal menyimpan urutan chapter.", detail: String(error.message || "") }, 502, headers);
+      }
+    }
+
     if (path === "/admin/chapters" && request.method === "POST") {
       const auth = await requireAdmin(request, env);
       if (auth.error) return withCors(auth.error, headers);
