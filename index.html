@@ -5539,7 +5539,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       }
       const orderIndex = new Map(editorChapterOrderDraft.ids.map((id, index) => [id, index]));
       novelChapters = novelChapters.slice().sort((a, b) => (orderIndex.get(String(a.id)) ?? 999999) - (orderIndex.get(String(b.id)) ?? 999999));
-      const chapterOrderChanged = novelChapters.some((ch, index) => String(ch.id) !== editorChapterOrderDraft.ids[index]);
+      const chapterOrderChanged = editorChapterOrderDraft.ids.some((id, index) => id !== currentChapterIds[index]);
       const chapterQuery = String(state.editorChapterListQuery || "").trim().toLocaleLowerCase("id-ID");
       const filteredEditorChapters = novelChapters.filter(ch => {
         const haystack = `bab ${ch.number} ${ch.title || ""}`.toLocaleLowerCase("id-ID");
