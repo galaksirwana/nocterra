@@ -5919,9 +5919,14 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               })
           })).filter(group => group.chapters.length)
         : [{ name: "", chapters: siblingChaps }];
-      const currentIndex = siblingChaps.findIndex(c => c.id === chap.id);
-      const prevChap = currentIndex > 0 ? siblingChaps[currentIndex - 1] : null;
-      const nextChap = currentIndex < siblingChaps.length - 1 ? siblingChaps[currentIndex + 1] : null;
+      // Keep Reader navigation in the exact same order as the chapter drawer.
+      // This prevents chapters from different categories being interleaved by global numbering.
+      const readerOrderedChaps = readerDrawerGroups.flatMap(group => group.chapters);
+      const currentIndex = readerOrderedChaps.findIndex(c => c.id === chap.id);
+      const prevChap = currentIndex > 0 ? readerOrderedChaps[currentIndex - 1] : null;
+      const nextChap = currentIndex >= 0 && currentIndex < readerOrderedChaps.length - 1
+        ? readerOrderedChaps[currentIndex + 1]
+        : null;
 
       const fontFamilies = {
         georgia: "Georgia, 'Times New Roman', serif",
