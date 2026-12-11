@@ -1932,7 +1932,7 @@ footer { background:transparent !important; }
       try {
         const { error } = await supabaseClient.auth.signInWithOAuth({
           provider: "google",
-          options: { redirectTo: `${window.location.origin}${window.location.pathname}?auth=google&intent=${encodeURIComponent(intent)}` }
+          options: { redirectTo: `${window.location.origin}${window.location.pathname}?auth=google&intent=${encodeURIComponent(intent)}`, ...(intent === "admin" ? { queryParams: { prompt: "select_account" } } : {}) }
         });
         if (error) throw error;
       } catch (error) {
@@ -4998,7 +4998,7 @@ footer { background:transparent !important; }
       return `
         <main class="px-4 pt-4 space-y-5 flex-1 member-archive">
           ${renderLoginGuideNotice()}
-          <section ${currentServerIsAdmin === true ? 'data-action="open-admin-room" role="button" tabindex="0" aria-label="Buka Ruang Admin" title="Tekan kartu profil untuk masuk ke Ruang Admin" style="cursor:pointer"' : ""} class="member-hero member-profile-panel rounded-[24px] p-4 sm:p-5 space-y-4">
+          <section data-action="open-admin-room" role="button" tabindex="0" aria-label="Buka Ruang Admin" title="Tekan kartu profil untuk masuk ke Ruang Admin" style="cursor:pointer" class="member-hero member-profile-panel rounded-[24px] p-4 sm:p-5 space-y-4">
             <div class="flex items-start justify-between gap-3 relative z-10">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-[58px] h-[58px] rounded-2xl member-sigil p-3 shrink-0">${getEmblemSvg(state.user.emblem)}</div>
@@ -7202,7 +7202,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               navigateTo("akun");
               showToast("Ruang admin berhasil dibuka.");
             } else {
-              ui.showAdminPasswordModal = true;
+              startGoogleLogin("admin");
               render();
             }
             return;
