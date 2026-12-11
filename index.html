@@ -3225,6 +3225,9 @@ footer { background:transparent !important; }
             <div><div class="font-literary text-xl font-bold tracking-[0.14em] leading-none">NOCTERRA</div><div class="text-[9px] tracking-[.22em] uppercase text-mut mt-0.5">A REALM BEYOND THE WRITTEN WORD</div></div>
           </div>
           <div class="flex items-center gap-1.5">
+            <button type="button" data-action="open-admin-room" aria-label="Ruang Admin" title="Ruang Admin" class="p-2.5 rounded-lg border border-sub bg-sur hover:bg-ele transition-colors text-acc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M5 11V7a7 7 0 0 1 14 0v4"/><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 15v3"/></svg>
+            </button>
             <button data-action="toggle-notifications" aria-label="Notifikasi" title="Notifikasi" class="relative p-2.5 rounded-lg border border-sub bg-sur hover:bg-ele transition-colors">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
               ${unreadNotifs > 0 ? `<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style="background-color:var(--danger);"></span>` : ""}
@@ -7190,6 +7193,17 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         }
 
         switch (action) {
+          case "open-admin-room":
+            if (currentServerIsAdmin === true) {
+              state.isAdminUnlocked = true;
+              saveState();
+              navigateTo("akun");
+              showToast("Ruang admin berhasil dibuka.");
+            } else {
+              ui.showAdminPasswordModal = true;
+              render();
+            }
+            return;
           case "reader-jump-top":
             window.scrollTo({ top: 0, behavior: "smooth" });
             return;
