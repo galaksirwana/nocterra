@@ -4998,7 +4998,7 @@ footer { background:transparent !important; }
       return `
         <main class="px-4 pt-4 space-y-5 flex-1 member-archive">
           ${renderLoginGuideNotice()}
-          <section class="member-hero member-profile-panel rounded-[24px] p-4 sm:p-5 space-y-4">
+          <section ${currentServerIsAdmin === true ? 'data-action="open-admin-room" role="button" tabindex="0" aria-label="Buka Ruang Admin" title="Tekan kartu profil untuk masuk ke Ruang Admin" style="cursor:pointer"' : ""} class="member-hero member-profile-panel rounded-[24px] p-4 sm:p-5 space-y-4">
             <div class="flex items-start justify-between gap-3 relative z-10">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-[58px] h-[58px] rounded-2xl member-sigil p-3 shrink-0">${getEmblemSvg(state.user.emblem)}</div>
@@ -5017,9 +5017,6 @@ footer { background:transparent !important; }
               <div class="flex items-center justify-between gap-3 text-sm mb-2"><span class="font-semibold text-acc">Resonance</span><span class="text-sec">${getReaderProgress(readCount).xp.toLocaleString("id-ID")} Points</span></div>
               <div class="h-3 rounded-full overflow-hidden bg-ele border border-sub"><div class="h-full rounded-full" style="width:${pctToNext}%;background:linear-gradient(90deg,var(--accent-primary),var(--accent-secondary,var(--accent-primary)))"></div></div>
             </div>`}
-            <button type="button" data-action="open-admin-room" class="relative z-10 w-full py-2.5 rounded-xl border border-str bg-pri text-xs font-semibold text-acc hover:bg-ele transition-colors">
-              Masuk ke Ruang Admin
-            </button>
           </section>
 
           <section class="grid grid-cols-2 sm:grid-cols-4 gap-2 member-stat-grid" aria-label="Wanderer statistics">
