@@ -2396,7 +2396,7 @@ footer { background:transparent !important; }
     }
 
     function cleanSideStoryChapterTitle(title) {
-      return String(title || "").replace(/^\\s*Spin-off\\s+Spesial\\s*-\\s*/i, "").trim();
+      return String(title || "").replace(/^\s*Spin-off\s+Spesial\s*-\s*/i, "").trim();
     }
 
     // Render @mentions safely without treating user-written text as HTML.
