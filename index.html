@@ -2395,7 +2395,8 @@ footer { background:transparent !important; }
         .replace(/"/g, "&quot;");
     }
 
-    function cleanSideStoryChapterTitle(title) {
+    function cleanSideStoryChapterTitle(title, novelId) {
+      if (String(novelId) !== "nov_1796281171377") return String(title || "");
       return String(title || "").replace(/^\s*Spin-off\s+Spesial\s*-\s*/i, "").trim();
     }
 
@@ -4640,7 +4641,7 @@ footer { background:transparent !important; }
       const chapterSort = state.detailChapterSort || "terbaru";
       const isLawsOfTheHunt = String(novel.title || "").trim().toLowerCase() === "the laws of the hunt";
       const formatDisplayedChapterTitle = title => {
-        const cleaned = cleanSideStoryChapterTitle(title);
+        const cleaned = cleanSideStoryChapterTitle(title, novel.id);
         return isLawsOfTheHunt ? cleaned.replace(/^bab\b/i, "Chapter") : cleaned;
       };
       const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
@@ -5253,7 +5254,7 @@ footer { background:transparent !important; }
         editorChapterDraftBuffer = {
           loadedKey: chapterBufferKey,
           number: editingChapter ? editingChapter.number : getNextChapterNumber(activeEditorNovelId),
-          title: cleanSideStoryChapterTitle(editingChapter?.title || ""),
+          title: cleanSideStoryChapterTitle(editingChapter?.title || "", editingChapter?.novelId),
           category: editingChapter?.category || "Tidak Ada",
           bodyHtml: editingChapter
             ? paragraphsToEditorHtml(editingChapter.paragraphs, editingChapter.novelId)
@@ -5620,7 +5621,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                         ${ch.isDraft ? `<span class="px-1.5 py-0.5 rounded bg-ele text-[9px] text-mut">Draf</span>` : ""}
                         ${editingChapter?.id === ch.id ? `<span class="text-[9px] font-semibold text-acc">Editing</span>` : ""}
                       </div>
-                      <div class="text-[11px] text-sec truncate">${escapeHtml(cleanSideStoryChapterTitle(ch.title || "Tanpa judul"))}</div>
+                      <div class="text-[11px] text-sec truncate">${escapeHtml(cleanSideStoryChapterTitle(ch.title || "Tanpa judul", ch.novelId))}</div>
                     </div>
                     <button type="button" data-action="editor-load-chapter" data-chapter-id="${ch.id}" class="shrink-0 px-3 py-2 rounded-lg border border-sub text-[10px] font-semibold">Ubah</button>
                     <button type="button" data-action="editor-delete-chapter" data-chapter-id="${ch.id}" aria-label="Hapus Bab ${ch.number}" class="shrink-0 w-9 h-9 rounded-lg border border-sub text-sm font-bold" style="color:var(--danger);">✕</button>
@@ -5663,7 +5664,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               </div>
               <div class="col-span-2">
                 <label class="block text-xs font-semibold mb-1">Judul Bab (Diisi Manual)</label>
-                <input type="text" id="editor-chap-title" value="${escapeHtml(cleanSideStoryChapterTitle(editorChapterDraftBuffer.title))}" placeholder="Contoh: Bab 4: Bayangan di Balik Tirai" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
+                <input type="text" id="editor-chap-title" value="${escapeHtml(cleanSideStoryChapterTitle(editorChapterDraftBuffer.title, activeEditorNovelId))}" placeholder="Contoh: Bab 4: Bayangan di Balik Tirai" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
               </div>
             </div>
             <p class="text-[10px] text-mut -mt-2">Urutan bab di daftar novel & halaman baca otomatis tersusun naik berdasarkan Nomor Bab (mendukung desimal seperti 1994.5).</p>
@@ -5965,7 +5966,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
       const isLawsOfTheHunt = String(novel?.title || "").trim().toLowerCase() === "the laws of the hunt";
       const formatDisplayedChapterTitle = title => {
-        const cleaned = cleanSideStoryChapterTitle(title);
+        const cleaned = cleanSideStoryChapterTitle(title, chap.novelId);
         return isLawsOfTheHunt ? cleaned.replace(/^bab\b/i, "Chapter") : cleaned;
       };
       const displayPublishDate = chap.publishedAt ? formatShortDate(chap.publishedAt) : chap.publishDate;
@@ -8047,7 +8048,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                   editorChapterDraftBuffer = {
                     loadedKey: ch.id,
                     number: ch.number,
-                    title: cleanSideStoryChapterTitle(ch.title || ""),
+                    title: cleanSideStoryChapterTitle(ch.title || "", ch.novelId),
                     category: ch.category || "Tidak Ada",
                     bodyHtml: paragraphsToEditorHtml(ch.paragraphs, ch.novelId),
                     translatorNote: ch.translatorNote || ""
