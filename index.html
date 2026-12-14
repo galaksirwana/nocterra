@@ -1061,6 +1061,41 @@ footer { background:transparent !important; }
 :root[data-noct-theme="clarity"] label:has(>.release-weekday-checkbox:checked){background:#DCE8F1!important;border-color:#245B83!important;box-shadow:inset 0 0 0 1px #245B83}
 #reader-story-article .kotak-sistem,#reader-story-article .kotak-biasa,#chapter-rte-canvas .kotak-sistem,#chapter-rte-canvas .kotak-biasa,.story-flow-identical .kotak-sistem,.story-flow-identical .kotak-biasa{padding:22px 24px!important;box-sizing:border-box!important}
 @media(max-width:560px){#reader-story-article .kotak-sistem,#reader-story-article .kotak-biasa,#chapter-rte-canvas .kotak-sistem,#chapter-rte-canvas .kotak-biasa,.story-flow-identical .kotak-sistem,.story-flow-identical .kotak-biasa{padding:20px 21px!important}}
+
+/* Contrast correction: imported chapter markup can carry pale inline text colors. */
+:root[data-noct-theme="clarity"] #reader-story-article,
+:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical,
+:root[data-noct-theme="clarity"] #reader-story-article .story-paragraph-content {
+  color:#172536!important;
+}
+:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical :is(p,div,li,blockquote,pre,h1,h2,h3,h4,h5,h6,small) {
+  color:#172536!important;
+}
+:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical :is(a) {color:#075FA8!important}
+:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical mark {
+  background:#FDE68A!important;color:#3B2B08!important;
+}
+/* Keep editor text legible even when old drafts contain pale paragraph styles. */
+:root[data-noct-theme="clarity"] #chapter-rte-canvas,
+:root[data-noct-theme="clarity"] #chapter-rte-canvas :is(p,div,li,blockquote,pre,h1,h2,h3,h4,h5,h6) {
+  color:#172536!important;
+}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas a {color:#075FA8!important}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas mark {background:#FDE68A!important;color:#3B2B08!important}
+/* Rich-text color/highlight controls: visible swatches, labels and focus outlines. */
+:root[data-noct-theme="clarity"] :is(input[type="color"],[data-color-picker],.color-picker,input[aria-label*="warna" i],input[title*="warna" i]) {
+  background:#FFF!important;border:1px solid #718397!important;min-width:32px;min-height:32px;
+}
+:root[data-noct-theme="clarity"] :is(button,[role="button"],label,select)[title*="warna" i],
+:root[data-noct-theme="clarity"] :is(button,[role="button"],label,select)[aria-label*="warna" i],
+:root[data-noct-theme="clarity"] :is(button,[role="button"],label,select)[title*="stabilo" i],
+:root[data-noct-theme="clarity"] :is(button,[role="button"],label,select)[aria-label*="stabilo" i] {
+  color:#142334!important;background:#FFF!important;border:1px solid #8798AA!important;
+}
+:root[data-noct-theme="clarity"] :is(button,[role="button"],select):focus-visible,
+:root[data-noct-theme="clarity"] input[type="color"]:focus-visible {
+  outline:2px solid #174F78!important;outline-offset:2px;
+}
 </style>
   <link rel="stylesheet" href="/nocterra-design-system.css" />
 
