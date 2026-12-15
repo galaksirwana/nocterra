@@ -7105,6 +7105,37 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               render();
             });
             return;
+          case "delete-all-reading-history": {
+            if (!state.user.isRegistered || !currentAuthSession?.access_token) { showToast("Masuk sebagai member untuk mengelola riwayat."); return; }
+            if (!window.confirm("Hapus seluruh riwayat membaca? Tindakan ini tidak dapat dibatalkan.")) return;
+            try {
+              await readerApi("/members/reading-history", { method: "DELETE", body: JSON.stringify({ all: true }) });
+              state.user.readingHistory = [];
+              readingHistoryOffset = 0;
+              readingHistoryHasMore = false;
+              saveState(); render(); showToast("Seluruh riwayat membaca berhasil dihapus.");
+            } catch (error) { showToast(error.message || "Gagal menghapus riwayat membaca."); }
+            return;
+          }
+          case "delete-reading-history": {
+            const chapterId = actionEl.getAttribute("data-chapter-id");
+            if (!chapterId || !state.user.isRegistered || !currentAuthSession?.access_token) return;
+            if (!window.confirm("Hapus riwayat membaca chapter ini?")) return;
+            try {
+              await readerApi("/members/reading-history", { method: "DELETE", body: JSON.stringify({ chapterId }) });
+              state.user.readingHistory = state.user.readingHistory.filter(item => String(item.chapterId) !== String(chapterId));
+              readingHistoryOffset = Math.max(0, readingHistoryOffset - 1);
+              saveState(); render(); showToast("Riwayat chapter berhasil dihapus.");
+            } catch (error) { showToast(error.message || "Gagal menghapus riwayat chapter."); }
+            return;
+          }
+          case "set-release-sort": {
+            const sort = actionEl.getAttribute("data-sort");
+            if (sort !== "terbaru" && sort !== "terlama") return;
+            state.releaseSort = sort;
+            saveState(); render();
+            return;
+          }
           case "select-schedule-day":
             state.selectedScheduleDay=Number(actionEl.getAttribute("data-day")); render(); return;
           case "nav": {
