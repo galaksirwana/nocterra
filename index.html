@@ -1784,11 +1784,11 @@ footer { background:transparent !important; }
     }
 
     function adaptReaderInlineColorsForTheme(html) {
-      // Keep authored hues recognizable while prioritizing readable ink in every palette.
-      const theme = document.documentElement.dataset.noctTheme || "frost";
+      // Normalize neutral/dark inline text emitted by the rich-text editor.
+      // Keep deliberately colored (chromatic) author formatting intact.
+      const theme = document.documentElement.dataset.noctTheme || "clarity";
       const isLightTheme = theme === "clarity";
-      const targetInk = isLightTheme ? "#172536" : "#E8EDF7";
-      const authoredShare = isLightTheme ? "34%" : "24%";
+      const targetInk = isLightTheme ? "#172536" : "#E6ECF6";
       const template = document.createElement("template");
       template.innerHTML = String(html || "");
       template.content.querySelectorAll("[style]").forEach(element => {
@@ -1796,7 +1796,30 @@ footer { background:transparent !important; }
         const color = style.getPropertyValue("color").trim();
         if (!color || /^(inherit|initial|unset|revert|currentcolor)$/i.test(color) || /^color-mix\(/i.test(color)) return;
         const priority = style.getPropertyPriority("color");
-        style.setProperty("color", `color-mix(in srgb, ${color} ${authoredShare}, ${targetInk})`, priority);
+        if (!isLightTheme) {
+          let rgb = null;
+          const hex = color.match(/^#([0-9a-f]{3,8})$/i);
+          const fn = color.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+          if (hex) {
+            let h = hex[1];
+            if (h.length === 3 || h.length === 4) h = h.slice(0,3).split("").map(c => c+c).join("");
+            if (h.length >= 6) rgb = [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
+          } else if (fn) rgb = fn.slice(1,4).map(Number);
+          if (rgb) {
+            const spread = Math.max(...rgb) - Math.min(...rgb);
+            const average = (rgb[0] + rgb[1] + rgb[2]) / 3;
+            // Default editor grays and black/gray inline styles become readable ink.
+            if (spread <= 34) {
+              const readableNeutral = average < 145 ? "#E6ECF6" : "#C0CCDE";
+              style.setProperty("color", readableNeutral, priority);
+              return;
+            }
+          }
+          // Preserve intentional saturated colors without blending them into gray.
+          return;
+        }
+        // In the light palette, gently darken pale imported colors while preserving hue.
+        style.setProperty("color", `color-mix(in srgb, ${color} 34%, ${targetInk})`, priority);
       });
       return template.innerHTML;
     }
