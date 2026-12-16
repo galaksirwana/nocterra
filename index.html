@@ -939,7 +939,7 @@ footer { background:transparent !important; }
 </style>
 
 <style id="nocterra-admin-editor-refresh">
-/* Editor Bab: workspace layout */
+/* Chapter Editor: workspace layout */
 #admin-editor-novel-list{
   display:flex!important;flex-direction:row!important;gap:8px!important;
   max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;
@@ -2009,7 +2009,7 @@ footer { background:transparent !important; }
           render();
           showToast(error.message || "The five free chapters limit has been reached. Sign in as a Member to continue.");
         } else {
-          chapter.contentLoadError = error.message || "Isi bab gagal dimuat.";
+          chapter.contentLoadError = error.message || "Failed to load chapter content.";
           showToast(chapter.contentLoadError);
           if (state.activeTab === "reader") render();
         }
@@ -2495,7 +2495,7 @@ footer { background:transparent !important; }
           state.notifications.unshift({
             id: "rem_" + nid + "_" + nowTs,
             type: "reminder",
-            title: "⏰ Pengingat Jadwal Rilis",
+            title: "⏰ Pengingat Release Schedule",
             body: detailText,
             createdAt: nowTs,
             time: formatRelativeTime(nowTs),
@@ -2846,7 +2846,7 @@ footer { background:transparent !important; }
       number: 1,
       title: "",
       category: "Tidak Ada",
-      bodyHtml: `<div>Tuliskan naskah terjemahan bab di sini. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
+      bodyHtml: `<div>Write the translated chapter manuscript here. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
       translatorNote: ""
     };
 
@@ -5181,7 +5181,7 @@ footer { background:transparent !important; }
         ["Total Anggota", totals.members || 0, "users"],
         ["Anggota Aktif · 7 Hari", totals.activeMembers7d || 0, "user-check"],
         ["Novel Terbit", totals.novels || 0, "book-open"],
-        ["Bab Terbit", totals.chapters || 0, "book"],
+        ["Chapters Published", totals.chapters || 0, "book"],
         ["Aktivitas Membaca", totals.readingEvents || 0, "activity"],
         ["Komentar", totals.comments || 0, "message-circle"]
       ];
@@ -5229,7 +5229,7 @@ footer { background:transparent !important; }
           category: editingChapter?.category || "Tidak Ada",
           bodyHtml: editingChapter
             ? paragraphsToEditorHtml(editingChapter.paragraphs, editingChapter.novelId)
-            : `<div>Tuliskan naskah terjemahan bab di sini. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
+            : `<div>Write the translated chapter manuscript here. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
           translatorNote: editingChapter?.translatorNote || ""
         };
       }
@@ -5242,7 +5242,7 @@ footer { background:transparent !important; }
               <div class="admin-identity-copy">
                 <div class="admin-identity-eyebrow">RUANG SANG ARSIPARIS</div>
                 <h1 class="font-literary">NOCTERRA</h1>
-                <div class="admin-identity-role">PUSAT KENDALI <span>•</span> ${({novels:"PUSTAKA REALM",editor:"EDITOR BAB",schedule:"JADWAL RILIS",manage:"PENGATURAN SITUS",realms:"REALM MENDATANG",stats:"STATISTIK"})[state.adminSubTab] || "PUSTAKA REALM"}</div>
+                <div class="admin-identity-role">PUSAT KENDALI <span>•</span> ${({novels:"PUSTAKA REALM",editor:"CHAPTER EDITOR",schedule:"JADWAL RILIS",manage:"PENGATURAN SITUS",realms:"REALM MENDATANG",stats:"STATISTIK"})[state.adminSubTab] || "PUSTAKA REALM"}</div>
               </div>
               <details class="admin-menu-drawer shrink-0">
               <summary class="admin-menu-trigger" aria-label="Buka navigasi admin"><span class="admin-menu-trigger-icon">☰</span><span>Menu</span></summary>
@@ -5251,8 +5251,8 @@ footer { background:transparent !important; }
                 <div class="admin-menu-group">
                   <div class="admin-menu-label">PENGELOLAAN KONTEN</div>
                   <button data-action="set-admin-tab" data-subtab="novels" class="admin-menu-item ${state.adminSubTab === 'novels' ? 'is-active' : ''}"><span class="admin-menu-icon">▤</span><span><b>Pustaka Realm</b><small>Kelola novel terdaftar</small></span><span class="admin-menu-arrow">›</span></button>
-                  <button data-action="set-admin-tab" data-subtab="editor" class="admin-menu-item ${state.adminSubTab === 'editor' ? 'is-active' : ''}"><span class="admin-menu-icon">✎</span><span><b>Editor Bab</b><small>Tulis dan kelola bab</small></span><span class="admin-menu-arrow">›</span></button>
-                  <button data-action="set-admin-tab" data-subtab="schedule" class="admin-menu-item ${state.adminSubTab === 'schedule' ? 'is-active' : ''}"><span class="admin-menu-icon">◷</span><span><b>Jadwal Rilis</b><small>Atur dan otomatisasi jadwal rilis bab</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="editor" class="admin-menu-item ${state.adminSubTab === 'editor' ? 'is-active' : ''}"><span class="admin-menu-icon">✎</span><span><b>Chapter Editor</b><small>Write and manage chapters</small></span><span class="admin-menu-arrow">›</span></button>
+                  <button data-action="set-admin-tab" data-subtab="schedule" class="admin-menu-item ${state.adminSubTab === 'schedule' ? 'is-active' : ''}"><span class="admin-menu-icon">◷</span><span><b>Release Schedule</b><small>Configure and automate chapter releases</small></span><span class="admin-menu-arrow">›</span></button>
                   <button data-action="set-admin-tab" data-subtab="realms" class="admin-menu-item ${state.adminSubTab === 'realms' ? 'is-active' : ''}"><span class="admin-menu-icon">✧</span><span><b>Realm Mendatang</b><small>Kelola proyek mendatang</small></span><span class="admin-menu-arrow">›</span></button>
                 </div>
                 <div class="admin-menu-group">
@@ -5457,7 +5457,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Jadwal Rilis</label>
+              <label class="block text-xs font-semibold mb-1">Release Schedule</label>
               <input type="text" id="admin-novel-schedule" value="${escapeHtml(editorNovelDraftBuffer.schedule)}" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
             </div>
 
@@ -5556,14 +5556,14 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             <div class="pt-3 mt-1 border-t border-sub space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <div class="text-xs font-bold">Kelola Daftar Bab</div>
-                  <div class="text-[10px] text-mut">${novelChapters.length} bab · tampil ${filteredEditorChapters.length ? (editorHalaman - 1) * editorHalamanSize + 1 : 0}–${Math.min(editorHalaman * editorHalamanSize, filteredEditorChapters.length)}</div>
+                  <div class="text-xs font-bold">Manage Chapter List</div>
+                  <div class="text-[10px] text-mut">${novelChapters.length} chapters · showing ${filteredEditorChapters.length ? (editorHalaman - 1) * editorHalamanSize + 1 : 0}–${Math.min(editorHalaman * editorHalamanSize, filteredEditorChapters.length)}</div>
                 </div>
                 <button type="button" data-action="editor-new-chapter" class="px-3 py-2 rounded-lg btn-accent text-[11px] font-semibold whitespace-nowrap">＋ New Chapter</button>
               </div>
-              <input type="search" id="editor-chapter-list-search" value="${escapeHtml(state.editorChapterListQuery || "")}" placeholder="Cari nomor atau judul bab..." class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-xs" />
+              <input type="search" id="editor-chapter-list-search" value="${escapeHtml(state.editorChapterListQuery || "")}" placeholder="Search chapter number or title..." class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-xs" />
               <div class="space-y-1.5">
-                ${novelChapters.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Belum ada bab pada novel ini.</div>` : ""}
+                ${novelChapters.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">No chapters in this novel.</div>` : ""}
                 ${novelChapters.length > 0 && filteredEditorChapters.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Chapter tidak ditemukan. Coba kata kunci lain.</div>` : ""}
                 ${editorHalamanChapters.map(ch => {
                   return `
@@ -5577,7 +5577,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                       <div class="text-[11px] text-sec truncate">${escapeHtml(ch.title || "Tanpa judul")}</div>
                     </div>
                     <button type="button" data-action="editor-load-chapter" data-chapter-id="${ch.id}" class="shrink-0 px-3 py-2 rounded-lg border border-sub text-[10px] font-semibold">Ubah</button>
-                    <button type="button" data-action="editor-delete-chapter" data-chapter-id="${ch.id}" aria-label="Hapus Bab ${ch.number}" class="shrink-0 w-9 h-9 rounded-lg border border-sub text-sm font-bold" style="color:var(--danger);">✕</button>
+                    <button type="button" data-action="editor-delete-chapter" data-chapter-id="${ch.id}" aria-label="Delete Chapter ${ch.number}" class="shrink-0 w-9 h-9 rounded-lg border border-sub text-sm font-bold" style="color:var(--danger);">✕</button>
                   </div>
                 `; }).join("")}
               </div>
@@ -5600,7 +5600,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               <h3 class="font-literary text-lg font-bold">${editingChapter ? `Ubah Chapter ${editingChapter.number}` : 'Tulis Chapter Baru'}</h3>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-action="admin-save-chapter" data-draft="false" class="px-3.5 py-2 rounded-lg btn-accent text-[11px] font-bold shadow-sm">
-                  Terbitkan Bab
+                  Publish Chapter
                 </button>
                 ${editingChapter ? `
                   <button type="button" data-action="editor-delete-chapter" data-chapter-id="${editingChapter.id}" class="px-2.5 py-1.5 rounded-lg border border-sub text-[11px] font-semibold" style="color:var(--danger);">
@@ -5612,18 +5612,18 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
             <div class="grid grid-cols-3 gap-2.5">
               <div>
-                <label class="block text-xs font-semibold mb-1">Nomor Bab</label>
+                <label class="block text-xs font-semibold mb-1">Chapter Number</label>
                 <input type="number" inputmode="decimal" step="any" min="0" id="editor-chap-number" value="${escapeHtml(String(editorChapterDraftBuffer.number))}" placeholder="1" class="w-full py-2 px-3 rounded-lg border border-str bg-pri font-code text-xs" />
               </div>
               <div class="col-span-2">
-                <label class="block text-xs font-semibold mb-1">Judul Bab (Diisi Manual)</label>
-                <input type="text" id="editor-chap-title" value="${escapeHtml(editorChapterDraftBuffer.title)}" placeholder="Contoh: Bab 4: Bayangan di Balik Tirai" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
+                <label class="block text-xs font-semibold mb-1">Chapter Title (Enter Manually)</label>
+                <input type="text" id="editor-chap-title" value="${escapeHtml(editorChapterDraftBuffer.title)}" placeholder="Example: Chapter 4: Shadows Behind the Curtain" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
               </div>
             </div>
-            <p class="text-[10px] text-mut -mt-2">Urutan bab di daftar novel & halaman baca otomatis tersusun naik berdasarkan Nomor Bab (mendukung desimal seperti 1994.5).</p>
+            <p class="text-[10px] text-mut -mt-2">Urutan bab di daftar novel & halaman baca otomatis tersusun naik berdasarkan Chapter Number (mendukung desimal seperti 1994.5).</p>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Kategori Bab</label>
+              <label class="block text-xs font-semibold mb-1">Chapter Category</label>
               <div class="grid grid-cols-3 gap-2">
                 ${["Tidak Ada", "Cerita Sampingan", "Spin-off"].map(cat => {
                   const currentCat = editorChapterDraftBuffer.category || "Tidak Ada";
@@ -5705,7 +5705,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Naskah Bab (Supports Blank Paragraphs, Boxes, Catatan Kakis & Images)</label>
+              <label class="block text-xs font-semibold mb-1">Chapter Manuscript (Supports Blank Paragraphs, Boxes, Catatan Kakis & Images)</label>
               <div
                 id="chapter-rte-canvas"
                 contenteditable="true"
@@ -5723,7 +5723,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 Simpan sebagai Draf
               </button>
               <button type="button" data-action="admin-save-chapter" data-draft="false" class="py-2.5 rounded-lg btn-accent text-xs font-semibold">
-                Terbitkan Bab
+                Publish Chapter
               </button>
             </div>
           </div>
@@ -6382,7 +6382,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
               <div class="chapter-reading-column pt-4 border-t border-sub flex justify-center">
                 <button type="button" data-action="editor-preview-back" class="px-5 py-2.5 rounded-xl btn-accent text-xs font-semibold shadow-sm">
-                  ← Back to Editor Bab
+                  ← Back to Chapter Editor
                 </button>
               </div>
             </article>
@@ -6420,7 +6420,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                   <div>
                     <h3 class="font-literary text-xl font-bold">${escapeHtml(member.penName)}</h3>
                     <div class="text-xs text-acc font-semibold">${getTierForCount(member.readCount).name}</div>
-                    <div class="text-[11px] text-mut">${Number(member.readCount || 0).toLocaleString("id-ID")} bab terbaca • ${progress.xp.toLocaleString("id-ID")} Resonance Points</div>
+                    <div class="text-[11px] text-mut">${Number(member.readCount || 0).toLocaleString("id-ID")} chapters read • ${progress.xp.toLocaleString("id-ID")} Resonance Points</div>
                   </div>
                 </div>
                 <div class="pt-3 border-t border-sub space-y-2">
@@ -6881,13 +6881,13 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           if (!file) return;
           if (file.size > 4 * 1024 * 1024) {
             e.target.value = "";
-            showToast("Ukuran ilustrasi bab maksimal 4 MB.");
+            showToast("Chapter illustration size limit is 4 MB.");
             return;
           }
           const reader = new FileReader();
           reader.onload = async () => {
             try {
-              showToast("Mengunggah ilustrasi bab ke Storage...");
+              showToast("Uploading chapter illustration to Storage...");
               const uploadedUrl = await uploadMediaToStorage(reader.result, "chapters");
               const canvas = document.getElementById("chapter-rte-canvas");
               if (!canvas) return;
@@ -7463,7 +7463,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               return;
             }
             if (state.user.appreciatedChapterIds.includes(cid)) {
-              showToast("Kamu sudah mengapresiasi bab ini.");
+              showToast("You have already appreciated this chapter.");
               return;
             }
             try {
@@ -7629,14 +7629,14 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           case "admin-schedule-chapter": {
             const chapterId=document.getElementById("release-chapter-id")?.value||"",v=document.getElementById("release-chapter-time")?.value||"",scheduledAt=v?new Date(v):null;
             if(!chapterId||!scheduledAt||!Number.isFinite(scheduledAt.getTime())){showToast("Pilih chapter dan waktu publikasi.");return;}
-            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Bab berhasil ditambahkan ke antrean publikasi otomatis.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}return;
+            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Chapter added to the automatic publication queue.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}return;
           }
           case "admin-schedule-next-slot": {
             const chapterId=document.getElementById("release-chapter-id")?.value||"",chapter=state.chapters.find(item=>String(item.id)===String(chapterId));
             if(!chapterId||!chapter){showToast("Pilih chapter draft terlebih dahulu.");return;}
             const scheduledAt=getNextNovelReleaseSlot(chapter.novelId,chapter.id);
             if(!scheduledAt){showToast("Novel ini belum memiliki jadwal mingguan aktif.");return;}
-            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Bab dijadwalkan pada slot rilis novel berikutnya.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}
+            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Chapter scheduled for the novel's next release slot.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}
             return;
           }
           case "admin-reschedule-chapter": {
@@ -7756,7 +7756,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 ui.confirmDeleteModal = null;
                 saveState();
                 render();
-                showToast("Novel beserta seluruh babnya berhasil dihapus dari server.");
+                showToast("Novel and all its chapters successfully deleted from the server.");
               } catch (error) {
                 showToast(error.message || "Gagal menghapus novel dari server.");
               }
@@ -7772,9 +7772,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 ui.confirmDeleteModal = null;
                 saveState();
                 render();
-                showToast("Bab berhasil dihapus dari server.");
+                showToast("Chapter successfully deleted from the server.");
               } catch (error) {
-                showToast(error.message || "Gagal menghapus bab dari server.");
+                showToast(error.message || "Failed to delete chapter from the server.");
               }
             }
             return;
@@ -7950,7 +7950,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               number: getNextChapterNumber(nid),
               title: "",
               category: "Tidak Ada",
-              bodyHtml: `<div>Tuliskan naskah terjemahan bab di sini. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
+              bodyHtml: `<div>Write the translated chapter manuscript here. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
               translatorNote: ""
             };
             render();
@@ -7965,7 +7965,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               number: getNextChapterNumber(targetNid),
               title: "",
               category: "Tidak Ada",
-              bodyHtml: `<div>Tuliskan naskah terjemahan bab di sini. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
+              bodyHtml: `<div>Write the translated chapter manuscript here. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
               translatorNote: ""
             };
             render();
@@ -8014,7 +8014,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             ui.confirmDeleteModal = {
               type: "chapter",
               id: cid,
-              title: `Hapus Bab ${targetChap.number}?`,
+              title: `Delete Chapter ${targetChap.number}?`,
               message: `Chapter "${targetChap.title}" akan dihapus secara permanen dari novel ini.`
             };
             render();
@@ -8302,12 +8302,12 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             const rawNumberStr = document.getElementById("editor-chap-number")?.value.trim();
             const parsedNum = Number(rawNumberStr);
             if (!rawNumberStr || Number.isNaN(parsedNum) || parsedNum < 0) {
-              showToast("Nomor bab wajib diisi dengan angka yang valid (contoh: 1 atau 1994.5).");
+              showToast("Chapter number must be a valid number (e.g. 1 or 1994.5).");
               return;
             }
             const title = document.getElementById("editor-chap-title")?.value.trim();
             if (!title) {
-              showToast("Judul bab wajib diisi.");
+              showToast("Chapter title is required.");
               return;
             }
             const cat = document.querySelector("input[name='editor-chap-cat']:checked")?.value || "Tidak Ada";
@@ -8414,14 +8414,14 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 number: getNextChapterNumber(targetNid),
                 title: "",
                 category: "Tidak Ada",
-                bodyHtml: `<div>Tuliskan naskah terjemahan bab di sini. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
+                bodyHtml: `<div>Write the translated chapter manuscript here. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
                 translatorNote: ""
               };
               saveState();
               render();
-              showToast(isDraft ? "Bab berhasil disimpan sebagai draf di server." : `Bab ${parsedNum} berhasil diterbitkan ke halaman baca!`);
+              showToast(isDraft ? "Chapter saved as a draft on the server." : `Chapter ${parsedNum} successfully published to the reader!`);
             } catch (error) {
-              showToast(error.message || "Gagal menyimpan bab ke server.");
+              showToast(error.message || "Failed to save chapter to the server.");
             }
             return;
           }
