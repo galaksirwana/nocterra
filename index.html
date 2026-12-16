@@ -2896,7 +2896,6 @@ footer { background:transparent !important; }
     let registrationPenNameDraft = "";
     let selectedProfileeEmblem = null;
     let accountSubTab = "bookmarks";
-    let bookmarkSort = "latest";
     let accountCommentTab = "comments";
     let spoilerCommentToggle = false;
     let revealedSpoilerIds = {};
@@ -5060,47 +5059,20 @@ footer { background:transparent !important; }
 
           <section class="space-y-2.5">
             ${accountSubTab === "bookmarks" ? `
-            ${(() => {
-                const savedRealms = state.user.bookmarks.map(nid => state.novels.find(n => String(n.id) === String(nid)))
-                  .filter(nov => nov && isUploadedNovel(nov))
-                  .map(nov => {
-                    const chapters = state.chapters.filter(ch => String(ch.novelId) === String(nov.id) && !ch.isDraft);
-                    const readIds = new Set((state.user.readChapterIds || []).map(String));
-                    const unreadCount = chapters.filter(ch => !readIds.has(String(ch.id))).length;
-                    const latestChapter = chapters.reduce((latest, ch) => {
-                      const ts = Number(ch.publishedAt) || Date.parse(ch.publishDate || "") || 0;
-                      const latestTs = latest ? (Number(latest.publishedAt) || Date.parse(latest.publishDate || "") || 0) : -1;
-                      return ts > latestTs ? ch : latest;
-                    }, null);
-                    const latestTs = latestChapter ? (Number(latestChapter.publishedAt) || Date.parse(latestChapter.publishDate || "") || 0) : 0;
-                    return { nov, unreadCount, latestTs };
-                  });
-                if (bookmarkSort === "alphabetical") savedRealms.sort((a,b) => a.nov.title.localeCompare(b.nov.title, "id", { sensitivity: "base" }));
-                else if (bookmarkSort === "unread") savedRealms.sort((a,b) => b.unreadCount - a.unreadCount || a.nov.title.localeCompare(b.nov.title, "id", { sensitivity: "base" }));
-                else savedRealms.sort((a,b) => b.latestTs - a.latestTs || a.nov.title.localeCompare(b.nov.title, "id", { sensitivity: "base" }));
-                return `
-                  ${savedRealms.length === 0 ? `<div class="p-6 text-center rounded-xl surface text-xs text-mut">Belum ada Realm yang kamu simpan. Realm yang ditandai akan muncul di sini.</div>` : `
-                    <div class="space-y-2.5 mb-3">
-                      <div class="text-[10px] uppercase tracking-wider text-mut font-semibold">Urutkan Realm</div>
-                      <div class="grid grid-cols-3 gap-1.5">
-                        <button type="button" data-action="set-bookmark-sort" data-sort="alphabetical" aria-pressed="${bookmarkSort === "alphabetical"}" class="px-2 py-2 rounded-lg border text-[10px] font-semibold ${bookmarkSort === "alphabetical" ? "btn-accent border-str" : "border-sub bg-pri text-sec"}">A–Z</button>
-                        <button type="button" data-action="set-bookmark-sort" data-sort="unread" aria-pressed="${bookmarkSort === "unread"}" class="px-2 py-2 rounded-lg border text-[10px] font-semibold ${bookmarkSort === "unread" ? "btn-accent border-str" : "border-sub bg-pri text-sec"}">Belum Dibaca</button>
-                        <button type="button" data-action="set-bookmark-sort" data-sort="latest" aria-pressed="${bookmarkSort === "latest"}" class="px-2 py-2 rounded-lg border text-[10px] font-semibold ${bookmarkSort === "latest" ? "btn-accent border-str" : "border-sub bg-pri text-sec"}">Chapter Baru</button>
-                      </div>
-                    </div>
-                    <div class="bookmark-grid">
-                      ${savedRealms.map(({nov, unreadCount}) => `
-                        <article data-action="open-novel" data-novel-id="${nov.id}" class="bookmark-card">
-                          <div class="bookmark-cover">${renderNovelCover(nov, "w-full h-full rounded-lg")}</div>
-                          <h3>${escapeHtml(nov.title)}</h3>
-                          <p>${escapeHtml(nov.author || "")}</p>
-                          <p class="text-[10px] font-semibold text-acc mt-1">${unreadCount} chapter belum dibaca</p>
-                        </article>
-                      `).join("")}
-                    </div>
-                  `}
-                `;
-              })()}
+            ${state.user.bookmarks.filter(nid => isUploadedNovel(state.novels.find(n => n.id === nid))).length === 0 ? `<div class="p-6 text-center rounded-xl surface text-xs text-mut">Belum ada Realm yang kamu simpan. Realm yang ditandai akan muncul di sini.</div>` : ""}
+              <div class="bookmark-grid">
+                ${state.user.bookmarks.map(nid => {
+                  const nov = state.novels.find(n => n.id === nid);
+                  if (!nov || !isUploadedNovel(nov)) return "";
+                  return `
+                    <article data-action="open-novel" data-novel-id="${nov.id}" class="bookmark-card">
+                      <div class="bookmark-cover">${renderNovelCover(nov, "w-full h-full rounded-lg")}</div>
+                      <h3>${escapeHtml(nov.title)}</h3>
+                      <p>${escapeHtml(nov.author || "")}</p>
+                    </article>
+                  `;
+                }).join("")}
+              </div>
 
             ${accountSubTab === "history" ? `
               ${state.user.readingHistory.length > 0 ? `<div class="flex items-center justify-between gap-2 mb-3"><p class="text-[10px] text-mut">Recent Aktivitas Membaca</p><button type="button" data-action="delete-all-reading-history" class="px-2.5 py-1.5 rounded-lg border border-sub text-[10px] font-semibold" style="color:var(--danger);">Delete All</button></div>` : ""}
@@ -7440,13 +7412,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             if (accountSubTab === "comments") accountCommentTab = "comments";
             render();
             return;
-          case "set-bookmark-sort": {
-            const sort = actionEl.getAttribute("data-sort");
-            if (!["alphabetical", "unread", "latest"].includes(sort)) return;
-            bookmarkSort = sort;
-            render();
-            return;
-          }
           case "set-comment-tab":
             accountCommentTab = actionEl.getAttribute("data-comment-tab") || "comments";
             render();
