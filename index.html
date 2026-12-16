@@ -5078,8 +5078,8 @@ footer { background:transparent !important; }
                 if (bookmarkSort === "alphabetical") savedRealms.sort((a,b) => a.nov.title.localeCompare(b.nov.title, "id", { sensitivity: "base" }));
                 else if (bookmarkSort === "unread") savedRealms.sort((a,b) => b.unreadCount - a.unreadCount || a.nov.title.localeCompare(b.nov.title, "id", { sensitivity: "base" }));
                 else savedRealms.sort((a,b) => b.latestTs - a.latestTs || a.nov.title.localeCompare(b.nov.title, "id", { sensitivity: "base" }));
-                return \`
-                  ${savedRealms.length === 0 ? \`<div class="p-6 text-center rounded-xl surface text-xs text-mut">Belum ada Realm yang kamu simpan. Realm yang ditandai akan muncul di sini.</div>\` : \`
+                return `
+                  ${savedRealms.length === 0 ? `<div class="p-6 text-center rounded-xl surface text-xs text-mut">Belum ada Realm yang kamu simpan. Realm yang ditandai akan muncul di sini.</div>` : `
                     <div class="space-y-2.5 mb-3">
                       <div class="text-[10px] uppercase tracking-wider text-mut font-semibold">Urutkan Realm</div>
                       <div class="grid grid-cols-3 gap-1.5">
@@ -5089,17 +5089,17 @@ footer { background:transparent !important; }
                       </div>
                     </div>
                     <div class="bookmark-grid">
-                      ${savedRealms.map(({nov, unreadCount}) => \`
+                      ${savedRealms.map(({nov, unreadCount}) => `
                         <article data-action="open-novel" data-novel-id="${nov.id}" class="bookmark-card">
                           <div class="bookmark-cover">${renderNovelCover(nov, "w-full h-full rounded-lg")}</div>
                           <h3>${escapeHtml(nov.title)}</h3>
                           <p>${escapeHtml(nov.author || "")}</p>
                           <p class="text-[10px] font-semibold text-acc mt-1">${unreadCount} chapter belum dibaca</p>
                         </article>
-                      \`).join("")}
+                      `).join("")}
                     </div>
-                  \`}
-                \`;
+                  `}
+                `;
               })()}
 
             ${accountSubTab === "history" ? `
