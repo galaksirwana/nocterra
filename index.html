@@ -5073,6 +5073,7 @@ footer { background:transparent !important; }
                   `;
                 }).join("")}
               </div>
+            ` : ""}
 
             ${accountSubTab === "history" ? `
               ${state.user.readingHistory.length > 0 ? `<div class="flex items-center justify-between gap-2 mb-3"><p class="text-[10px] text-mut">Recent Aktivitas Membaca</p><button type="button" data-action="delete-all-reading-history" class="px-2.5 py-1.5 rounded-lg border border-sub text-[10px] font-semibold" style="color:var(--danger);">Delete All</button></div>` : ""}
