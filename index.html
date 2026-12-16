@@ -5564,7 +5564,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               <input type="search" id="editor-chapter-list-search" value="${escapeHtml(state.editorChapterListQuery || "")}" placeholder="Search chapter number or title..." class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-xs" />
               <div class="space-y-1.5">
                 ${novelChapters.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">No chapters in this novel.</div>` : ""}
-                ${novelChapters.length > 0 && filteredEditorChapters.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Chapter tidak ditemukan. Coba kata kunci lain.</div>` : ""}
+                ${novelChapters.length > 0 && filteredEditorChapters.length === 0 ? `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Chapter not found. Try another keyword.</div>` : ""}
                 ${editorHalamanChapters.map(ch => {
                   return `
                   <div class="flex items-center gap-2 p-2.5 rounded-lg border ${editingChapter?.id === ch.id ? 'border-str bg-ele' : 'border-sub bg-pri'}">
@@ -5574,7 +5574,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                         ${ch.isDraft ? `<span class="px-1.5 py-0.5 rounded bg-ele text-[9px] text-mut">Draf</span>` : ""}
                         ${editingChapter?.id === ch.id ? `<span class="text-[9px] font-semibold text-acc">Editing</span>` : ""}
                       </div>
-                      <div class="text-[11px] text-sec truncate">${escapeHtml(ch.title || "Tanpa judul")}</div>
+                      <div class="text-[11px] text-sec truncate">${escapeHtml(String(ch.title || "Untitled").replace(/^bab\\b/i, "Chapter"))}</div>
                     </div>
                     <button type="button" data-action="editor-load-chapter" data-chapter-id="${ch.id}" class="shrink-0 px-3 py-2 rounded-lg border border-sub text-[10px] font-semibold">Ubah</button>
                     <button type="button" data-action="editor-delete-chapter" data-chapter-id="${ch.id}" aria-label="Delete Chapter ${ch.number}" class="shrink-0 w-9 h-9 rounded-lg border border-sub text-sm font-bold" style="color:var(--danger);">✕</button>
