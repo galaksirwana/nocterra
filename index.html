@@ -5574,7 +5574,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                         ${ch.isDraft ? `<span class="px-1.5 py-0.5 rounded bg-ele text-[9px] text-mut">Draf</span>` : ""}
                         ${editingChapter?.id === ch.id ? `<span class="text-[9px] font-semibold text-acc">Editing</span>` : ""}
                       </div>
-                      <div class="text-[11px] text-sec truncate">${escapeHtml(String(ch.title || "Untitled").replace(/^bab\\b/i, "Chapter"))}</div>
+                      <div class="text-[11px] text-sec truncate">${escapeHtml(String(ch.title || "Untitled").replace(/^bab\b/i, "Chapter"))}</div>
                     </div>
                     <button type="button" data-action="editor-load-chapter" data-chapter-id="${ch.id}" class="shrink-0 px-3 py-2 rounded-lg border border-sub text-[10px] font-semibold">Ubah</button>
                     <button type="button" data-action="editor-delete-chapter" data-chapter-id="${ch.id}" aria-label="Delete Chapter ${ch.number}" class="shrink-0 w-9 h-9 rounded-lg border border-sub text-sm font-bold" style="color:var(--danger);">✕</button>
