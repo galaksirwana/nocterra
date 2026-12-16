@@ -1566,35 +1566,6 @@ export default {
       }
     }
 
-    if (path === "/admin/chapters/reorder" && request.method === "PATCH") {
-      const auth = await requireAdmin(request, env);
-      if (auth.error) return withCors(auth.error, headers);
-      try {
-        const body = await request.json().catch(() => null);
-        const novelId = String(body?.novelId || "").trim();
-        const chapterIds = Array.isArray(body?.chapterIds) ? body.chapterIds.map(id => String(id || "").trim()) : [];
-        if (!novelId || !chapterIds.length || chapterIds.length > 10000 || chapterIds.some(id => !id) || new Set(chapterIds).size !== chapterIds.length) {
-          return json({ error: "Daftar urutan chapter tidak valid." }, 400, headers);
-        }
-
-        // A single Postgres function call makes the reorder atomic. If any step
-        // fails, Postgres rolls the entire transaction back; no temporary numbers
-        // can leak into the chapter list.
-        const response = await supabaseRequest(env, "/rest/v1/rpc/nocterra_reorder_chapters", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ p_novel_id: novelId, p_chapter_ids: chapterIds })
-        });
-        if (!response.ok) {
-          throw new Error(`chapter_reorder_${response.status}: ${(await response.text()).slice(0, 300)}`);
-        }
-        const reordered = await response.json();
-        return json({ chapters: (Array.isArray(reordered) ? reordered : []).map(row => mapChapter(row)) }, 200, headers);
-      } catch (error) {
-        return json({ error: "Gagal menyimpan urutan chapter.", detail: String(error.message || "") }, 502, headers);
-      }
-    }
-
     if (path === "/admin/chapters" && request.method === "POST") {
       const auth = await requireAdmin(request, env);
       if (auth.error) return withCors(auth.error, headers);
