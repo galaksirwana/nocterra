@@ -981,7 +981,9 @@ footer { background:transparent !important; }
   min-height:58px;padding:9px 10px!important;
 }
 #admin-editor-novel-list~.border-t .space-y-1\.5>div button{min-height:38px}
-#chapter-rte-canvas{scroll-margin-top:90px}
+#chapter-rte-canvas{scroll-margin-top:90px;color:var(--text-primary)!important}
+#chapter-rte-canvas [style*="color"]{color:inherit}
+.story-flow-identical .story-paragraph-content{color:inherit}
 @media(max-width:639px){
   #admin-editor-novel-list>button{flex-basis:78vw;max-width:260px}
   #admin-editor-novel-list~.border-t .space-y-1\.5{max-height:300px;overflow-y:auto;padding-right:2px}
@@ -1784,42 +1786,37 @@ footer { background:transparent !important; }
     }
 
     function adaptReaderInlineColorsForTheme(html) {
-      // Normalize neutral/dark inline text emitted by the rich-text editor.
-      // Keep deliberately colored (chromatic) author formatting intact.
-      const theme = document.documentElement.dataset.noctTheme || "clarity";
-      const isLightTheme = theme === "clarity";
-      const targetInk = isLightTheme ? "#172536" : "#E6ECF6";
+      // A single theme-independent content rule: neutral/default editor colors
+      // inherit the active reading/editor foreground. Explicit chromatic author
+      // colors remain intact. This keeps published chapters and drafts identical.
       const template = document.createElement("template");
       template.innerHTML = String(html || "");
       template.content.querySelectorAll("[style]").forEach(element => {
         const style = element.style;
         const color = style.getPropertyValue("color").trim();
         if (!color || /^(inherit|initial|unset|revert|currentcolor)$/i.test(color) || /^color-mix\(/i.test(color)) return;
-        const priority = style.getPropertyPriority("color");
-        if (!isLightTheme) {
-          let rgb = null;
-          const hex = color.match(/^#([0-9a-f]{3,8})$/i);
-          const fn = color.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
-          if (hex) {
-            let h = hex[1];
-            if (h.length === 3 || h.length === 4) h = h.slice(0,3).split("").map(c => c+c).join("");
-            if (h.length >= 6) rgb = [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
-          } else if (fn) rgb = fn.slice(1,4).map(Number);
-          if (rgb) {
-            const spread = Math.max(...rgb) - Math.min(...rgb);
-            const average = (rgb[0] + rgb[1] + rgb[2]) / 3;
-            // Default editor grays and black/gray inline styles become readable ink.
-            if (spread <= 34) {
-              const readableNeutral = average < 145 ? "#E6ECF6" : "#C0CCDE";
-              style.setProperty("color", readableNeutral, priority);
-              return;
-            }
-          }
-          // Preserve intentional saturated colors without blending them into gray.
+        let rgb = null;
+        const hex = color.match(/^#([0-9a-f]{3,8})$/i);
+        const fn = color.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+        const hsl = color.match(/^hsla?\(\s*[\d.]+[,\s]+([\d.]+)%[,\s]+([\d.]+)%/i);
+        if (hex) {
+          let h = hex[1];
+          if (h.length === 3 || h.length === 4) h = h.slice(0,3).split("").map(c => c+c).join("");
+          if (h.length >= 6) rgb = [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
+        } else if (fn) {
+          rgb = fn.slice(1,4).map(Number);
+        } else if (hsl && (Number(hsl[1]) <= 12 || Number(hsl[1]) >= 88)) {
+          // Very low/high saturation is neutral regardless of its hue.
+          style.removeProperty("color");
+          return;
+        } else if (/^(black|white|gray|grey|silver|dimgray|dimgrey|darkgray|darkgrey|lightgray|lightgrey)$/i.test(color)) {
+          style.removeProperty("color");
           return;
         }
-        // In the light palette, gently darken pale imported colors while preserving hue.
-        style.setProperty("color", `color-mix(in srgb, ${color} 34%, ${targetInk})`, priority);
+        if (rgb) {
+          const spread = Math.max(...rgb) - Math.min(...rgb);
+          if (spread <= 42) style.removeProperty("color");
+        }
       });
       return template.innerHTML;
     }
@@ -2876,7 +2873,7 @@ footer { background:transparent !important; }
       if (canvasEl) {
         const clone = canvasEl.cloneNode(true);
         clone.querySelectorAll(".selected-editor-img").forEach(el => el.classList.remove("selected-editor-img"));
-        editorChapterDraftBuffer.bodyHtml = clone.innerHTML;
+        editorChapterDraftBuffer.bodyHtml = adaptReaderInlineColorsForTheme(clone.innerHTML);
       }
       if (tnEl) editorChapterDraftBuffer.translatorNote = tnEl.value;
     }
@@ -5733,7 +5730,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 id="chapter-rte-canvas"
                 contenteditable="true"
                 class="editor-no-callout min-h-[240px] p-3.5 rounded-xl border border-str bg-pri font-reading-serif text-sm focus:outline-none overflow-y-auto"
-              >${editorChapterDraftBuffer.bodyHtml}</div>
+              >${adaptReaderInlineColorsForTheme(editorChapterDraftBuffer.bodyHtml)}</div>
             </div>
 
             <div>
@@ -8085,7 +8082,10 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             captureCurrentChapterEditorFields();
             const targetNid = state.editorSelectedNovelId || state.novels[0]?.id;
             const canvas = document.getElementById("chapter-rte-canvas");
-            const paragraphs = serializeEditorCanvasToParagraphs(canvas);
+            const paragraphs = serializeEditorCanvasToParagraphs(canvas).map(paragraph => ({
+              ...paragraph,
+              html: adaptReaderInlineColorsForTheme(paragraph.html)
+            }));
             const rawNum = Number(editorChapterDraftBuffer.number);
             const num = !Number.isNaN(rawNum) && rawNum >= 0 ? rawNum : getNextChapterNumber(targetNid);
             const title = (editorChapterDraftBuffer.title || "").trim() || `Chapter ${num}`;
