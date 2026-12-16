@@ -2841,6 +2841,8 @@ footer { background:transparent !important; }
       imgBar.style.top = `${Math.max(12, top)}px`;
     }
 
+    const normalizeChapterTitle = title => String(title || "").replace(/^bab\b/i, "Chapter");
+
     let editorChapterDraftBuffer = {
       loadedKey: null,
       number: 1,
@@ -2866,7 +2868,7 @@ footer { background:transparent !important; }
       const canvasEl = document.getElementById("chapter-rte-canvas");
       const tnEl = document.getElementById("editor-tn-note");
       if (numEl && numEl.value !== "") editorChapterDraftBuffer.number = numEl.value;
-      if (titleEl) editorChapterDraftBuffer.title = titleEl.value;
+      if (titleEl) editorChapterDraftBuffer.title = normalizeChapterTitle(titleEl.value);
       if (catEl) editorChapterDraftBuffer.category = catEl.value;
       if (canvasEl) {
         const clone = canvasEl.cloneNode(true);
@@ -4612,9 +4614,7 @@ footer { background:transparent !important; }
       const isBookmarked = state.user.bookmarks.includes(novel.id);
       const chapterSort = state.detailChapterSort || "terbaru";
       const isLawsOfTheHunt = String(novel.title || "").trim().toLowerCase() === "the laws of the hunt";
-      const formatDisplayedChapterTitle = title => isLawsOfTheHunt
-        ? String(title || "").replace(/^bab\b/i, "Chapter")
-        : String(title || "");
+      const formatDisplayedChapterTitle = title => normalizeChapterTitle(title);
       const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
       const allChaps = getSortedChaptersForNovel(novel.id, false).sort((a, b) => {
         if (isGhostStoryVolume || novel.id === "nov_1796183030363" || novel.id === "nov_1796281171377") {
@@ -5225,7 +5225,7 @@ footer { background:transparent !important; }
         editorChapterDraftBuffer = {
           loadedKey: chapterBufferKey,
           number: editingChapter ? editingChapter.number : getNextChapterNumber(activeEditorNovelId),
-          title: editingChapter?.title || "",
+          title: normalizeChapterTitle(editingChapter?.title || ""),
           category: editingChapter?.category || "Tidak Ada",
           bodyHtml: editingChapter
             ? paragraphsToEditorHtml(editingChapter.paragraphs, editingChapter.novelId)
@@ -5617,7 +5617,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               </div>
               <div class="col-span-2">
                 <label class="block text-xs font-semibold mb-1">Chapter Title (Enter Manually)</label>
-                <input type="text" id="editor-chap-title" value="${escapeHtml(editorChapterDraftBuffer.title)}" placeholder="Example: Chapter 4: Shadows Behind the Curtain" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
+                <input type="text" id="editor-chap-title" value="${escapeHtml(normalizeChapterTitle(editorChapterDraftBuffer.title))}" placeholder="Example: Chapter 4: Shadows Behind the Curtain" class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
               </div>
             </div>
             <p class="text-[10px] text-mut -mt-2">Urutan bab di daftar novel & halaman baca otomatis tersusun naik berdasarkan Chapter Number (mendukung desimal seperti 1994.5).</p>
@@ -5918,9 +5918,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         : 0;
 
       const isLawsOfTheHunt = String(novel?.title || "").trim().toLowerCase() === "the laws of the hunt";
-      const formatDisplayedChapterTitle = title => isLawsOfTheHunt
-        ? String(title || "").replace(/^bab\b/i, "Chapter")
-        : String(title || "");
+      const formatDisplayedChapterTitle = title => normalizeChapterTitle(title);
       const displayPublishDate = chap.publishedAt ? formatShortDate(chap.publishedAt) : chap.publishDate;
 
       return `
@@ -8030,7 +8028,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             }));
             const rawNum = Number(editorChapterDraftBuffer.number);
             const num = !Number.isNaN(rawNum) && rawNum >= 0 ? rawNum : getNextChapterNumber(targetNid);
-            const title = (editorChapterDraftBuffer.title || "").trim() || `Chapter ${num}`;
+            const title = normalizeChapterTitle((editorChapterDraftBuffer.title || "").trim()) || `Chapter ${num}`;
             const cat = editorChapterDraftBuffer.category || "Tidak Ada";
             const tn = (editorChapterDraftBuffer.translatorNote || "").trim();
 
@@ -8305,7 +8303,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               showToast("Chapter number must be a valid number (e.g. 1 or 1994.5).");
               return;
             }
-            const title = document.getElementById("editor-chap-title")?.value.trim();
+            const title = normalizeChapterTitle(document.getElementById("editor-chap-title")?.value.trim());
             if (!title) {
               showToast("Chapter title is required.");
               return;
