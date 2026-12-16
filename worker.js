@@ -721,7 +721,7 @@ async function processScheduledReleases(env, now = new Date()) {
       const chapters = await readRows(env, "chapters",
         `id=eq.${encodeURIComponent(item.chapter_id)}&select=id,novel_id,title,is_draft&limit=1`);
       const chapter = chapters[0];
-      if (!chapter) throw new Error("Bab tidak ditemukan.");
+      if (!chapter) throw new Error("Chapter not found.");
       if (chapter.is_draft === true) {
         const publishDate = now.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
         const updated = await supabaseRequest(env, `/rest/v1/chapters?id=eq.${encodeURIComponent(chapter.id)}&is_draft=eq.true`, {
@@ -732,12 +732,12 @@ async function processScheduledReleases(env, now = new Date()) {
         const raw = await updated.text();
         if (!updated.ok) throw new Error(`chapter_publish_${updated.status}: ${raw.slice(0, 300)}`);
         const rows = raw ? JSON.parse(raw) : [];
-        if (!rows.length) throw new Error("Status bab berubah saat proses publikasi.");
+        if (!rows.length) throw new Error("Chapter status changed during publication.");
         const novels = await readRows(env, "novels", `id=eq.${encodeURIComponent(chapter.novel_id)}&select=id,title&limit=1`).catch(() => []);
         await createPublicNotification(env, {
           type: "release",
-          title: `Bab Baru: ${novels[0]?.title || "Novel"}`,
-          body: `${chapter.title || "Bab baru"} telah diterbitkan.`,
+          title: `New Chapter: ${novels[0]?.title || "Novel"}`,
+          body: `${chapter.title || "New chapter"} telah diterbitkan.`,
           novelId: chapter.novel_id,
           chapterId: chapter.id
         });
@@ -1130,7 +1130,7 @@ export default {
       try {
         const chapterId = decodeURIComponent(chapterContentMatch[1]);
         if (!chapterId || chapterId.length > 200) {
-          return json({ error: "ID chapter tidak valid." }, 400, headers);
+          return json({ error: "Invalid chapter ID." }, 400, headers);
         }
 
         let authorized = false;
@@ -1153,7 +1153,7 @@ export default {
         );
         const chapterRow = chapterRows[0];
         if (!chapterRow || (chapterRow.is_draft === true && !adminAccess)) {
-          return json({ error: "Chapter tidak ditemukan atau belum diterbitkan." }, 404, headers);
+          return json({ error: "Chapter not found or not yet published." }, 404, headers);
         }
 
         let guestCount = null;
@@ -1175,7 +1175,7 @@ export default {
             const responseHeaders = { ...headers, "Cache-Control": "private, no-store" };
             if (setCookie) responseHeaders["Set-Cookie"] = setCookie;
             return json({
-              error: "Batas 5 chapter gratis telah tercapai. Masuk atau daftar sebagai member untuk melanjutkan membaca.",
+              error: "The limit of 5 free chapters has been reached. Masuk atau daftar sebagai member untuk melanjutkan membaca.",
               reason: decision?.reason || "guest_limit_reached",
               readCount: guestCount,
               limit: 5
@@ -1223,7 +1223,7 @@ export default {
         if (chapterId) {
           const chapters = await readRows(env, "chapters",
             `id=eq.${encodeURIComponent(chapterId)}&novel_id=eq.${encodeURIComponent(novelId)}&select=id,is_draft&limit=1`);
-          if (!chapters.length || chapters[0].is_draft === true) return json({ error: "Bab tidak ditemukan." }, 404, headers);
+          if (!chapters.length || chapters[0].is_draft === true) return json({ error: "Chapter not found." }, 404, headers);
         }
 
         let userId = null;
@@ -1584,7 +1584,7 @@ export default {
           const novelTitle = novels[0]?.title || "Novel";
           await createPublicNotification(env, {
             type: "release",
-            title: `Bab Baru: ${novelTitle}`,
+            title: `New Chapter: ${novelTitle}`,
             body: `${row.title} telah diterbitkan.`,
             novelId: row.novel_id,
             chapterId: row.id
@@ -1639,7 +1639,7 @@ export default {
           const novels = await readRows(env, "novels", `id=eq.${encodeURIComponent(updatedChapter.novel_id)}&select=id,title&limit=1`).catch(() => []);
           await createPublicNotification(env, {
             type: "release",
-            title: `Bab Baru: ${novels[0]?.title || "Novel"}`,
+            title: `New Chapter: ${novels[0]?.title || "Novel"}`,
             body: `${updatedChapter.title} telah diterbitkan.`,
             novelId: updatedChapter.novel_id,
             chapterId: updatedChapter.id
@@ -1797,7 +1797,7 @@ export default {
         const deleteAll = body?.all === true;
         const chapterId = String(body?.chapterId || "").trim();
         if (!deleteAll && (!chapterId || chapterId.length > 200)) {
-          return json({ error: "ID chapter tidak valid." }, 400, headers);
+          return json({ error: "Invalid chapter ID." }, 400, headers);
         }
         const chapterFilter = deleteAll ? "" : `&chapter_id=eq.${encodeURIComponent(chapterId)}`;
         const response = await supabaseRequest(
@@ -1819,7 +1819,7 @@ export default {
         const body = await request.json().catch(() => null);
         const chapterId = String(body?.chapterId || "").trim();
         if (!chapterId || chapterId.length > 200) {
-          return json({ error: "ID chapter tidak valid." }, 400, headers);
+          return json({ error: "Invalid chapter ID." }, 400, headers);
         }
 
         const validChapter = await readRows(
