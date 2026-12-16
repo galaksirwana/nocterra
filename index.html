@@ -7069,6 +7069,12 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
     // Save posisi/rentang kursor SEBELUM tombol toolbar mengambil fokus.
     // Ini penting terutama pada perangkat sentuh saat membuka modal catatan kaki.
     document.addEventListener("pointerdown", (e) => {
+      const toolbarButton = e.target.closest('#floating-rte-toolbar [data-action^="rte-"]');
+      if (toolbarButton && state.isAdminUnlocked && currentServerIsAdmin === true) {
+        // Simpan seleksi sebelum tombol toolbar mengambil fokus; penting untuk sentuhan di HP.
+        saveChapterCursorRange();
+        return;
+      }
       const footnoteButton = e.target.closest('[data-action="rte-insert-footnote"]');
       if (footnoteButton && state.isAdminUnlocked && currentServerIsAdmin === true) {
         saveChapterCursorRange();
@@ -8062,7 +8068,12 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                   child.style.textAlign = alignVal;
                 });
               } else {
-                document.execCommand(cmd, false, null);
+                const browserCommand = ({
+                  justifyKiri: "justifyLeft",
+                  justifyTengah: "justifyCenter",
+                  justifyKanan: "justifyRight"
+                })[cmd] || cmd;
+                document.execCommand(browserCommand, false, null);
               }
               saveChapterCursorRange();
               captureCurrentChapterEditorFields();
