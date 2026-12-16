@@ -5060,7 +5060,7 @@ footer { background:transparent !important; }
 
           <section class="space-y-2.5">
             ${accountSubTab === "bookmarks" ? `
-            \${(() => {
+            ${(() => {
                 const savedRealms = state.user.bookmarks.map(nid => state.novels.find(n => String(n.id) === String(nid)))
                   .filter(nov => nov && isUploadedNovel(nov))
                   .map(nov => {
@@ -5079,22 +5079,22 @@ footer { background:transparent !important; }
                 else if (bookmarkSort === "unread") savedRealms.sort((a,b) => b.unreadCount - a.unreadCount || a.nov.title.localeCompare(b.nov.title, "id", { sensitivity: "base" }));
                 else savedRealms.sort((a,b) => b.latestTs - a.latestTs || a.nov.title.localeCompare(b.nov.title, "id", { sensitivity: "base" }));
                 return \`
-                  \${savedRealms.length === 0 ? \`<div class="p-6 text-center rounded-xl surface text-xs text-mut">Belum ada Realm yang kamu simpan. Realm yang ditandai akan muncul di sini.</div>\` : \`
+                  ${savedRealms.length === 0 ? \`<div class="p-6 text-center rounded-xl surface text-xs text-mut">Belum ada Realm yang kamu simpan. Realm yang ditandai akan muncul di sini.</div>\` : \`
                     <div class="space-y-2.5 mb-3">
                       <div class="text-[10px] uppercase tracking-wider text-mut font-semibold">Urutkan Realm</div>
                       <div class="grid grid-cols-3 gap-1.5">
-                        <button type="button" data-action="set-bookmark-sort" data-sort="alphabetical" aria-pressed="\${bookmarkSort === "alphabetical"}" class="px-2 py-2 rounded-lg border text-[10px] font-semibold \${bookmarkSort === "alphabetical" ? "btn-accent border-str" : "border-sub bg-pri text-sec"}">A–Z</button>
-                        <button type="button" data-action="set-bookmark-sort" data-sort="unread" aria-pressed="\${bookmarkSort === "unread"}" class="px-2 py-2 rounded-lg border text-[10px] font-semibold \${bookmarkSort === "unread" ? "btn-accent border-str" : "border-sub bg-pri text-sec"}">Belum Dibaca</button>
-                        <button type="button" data-action="set-bookmark-sort" data-sort="latest" aria-pressed="\${bookmarkSort === "latest"}" class="px-2 py-2 rounded-lg border text-[10px] font-semibold \${bookmarkSort === "latest" ? "btn-accent border-str" : "border-sub bg-pri text-sec"}">Chapter Baru</button>
+                        <button type="button" data-action="set-bookmark-sort" data-sort="alphabetical" aria-pressed="${bookmarkSort === "alphabetical"}" class="px-2 py-2 rounded-lg border text-[10px] font-semibold ${bookmarkSort === "alphabetical" ? "btn-accent border-str" : "border-sub bg-pri text-sec"}">A–Z</button>
+                        <button type="button" data-action="set-bookmark-sort" data-sort="unread" aria-pressed="${bookmarkSort === "unread"}" class="px-2 py-2 rounded-lg border text-[10px] font-semibold ${bookmarkSort === "unread" ? "btn-accent border-str" : "border-sub bg-pri text-sec"}">Belum Dibaca</button>
+                        <button type="button" data-action="set-bookmark-sort" data-sort="latest" aria-pressed="${bookmarkSort === "latest"}" class="px-2 py-2 rounded-lg border text-[10px] font-semibold ${bookmarkSort === "latest" ? "btn-accent border-str" : "border-sub bg-pri text-sec"}">Chapter Baru</button>
                       </div>
                     </div>
                     <div class="bookmark-grid">
-                      \${savedRealms.map(({nov, unreadCount}) => \`
-                        <article data-action="open-novel" data-novel-id="\${nov.id}" class="bookmark-card">
-                          <div class="bookmark-cover">\${renderNovelCover(nov, "w-full h-full rounded-lg")}</div>
-                          <h3>\${escapeHtml(nov.title)}</h3>
-                          <p>\${escapeHtml(nov.author || "")}</p>
-                          <p class="text-[10px] font-semibold text-acc mt-1">\${unreadCount} chapter belum dibaca</p>
+                      ${savedRealms.map(({nov, unreadCount}) => \`
+                        <article data-action="open-novel" data-novel-id="${nov.id}" class="bookmark-card">
+                          <div class="bookmark-cover">${renderNovelCover(nov, "w-full h-full rounded-lg")}</div>
+                          <h3>${escapeHtml(nov.title)}</h3>
+                          <p>${escapeHtml(nov.author || "")}</p>
+                          <p class="text-[10px] font-semibold text-acc mt-1">${unreadCount} chapter belum dibaca</p>
                         </article>
                       \`).join("")}
                     </div>
