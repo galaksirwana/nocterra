@@ -291,7 +291,7 @@
     const action = button.dataset.action;
     const editorActions = new Set([
       "rte-cmd","rte-box-style","rte-insert-box","rte-insert-footnote",
-      "footnote-confirm","footnote-cancel","rte-highlight","rte-textcolor",
+      "footnote-confirm","footnote-cancel",
       "img-resize-step","img-resize-preset","img-align","img-delete-selected","img-close-toolbar"
     ]);
     if (!editorActions.has(action)) return;
@@ -309,8 +309,6 @@
         break;
       case "footnote-confirm": insertFootnote(); break;
       case "footnote-cancel": document.getElementById("footnote-inline-modal")?.classList.add("hidden"); break;
-      case "rte-highlight": wrapSelection(button.dataset.hl); break;
-      case "rte-textcolor": wrapSelection(button.dataset.tc); break;
       case "img-resize-step":
       case "img-resize-preset": resizeImage(button); break;
       case "img-align": alignImage(button); break;
