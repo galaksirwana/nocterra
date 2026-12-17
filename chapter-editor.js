@@ -2,8 +2,8 @@
 (() => {
   "use strict";
   const CID = "chapter-rte-canvas", TID = "chapter-manuscript-toolbar";
-  const colors = [["#F0EDF4","Putih"],["#FF8585","Merah"],["#FBBF24","Emas"],["#83BFFF","Biru"],["#86EFAC","Hijau"],["#C4C1CA","Abu"]];
-  const marks = [["#FEF08A","Kuning"],["#FECACA","Merah muda"],["#BAE6FD","Biru"],["#BBF7D0","Hijau"]];
+  const colors = [["#FFFFFF","Putih"],["#FF3030","Merah"],["#FFD400","Kuning"],["#168BFF","Biru"],["#00B85A","Hijau"],["#FF7A00","Oranye"]];
+  const marks = [["#FFE45C","Kuning"],["#FF7777","Merah"],["#55BFFF","Biru"],["#55D98A","Hijau"]];
   let canvas=null, toolbar=null, range=null, imageInput=null, notePanel=null, editingNote=null;
 
   const btn=(label,tip,act)=>'<button type="button" data-act="'+act+'" title="'+tip+'" aria-label="'+tip+'">'+label+'</button>';
@@ -12,19 +12,19 @@
     toolbar=document.createElement("div"); toolbar.id=TID; toolbar.setAttribute("role","toolbar"); toolbar.setAttribute("aria-label","Toolbar editor naskah");
     toolbar.innerHTML=
       '<div class="ce-tools">'+
-      btn("<b>B</b>","Tebal","bold")+btn("<i>I</i>","Miring","italic")+btn("<u>U</u>","Garis bawah","underline")+btn("<s>S</s>","Coret","strikeThrough")+btn("Tx","Hapus format","removeFormat")+
-      '<span class="ce-sep"></span>'+btn("A ▾","Warna teks","palette-text")+btn("▰","Highlight","palette-mark")+
-      '<span class="ce-sep"></span>'+btn("H2","Judul","heading")+btn("¶","Paragraf","paragraph")+btn("❝","Kutipan","quote")+
-      '<span class="ce-sep"></span>'+btn("☰","Rata kiri","justifyLeft")+btn("≡","Rata tengah","justifyCenter")+btn("☷","Rata kanan","justifyRight")+btn("☷","Rata penuh","justifyFull")+
-      '<span class="ce-sep"></span>'+btn("•","Bullet list","insertUnorderedList")+btn("1.","Numbered list","insertOrderedList")+btn("▤","Kotak catatan","box")+btn("!","Kotak penting","system")+
-      '<span class="ce-sep"></span>'+btn("＋ Gambar","Sisipkan gambar","image")+btn("† Catatan kaki","Tambah catatan kaki","footnote")+btn("↶","Undo","undo")+btn("↷","Redo","redo")+
+      btn("Tebal","Tebalkan teks","bold")+btn("Miring","Miringkan teks","italic")+btn("Garis","Garis bawah","underline")+btn("Coret","Coret teks","strikeThrough")+btn("Normal","Hapus format","removeFormat")+
+      '<span class="ce-sep"></span>'+btn("Warna","Warna teks","palette-text")+btn("Stabilo","Warna sorot","palette-mark")+
+      '<span class="ce-sep"></span>'+btn("Judul","Judul bagian","heading")+btn("Paragraf","Paragraf biasa","paragraph")+btn("Kutipan","Format kutipan","quote")+
+      '<span class="ce-sep"></span>'+btn("Kiri","Rata kiri","justifyLeft")+btn("Tengah","Rata tengah","justifyCenter")+btn("Kanan","Rata kanan","justifyRight")+btn("Penuh","Rata penuh","justifyFull")+
+      '<span class="ce-sep"></span>'+btn("Bullet","Daftar poin","insertUnorderedList")+btn("Nomor","Daftar bernomor","insertOrderedList")+btn("Kotak biasa","Buat kotak biasa","box")+btn("Kotak sistem","Buat kotak sistem","system")+
+      '<span class="ce-sep"></span>'+btn("Gambar","Sisipkan gambar","image")+btn("Catatan kaki","Tambah catatan kaki","footnote")+btn("Urungkan","Undo","undo")+btn("Ulangi","Redo","redo")+btn("A−","Kecilkan ukuran teks","font-smaller")+btn("A+","Besarkan ukuran teks","font-larger")+
       '</div><div class="ce-palette" data-palette="text" hidden>Warna teks '+colors.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="text" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>'+
       '<div class="ce-palette" data-palette="mark" hidden>Highlight '+marks.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="mark" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>';
     const style=document.createElement("style"); style.id="chapter-editor-floating-style";
     style.textContent=`
       #${TID}{position:fixed;z-index:9999;display:none;max-width:min(96vw,720px);padding:6px;border:1px solid var(--border-strong);border-radius:13px;background:var(--bg-surface);box-shadow:0 8px 28px rgba(0,0,0,.28);transform:translateX(-50%);color:var(--text-primary)}
       #${TID}.ce-visible{display:block}#${TID} .ce-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
-      #${TID} [data-act]{min-width:32px;min-height:32px;padding:5px 8px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-primary);color:var(--text-primary);font-size:11px;font-weight:650}
+      #${TID} [data-act]{min-width:32px;min-height:32px;padding:5px 8px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-primary);color:var(--text-primary);font-size:12px;font-weight:650;white-space:nowrap}
       #${TID} [data-act]:hover,#${TID} [data-act]:focus-visible{background:var(--accent-soft);outline:2px solid var(--accent-primary);outline-offset:1px}#${TID} [data-act]:active{background:var(--accent-soft)}#${TID} .ce-sep{height:22px;border-left:1px solid var(--border-strong);margin:0 2px}
       #${TID} .ce-palette{display:flex;align-items:center;gap:7px;padding:7px 3px 2px;font-size:10px;color:var(--text-primary)}#${TID} .ce-palette[hidden]{display:none}
       #${TID} .ce-palette button{width:22px;height:22px;border:2px solid var(--border-strong);border-radius:50%;box-shadow:0 0 0 1px var(--bg-surface)}
@@ -37,7 +37,7 @@
       #${CID} img{max-width:100%;height:auto}#${CID} blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid var(--accent-primary);background:var(--bg-elevated)}
       #${CID} .kotak-biasa,#${CID} .kotak-sistem{margin:12px 0;padding:12px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg-elevated)}
       #${CID} .kotak-sistem{border-left:4px solid var(--accent-primary)}
-      @media(max-width:520px){#${TID}{max-width:calc(100vw - 12px);padding:5px}#${TID} [data-act]{min-width:30px;min-height:34px;padding:5px 6px}}
+      @media(max-width:520px){#${TID}{left:50%!important;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom))!important;transform:translateX(-50%);width:calc(100vw - 12px);max-width:calc(100vw - 12px);max-height:42vh;overflow:auto;padding:6px}#${TID} .ce-tools{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:2px}#${TID} [data-act]{flex:0 0 auto;min-width:max-content;min-height:40px;padding:7px 10px;font-size:12px}}
     `;
     document.head.append(style); document.body.append(toolbar);
     imageInput=document.createElement("input"); imageInput.type="file"; imageInput.accept="image/*"; imageInput.hidden=true; imageInput.addEventListener("change",insertImage); document.body.append(imageInput);
@@ -80,6 +80,19 @@
     if(a==="system"){insert('<div class="kotak-sistem"><p><strong>Catatan penting</strong></p><p>Tulis informasi penting...</p></div><p></p>');return}
     cmd(a);
   }
+  function wrapSelectionInBox(className){
+    if(!restore())return;const sel=getSelection();if(!sel||!sel.rangeCount)return;const r=sel.getRangeAt(0);
+    const box=document.createElement("div");box.className=className;
+    if(!r.collapsed){box.appendChild(r.extractContents());r.insertNode(box);}else{box.appendChild(document.createElement("div"));r.insertNode(box);}
+    const caret=document.createRange();caret.selectNodeContents(box);caret.collapse(false);sel.removeAllRanges();sel.addRange(caret);range=caret.cloneRange();canvas.focus();remember();
+  }
+  function adjustSelectionFont(delta){
+    if(!restore())return;const sel=getSelection();if(!sel||!sel.rangeCount||sel.getRangeAt(0).collapsed)return;
+    const r=sel.getRangeAt(0);const parent=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;
+    const px=parseFloat(getComputedStyle(parent).fontSize)||16;const span=document.createElement("span");span.style.fontSize=Math.max(10,Math.min(40,px+delta*2))+"px";
+    try{span.appendChild(r.extractContents());r.insertNode(span);const nr=document.createRange();nr.selectNodeContents(span);sel.removeAllRanges();sel.addRange(nr);range=nr.cloneRange();remember();}catch(_){}
+  }
+  function nextFootnoteNumber(){return canvas?canvas.querySelectorAll(".footnote-ref").length+1:1;}
   function openNote(value,x,y){
     install();notePanel.querySelector("textarea").value=value;notePanel.classList.add("open");
     const w=Math.min(340,innerWidth-24);notePanel.style.left=Math.max(12,Math.min(innerWidth-w-12,x||innerWidth/2-w/2))+"px";
@@ -90,7 +103,7 @@
     if(e.target.closest("[data-note-save]")){
       const value=notePanel.querySelector("textarea").value.trim();if(!value){notePanel.querySelector("textarea").focus();return}
       if(editingNote){editingNote.setAttribute("data-footnote",value);editingNote.setAttribute("title",value)}
-      else {const safe=value.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");insert('<sup class="footnote-ref" data-footnote="'+safe+'" title="'+safe+'">[Catatan]</sup>');}
+      else {const safe=value.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");const n=nextFootnoteNumber();insert('<sup class="footnote-ref" data-footnote="'+safe+'" data-footnote-number="'+n+'" title="Catatan kaki '+n+'">'+n+'</sup>');}
       notePanel.classList.remove("open");editingNote=null;
     }
   }
