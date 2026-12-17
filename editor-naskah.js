@@ -38,13 +38,13 @@
     }
     if (collapse) range.collapse(false);
     const sel = selection();
+    if (focus) root.focus({preventScroll:true});
     if (sel) {
       restoring = true;
       sel.removeAllRanges();
       sel.addRange(range);
       restoring = false;
     }
-    if (focus) root.focus({preventScroll:true});
     savedRange = range.cloneRange();
     return range;
   }
@@ -330,7 +330,7 @@
     const button = target.closest(TOOLBAR+" button, #floating-img-resize-toolbar button, [data-action='rte-insert-footnote'], #floating-synopsis-toolbar button");
     if (!button) return;
     saveRange();
-    if (button.closest(TOOLBAR) || button.closest("#floating-synopsis-toolbar")) event.preventDefault();
+    if (button.closest(TOOLBAR) || button.closest("#floating-synopsis-toolbar") || button.dataset.action === "rte-insert-footnote") event.preventDefault();
   }, true);
 
   document.addEventListener("selectionchange", saveRange);
