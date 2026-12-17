@@ -1169,7 +1169,7 @@ footer { background:transparent !important; }
 :root[data-noct-theme="nocturne"] #chapter-rte-canvas:focus{outline:2px solid #A9B8D0!important;outline-offset:2px}
 :root[data-noct-theme="nocturne"] #chapter-rte-canvas:empty:before{color:#9AAAC2!important}
 :root[data-noct-theme="nocturne"] #chapter-rte-canvas ::selection{background:#405879!important;color:#FFF!important}
-:root[data-noct-theme="nocturne"] :is(.editor-toolbar,.rte-toolbar,[data-editor-toolbar],#floating-rte-toolbar){background:#1B2638!important;color:#E8EDF7!important;border:1px solid #586B89!important;box-shadow:0 8px 24px rgba(0,0,0,.42)!important}
+:root[data-noct-theme="nocturne"] :is(.editor-toolbar,.rte-toolbar,[data-editor-toolbar]){background:#1B2638!important;color:#E8EDF7!important;border:1px solid #586B89!important;box-shadow:0 8px 24px rgba(0,0,0,.42)!important}
 :root[data-noct-theme="nocturne"] :is(.editor-toolbar,.rte-toolbar,[data-editor-toolbar],#floating-rte-toolbar) :is(button,[role="button"],select){background:#26344A!important;color:#E8EDF7!important;border:1px solid #536783!important}
 :root[data-noct-theme="nocturne"] :is(.editor-toolbar,.rte-toolbar,[data-editor-toolbar],#floating-rte-toolbar) :is(button,[role="button"],select):hover{background:#354761!important}
 :root[data-noct-theme="nocturne"] :is(input[type="color"],[data-color-picker],.color-picker){background:#202B40!important;border:1px solid #8295B2!important;min-width:32px;min-height:32px}
@@ -2653,7 +2653,6 @@ footer { background:transparent !important; }
     };
 
     let savedChapterSelectionRange = null;
-    let selectedEditorImgEl = null;
 
     function saveChapterCursorRange() {
       const canvas = document.getElementById("chapter-rte-canvas");
@@ -2775,93 +2774,6 @@ footer { background:transparent !important; }
       sel.addRange(fallbackRange);
       savedChapterSelectionRange = fallbackRange.cloneRange();
       return fallbackRange;
-    }
-
-    function selectImageInEditor(imgEl) {
-      clearSelectedEditorImage();
-      const canvas = document.getElementById("chapter-rte-canvas");
-      if (!imgEl || !canvas || !canvas.contains(imgEl)) return;
-      selectedEditorImgEl = imgEl;
-      imgEl.classList.add("selected-editor-img");
-      updateImageResizeToolbar();
-    }
-
-    function clearSelectedEditorImage() {
-      if (selectedEditorImgEl) {
-        selectedEditorImgEl.classList.remove("selected-editor-img");
-      }
-      selectedEditorImgEl = null;
-      const imgBar = document.getElementById("floating-img-resize-toolbar");
-      if (imgBar) imgBar.classList.add("hidden");
-    }
-
-    function getImgWidthPercent(imgEl) {
-      if (!imgEl) return 100;
-      const dataAttr = Number(imgEl.getAttribute("data-img-width"));
-      if (!Number.isNaN(dataAttr) && dataAttr > 0) return dataAttr;
-      const styleW = imgEl.style.width || "";
-      if (styleW.endsWith("%")) {
-        const parsed = parseInt(styleW, 10);
-        if (!Number.isNaN(parsed)) return parsed;
-      }
-      return 100;
-    }
-
-    function getImgAlign(imgEl) {
-      if (!imgEl) return "left";
-      const dataAlign = imgEl.getAttribute("data-img-align");
-      if (dataAlign === "left" || dataAlign === "center" || dataAlign === "right") return dataAlign;
-      const wrapper = imgEl.closest(".story-image-align-wrapper, div, p");
-      const ta = wrapper?.style?.textAlign || wrapper?.getAttribute("align") || "";
-      if (ta === "center" || ta === "right" || ta === "left") return ta;
-      return "left";
-    }
-
-    function setImgWidthPercent(imgEl, pct) {
-      if (!imgEl) return;
-      const clamped = Math.max(15, Math.min(100, Math.round(pct)));
-      imgEl.setAttribute("data-img-width", String(clamped));
-      imgEl.style.width = `${clamped}%`;
-      const labelEl = document.getElementById("img-resize-pct-label");
-      if (labelEl) labelEl.textContent = `${clamped}%`;
-      captureCurrentChapterEditorFields();
-      updateImageResizeToolbar();
-    }
-
-    function updateImageResizeToolbar() {
-      const imgBar = document.getElementById("floating-img-resize-toolbar");
-      const canvas = document.getElementById("chapter-rte-canvas");
-      if (!imgBar || !selectedEditorImgEl || !canvas || !canvas.contains(selectedEditorImgEl)) {
-        if (imgBar) imgBar.classList.add("hidden");
-        return;
-      }
-      const pct = getImgWidthPercent(selectedEditorImgEl);
-      const labelEl = document.getElementById("img-resize-pct-label");
-      if (labelEl) labelEl.textContent = `${pct}%`;
-
-      const currentAlign = getImgAlign(selectedEditorImgEl);
-      imgBar.querySelectorAll('[data-action="img-align"]').forEach(btn => {
-        const isCurrent = btn.getAttribute("data-align") === currentAlign;
-        btn.classList.toggle("btn-accent", isCurrent);
-        btn.classList.toggle("font-semibold", isCurrent);
-        btn.classList.toggle("bg-pri", !isCurrent);
-      });
-
-      imgBar.classList.remove("hidden");
-      const rect = selectedEditorImgEl.getBoundingClientRect();
-      const tbWidth = imgBar.offsetWidth || 300;
-      const tbHeight = imgBar.offsetHeight || 82;
-
-      let left = rect.left + (rect.width / 2) - (tbWidth / 2);
-      left = Math.max(12, Math.min(window.innerWidth - tbWidth - 12, left));
-
-      let top = rect.top - tbHeight - 10;
-      if (top < 12) {
-        top = Math.min(window.innerHeight - tbHeight - 12, rect.bottom + 10);
-      }
-
-      imgBar.style.left = `${left}px`;
-      imgBar.style.top = `${Math.max(12, top)}px`;
     }
 
     const normalizeChapterTitle = title => String(title || "").replace(/^bab\b/i, "Chapter");
@@ -6890,7 +6802,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       if (rteCanvas) {
         rteCanvas.addEventListener("input", () => {
           captureCurrentChapterEditorFields();
-          updateImageResizeToolbar();
         });
         rteCanvas.addEventListener("keydown", (e) => {
           if (e.key !== "Enter") return;
@@ -6934,11 +6845,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             sel.addRange(caret);
             savedChapterSelectionRange = caret.cloneRange();
           }
-          clearSelectedEditorImage();
           saveChapterCursorRange();
           captureCurrentChapterEditorFields();
-          updateImageResizeToolbar();
-        });
+          });
         rteCanvas.addEventListener("keyup", () => {
           saveChapterCursorRange();
           updateFloatingSelectionToolbars();
@@ -7008,19 +6917,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
     // Save posisi/rentang kursor SEBELUM tombol toolbar mengambil fokus.
     // Ini penting terutama pada perangkat sentuh saat membuka modal catatan kaki.
-    document.addEventListener("pointerdown", (e) => {
-      const toolbarButton = e.target.closest('#floating-rte-toolbar [data-action^="rte-"]');
-      if (toolbarButton && state.isAdminUnlocked && currentServerIsAdmin === true) {
-        // Simpan seleksi sebelum tombol toolbar mengambil fokus; penting untuk sentuhan di HP.
-        saveChapterCursorRange();
-        return;
-      }
-      const footnoteButton = e.target.closest('[data-action="rte-insert-footnote"]');
-      if (footnoteButton && state.isAdminUnlocked && currentServerIsAdmin === true) {
-        saveChapterCursorRange();
-      }
-    }, true);
-
     document.addEventListener("selectionchange", () => {
       if (state.isAdminUnlocked && currentServerIsAdmin === true) {
         saveChapterCursorRange();
@@ -7029,9 +6925,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
     });
 
     window.addEventListener("scroll", () => {
-      if (state.isAdminUnlocked && currentServerIsAdmin === true && selectedEditorImgEl) {
-        updateImageResizeToolbar();
-      }
     }, { passive: true });
 
     function wrapSelectionWithSpanClass(className) {
