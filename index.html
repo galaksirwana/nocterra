@@ -5683,7 +5683,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               </div>
             </div>
 
-            <div id="floating-rte-toolbar" class="hidden fixed z-50 p-2 rounded-xl surface border-str shadow-xl space-y-1.5 max-w-[calc(100vw-24px)]">
+            <div id="floating-rte-toolbar" onmousedown="event.preventDefault()" class="hidden fixed z-50 p-2 rounded-xl surface border-str shadow-xl space-y-1.5 max-w-[calc(100vw-24px)]">
               <div class="flex flex-wrap items-center gap-1">
                 <button type="button" data-action="rte-cmd" data-cmd="bold" class="px-2 py-1 rounded border border-str bg-pri text-xs font-bold">B</button>
                 <button type="button" data-action="rte-cmd" data-cmd="italic" class="px-2 py-1 rounded border border-str bg-pri text-xs italic">I</button>
@@ -8244,14 +8244,14 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             selectedEditorImgEl.setAttribute("data-img-align", align);
             selectedEditorImgEl.style.display = "block";
             if (align === "center") {
-              selectedEditorImgEl.style.marginKiri = "auto";
-              selectedEditorImgEl.style.marginKanan = "auto";
+              selectedEditorImgEl.style.marginLeft = "auto";
+              selectedEditorImgEl.style.marginRight = "auto";
             } else if (align === "right") {
-              selectedEditorImgEl.style.marginKiri = "auto";
-              selectedEditorImgEl.style.marginKanan = "0";
+              selectedEditorImgEl.style.marginLeft = "auto";
+              selectedEditorImgEl.style.marginRight = "0";
             } else {
-              selectedEditorImgEl.style.marginKiri = "0";
-              selectedEditorImgEl.style.marginKanan = "auto";
+              selectedEditorImgEl.style.marginLeft = "0";
+              selectedEditorImgEl.style.marginRight = "auto";
             }
 
             let wrapper = selectedEditorImgEl.parentElement;
