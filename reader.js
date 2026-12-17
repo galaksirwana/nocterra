@@ -56,5 +56,3 @@
   }, { passive: true });
 })();
 
-// Dedicated manuscript editor controller (kept separate from index.html).
-import("./editor-naskah.js").catch(error => console.error("[NOCTERRA] Manuscript editor failed to load:", error));
