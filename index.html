@@ -1229,6 +1229,25 @@ footer { background:transparent !important; }
  --txt-merah:#FF8794;--txt-abu:#AAB6C8;--txt-biru:#83BFFF;--txt-dongker:#B5C4FF;
  --hl-kuning-bg:#705A22;--hl-kuning-fg:#FFF1B8;--hl-merah-bg:#71313A;--hl-merah-fg:#FFE1E4;--hl-biru-bg:#214B70;--hl-biru-fg:#D8EEFF;
 }
+/* Reader annotations and footnotes must remain legible in both palettes. */
+#reader-story-article .footnote-ref,
+#reader-story-article sup.footnote-ref {
+  color:var(--accent-primary)!important;
+  background:transparent!important;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:2px;
+  font-weight:750;
+}
+#reader-story-article .kotak-sistem,
+#reader-story-article .kotak-biasa { color:var(--text-primary); }
+:root[data-noct-theme="clarity"] #reader-story-article .footnote-ref,
+:root[data-noct-theme="clarity"] #reader-story-article sup.footnote-ref { color:#075FA8!important; }
+:root[data-noct-theme="nocturne"] #reader-story-article .footnote-ref,
+:root[data-noct-theme="nocturne"] #reader-story-article sup.footnote-ref { color:#E7C46A!important; }
+:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical mark,
+:root[data-noct-theme="clarity"] #reader-story-article mark { background:#FDE68A!important;color:#3B2B08!important; }
+:root[data-noct-theme="nocturne"] #reader-story-article mark { background:#705A22!important;color:#FFF1B8!important; }
 </style>
 </head>
 <body>
