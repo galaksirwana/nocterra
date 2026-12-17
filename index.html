@@ -7421,7 +7421,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             ui.editingNotificationId = null;
             editorChapterDraftBuffer.loadedKey = null;
             editorNovelDraftBuffer.loadedKey = null;
-            clearSelectedEditorImage();
             saveState();
             render();
             showToast("Ruang admin berhasil dikunci kembali.");
@@ -7430,7 +7429,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             actionEl.closest(".admin-menu-drawer")?.removeAttribute("open");
             if (state.adminSubTab === "editor") captureCurrentChapterEditorFields();
             if (state.adminSubTab === "novels") captureCurrentNovelEditorFields();
-            clearSelectedEditorImage();
             state.adminSubTab = actionEl.getAttribute("data-subtab");
             saveState();
             if (state.adminSubTab === "schedule") {
@@ -7778,7 +7776,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             state.editorChapterListHalaman = 1;
             state.editorChapterListQuery = "";
             state.editingChapterId = null;
-            clearSelectedEditorImage();
             editorChapterDraftBuffer = {
               loadedKey: `__new_chapter_${nid}__`,
               number: getNextChapterNumber(nid),
@@ -7793,7 +7790,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           case "editor-new-chapter": {
             const targetNid = state.editorSelectedNovelId || state.novels[0]?.id || "";
             state.editingChapterId = null;
-            clearSelectedEditorImage();
             editorChapterDraftBuffer = {
               loadedKey: `__new_chapter_${targetNid}__`,
               number: getNextChapterNumber(targetNid),
@@ -7823,7 +7819,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                   state.editingChapterId = ch.id;
                   state.editorSelectedNovelId = ch.novelId;
                   saveState();
-                  clearSelectedEditorImage();
                   editorChapterDraftBuffer = {
                     loadedKey: ch.id,
                     number: ch.number,
@@ -8004,7 +7999,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               }
 
               state.editingChapterId = null;
-              clearSelectedEditorImage();
               editorChapterDraftBuffer = {
                 loadedKey: `__new_chapter_${targetNid}__`,
                 number: getNextChapterNumber(targetNid),
