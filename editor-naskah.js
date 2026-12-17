@@ -328,7 +328,6 @@
     const button = target.closest(TOOLBAR+" button, #floating-img-resize-toolbar button, [data-action='rte-insert-footnote'], #floating-synopsis-toolbar button");
     if (!button) return;
     saveRange();
-    if (button.closest(TOOLBAR) || button.closest("#floating-synopsis-toolbar") || button.dataset.action === "rte-insert-footnote") event.preventDefault();
   }, true);
 
   document.addEventListener("selectionchange", saveRange);
