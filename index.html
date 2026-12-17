@@ -1132,29 +1132,6 @@ footer { background:transparent !important; }
 :root[data-noct-theme="clarity"] :is(#reader-story-article .story-flow-identical,#chapter-rte-canvas) .hl-kuning {background:#FDE68A!important;color:#3B2B08!important}
 :root[data-noct-theme="clarity"] :is(#reader-story-article .story-flow-identical,#chapter-rte-canvas) .hl-merah {background:#FECACA!important;color:#7F1D1D!important}
 :root[data-noct-theme="clarity"] :is(#reader-story-article .story-flow-identical,#chapter-rte-canvas) .hl-biru {background:#BAE6FD!important;color:#0C4A6E!important}
-/* The actual floating editor toolbar is #floating-rte-toolbar, not .editor-toolbar. */
-:root[data-noct-theme="clarity"] #floating-rte-toolbar {
-  background:#E2E9F0!important;color:#142334!important;border:1px solid #718397!important;
-  box-shadow:0 8px 24px rgba(20,35,52,.2)!important;
-}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar :is(button,span,label) {
-  color:#142334!important;
-}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar button {
-  background:#FFFFFF!important;border:1px solid #8798AA!important;
-  min-height:30px;box-shadow:0 1px 2px rgba(20,35,52,.08);
-}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar button:focus-visible {
-  outline:2px solid #174F78!important;outline-offset:2px;
-}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar button.hl-kuning {background:#FDE68A!important;color:#3B2B08!important}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar button.hl-merah {background:#FECACA!important;color:#7F1D1D!important}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar button.hl-biru {background:#BAE6FD!important;color:#0C4A6E!important}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar button.txt-merah {color:#B42332!important}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar button.txt-biru {color:#075FA8!important}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar button.txt-dongker {color:#263F91!important}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar button[data-action="rte-textcolor"] {font-size:15px!important;font-weight:900!important}
-:root[data-noct-theme="clarity"] #floating-rte-toolbar button[data-action="rte-highlight"] {font-weight:800!important}
 :root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical a {color:#075FA8!important;text-decoration:underline;text-decoration-color:#6D91B1}
 :root[data-noct-theme="clarity"] #chapter-rte-canvas a {color:#075FA8!important}
 :root[data-noct-theme="clarity"] #chapter-rte-canvas mark {background:#FDE68A!important;color:#3B2B08!important}
@@ -5687,14 +5664,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
             
 
-            <div id="footnote-inline-modal" class="hidden p-3 rounded-xl border border-str bg-ele space-y-2">
-              <div class="text-xs font-bold text-acc">Sisipkan Catatan Kaki at Cursor</div>
-              <input type="text" id="footnote-input-text" placeholder="Masukkan isi catatan kaki..." class="w-full py-2 px-3 rounded-lg border border-str bg-pri text-xs" />
-              <div class="flex justify-end gap-2">
-                <button type="button" data-action="footnote-cancel" class="px-3 py-1 rounded-lg border border-sub text-xs">Batal</button>
-                <button type="button" data-action="footnote-confirm" class="px-3 py-1 rounded-lg btn-accent text-xs font-semibold">Sisipkan</button>
-              </div>
-            </div>
+            
 
             <div>
               <label class="block text-xs font-semibold mb-1">Chapter Manuscript (Supports Blank Paragraphs, Boxes, Catatan Kakis & Images)</label>
@@ -7005,13 +6975,10 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
     function updateFloatingSelectionToolbars() {
       const sel = window.getSelection();
-      const rteBar = document.getElementById("floating-rte-toolbar");
       const synBar = document.getElementById("floating-synopsis-toolbar");
-      const rteCanvas = document.getElementById("chapter-rte-canvas");
       const synCanvas = document.getElementById("admin-novel-synopsis");
 
       if (!sel || sel.rangeCount === 0 || sel.isCollapsed || !sel.toString().trim()) {
-        if (rteBar) rteBar.classList.add("hidden");
         if (synBar) synBar.classList.add("hidden");
         return;
       }
@@ -7019,29 +6986,11 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       const range = sel.getRangeAt(0);
       const rect = range.getBoundingClientRect();
       if (!rect || (rect.width === 0 && rect.height === 0)) {
-        if (rteBar) rteBar.classList.add("hidden");
         if (synBar) synBar.classList.add("hidden");
         return;
       }
 
-      const anchor = range.commonAncestorContainer;
-
-      if (rteCanvas && rteBar && rteCanvas.contains(anchor)) {
-        if (synBar) synBar.classList.add("hidden");
-        rteBar.classList.remove("hidden");
-        const tbWidth = rteBar.offsetWidth || 290;
-        const tbHeight = rteBar.offsetHeight || 96;
-        let left = rect.left + (rect.width / 2) - (tbWidth / 2);
-        left = Math.max(12, Math.min(window.innerWidth - tbWidth - 12, left));
-        let top = rect.top - tbHeight - 10;
-        if (top < 12) top = Math.min(window.innerHeight - tbHeight - 12, rect.bottom + 10);
-        rteBar.style.left = `${left}px`;
-        rteBar.style.top = `${Math.max(12, top)}px`;
-        return;
-      }
-
-      if (synCanvas && synBar && synCanvas.contains(anchor)) {
-        if (rteBar) rteBar.classList.add("hidden");
+      if (synCanvas && synBar && synCanvas.contains(range.commonAncestorContainer)) {
         synBar.classList.remove("hidden");
         const tbWidth = synBar.offsetWidth || 230;
         const tbHeight = synBar.offsetHeight || 42;
@@ -7054,7 +7003,6 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         return;
       }
 
-      if (rteBar) rteBar.classList.add("hidden");
       if (synBar) synBar.classList.add("hidden");
     }
 
@@ -8047,253 +7995,10 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             render();
             return;
           }
-          case "rte-cmd": {
-            const cmd = actionEl.getAttribute("data-cmd");
-            const canvas = document.getElementById("chapter-rte-canvas");
-            if (canvas) {
-              restoreChapterCursorRange();
-              const sel = window.getSelection();
-              const anchor = sel && sel.rangeCount ? sel.getRangeAt(0).commonAncestorContainer : null;
-              const anchorEl = anchor?.nodeType === Node.ELEMENT_NODE ? anchor : anchor?.parentElement;
-              const box = anchorEl?.closest?.(".kotak-sistem, .kotak-biasa");
-              if (box && canvas.contains(box) && (cmd === "justifyKiri" || cmd === "justifyTengah" || cmd === "justifyKanan")) {
-                const alignVal = cmd === "justifyTengah" ? "center" : cmd === "justifyKanan" ? "right" : "left";
-                box.style.setProperty("text-align", alignVal, "important");
-                box.querySelectorAll("div, p").forEach(child => {
-                  child.style.textAlign = alignVal;
-                });
-              } else {
-                const browserCommand = ({
-                  justifyKiri: "justifyLeft",
-                  justifyTengah: "justifyCenter",
-                  justifyKanan: "justifyRight"
-                })[cmd] || cmd;
-                document.execCommand(browserCommand, false, null);
-              }
-              saveChapterCursorRange();
-              captureCurrentChapterEditorFields();
-              updateFloatingSelectionToolbars();
-            }
-            return;
-          }
           case "editor-preview-back": {
             captureCurrentChapterEditorFields();
             ui.chapterLivePreview = null;
             render();
-            return;
-          }
-          case "rte-box-style": {
-            const canvas = document.getElementById("chapter-rte-canvas");
-            if (!canvas) return;
-            restoreChapterCursorRange();
-            const sel = window.getSelection();
-            const anchor = sel && sel.rangeCount ? sel.getRangeAt(0).commonAncestorContainer : null;
-            const anchorEl = anchor?.nodeType === Node.ELEMENT_NODE ? anchor : anchor?.parentElement;
-            const box = anchorEl?.closest?.(".kotak-sistem, .kotak-biasa");
-            if (!box || !canvas.contains(box)) {
-              showToast("Place your cursor inside a Kotak Sistem or Regular Box first.");
-              return;
-            }
-            const prop = actionEl.getAttribute("data-style");
-            const value = actionEl.getAttribute("data-value");
-            if (prop === "text-align" && ["left", "center", "right"].includes(value)) {
-              box.classList.remove("box-centered-bold");
-              box.style.setProperty("text-align", value, "important");
-              box.querySelectorAll("div, p").forEach(child => {
-                child.style.textAlign = value;
-              });
-            } else if (prop === "preset" && value === "panel-center") {
-              box.classList.add("box-centered-bold");
-              box.style.setProperty("text-align", "center", "important");
-              box.style.setProperty("font-weight", "700", "important");
-              box.style.setProperty("font-style", "normal", "important");
-              box.style.setProperty("line-height", "1.75", "important");
-              box.querySelectorAll("div, p").forEach(child => {
-                child.style.textAlign = "center";
-              });
-            } else if (prop === "font-size" && ["12px", "14px", "16px"].includes(value)) {
-              box.style.setProperty("font-size", value, "important");
-            }
-            captureCurrentChapterEditorFields();
-            saveChapterCursorRange();
-            showToast("Pengaturan berhasil diterapkan pada kotak yang sama.");
-            return;
-          }
-          case "rte-insert-box": {
-            const boxType = actionEl.getAttribute("data-box");
-            const canvas = document.getElementById("chapter-rte-canvas");
-            if (canvas) {
-              restoreChapterCursorRange();
-              const cls = boxType === "sistem" ? "kotak-sistem" : "kotak-biasa";
-              const label = boxType === "sistem" ? "[NOTIFIKASI SISTEM] Tulis pesan sistem di sini..." : "Tulis kutipan / catatan khusus di sini...";
-              const selection = window.getSelection();
-              let range = selection && selection.rangeCount ? selection.getRangeAt(0) : null;
-              if (!range || !canvas.contains(range.commonAncestorContainer)) {
-                range = document.createRange();
-                range.selectNodeContents(canvas);
-                range.collapse(false);
-              }
-              const hasCanvasSelection = !range.collapsed;
-              const box = document.createElement("div");
-              box.className = cls;
-              if (hasCanvasSelection) {
-                // Move the highlighted fragment into the callout instead of replacing it.
-                box.appendChild(range.extractContents());
-                if (!box.textContent.trim() && !box.querySelector("img,br")) box.textContent = label;
-              } else {
-                box.textContent = label;
-              }
-              range.insertNode(box);
-              const after = document.createElement("div");
-              after.innerHTML = "<br>";
-              const next = box.nextSibling;
-              const hasBlankAfter = next && next.nodeType === Node.ELEMENT_NODE &&
-                ["DIV", "P"].includes(next.tagName) && !next.textContent.trim() && !next.querySelector("img");
-              if (!hasBlankAfter) box.parentNode.insertBefore(after, box.nextSibling);
-              const caret = document.createRange();
-              caret.selectNodeContents(box);
-              caret.collapse(false);
-              if (selection) { selection.removeAllRanges(); selection.addRange(caret); }
-              canvas.focus();
-              saveChapterCursorRange();
-              captureCurrentChapterEditorFields();
-              updateFloatingSelectionToolbars();
-            }
-            return;
-          }
-          case "rte-trigger-image-upload": {
-            saveChapterCursorRange();
-            captureCurrentChapterEditorFields();
-            const imgInput = document.getElementById("rte-inline-image");
-            if (imgInput) imgInput.click();
-            return;
-          }
-          case "img-resize-step": {
-            if (!selectedEditorImgEl) return;
-            const delta = Number(actionEl.getAttribute("data-delta")) || 0;
-            const currentPct = getImgWidthPercent(selectedEditorImgEl);
-            setImgWidthPercent(selectedEditorImgEl, currentPct + delta);
-            return;
-          }
-          case "img-resize-preset": {
-            if (!selectedEditorImgEl) return;
-            const pct = Number(actionEl.getAttribute("data-pct")) || 100;
-            setImgWidthPercent(selectedEditorImgEl, pct);
-            return;
-          }
-          case "img-align": {
-            if (!selectedEditorImgEl) return;
-            const align = actionEl.getAttribute("data-align") || "left";
-            const canvas = document.getElementById("chapter-rte-canvas");
-            if (!canvas || !canvas.contains(selectedEditorImgEl)) return;
-
-            selectedEditorImgEl.setAttribute("data-img-align", align);
-            selectedEditorImgEl.style.display = "block";
-            if (align === "center") {
-              selectedEditorImgEl.style.marginKiri = "auto";
-              selectedEditorImgEl.style.marginKanan = "auto";
-            } else if (align === "right") {
-              selectedEditorImgEl.style.marginKiri = "auto";
-              selectedEditorImgEl.style.marginKanan = "0";
-            } else {
-              selectedEditorImgEl.style.marginKiri = "0";
-              selectedEditorImgEl.style.marginKanan = "auto";
-            }
-
-            let wrapper = selectedEditorImgEl.parentElement;
-            const parentIsSimpleBlock = wrapper && wrapper !== canvas &&
-              (wrapper.tagName === "DIV" || wrapper.tagName === "P") &&
-              wrapper.querySelectorAll("img").length === 1 &&
-              wrapper.textContent.trim() === "";
-
-            if (parentIsSimpleBlock) {
-              wrapper.classList.add("story-image-align-wrapper");
-            } else if (!wrapper?.classList.contains("story-image-align-wrapper")) {
-              wrapper = document.createElement("div");
-              wrapper.className = "story-image-align-wrapper";
-              selectedEditorImgEl.parentNode.insertBefore(wrapper, selectedEditorImgEl);
-              wrapper.appendChild(selectedEditorImgEl);
-            }
-            wrapper.style.textAlign = align;
-            wrapper.style.display = "block";
-            wrapper.style.width = "100%";
-
-            captureCurrentChapterEditorFields();
-            updateImageResizeToolbar();
-            showToast(`Posisi foto diatur rata ${align === "center" ? "tengah" : align === "right" ? "kanan" : "kiri"}.`);
-            return;
-          }
-          case "img-delete-selected": {
-            if (!selectedEditorImgEl) return;
-            const toRemove = selectedEditorImgEl;
-            clearSelectedEditorImage();
-            toRemove.remove();
-            captureCurrentChapterEditorFields();
-            showToast("Photo removed from the chapter canvas.");
-            return;
-          }
-          case "img-close-toolbar": {
-            clearSelectedEditorImage();
-            return;
-          }
-          case "rte-insert-footnote": {
-            saveChapterCursorRange();
-            const modal = document.getElementById("footnote-inline-modal");
-            if (modal) {
-              modal.classList.remove("hidden");
-              document.getElementById("footnote-input-text")?.focus();
-            }
-            return;
-          }
-          case "footnote-cancel": {
-            document.getElementById("footnote-inline-modal")?.classList.add("hidden");
-            return;
-          }
-          case "footnote-confirm": {
-            const fnInput = document.getElementById("footnote-input-text");
-            const fnText = fnInput?.value.trim();
-            if (!fnText) return;
-            const canvas = document.getElementById("chapter-rte-canvas");
-            if (canvas) {
-              const range = restoreChapterCursorRange();
-              if (!range || !canvas.contains(range.commonAncestorContainer)) {
-                showToast("Cursor position not found. Place your cursor in the manuscript and try again.");
-                return;
-              }
-
-              const existingCount = canvas.querySelectorAll(".footnote-ref").length + 1;
-              const footnote = document.createElement("sup");
-              footnote.className = "footnote-ref";
-              footnote.setAttribute("data-footnote", fnText);
-              footnote.setAttribute("contenteditable", "false");
-              footnote.textContent = String(existingCount);
-
-              // Sisipkan langsung melalui Range pada titik kursor yang tersimpan,
-              // bukan execCommand yang dapat memindahkan titik sisip di mobile.
-              range.deleteContents();
-              range.insertNode(footnote);
-              const caret = document.createRange();
-              caret.setStartAfter(footnote);
-              caret.collapse(true);
-              const selection = window.getSelection();
-              selection.removeAllRanges();
-              selection.addRange(caret);
-              savedChapterSelectionRange = caret.cloneRange();
-              canvas.focus();
-              saveChapterCursorRange();
-              captureCurrentChapterEditorFields();
-            }
-            if (fnInput) fnInput.value = "";
-            document.getElementById("footnote-inline-modal")?.classList.add("hidden");
-            showToast("Catatan kaki disisipkan pada posisi kursor.");
-            return;
-          }
-          case "rte-highlight": {
-            wrapSelectionWithSpanClass(actionEl.getAttribute("data-hl"));
-            return;
-          }
-          case "rte-textcolor": {
-            wrapSelectionWithSpanClass(actionEl.getAttribute("data-tc"));
             return;
           }
           case "admin-save-chapter": {
