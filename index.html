@@ -176,6 +176,72 @@
       }
     }
 
+
+/* Reader must render the complete rich-text vocabulary produced by chapter-editor.js. */
+#reader-story-article .story-flow-identical .story-paragraph-content {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content :is(b,strong) { font-weight:700; }
+#reader-story-article .story-flow-identical .story-paragraph-content :is(i,em) { font-style:italic; }
+#reader-story-article .story-flow-identical .story-paragraph-content :is(u,ins) { text-decoration:underline; text-underline-offset:2px; }
+#reader-story-article .story-flow-identical .story-paragraph-content :is(s,del,strike) { text-decoration:line-through; }
+#reader-story-article .story-flow-identical .story-paragraph-content :is(h1,h2,h3,h4) {
+  display:block; margin:.9em 0 .45em!important; padding:0!important;
+  color:var(--text-primary); font-family:var(--font-serif); font-weight:750;
+  line-height:1.3!important; white-space:normal;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content h1 { font-size:1.65em!important; }
+#reader-story-article .story-flow-identical .story-paragraph-content h2 { font-size:1.4em!important; }
+#reader-story-article .story-flow-identical .story-paragraph-content h3 { font-size:1.2em!important; }
+#reader-story-article .story-flow-identical .story-paragraph-content h4 { font-size:1.08em!important; }
+#reader-story-article .story-flow-identical .story-paragraph-content :is(ul,ol) {
+  display:block!important; margin:.55em 0 .9em!important;
+  padding:0 0 0 2em!important; list-style-position:outside!important;
+  line-height:1.75!important; white-space:normal;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content ul { list-style-type:disc!important; }
+#reader-story-article .story-flow-identical .story-paragraph-content ol { list-style-type:decimal!important; }
+#reader-story-article .story-flow-identical .story-paragraph-content li {
+  display:list-item!important; margin:.18em 0!important; padding:0!important;
+  min-height:1.45em; line-height:inherit!important;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content li ul { list-style-type:circle!important; }
+#reader-story-article .story-flow-identical .story-paragraph-content li ol { list-style-type:lower-alpha!important; }
+#reader-story-article .story-flow-identical .story-paragraph-content blockquote {
+  display:block; margin:1em 0!important; padding:.75em 1em!important;
+  border-left:3px solid var(--accent-primary);
+  background:var(--bg-elevated); color:var(--text-primary);
+  white-space:pre-wrap; line-height:1.7!important;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content img {
+  display:inline-block; max-width:100%!important; height:auto!important;
+  object-fit:contain; vertical-align:middle;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content hr {
+  border:0; border-top:1px solid var(--border-strong); margin:1em 0;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content pre,
+#reader-story-article .story-flow-identical .story-paragraph-content code {
+  white-space:pre-wrap; overflow-wrap:anywhere;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content mark {
+  padding:1px 3px; border-radius:3px; box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content [style*="text-align"] {
+  text-align:inherit;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content .kotak-biasa,
+#reader-story-article .story-flow-identical .story-paragraph-content .kotak-sistem {
+  display:block; margin:1em 0!important; padding:1em!important;
+  white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6!important;
+}
+#reader-story-article .story-flow-identical .story-paragraph-content .kotak-biasa * ,
+#reader-story-article .story-flow-identical .story-paragraph-content .kotak-sistem * {
+  line-height:inherit;
+}
+
 </style>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="mM9s-beCe7BwlTn648EgLpj3rj_71D3egCfPcLxS3lE" />
