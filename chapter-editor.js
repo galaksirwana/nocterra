@@ -82,6 +82,7 @@
     if(a==="footnote"){openNote("",toolbar.getBoundingClientRect().left,toolbar.getBoundingClientRect().bottom);return}
     if(a==="image"){restore();imageInput.click();return}
     if(a==="heading"){cmd("formatBlock","h2");return}if(a==="paragraph"){cmd("formatBlock","p");return}if(a==="quote"){cmd("formatBlock","blockquote");return}
+    if(a==="font-smaller"){adjustSelectionFont(-1);return}if(a==="font-larger"){adjustSelectionFont(1);return}
     if(a==="box"){insert('<div class="kotak-biasa"><p>Catatan...</p></div><p></p>');return}
     if(a==="system"){insert('<div class="kotak-sistem"><p><strong>Catatan penting</strong></p><p>Tulis informasi penting...</p></div><p></p>');return}
     cmd(a);
