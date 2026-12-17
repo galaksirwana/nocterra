@@ -37,7 +37,7 @@
       #${CID} img{max-width:100%;height:auto}#${CID} blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid var(--accent-primary);background:var(--bg-elevated)}
       #${CID} .kotak-biasa,#${CID} .kotak-sistem{margin:12px 0;padding:12px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg-elevated)}
       #${CID} .kotak-sistem{border-left:4px solid var(--accent-primary)}
-      @media(max-width:520px){#${TID}{left:50%!important;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom))!important;transform:translateX(-50%);width:calc(100vw - 12px);max-width:calc(100vw - 12px);max-height:42vh;overflow:auto;padding:6px}#${TID} .ce-tools{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:2px}#${TID} [data-act]{flex:0 0 auto;min-width:max-content;min-height:40px;padding:7px 10px;font-size:12px}}
+      @media(max-width:520px){#${TID}{width:max-content;max-width:calc(100vw - 16px);max-height:42vh;overflow:auto;padding:6px}#${TID} .ce-tools{justify-content:flex-start;flex-wrap:wrap;overflow:visible;gap:4px}#${TID} [data-act]{flex:0 0 auto;min-width:max-content;min-height:38px;padding:7px 9px;font-size:12px}}
     `;
     document.head.append(style); document.body.append(toolbar);
     imageInput=document.createElement("input"); imageInput.type="file"; imageInput.accept="image/*"; imageInput.hidden=true; imageInput.addEventListener("change",insertImage); document.body.append(imageInput);
@@ -61,9 +61,15 @@
   function showToolbar(r){
     install(); const rect=r.getBoundingClientRect(); if(!rect||(!rect.width&&!rect.height))return;
     toolbar.classList.add("ce-visible");
-    const x=Math.max(12,Math.min(innerWidth-12,rect.left+rect.width/2));
-    const y=Math.max(8,rect.top- toolbar.offsetHeight - 10);
-    toolbar.style.left=x+"px"; toolbar.style.top=(y<8?Math.min(innerHeight- toolbar.offsetHeight-8,rect.bottom+10):y)+"px";
+    const width=toolbar.getBoundingClientRect().width;
+    const height=toolbar.getBoundingClientRect().height;
+    const center=rect.left+rect.width/2;
+    const x=Math.max(width/2+8,Math.min(innerWidth-width/2-8,center));
+    const above=rect.top-height-10;
+    const below=rect.bottom+10;
+    let y=above>=8?above:below;
+    y=Math.max(8,Math.min(innerHeight-height-8,y));
+    toolbar.style.left=x+"px"; toolbar.style.top=y+"px";
   }
   function hideToolbar(){toolbar?.classList.remove("ce-visible");}
   function restore(){if(!canvas||!range)return false;try{canvas.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();s.addRange(range);return true}catch(_){return false}}
