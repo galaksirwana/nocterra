@@ -1170,7 +1170,7 @@ footer { background:transparent !important; }
 :root[data-noct-theme="nocturne"] #chapter-rte-canvas:empty:before{color:#9AAAC2!important}
 :root[data-noct-theme="nocturne"] #chapter-rte-canvas ::selection{background:#405879!important;color:#FFF!important}
 :root[data-noct-theme="nocturne"] :is(.editor-toolbar,.rte-toolbar,[data-editor-toolbar]){background:#1B2638!important;color:#E8EDF7!important;border:1px solid #586B89!important;box-shadow:0 8px 24px rgba(0,0,0,.42)!important}
-:root[data-noct-theme="nocturne"] :is(.editor-toolbar,.rte-toolbar,[data-editor-toolbar],#floating-rte-toolbar) :is(button,[role="button"],select){background:#26344A!important;color:#E8EDF7!important;border:1px solid #536783!important}
+:root[data-noct-theme="nocturne"] :is(.editor-toolbar,.rte-toolbar,[data-editor-toolbar]) :is(button,[role="button"],select){background:#26344A!important;color:#E8EDF7!important;border:1px solid #536783!important}
 :root[data-noct-theme="nocturne"] :is(.editor-toolbar,.rte-toolbar,[data-editor-toolbar],#floating-rte-toolbar) :is(button,[role="button"],select):hover{background:#354761!important}
 :root[data-noct-theme="nocturne"] :is(input[type="color"],[data-color-picker],.color-picker){background:#202B40!important;border:1px solid #8295B2!important;min-width:32px;min-height:32px}
 :root[data-noct-theme="nocturne"] :is(button,[role="button"],label,select)[title*="warna" i],:root[data-noct-theme="nocturne"] :is(button,[role="button"],label,select)[aria-label*="warna" i],:root[data-noct-theme="nocturne"] :is(button,[role="button"],label,select)[title*="stabilo" i],:root[data-noct-theme="nocturne"] :is(button,[role="button"],label,select)[aria-label*="stabilo" i]{background:#26344A!important;color:#F1F5FC!important;border:1px solid #7186A4!important}
@@ -6788,7 +6788,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
               captureCurrentChapterEditorFields();
               selectImageInEditor(img);
-              showToast("Foto diunggah ke Storage & disisipkan. Pilih persen ukuran di bilah.");
+              showToast("Foto berhasil diunggah dan disisipkan ke naskah.");
             } catch (err) {
               showToast(err.message || "Gagal mengunggah ilustrasi.");
             }
@@ -6862,13 +6862,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             updateFloatingSelectionToolbars();
           }, 50);
         });
-        rteCanvas.addEventListener("click", (e) => {
-          const clickedImg = e.target.closest("img.story-inline-img");
-          if (clickedImg && rteCanvas.contains(clickedImg)) {
-            selectImageInEditor(clickedImg);
-          } else {
-            clearSelectedEditorImage();
-          }
+        rteCanvas.addEventListener("click", () => {
           saveChapterCursorRange();
         });
       }
