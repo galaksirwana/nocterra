@@ -1069,7 +1069,7 @@ footer { background:transparent !important; }
 :root[data-noct-theme="clarity"] #reader-story-article .story-paragraph-content {
   color:#172536!important;
 }
-:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical :is(p,div,li,blockquote,pre,h1,h2,h3,h4,h5,h6,small) {
+:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical :is(p,div,li,blockquote,pre,h1,h2,h3,h4,h5,h6,small):not([style*="color"]):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker) {
   color:#172536!important;
 }
 :root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical :is(a) {color:#075FA8!important}
@@ -1119,8 +1119,7 @@ footer { background:transparent !important; }
 
 <style id="nocterra-clarity-legibility-fix">
 /* Base manuscript text: override imported inline pale colors in both views. */
-:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical,
-:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical :where(*) {
+:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical {
   color:#172536!important;
 }
 :root[data-noct-theme="clarity"] #chapter-rte-canvas { color:#172536!important; }
@@ -1161,7 +1160,7 @@ footer { background:transparent !important; }
 :root[data-noct-theme="nocturne"] .home-hero:before,:root[data-noct-theme="nocturne"] .home-hero:after{display:none!important;content:none!important}
 /* Reading and Editor are deliberately independent surfaces. */
 :root[data-noct-theme="nocturne"] #reader-story-article{background:#101827!important;color:#E6ECF6!important;border:1px solid #35435B!important;color-scheme:dark}
-:root[data-noct-theme="nocturne"] #reader-story-article .story-flow-identical,:root[data-noct-theme="nocturne"] #reader-story-article .story-paragraph-content,:root[data-noct-theme="nocturne"] #reader-story-article .story-flow-identical :is(p,div,li,blockquote,pre,h1,h2,h3,h4,h5,h6,small){color:#E6ECF6!important}
+:root[data-noct-theme="nocturne"] #reader-story-article .story-flow-identical,:root[data-noct-theme="nocturne"] #reader-story-article .story-paragraph-content,:root[data-noct-theme="nocturne"] #reader-story-article .story-flow-identical :is(p,div,li,blockquote,pre,h1,h2,h3,h4,h5,h6,small):not([style*="color"]):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker){color:#E6ECF6!important}
 :root[data-noct-theme="nocturne"] #reader-story-article a,:root[data-noct-theme="nocturne"] #reader-story-article .story-flow-identical a{color:#91C7FF!important}
 :root[data-noct-theme="nocturne"] #reader-story-article mark{background:#705A22!important;color:#FFF1B8!important}
 :root[data-noct-theme="nocturne"] #reader-story-article .kotak-sistem{background:#1A2B40!important;color:#E2EDFA!important;border:1px solid #58718F!important;border-left:4px solid #A9B8D0!important}
@@ -1332,7 +1331,32 @@ footer { background:transparent !important; }
     const DAYS_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
     function sanitizeHtml(dirtyHtml) {
-      const raw = String(dirtyHtml || "");
+      let raw = String(dirtyHtml || "");
+      // Older/imported chapters (including HTML copied from external novels)
+      // often encode author colors with the legacy <font color> element.
+      // Convert it to semantic inline styling before sanitizing so the color
+      // survives the same safe allow-list as modern editor output.
+      if (raw && typeof document !== "undefined") {
+        const template = document.createElement("template");
+        template.innerHTML = raw;
+        template.content.querySelectorAll("font").forEach(font => {
+          const span = document.createElement("span");
+          const color = font.getAttribute("color");
+          const face = font.getAttribute("face");
+          const size = font.getAttribute("size");
+          if (color) span.style.color = color;
+          if (face) span.style.fontFamily = face;
+          if (size) {
+            const numericSize = Number(size);
+            if (Number.isFinite(numericSize) && numericSize >= 1 && numericSize <= 7) {
+              span.style.fontSize = ["","10px","13px","16px","18px","24px","32px","48px"][numericSize];
+            }
+          }
+          while (font.firstChild) span.appendChild(font.firstChild);
+          font.replaceWith(span);
+        });
+        raw = template.innerHTML;
+      }
       if (typeof DOMPurify !== "undefined") {
         return DOMPurify.sanitize(raw, {
           ALLOWED_TAGS: [
@@ -1900,39 +1924,10 @@ footer { background:transparent !important; }
     }
 
     function adaptReaderInlineColorsForTheme(html) {
-      // A single theme-independent content rule: neutral/default editor colors
-      // inherit the active reading/editor foreground. Explicit chromatic author
-      // colors remain intact. This keeps published chapters and drafts identical.
-      const template = document.createElement("template");
-      template.innerHTML = String(html || "");
-      template.content.querySelectorAll("[style]").forEach(element => {
-        const style = element.style;
-        const color = style.getPropertyValue("color").trim();
-        if (!color || /^(inherit|initial|unset|revert|currentcolor)$/i.test(color) || /^color-mix\(/i.test(color)) return;
-        let rgb = null;
-        const hex = color.match(/^#([0-9a-f]{3,8})$/i);
-        const fn = color.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
-        const hsl = color.match(/^hsla?\(\s*[\d.]+[,\s]+([\d.]+)%[,\s]+([\d.]+)%/i);
-        if (hex) {
-          let h = hex[1];
-          if (h.length === 3 || h.length === 4) h = h.slice(0,3).split("").map(c => c+c).join("");
-          if (h.length >= 6) rgb = [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
-        } else if (fn) {
-          rgb = fn.slice(1,4).map(Number);
-        } else if (hsl && (Number(hsl[1]) <= 12 || Number(hsl[1]) >= 88)) {
-          // Very low/high saturation is neutral regardless of its hue.
-          style.removeProperty("color");
-          return;
-        } else if (/^(black|white|gray|grey|silver|dimgray|dimgrey|darkgray|darkgrey|lightgray|lightgrey)$/i.test(color)) {
-          style.removeProperty("color");
-          return;
-        }
-        if (rgb) {
-          const spread = Math.max(...rgb) - Math.min(...rgb);
-          if (spread <= 42) style.removeProperty("color");
-        }
-      });
-      return template.innerHTML;
+      // Authored colors are content, not decoration: never strip them merely
+      // because they are gray, black, white, or low-saturation. Theme defaults
+      // are applied by Reader CSS only to elements without an authored color.
+      return String(html || "");
     }
 
     function renderUnifiedChapterBody(paragraphs, options = {}) {
