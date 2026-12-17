@@ -12,19 +12,19 @@
     toolbar=document.createElement("div"); toolbar.id=TID; toolbar.setAttribute("role","toolbar"); toolbar.setAttribute("aria-label","Toolbar editor naskah");
     toolbar.innerHTML=
       '<div class="ce-tools">'+
-      btn("Tebal","Tebalkan teks","bold")+btn("Miring","Miringkan teks","italic")+btn("Garis","Garis bawah","underline")+btn("Coret","Coret teks","strikeThrough")+btn("Normal","Hapus format","removeFormat")+
-      '<span class="ce-sep"></span>'+btn("Warna","Warna teks","palette-text")+btn("Stabilo","Warna sorot","palette-mark")+
-      '<span class="ce-sep"></span>'+btn("Judul","Judul bagian","heading")+btn("Paragraf","Paragraf biasa","paragraph")+btn("Kutipan","Format kutipan","quote")+
-      '<span class="ce-sep"></span>'+btn("Kiri","Rata kiri","justifyLeft")+btn("Tengah","Rata tengah","justifyCenter")+btn("Kanan","Rata kanan","justifyRight")+btn("Penuh","Rata penuh","justifyFull")+
-      '<span class="ce-sep"></span>'+btn("Bullet","Daftar poin","insertUnorderedList")+btn("Nomor","Daftar bernomor","insertOrderedList")+btn("Kotak biasa","Buat kotak biasa","box")+btn("Kotak sistem","Buat kotak sistem","system")+
-      '<span class="ce-sep"></span>'+btn("Gambar","Sisipkan gambar","image")+btn("Catatan kaki","Tambah catatan kaki","footnote")+btn("Urungkan","Undo","undo")+btn("Ulangi","Redo","redo")+btn("A−","Kecilkan ukuran teks","font-smaller")+btn("A+","Besarkan ukuran teks","font-larger")+
+      btn("<b>B</b>","Tebal","bold")+btn("<i>I</i>","Miring","italic")+btn("<u>U</u>","Garis bawah","underline")+btn("<s>S</s>","Coret","strikeThrough")+btn("Tx","Hapus format","removeFormat")+
+      '<span class="ce-sep"></span>'+btn("A̲","Warna teks","palette-text")+btn("🖍","Stabilo","palette-mark")+
+      '<span class="ce-sep"></span>'+btn("H","Judul","heading")+btn("¶","Paragraf","paragraph")+btn("❝","Kutipan","quote")+
+      '<span class="ce-sep"></span>'+btn("☰","Rata kiri","justifyLeft")+btn("≡","Rata tengah","justifyCenter")+btn("☷","Rata kanan","justifyRight")+btn("▤","Rata penuh","justifyFull")+
+      '<span class="ce-sep"></span>'+btn("•≡","Bullet","insertUnorderedList")+btn("1≡","Nomor","insertOrderedList")+btn("▢","Kotak biasa","box")+btn("▣","Kotak sistem","system")+
+      '<span class="ce-sep"></span>'+btn("▧","Gambar","image")+btn("x²","Catatan kaki","footnote")+btn("↶","Urungkan","undo")+btn("↷","Ulangi","redo")+btn("A−","Kecilkan ukuran teks","font-smaller")+btn("A+","Besarkan ukuran teks","font-larger")+
       '</div><div class="ce-palette" data-palette="text" hidden>Warna teks '+colors.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="text" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>'+
       '<div class="ce-palette" data-palette="mark" hidden>Highlight '+marks.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="mark" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>';
     const style=document.createElement("style"); style.id="chapter-editor-floating-style";
     style.textContent=`
       #${TID}{position:fixed;z-index:9999;display:none;max-width:min(96vw,720px);padding:6px;border:1px solid var(--border-strong);border-radius:13px;background:var(--bg-surface);box-shadow:0 8px 28px rgba(0,0,0,.28);transform:translateX(-50%);color:var(--text-primary)}
       #${TID}.ce-visible{display:block}#${TID} .ce-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
-      #${TID} [data-act]{min-width:32px;min-height:32px;padding:5px 8px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-primary);color:var(--text-primary);font-size:12px;font-weight:650;white-space:nowrap}
+      #${TID} [data-act]{width:34px;min-width:34px;min-height:34px;padding:4px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-primary);color:var(--text-primary);font-size:15px;font-weight:650;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
       #${TID} [data-act]:hover,#${TID} [data-act]:focus-visible{background:var(--accent-soft);outline:2px solid var(--accent-primary);outline-offset:1px}#${TID} [data-act]:active{background:var(--accent-soft)}#${TID} .ce-sep{height:22px;border-left:1px solid var(--border-strong);margin:0 2px}
       #${TID} .ce-palette{display:flex;align-items:center;gap:7px;padding:7px 3px 2px;font-size:10px;color:var(--text-primary)}#${TID} .ce-palette[hidden]{display:none}
       #${TID} .ce-palette button{width:22px;height:22px;border:2px solid var(--border-strong);border-radius:50%;box-shadow:0 0 0 1px var(--bg-surface)}
@@ -37,7 +37,7 @@
       #${CID} img{max-width:100%;height:auto}#${CID} blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid var(--accent-primary);background:var(--bg-elevated)}
       #${CID} .kotak-biasa,#${CID} .kotak-sistem{margin:12px 0;padding:12px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg-elevated)}
       #${CID} .kotak-sistem{border-left:4px solid var(--accent-primary)}
-      @media(max-width:520px){#${TID}{width:max-content;max-width:calc(100vw - 16px);max-height:42vh;overflow:auto;padding:6px}#${TID} .ce-tools{justify-content:flex-start;flex-wrap:wrap;overflow:visible;gap:4px}#${TID} [data-act]{flex:0 0 auto;min-width:max-content;min-height:38px;padding:7px 9px;font-size:12px}}
+      @media(max-width:520px){#${TID}{width:max-content;max-width:calc(100vw - 16px);max-height:42vh;overflow:auto;padding:6px}#${TID} .ce-tools{justify-content:flex-start;flex-wrap:wrap;overflow:visible;gap:4px}#${TID} [data-act]{flex:0 0 auto;width:36px;min-width:36px;min-height:36px;padding:4px;font-size:15px}}
     `;
     document.head.append(style); document.body.append(toolbar);
     imageInput=document.createElement("input"); imageInput.type="file"; imageInput.accept="image/*"; imageInput.hidden=true; imageInput.addEventListener("change",insertImage); document.body.append(imageInput);
