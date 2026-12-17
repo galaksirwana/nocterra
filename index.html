@@ -438,14 +438,12 @@
     .story-flow-identical .kotak-biasa,
     #chapter-rte-canvas .kotak-sistem,
     #chapter-rte-canvas .kotak-biasa{
-      font-size: 1em !important;
       line-height: 1.5 !important;
       white-space: pre-wrap;
     }.story-flow-identical .kotak-sistem *,
     .story-flow-identical .kotak-biasa *,
     #chapter-rte-canvas .kotak-sistem *,
     #chapter-rte-canvas .kotak-biasa *{
-      font-size: inherit !important;
       line-height: inherit !important;
     }#chapter-rte-canvas .kotak-sistem > div,
     #chapter-rte-canvas .kotak-sistem > p,
@@ -1124,10 +1122,8 @@ footer { background:transparent !important; }
 :root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical :where(*) {
   color:#172536!important;
 }
-:root[data-noct-theme="clarity"] #chapter-rte-canvas,
-:root[data-noct-theme="clarity"] #chapter-rte-canvas :where(*) {
-  color:#172536!important;
-}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas { color:#172536!important; }
+:root[data-noct-theme="clarity"] #chapter-rte-canvas :where(:not([style*="color"]):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker):not(.hl-kuning):not(.hl-merah):not(.hl-biru)) { color:inherit; }
 /* Keep intentional semantic colors and highlight swatches intact. */
 :root[data-noct-theme="clarity"] :is(#reader-story-article .story-flow-identical,#chapter-rte-canvas) .txt-merah {color:#B42332!important}
 :root[data-noct-theme="clarity"] :is(#reader-story-article .story-flow-identical,#chapter-rte-canvas) .txt-abu {color:#526174!important}
@@ -1206,6 +1202,38 @@ footer { background:transparent !important; }
 :root[data-noct-theme="nocturne"] #chapter-rte-canvas mark{background:#705A22!important;color:#FFF1B8!important}
 :root[data-noct-theme="nocturne"] .release-weekday-checkbox:checked+span{color:#C8D7EF!important;font-weight:800}
 :root[data-noct-theme="nocturne"] label:has(>.release-weekday-checkbox:checked){background:#26344D!important;border-color:#A9B8D0!important;box-shadow:inset 0 0 0 1px #A9B8D0}
+
+/* Rich-text editor: preserve authored formatting while keeping structural surfaces theme-aware. */
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .kotak-sistem {
+  background:#E3EDF6!important;color:#18334B!important;border-color:#9EB5C9!important;border-left-color:#245B83!important;
+}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .kotak-biasa {
+  background:#E9EEF3!important;color:#26394C!important;border-color:#BAC7D3!important;
+}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .kotak-sistem :where(*),
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .kotak-biasa :where(*) { color:inherit; }
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .kotak-sistem {
+  background:#1A2B40!important;color:#E2EDFA!important;border-color:#58718F!important;border-left-color:#A9B8D0!important;
+}
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .kotak-biasa {
+  background:#202B3D!important;color:#E1E8F2!important;border-color:#4A5B73!important;
+}
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .kotak-sistem :where(*),
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .kotak-biasa :where(*) { color:inherit; }
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .txt-merah{color:#B42332!important}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .txt-abu{color:#526174!important}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .txt-biru{color:#075FA8!important}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .txt-dongker{color:#263F91!important}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .hl-kuning{background:#FDE68A!important;color:#3B2B08!important}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .hl-merah{background:#FECACA!important;color:#7F1D1D!important}
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .hl-biru{background:#BAE6FD!important;color:#0C4A6E!important}
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .txt-merah{color:#FF8794!important}
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .txt-abu{color:#AAB6C8!important}
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .txt-biru{color:#83BFFF!important}
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .txt-dongker{color:#B5C4FF!important}
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .hl-kuning{background:#705A22!important;color:#FFF1B8!important}
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .hl-merah{background:#71313A!important;color:#FFE1E4!important}
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .hl-biru{background:#214B70!important;color:#D8EEFF!important}
 </style>
 </head>
 <body>
