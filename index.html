@@ -1047,8 +1047,8 @@ footer { background:transparent !important; }
 :root[data-noct-theme="clarity"] #reader-story-article a{color:#075FA8!important;text-decoration-color:#6D91B1}
 :root[data-noct-theme="clarity"] #reader-story-article .kotak-sistem{background:#E3EDF6!important;color:#18334B!important;border:1px solid #9EB5C9!important;border-left:4px solid #245B83!important;box-shadow:0 3px 12px rgba(20,35,52,.07)!important}
 :root[data-noct-theme="clarity"] #reader-story-article .kotak-biasa{background:#E9EEF3!important;color:#26394C!important;border:1px solid #BAC7D3!important;box-shadow:0 2px 9px rgba(20,35,52,.05)!important}
-:root[data-noct-theme="clarity"] #reader-story-article .kotak-sistem *,:root[data-noct-theme="clarity"] #reader-story-article .kotak-biasa *{color:inherit!important}
-:root[data-noct-theme="clarity"] #reader-story-article .kotak-sistem strong,:root[data-noct-theme="clarity"] #reader-story-article .kotak-biasa strong{color:#142E45!important}
+:root[data-noct-theme="clarity"] #reader-story-article .kotak-sistem *:not([style*="color"]):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker),:root[data-noct-theme="clarity"] #reader-story-article .kotak-biasa *:not([style*="color"]):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker){color:inherit!important}
+:root[data-noct-theme="clarity"] #reader-story-article .kotak-sistem strong:not([style*="color"]),:root[data-noct-theme="clarity"] #reader-story-article .kotak-biasa strong:not([style*="color"]){color:#142E45!important}
 /* Editor is isolated: pure-white canvas, dark ink, separate toolbar. */
 :root[data-noct-theme="clarity"] #chapter-rte-canvas{background:#FFF!important;color:#172536!important;border:1px solid #AAB8C6!important;box-shadow:inset 0 1px 2px rgba(20,35,52,.04);color-scheme:light}
 :root[data-noct-theme="clarity"] #chapter-rte-canvas:focus{outline:2px solid #245B83!important;outline-offset:2px}
@@ -1073,7 +1073,7 @@ footer { background:transparent !important; }
   color:#172536!important;
 }
 :root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical :is(a) {color:#075FA8!important}
-:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical mark {
+:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical mark:not([style*="background"]):not([style*="color"]) {
   background:#FDE68A!important;color:#3B2B08!important;
 }
 /* Keep editor text legible even when old drafts contain pale paragraph styles. */
@@ -1162,7 +1162,7 @@ footer { background:transparent !important; }
 :root[data-noct-theme="nocturne"] #reader-story-article{background:#101827!important;color:#E6ECF6!important;border:1px solid #35435B!important;color-scheme:dark}
 :root[data-noct-theme="nocturne"] #reader-story-article .story-flow-identical,:root[data-noct-theme="nocturne"] #reader-story-article .story-paragraph-content,:root[data-noct-theme="nocturne"] #reader-story-article .story-flow-identical :is(p,div,li,blockquote,pre,h1,h2,h3,h4,h5,h6,small):not([style*="color"]):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker){color:#E6ECF6!important}
 :root[data-noct-theme="nocturne"] #reader-story-article a,:root[data-noct-theme="nocturne"] #reader-story-article .story-flow-identical a{color:#91C7FF!important}
-:root[data-noct-theme="nocturne"] #reader-story-article mark{background:#705A22!important;color:#FFF1B8!important}
+:root[data-noct-theme="nocturne"] #reader-story-article mark:not([style*="background"]):not([style*="color"]){background:#705A22!important;color:#FFF1B8!important}
 :root[data-noct-theme="nocturne"] #reader-story-article .kotak-sistem{background:#1A2B40!important;color:#E2EDFA!important;border:1px solid #58718F!important;border-left:4px solid #A9B8D0!important}
 :root[data-noct-theme="nocturne"] #reader-story-article .kotak-biasa{background:#202B3D!important;color:#E1E8F2!important;border:1px solid #4A5B73!important}
 :root[data-noct-theme="nocturne"] #chapter-rte-canvas{background:#0F1725!important;color:#E8EDF7!important;border:1px solid #586B89!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.35);color-scheme:dark}
@@ -1245,14 +1245,14 @@ footer { background:transparent !important; }
 :root[data-noct-theme="clarity"] #reader-story-article sup.footnote-ref { color:#075FA8!important; }
 :root[data-noct-theme="nocturne"] #reader-story-article .footnote-ref,
 :root[data-noct-theme="nocturne"] #reader-story-article sup.footnote-ref { color:#E7C46A!important; }
-:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical mark,
-:root[data-noct-theme="clarity"] #reader-story-article mark { background:#FDE68A!important;color:#3B2B08!important; }
+:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical mark:not([style*="background"]):not([style*="color"]),
+:root[data-noct-theme="clarity"] #reader-story-article mark:not([style*="background"]):not([style*="color"]) { background:#FDE68A!important;color:#3B2B08!important; }
 :root[data-noct-theme="nocturne"] #reader-story-article mark { background:#705A22!important;color:#FFF1B8!important; }
 
 /* Kotak naskah berbentuk panel persegi dan konsisten di editor serta Reader. */
 #reader-story-article .kotak-biasa,#chapter-rte-canvas .kotak-biasa,.story-flow-identical .kotak-biasa{border:1px solid var(--border-strong)!important;border-radius:0!important;background:var(--bg-surface)!important;color:var(--text-primary)!important;font-style:normal!important;font-family:inherit!important}
 #reader-story-article .kotak-sistem,#chapter-rte-canvas .kotak-sistem,.story-flow-identical .kotak-sistem{border:2px solid var(--accent-primary)!important;border-radius:0!important;background:var(--bg-elevated)!important;color:var(--text-primary)!important;font-family:inherit!important}
-#reader-story-article .kotak-biasa *,#reader-story-article .kotak-sistem *,#chapter-rte-canvas .kotak-biasa *,#chapter-rte-canvas .kotak-sistem *{color:inherit!important}
+#reader-story-article .kotak-biasa *:not([style*="color"]):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker),#reader-story-article .kotak-sistem *:not([style*="color"]):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker),#chapter-rte-canvas .kotak-biasa *:not([style*="color"]):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker),#chapter-rte-canvas .kotak-sistem *:not([style*="color"]):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker){color:inherit!important}
 #reader-story-article .footnote-ref{font-size:.72em!important;vertical-align:super!important;text-decoration:none!important;cursor:pointer!important;padding:0 1px!important}
 #reader-story-article .kotak-biasa,#reader-story-article .kotak-sistem{white-space:pre-wrap;overflow-wrap:anywhere}
 /* Reader must render the complete rich-text vocabulary produced by chapter-editor.js. */
