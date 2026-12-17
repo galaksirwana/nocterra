@@ -1317,6 +1317,23 @@ footer { background:transparent !important; }
   line-height:inherit;
 }
 </style>
+
+<style id="nocterra-dongker-reader-fix">
+/* Authored navy text must win over Reader/theme paragraph color resets. */
+:root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical .txt-dongker,
+:root[data-noct-theme="clarity"] #reader-story-article .story-paragraph-content .txt-dongker,
+:root[data-noct-theme="clarity"] #reader-story-article .txt-dongker,
+:root[data-noct-theme="clarity"] #chapter-rte-canvas .txt-dongker {
+  color:#263F91!important;
+}
+:root[data-noct-theme="nocturne"] #reader-story-article .story-flow-identical .txt-dongker,
+:root[data-noct-theme="nocturne"] #reader-story-article .story-paragraph-content .txt-dongker,
+:root[data-noct-theme="nocturne"] #reader-story-article .txt-dongker,
+:root[data-noct-theme="nocturne"] #chapter-rte-canvas .txt-dongker {
+  color:#B5C4FF!important;
+}
+</style>
+
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
