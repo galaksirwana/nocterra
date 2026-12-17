@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const CID = "chapter-rte-canvas", TID = "chapter-manuscript-toolbar";
-  const colors = [["#FFFFFF","Putih"],["#FF3030","Merah"],["#FFD400","Kuning"],["#168BFF","Biru"],["#00B85A","Hijau"],["#FF7A00","Oranye"]];
+  const colors = [["#FF3030","Merah"],["#FFC400","Kuning"],["#007BFF","Biru"],["#00A650","Hijau"],["#FF6A00","Oranye"],["#D000A8","Magenta"]];
   const marks = [["#FFE45C","Kuning"],["#FF7777","Merah"],["#55BFFF","Biru"],["#55D98A","Hijau"]];
   let canvas=null, toolbar=null, range=null, imageInput=null, notePanel=null, editingNote=null;
 
