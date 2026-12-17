@@ -1248,6 +1248,13 @@ footer { background:transparent !important; }
 :root[data-noct-theme="clarity"] #reader-story-article .story-flow-identical mark,
 :root[data-noct-theme="clarity"] #reader-story-article mark { background:#FDE68A!important;color:#3B2B08!important; }
 :root[data-noct-theme="nocturne"] #reader-story-article mark { background:#705A22!important;color:#FFF1B8!important; }
+
+/* Kotak naskah berbentuk panel persegi dan konsisten di editor serta Reader. */
+#reader-story-article .kotak-biasa,#chapter-rte-canvas .kotak-biasa,.story-flow-identical .kotak-biasa{border:1px solid var(--border-strong)!important;border-radius:0!important;background:var(--bg-surface)!important;color:var(--text-primary)!important;font-style:normal!important;font-family:inherit!important}
+#reader-story-article .kotak-sistem,#chapter-rte-canvas .kotak-sistem,.story-flow-identical .kotak-sistem{border:2px solid var(--accent-primary)!important;border-radius:0!important;background:var(--bg-elevated)!important;color:var(--text-primary)!important;font-family:inherit!important}
+#reader-story-article .kotak-biasa *,#reader-story-article .kotak-sistem *,#chapter-rte-canvas .kotak-biasa *,#chapter-rte-canvas .kotak-sistem *{color:inherit!important}
+#reader-story-article .footnote-ref{font-size:.72em!important;vertical-align:super!important;text-decoration:none!important;cursor:pointer!important;padding:0 1px!important}
+#reader-story-article .kotak-biasa,#reader-story-article .kotak-sistem{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -5897,13 +5904,13 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           ` : ""}
 
           ${ui.activeFootnoteText ? `
-            <div class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" data-action="close-footnote">
-              <div class="w-full max-w-[360px] p-4 rounded-xl surface border-str space-y-2.5" onclick="event.stopPropagation()">
+            <div class="fixed inset-0 z-50 bg-black/35 flex items-end sm:items-center justify-center p-3 pb-[max(12px,env(safe-area-inset-bottom))]" data-action="close-footnote">
+              <div class="w-full max-w-[420px] p-4 rounded-2xl surface border-str shadow-2xl space-y-2.5 mb-2 sm:mb-0" onclick="event.stopPropagation()">
                 <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-acc">Translator's Catatan Kakis</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-acc">Catatan kaki</span>
                   <button data-action="close-footnote" class="text-xs text-mut px-1.5 py-0.5 rounded border border-sub">✕</button>
                 </div>
-                <p class="text-xs text-pri leading-relaxed font-reading-serif">${escapeHtml(ui.activeFootnoteText)}</p>
+                <p class="text-sm text-pri leading-relaxed font-reading-serif whitespace-pre-wrap">${escapeHtml(ui.activeFootnoteText)}</p>
               </div>
             </div>
           ` : ""}
