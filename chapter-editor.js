@@ -25,11 +25,14 @@
       #${TID}{position:fixed;z-index:9999;display:none;max-width:min(96vw,720px);padding:6px;border:1px solid var(--border-strong);border-radius:13px;background:var(--bg-surface);box-shadow:0 8px 28px rgba(0,0,0,.28);transform:translateX(-50%);color:var(--text-primary)}
       #${TID}.ce-visible{display:block}#${TID} .ce-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
       #${TID} [data-act]{min-width:32px;min-height:32px;padding:5px 8px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-primary);color:var(--text-primary);font-size:11px;font-weight:650}
-      #${TID} [data-act]:active{background:var(--accent-soft)}#${TID} .ce-sep{height:22px;border-left:1px solid var(--border-subtle);margin:0 2px}
-      #${TID} .ce-palette{display:flex;align-items:center;gap:7px;padding:7px 3px 2px;font-size:10px}#${TID} .ce-palette[hidden]{display:none}
-      #${TID} .ce-palette button{width:22px;height:22px;border:1px solid #888;border-radius:50%}
-      #chapter-footnote-pop{position:fixed;z-index:10000;display:none;width:min(340px,calc(100vw - 24px));padding:12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-surface);box-shadow:0 8px 28px rgba(0,0,0,.3);color:var(--text-primary)}
-      #chapter-footnote-pop.open{display:block}#chapter-footnote-pop textarea{width:100%;min-height:88px;padding:9px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-primary);color:var(--text-primary);font-size:13px}
+      #${TID} [data-act]:hover,#${TID} [data-act]:focus-visible{background:var(--accent-soft);outline:2px solid var(--accent-primary);outline-offset:1px}#${TID} [data-act]:active{background:var(--accent-soft)}#${TID} .ce-sep{height:22px;border-left:1px solid var(--border-strong);margin:0 2px}
+      #${TID} .ce-palette{display:flex;align-items:center;gap:7px;padding:7px 3px 2px;font-size:10px;color:var(--text-primary)}#${TID} .ce-palette[hidden]{display:none}
+      #${TID} .ce-palette button{width:22px;height:22px;border:2px solid var(--border-strong);border-radius:50%;box-shadow:0 0 0 1px var(--bg-surface)}
+      #chapter-footnote-pop{position:fixed;z-index:10000;display:none;width:min(340px,calc(100vw - 24px));padding:12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-surface);box-shadow:0 8px 28px rgba(0,0,0,.3);color:var(--text-primary);color-scheme:light dark}
+      #chapter-footnote-pop.open{display:block}#chapter-footnote-pop textarea{width:100%;min-height:88px;padding:9px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-primary);color:var(--text-primary);font-size:13px;caret-color:var(--accent-primary)}
+      #chapter-footnote-pop button{min-height:32px;padding:6px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-elevated);color:var(--text-primary);font-size:12px;font-weight:650}
+      #chapter-footnote-pop button[data-note-save]{background:var(--accent-primary);border-color:var(--accent-primary);color:var(--accent-contrast,var(--bg-primary))}
+      #chapter-footnote-pop button:focus-visible,#chapter-footnote-pop textarea:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
       #${CID} .footnote-ref{color:var(--accent-primary);font-size:.75em;vertical-align:super;cursor:pointer;text-decoration:underline}
       #${CID} img{max-width:100%;height:auto}#${CID} blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid var(--accent-primary);background:var(--bg-elevated)}
       #${CID} .kotak-biasa,#${CID} .kotak-sistem{margin:12px 0;padding:12px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg-elevated)}
