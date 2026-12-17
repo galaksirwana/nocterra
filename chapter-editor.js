@@ -35,6 +35,11 @@
       #chapter-footnote-pop button:focus-visible,#chapter-footnote-pop textarea:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
       #${CID} .footnote-ref{color:var(--accent-primary);font-size:.75em;vertical-align:super;cursor:pointer;text-decoration:underline}
       #${CID} img{max-width:100%;height:auto}#${CID} blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid var(--accent-primary);background:var(--bg-elevated)}
+      #${CID} > :is(ul,ol){display:block!important;margin:0 0 1em!important;padding:0 0 0 2.25em!important;line-height:1.6!important}
+      #${CID} ul{list-style:disc outside!important}#${CID} ol{list-style:decimal outside!important}
+      #${CID} li{display:list-item!important;min-height:1.5em!important;margin:.2em 0!important;padding:0!important;line-height:1.6!important}
+      #${CID} li > :is(p,div){margin:0!important;padding:0!important}
+      #${CID} li ul{list-style:circle outside!important;padding-left:1.8em!important}#${CID} li ol{list-style:lower-alpha outside!important;padding-left:1.8em!important}
       #${CID} .kotak-biasa,#${CID} .kotak-sistem{margin:12px 0;padding:12px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg-elevated)}
       #${CID} .kotak-sistem{border-left:4px solid var(--accent-primary)}
       @media(max-width:520px){#${TID}{width:max-content;max-width:calc(100vw - 16px);max-height:42vh;overflow:auto;padding:6px}#${TID} .ce-tools{justify-content:flex-start;flex-wrap:wrap;overflow:visible;gap:4px}#${TID} [data-act]{flex:0 0 auto;width:36px;min-width:36px;min-height:36px;padding:4px;font-size:15px}}
