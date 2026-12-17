@@ -7099,8 +7099,10 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
     document.addEventListener("pointerdown", (e) => {
       const toolbarButton = e.target.closest('#floating-rte-toolbar [data-action^="rte-"]');
       if (toolbarButton && state.isAdminUnlocked && currentServerIsAdmin === true) {
-        // Simpan seleksi sebelum tombol toolbar mengambil fokus; penting untuk sentuhan di HP.
+        // Keep the editor selection active: allowing a toolbar button to take focus can
+        // collapse the browser selection before the formatting click handler runs.
         saveChapterCursorRange();
+        e.preventDefault();
         return;
       }
       const footnoteButton = e.target.closest('[data-action="rte-insert-footnote"]');
