@@ -1,224 +1,102 @@
-/* NOCTERRA Chapter Manuscript Editor
- * Isolated toolbar module. It only enhances #chapter-rte-canvas and leaves
- * synopsis formatting and chapter persistence owned by the main application.
- */
+/* NOCTERRA floating manuscript editor tools */
 (() => {
   "use strict";
+  const CID = "chapter-rte-canvas", TID = "chapter-manuscript-toolbar";
+  const colors = [["#F0EDF4","Putih"],["#FF8585","Merah"],["#FBBF24","Emas"],["#83BFFF","Biru"],["#86EFAC","Hijau"],["#C4C1CA","Abu"]];
+  const marks = [["#FEF08A","Kuning"],["#FECACA","Merah muda"],["#BAE6FD","Biru"],["#BBF7D0","Hijau"]];
+  let canvas=null, toolbar=null, range=null, imageInput=null, notePanel=null, editingNote=null;
 
-  const CANVAS_ID = "chapter-rte-canvas";
-  const TOOLBAR_ID = "chapter-manuscript-toolbar";
-  const COLORS = [
-    ["#F0EDF4", "Putih"], ["#FF8585", "Merah"], ["#FBBF24", "Emas"],
-    ["#83BFFF", "Biru"], ["#86EFAC", "Hijau"], ["#C4C1CA", "Abu"]
-  ];
-  const HIGHLIGHTS = [
-    ["#FEF08A", "Kuning"], ["#FECACA", "Merah muda"],
-    ["#BAE6FD", "Biru"], ["#BBF7D0", "Hijau"]
-  ];
-
-  let canvas = null;
-  let toolbar = null;
-  let savedRange = null;
-  let imageInput = null;
-
-  const button = (label, title, action, extra = "") =>
-    `<button type="button" data-editor-action="${action}" title="${title}" aria-label="${title}" class="chapter-tool-btn ${extra}">${label}</button>`;
-
-  function buildToolbar() {
-    if (document.getElementById(TOOLBAR_ID)) return;
-    toolbar = document.createElement("div");
-    toolbar.id = TOOLBAR_ID;
-    toolbar.className = "chapter-manuscript-toolbar";
-    toolbar.setAttribute("role", "toolbar");
-    toolbar.setAttribute("aria-label", "Peralatan editor naskah");
-    toolbar.innerHTML = `
-      <div class="chapter-tool-group">
-        ${button("<b>B</b>", "Tebal", "bold")}
-        ${button("<i>I</i>", "Miring", "italic")}
-        ${button("<u>U</u>", "Garis bawah", "underline")}
-        ${button("<s>S</s>", "Coret", "strikeThrough")}
-        ${button("Tx", "Hapus format", "removeFormat")}
-      </div>
-      <div class="chapter-tool-group">
-        ${button("A", "Warna teks", "text-color", "chapter-tool-color")}
-        ${button("▰", "Warna sorotan", "highlight", "chapter-tool-highlight")}
-        ${button("H1", "Judul bagian", "format-h2")}
-        ${button("¶", "Paragraf normal", "format-p")}
-      </div>
-      <div class="chapter-tool-group">
-        ${button("☰", "Rata kiri", "justifyLeft")}
-        ${button("≡", "Rata tengah", "justifyCenter")}
-        ${button("☷", "Rata kanan", "justifyRight")}
-        ${button("☷", "Rata penuh", "justifyFull")}
-      </div>
-      <div class="chapter-tool-group">
-        ${button("• List", "Daftar berpoin", "insertUnorderedList")}
-        ${button("1. List", "Daftar bernomor", "insertOrderedList")}
-        ${button("❝", "Kutipan", "blockquote")}
-        ${button("Kotak", "Kotak catatan", "plain-box")}
-        ${button("Penting", "Kotak sistem", "system-box")}
-      </div>
-      <div class="chapter-tool-group">
-        ${button("＋ Gambar", "Sisipkan gambar", "image")}
-        ${button("↶", "Urungkan", "undo")}
-        ${button("↷", "Ulangi", "redo")}
-      </div>
-      <div class="chapter-tool-palette" data-palette="text" hidden>
-        <span>Warna teks</span>${COLORS.map(([c,n]) => `<button type="button" data-color="${c}" data-color-mode="text" title="${n}" style="--swatch:${c}"></button>`).join("")}
-      </div>
-      <div class="chapter-tool-palette" data-palette="highlight" hidden>
-        <span>Sorotan</span>${HIGHLIGHTS.map(([c,n]) => `<button type="button" data-color="${c}" data-color-mode="highlight" title="${n}" style="--swatch:${c}"></button>`).join("")}
-      </div>`;
-    const style = document.createElement("style");
-    style.id = "chapter-manuscript-toolbar-style";
-    style.textContent = `
-      #${TOOLBAR_ID}{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;margin:0 0 9px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-surface);position:sticky;top:8px;z-index:30;box-shadow:0 5px 18px rgba(0,0,0,.22)}
-      #${TOOLBAR_ID} .chapter-tool-group{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding-right:6px;border-right:1px solid var(--border-subtle)}
-      #${TOOLBAR_ID} .chapter-tool-group:last-of-type{border-right:0}
-      #${TOOLBAR_ID} .chapter-tool-btn{min-height:32px;min-width:32px;padding:5px 8px;border:1px solid var(--border-subtle);border-radius:7px;background:var(--bg-primary);color:var(--text-primary);font:600 11px var(--font-sans);cursor:pointer}
-      #${TOOLBAR_ID} .chapter-tool-btn:active{background:var(--accent-soft);border-color:var(--accent-primary)}
-      #${TOOLBAR_ID} .chapter-tool-palette{display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:100%;padding:5px 2px 1px;color:var(--text-secondary);font-size:10px}
-      #${TOOLBAR_ID} .chapter-tool-palette[hidden]{display:none}
-      #${TOOLBAR_ID} .chapter-tool-palette button{width:23px;height:23px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:var(--swatch);cursor:pointer}
-      #${CANVAS_ID} img{max-width:100%;height:auto}
-      #${CANVAS_ID} blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid var(--accent-primary);background:var(--bg-elevated);color:var(--text-secondary)}
-      #${CANVAS_ID} .kotak-biasa,#${CANVAS_ID} .kotak-sistem{margin:12px 0;padding:12px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg-elevated)}
-      #${CANVAS_ID} .kotak-sistem{border-left:4px solid var(--accent-primary)}
-      @media(max-width:520px){#${TOOLBAR_ID}{top:4px;gap:5px;padding:6px}#${TOOLBAR_ID} .chapter-tool-group{gap:3px;padding-right:4px}#${TOOLBAR_ID} .chapter-tool-btn{min-height:34px;padding:6px 7px}}
+  const btn=(label,tip,act)=>'<button type="button" data-act="'+act+'" title="'+tip+'" aria-label="'+tip+'">'+label+'</button>';
+  function install(){
+    if(document.getElementById(TID)) { toolbar=document.getElementById(TID); return; }
+    toolbar=document.createElement("div"); toolbar.id=TID; toolbar.setAttribute("role","toolbar"); toolbar.setAttribute("aria-label","Toolbar editor naskah");
+    toolbar.innerHTML=
+      '<div class="ce-tools">'+
+      btn("<b>B</b>","Tebal","bold")+btn("<i>I</i>","Miring","italic")+btn("<u>U</u>","Garis bawah","underline")+btn("<s>S</s>","Coret","strikeThrough")+btn("Tx","Hapus format","removeFormat")+
+      '<span class="ce-sep"></span>'+btn("A ▾","Warna teks","palette-text")+btn("▰","Highlight","palette-mark")+
+      '<span class="ce-sep"></span>'+btn("H2","Judul","heading")+btn("¶","Paragraf","paragraph")+btn("❝","Kutipan","quote")+
+      '<span class="ce-sep"></span>'+btn("☰","Rata kiri","justifyLeft")+btn("≡","Rata tengah","justifyCenter")+btn("☷","Rata kanan","justifyRight")+btn("☷","Rata penuh","justifyFull")+
+      '<span class="ce-sep"></span>'+btn("•","Bullet list","insertUnorderedList")+btn("1.","Numbered list","insertOrderedList")+btn("▤","Kotak catatan","box")+btn("!","Kotak penting","system")+
+      '<span class="ce-sep"></span>'+btn("＋ Gambar","Sisipkan gambar","image")+btn("† Catatan kaki","Tambah catatan kaki","footnote")+btn("↶","Undo","undo")+btn("↷","Redo","redo")+
+      '</div><div class="ce-palette" data-palette="text" hidden>Warna teks '+colors.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="text" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>'+
+      '<div class="ce-palette" data-palette="mark" hidden>Highlight '+marks.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="mark" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>';
+    const style=document.createElement("style"); style.id="chapter-editor-floating-style";
+    style.textContent=`
+      #${TID}{position:fixed;z-index:9999;display:none;max-width:min(96vw,720px);padding:6px;border:1px solid var(--border-strong);border-radius:13px;background:var(--bg-surface);box-shadow:0 8px 28px rgba(0,0,0,.28);transform:translateX(-50%);color:var(--text-primary)}
+      #${TID}.ce-visible{display:block}#${TID} .ce-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
+      #${TID} [data-act]{min-width:32px;min-height:32px;padding:5px 8px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-primary);color:var(--text-primary);font-size:11px;font-weight:650}
+      #${TID} [data-act]:active{background:var(--accent-soft)}#${TID} .ce-sep{height:22px;border-left:1px solid var(--border-subtle);margin:0 2px}
+      #${TID} .ce-palette{display:flex;align-items:center;gap:7px;padding:7px 3px 2px;font-size:10px}#${TID} .ce-palette[hidden]{display:none}
+      #${TID} .ce-palette button{width:22px;height:22px;border:1px solid #888;border-radius:50%}
+      #chapter-footnote-pop{position:fixed;z-index:10000;display:none;width:min(340px,calc(100vw - 24px));padding:12px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-surface);box-shadow:0 8px 28px rgba(0,0,0,.3);color:var(--text-primary)}
+      #chapter-footnote-pop.open{display:block}#chapter-footnote-pop textarea{width:100%;min-height:88px;padding:9px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-primary);color:var(--text-primary);font-size:13px}
+      #${CID} .footnote-ref{color:var(--accent-primary);font-size:.75em;vertical-align:super;cursor:pointer;text-decoration:underline}
+      #${CID} img{max-width:100%;height:auto}#${CID} blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid var(--accent-primary);background:var(--bg-elevated)}
+      #${CID} .kotak-biasa,#${CID} .kotak-sistem{margin:12px 0;padding:12px;border:1px solid var(--border-strong);border-radius:9px;background:var(--bg-elevated)}
+      #${CID} .kotak-sistem{border-left:4px solid var(--accent-primary)}
+      @media(max-width:520px){#${TID}{max-width:calc(100vw - 12px);padding:5px}#${TID} [data-act]{min-width:30px;min-height:34px;padding:5px 6px}}
     `;
-    document.head.appendChild(style);
-    imageInput = document.createElement("input");
-    imageInput.type = "file";
-    imageInput.accept = "image/*";
-    imageInput.hidden = true;
-    imageInput.addEventListener("change", insertSelectedImage);
-    toolbar.appendChild(imageInput);
-    toolbar.addEventListener("mousedown", event => {
-      if (event.target.closest("button")) event.preventDefault();
-    });
-    toolbar.addEventListener("click", onToolbarClick);
+    document.head.append(style); document.body.append(toolbar);
+    imageInput=document.createElement("input"); imageInput.type="file"; imageInput.accept="image/*"; imageInput.hidden=true; imageInput.addEventListener("change",insertImage); document.body.append(imageInput);
+    notePanel=document.createElement("div"); notePanel.id="chapter-footnote-pop";
+    notePanel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:12px">Catatan kaki / Translator note</b><button type="button" data-note-close aria-label="Tutup">✕</button></div><textarea placeholder="Tulis penjelasan atau catatan penerjemah..."></textarea><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px"><button type="button" data-note-close>Batal</button><button type="button" data-note-save>Sisipkan catatan</button></div>';
+    document.body.append(notePanel);
+    toolbar.addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
+    toolbar.addEventListener("click",toolbarClick); notePanel.addEventListener("click",noteClick);
   }
-
-  function attach() {
-    const nextCanvas = document.getElementById(CANVAS_ID);
-    if (!nextCanvas || nextCanvas === canvas) return;
-    canvas = nextCanvas;
-    buildToolbar();
-    canvas.parentNode.insertBefore(toolbar, canvas);
-    canvas.addEventListener("keyup", saveSelection);
-    canvas.addEventListener("mouseup", saveSelection);
-    canvas.addEventListener("touchend", saveSelection, { passive: true });
-    canvas.addEventListener("focus", () => toolbar.classList.add("is-active"));
-    canvas.addEventListener("input", saveSelection);
-    toolbar.classList.remove("is-active");
+  function attach(){
+    const next=document.getElementById(CID); if(!next||next===canvas)return;
+    canvas=next; install();
+    canvas.addEventListener("mouseup",remember); canvas.addEventListener("keyup",remember); canvas.addEventListener("touchend",remember,{passive:true}); canvas.addEventListener("input",remember);
+    canvas.addEventListener("click",e=>{const ref=e.target.closest(".footnote-ref");if(ref){e.preventDefault();editingNote=ref;openNote(ref.getAttribute("data-footnote")||"",e.clientX,e.clientY)}});
   }
-
-  function saveSelection() {
-    if (!canvas) return;
-    const selection = window.getSelection();
-    if (!selection || !selection.rangeCount) return;
-    const range = selection.getRangeAt(0);
-    if (canvas.contains(range.commonAncestorContainer)) savedRange = range.cloneRange();
+  function remember(){
+    if(!canvas)return; const sel=getSelection(); if(!sel||!sel.rangeCount)return;
+    const r=sel.getRangeAt(0); if(!canvas.contains(r.commonAncestorContainer))return;
+    range=r.cloneRange(); if(!r.collapsed)showToolbar(r); else hideToolbar();
   }
-
-  function restoreSelection() {
-    if (!canvas || !savedRange) return false;
-    try {
-      canvas.focus({ preventScroll: true });
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(savedRange);
-      return true;
-    } catch (_) { return false; }
+  function showToolbar(r){
+    install(); const rect=r.getBoundingClientRect(); if(!rect||(!rect.width&&!rect.height))return;
+    toolbar.classList.add("ce-visible");
+    const x=Math.max(12,Math.min(innerWidth-12,rect.left+rect.width/2));
+    const y=Math.max(8,rect.top- toolbar.offsetHeight - 10);
+    toolbar.style.left=x+"px"; toolbar.style.top=(y<8?Math.min(innerHeight- toolbar.offsetHeight-8,rect.bottom+10):y)+"px";
   }
-
-  function runCommand(command, value = null) {
-    if (!restoreSelection()) {
-      canvas?.focus();
-    }
-    try {
-      document.execCommand("styleWithCSS", false, true);
-      document.execCommand(command, false, value);
-      saveSelection();
-    } catch (error) {
-      console.warn("Chapter editor command failed:", command, error);
+  function hideToolbar(){toolbar?.classList.remove("ce-visible");}
+  function restore(){if(!canvas||!range)return false;try{canvas.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();s.addRange(range);return true}catch(_){return false}}
+  function cmd(name,value=null){restore();document.execCommand("styleWithCSS",false,true);document.execCommand(name,false,value);remember();}
+  function insert(html){restore();document.execCommand("insertHTML",false,html);remember();}
+  function toolbarClick(e){
+    const sw=e.target.closest("[data-color]"); if(sw){cmd(sw.dataset.kind==="text"?"foreColor":"hiliteColor",sw.dataset.color);toolbar.querySelectorAll(".ce-palette").forEach(p=>p.hidden=true);return}
+    const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+    if(a==="palette-text"||a==="palette-mark"){const key=a==="palette-text"?"text":"mark",p=toolbar.querySelector('[data-palette="'+key+'"]');p.hidden=!p.hidden;return}
+    if(a==="footnote"){openNote("",toolbar.getBoundingClientRect().left,toolbar.getBoundingClientRect().bottom);return}
+    if(a==="image"){restore();imageInput.click();return}
+    if(a==="heading"){cmd("formatBlock","h2");return}if(a==="paragraph"){cmd("formatBlock","p");return}if(a==="quote"){cmd("formatBlock","blockquote");return}
+    if(a==="box"){insert('<div class="kotak-biasa"><p>Catatan...</p></div><p></p>');return}
+    if(a==="system"){insert('<div class="kotak-sistem"><p><strong>Catatan penting</strong></p><p>Tulis informasi penting...</p></div><p></p>');return}
+    cmd(a);
+  }
+  function openNote(value,x,y){
+    install();notePanel.querySelector("textarea").value=value;notePanel.classList.add("open");
+    const w=Math.min(340,innerWidth-24);notePanel.style.left=Math.max(12,Math.min(innerWidth-w-12,x||innerWidth/2-w/2))+"px";
+    notePanel.style.top=Math.max(12,Math.min(innerHeight-190,(y||innerHeight/2)+8))+"px";
+  }
+  function noteClick(e){
+    if(e.target.closest("[data-note-close]")){notePanel.classList.remove("open");editingNote=null;return}
+    if(e.target.closest("[data-note-save]")){
+      const value=notePanel.querySelector("textarea").value.trim();if(!value){notePanel.querySelector("textarea").focus();return}
+      if(editingNote){editingNote.setAttribute("data-footnote",value);editingNote.setAttribute("title",value)}
+      else {const safe=value.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");insert('<sup class="footnote-ref" data-footnote="'+safe+'" title="'+safe+'">[Catatan]</sup>');}
+      notePanel.classList.remove("open");editingNote=null;
     }
   }
-
-  function insertHtml(html) {
-    restoreSelection();
-    runCommand("insertHTML", html);
+  function insertImage(e){const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")||file.size>8*1024*1024){alert("Pilih gambar maksimal 8 MB.");e.target.value="";return}
+    const reader=new FileReader();reader.onload=()=>{const src=String(reader.result||"");if(src.startsWith("data:image/"))insert('<p><img src="'+src+'" alt="Ilustrasi naskah" style="max-width:100%;height:auto"></p><p></p>');e.target.value=""};reader.readAsDataURL(file);
   }
-
-  function onToolbarClick(event) {
-    const colorButton = event.target.closest("[data-color]");
-    if (colorButton) {
-      const mode = colorButton.dataset.colorMode;
-      runCommand(mode === "text" ? "foreColor" : "hiliteColor", colorButton.dataset.color);
-      toolbar.querySelectorAll(".chapter-tool-palette").forEach(p => p.hidden = true);
-      return;
-    }
-    const actionButton = event.target.closest("[data-editor-action]");
-    if (!actionButton) return;
-    const action = actionButton.dataset.editorAction;
-    if (action === "text-color" || action === "highlight") {
-      const target = toolbar.querySelector(`[data-palette="${action === "text-color" ? "text" : "highlight"}"]`);
-      const shouldShow = target.hidden;
-      toolbar.querySelectorAll(".chapter-tool-palette").forEach(p => p.hidden = true);
-      target.hidden = !shouldShow;
-      return;
-    }
-    if (action === "image") { restoreSelection(); imageInput.click(); return; }
-    if (action === "format-h2") { runCommand("formatBlock", "h2"); return; }
-    if (action === "format-p") { runCommand("formatBlock", "p"); return; }
-    if (action === "blockquote") { runCommand("formatBlock", "blockquote"); return; }
-    if (action === "plain-box") {
-      insertHtml('<div class="kotak-biasa"><p>Tulis catatan di sini...</p></div><p></p>');
-      return;
-    }
-    if (action === "system-box") {
-      insertHtml('<div class="kotak-sistem"><p><strong>Catatan penting</strong></p><p>Tulis informasi penting di sini...</p></div><p></p>');
-      return;
-    }
-    runCommand(action);
-  }
-
-  function insertSelectedImage(event) {
-    const file = event.target.files && event.target.files[0];
-    if (!file || !file.type.startsWith("image/")) return;
-    if (file.size > 8 * 1024 * 1024) {
-      window.alert("Ukuran gambar maksimal 8 MB.");
-      event.target.value = "";
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      const src = String(reader.result || "");
-      if (!src.startsWith("data:image/")) return;
-      insertHtml(`<p><img src="${src}" alt="Ilustrasi naskah" style="max-width:100%;height:auto"></p><p></p>`);
-      event.target.value = "";
-    };
-    reader.readAsDataURL(file);
-  }
-
-  document.addEventListener("selectionchange", saveSelection);
-  document.addEventListener("focusin", event => {
-    if (event.target && event.target.id === CANVAS_ID) {
-      attach();
-      toolbar?.classList.add("is-active");
-    }
-  });
-  document.addEventListener("focusout", event => {
-    if (event.target && event.target.id === CANVAS_ID) {
-      window.setTimeout(() => {
-        if (!toolbar?.contains(document.activeElement) && document.activeElement !== canvas) {
-          toolbar?.classList.remove("is-active");
-        }
-      }, 180);
-    }
-  });
-  const observer = new MutationObserver(() => attach());
-  observer.observe(document.documentElement, { childList: true, subtree: true });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", attach);
-  else attach();
+  document.addEventListener("selectionchange",()=>{if(canvas&&getSelection()?.rangeCount){const r=getSelection().getRangeAt(0);if(canvas.contains(r.commonAncestorContainer)&&!r.collapsed){range=r.cloneRange();showToolbar(r)}}});
+  document.addEventListener("focusin",e=>{if(e.target?.id===CID)attach()});
+  document.addEventListener("pointerdown",e=>{if(toolbar&&!toolbar.contains(e.target)&&!canvas?.contains(e.target)&&!notePanel?.contains(e.target))hideToolbar()});
+  const observer=new MutationObserver(attach);observer.observe(document.documentElement,{childList:true,subtree:true});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",attach);else attach();
 })();
