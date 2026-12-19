@@ -1855,6 +1855,21 @@ footer { background:transparent !important; }
       return normalized;
     }
 
+    function getImgWidthPercent(img) {
+      if (!img) return 100;
+      const stored = Number.parseFloat(img.getAttribute("data-img-width"));
+      if (Number.isFinite(stored) && stored > 0) return Math.max(10, Math.min(100, Math.round(stored)));
+      const inline = String(img.style?.width || "").trim();
+      if (inline.endsWith("%")) {
+        const percent = Number.parseFloat(inline);
+        if (Number.isFinite(percent) && percent > 0) return Math.max(10, Math.min(100, Math.round(percent)));
+      }
+      const parentWidth = img.parentElement?.getBoundingClientRect?.().width || 0;
+      const imageWidth = img.getBoundingClientRect?.().width || 0;
+      if (parentWidth > 0 && imageWidth > 0) return Math.max(10, Math.min(100, Math.round(imageWidth / parentWidth * 100)));
+      return 100;
+    }
+
     function serializeEditorCanvasToParagraphs(canvasEl) {
       const paragraphs = [];
       if (!canvasEl) return paragraphs;
