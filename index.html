@@ -7985,6 +7985,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           }
           case "admin-save-chapter": {
             const isDraft = actionEl.getAttribute("data-draft") === "true";
+            showToast(isDraft ? "Sedang menyimpan draf..." : "Sedang menerbitkan chapter...");
             const targetNid = state.editorSelectedNovelId || state.novels[0]?.id;
             if (!targetNid) {
               showToast("Pilih atau buat novel terlebih dahulu.");
