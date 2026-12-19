@@ -8004,13 +8004,18 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             const cat = document.querySelector("input[name='editor-chap-cat']:checked")?.value || "Tidak Ada";
             const tn = document.getElementById("editor-tn-note")?.value.trim() || "";
             const canvas = document.getElementById("chapter-rte-canvas");
-            const paragraphs = serializeEditorCanvasToParagraphs(canvas);
 
             const nowTs = Date.now();
             const dateStr = formatShortDate(nowTs);
             const nov = state.novels.find(n => n.id === targetNid);
 
             try {
+              // Serialize inside the guarded save flow so editor serialization errors
+              // are shown to the user instead of silently aborting the publish click.
+              const paragraphs = serializeEditorCanvasToParagraphs(canvas);
+              if (!Array.isArray(paragraphs) || paragraphs.length === 0) {
+                throw new Error("Isi chapter belum berhasil dibaca dari editor. Naskah tetap terbuka; coba lagi.");
+              }
               if (state.editingChapterId) {
                 const existing = state.chapters.find(c => c.id === state.editingChapterId);
                 const wasDraft = existing?.isDraft === true;
