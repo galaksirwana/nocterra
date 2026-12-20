@@ -1340,6 +1340,7 @@ footer { background:transparent !important; }
 
   <script src="./admin-release.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./admin-preview.js"></script>
   <script>
     const MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const DAYS_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -5609,7 +5610,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                   <div class="text-xs font-bold">Manage Chapter List</div>
                   <div class="text-[10px] text-mut">${novelChapters.length} chapters · showing ${filteredEditorChapters.length ? (editorHalaman - 1) * editorHalamanSize + 1 : 0}–${Math.min(editorHalaman * editorHalamanSize, filteredEditorChapters.length)}</div>
                 </div>
-                <button type="button" data-action="editor-new-chapter" class="px-3 py-2 rounded-lg btn-accent text-[11px] font-semibold whitespace-nowrap">＋ New Chapter</button>
+                <div class="flex items-center gap-2"><button type="button" data-action="admin-preview-novel" data-novel-id="${escapeHtml(String(selectedNovelId || ""))}" class="px-3 py-2 rounded-lg border border-sub text-[11px] font-semibold whitespace-nowrap">◉ Preview Novel</button><button type="button" data-action="editor-new-chapter" class="px-3 py-2 rounded-lg btn-accent text-[11px] font-semibold whitespace-nowrap">＋ New Chapter</button></div>
               </div>
               <input type="search" id="editor-chapter-list-search" value="${escapeHtml(state.editorChapterListQuery || "")}" placeholder="Search chapter number or title..." class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-xs" />
               <div class="space-y-1.5">
@@ -7900,6 +7901,30 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               translatorNote: ""
             };
             render();
+            return;
+          }
+          case "admin-preview-novel": {
+            if (!currentServerIsAdmin || !currentAuthSession?.access_token) {
+              showToast("Preview novel hanya tersedia untuk admin yang sudah masuk.");
+              return;
+            }
+            const previewNovelId = actionEl.getAttribute("data-novel-id") || state.editorSelectedNovelId;
+            const previewNovel = state.novels.find(item => String(item.id) === String(previewNovelId));
+            if (!previewNovel) { showToast("Novel yang akan dipratinjau tidak ditemukan."); return; }
+            try {
+              if (!window.NocterraAdminPreview) throw new Error("Modul preview belum termuat. Coba refresh halaman.");
+              window.NocterraAdminPreview.open({
+                isAdmin: currentServerIsAdmin,
+                novel: previewNovel,
+                chapters: state.chapters.filter(item => String(item.novelId) === String(previewNovelId)),
+                loadChapter: async chapterId => {
+                  const result = await readerApi("/chapters/" + encodeURIComponent(chapterId) + "/content");
+                  if (!result.chapter) throw new Error("Naskah chapter tidak ditemukan.");
+                  return result.chapter;
+                },
+                renderBody: paragraphs => renderUnifiedChapterBody(paragraphs, { mode: "preview", fontSizePx: 16, paragraphSpacingPx: 24 })
+              });
+            } catch (error) { showToast(error.message || "Gagal membuka preview novel."); }
             return;
           }
           case "editor-new-chapter": {
