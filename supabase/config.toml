@@ -1,0 +1,4 @@
+project_id = "ksjsfxlmmvpnfuunzsrs"
+
+[functions.nocterra-push]
+verify_jwt = false
