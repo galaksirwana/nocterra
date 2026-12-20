@@ -5610,7 +5610,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                   <div class="text-xs font-bold">Manage Chapter List</div>
                   <div class="text-[10px] text-mut">${novelChapters.length} chapters · showing ${filteredEditorChapters.length ? (editorHalaman - 1) * editorHalamanSize + 1 : 0}–${Math.min(editorHalaman * editorHalamanSize, filteredEditorChapters.length)}</div>
                 </div>
-                <div class="flex items-center gap-2"><button type="button" data-action="admin-preview-novel" data-novel-id="${escapeHtml(String(selectedNovelId || ""))}" class="px-3 py-2 rounded-lg border border-sub text-[11px] font-semibold whitespace-nowrap">◉ Preview Novel</button><button type="button" data-action="editor-new-chapter" class="px-3 py-2 rounded-lg btn-accent text-[11px] font-semibold whitespace-nowrap">＋ New Chapter</button></div>
+                <div class="flex items-center gap-2"><button type="button" data-action="admin-preview-full-novel" data-novel-id="${escapeHtml(String(selectedNovelId || ""))}" class="px-3 py-2 rounded-lg border border-sub text-[11px] font-semibold whitespace-nowrap">◉ Preview Novel</button><button type="button" data-action="editor-new-chapter" class="px-3 py-2 rounded-lg btn-accent text-[11px] font-semibold whitespace-nowrap">＋ New Chapter</button></div>
               </div>
               <input type="search" id="editor-chapter-list-search" value="${escapeHtml(state.editorChapterListQuery || "")}" placeholder="Search chapter number or title..." class="w-full py-2.5 px-3 rounded-lg border border-str bg-pri text-xs" />
               <div class="space-y-1.5">
@@ -7903,7 +7903,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             render();
             return;
           }
-          case "admin-preview-novel": {
+          case "admin-preview-full-novel": {
             if (!currentServerIsAdmin || !currentAuthSession?.access_token) {
               showToast("Preview novel hanya tersedia untuk admin yang sudah masuk.");
               return;
