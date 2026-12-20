@@ -86,6 +86,7 @@
     const sw=e.target.closest("[data-color]"); if(sw){cmd(sw.dataset.kind==="text"?"foreColor":"hiliteColor",sw.dataset.color);toolbar.querySelectorAll(".ce-palette").forEach(p=>p.hidden=true);return}
     const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
     if(a==="palette-text"||a==="palette-mark"){const key=a==="palette-text"?"text":"mark",p=toolbar.querySelector('[data-palette="'+key+'"]');p.hidden=!p.hidden;return}
+    if(a==="global-find"){openGlobalFind();return}
     if(a==="footnote"){openNote("",toolbar.getBoundingClientRect().left,toolbar.getBoundingClientRect().bottom);return}
     if(a==="image"){restore();imageInput.click();return}
     if(a==="heading"){cmd("formatBlock","h2");return}if(a==="paragraph"){cmd("formatBlock","p");return}if(a==="quote"){cmd("formatBlock","blockquote");return}
@@ -132,6 +133,27 @@
   function insertImage(e){const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")||file.size>8*1024*1024){alert("Pilih gambar maksimal 8 MB.");e.target.value="";return}
     const reader=new FileReader();reader.onload=()=>{const src=String(reader.result||"");if(src.startsWith("data:image/"))insert('<p><img class="story-inline-img" data-img-width="100" data-img-align="left" src="'+src+'" alt="Ilustrasi naskah" style="width:100%;max-width:100%;height:auto;display:block;margin-left:0;margin-right:auto"></p><p></p>');e.target.value=""};reader.readAsDataURL(file);
   }
+
+  let findPanel=null;
+  function findReq(action,payload={}){return new Promise(resolve=>document.dispatchEvent(new CustomEvent("nocterra-global-find",{detail:{action,...payload,resolve}})));}
+  function escFind(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+  function ensureFindPanel(){
+    if(findPanel)return findPanel;
+    findPanel=document.createElement("section");findPanel.id="ce-global-find";
+    findPanel.innerHTML='<div class="ce-find-head"><b>Find &amp; Replace Global</b><button type="button" data-fclose>✕</button></div><label>Novel<select data-fnovel><option value="*">Semua novel</option></select></label><label>Cari<input data-fquery placeholder="Kata atau frasa"></label><label>Ganti dengan<input data-freplace placeholder="Teks pengganti"></label><label>Mode<select data-fmode><option value="insensitive">Default — abaikan kapitalisasi</option><option value="sensitive">Huruf besar — cocokkan persis</option><option value="sensitive">Huruf kecil — cocokkan persis</option></select></label><button type="button" data-fsearch class="primary">Cari judul &amp; isi bab</button><div data-fsummary></div><div data-fresults></div><button type="button" data-fall class="primary" disabled>Ganti semua hasil</button>';
+    const st=document.createElement("style");st.textContent='#ce-global-find{position:fixed;z-index:10020;inset:12px;margin:auto;width:min(620px,calc(100vw - 24px));max-height:88vh;overflow:auto;padding:16px;border:1px solid var(--border-strong);border-radius:16px;background:var(--bg-surface);color:var(--text-primary);box-shadow:0 16px 60px #0006;display:none}#ce-global-find.open{display:block}#ce-global-find .ce-find-head{display:flex;justify-content:space-between;margin-bottom:12px;font-size:17px}#ce-global-find label{display:grid;gap:5px;margin:10px 0;font-size:12px;font-weight:650}#ce-global-find input,#ce-global-find select{width:100%;min-height:40px;padding:8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-primary);color:var(--text-primary)}#ce-global-find button{border:1px solid var(--border-strong);border-radius:8px;padding:8px 11px;background:var(--bg-elevated);color:var(--text-primary)}#ce-global-find .primary{background:var(--accent-primary);color:var(--accent-contrast,var(--bg-primary));font-weight:700;margin-top:8px}#ce-global-find [data-fresults]{display:grid;gap:8px;margin:10px 0}#ce-global-find article{padding:10px;border:1px solid var(--border-subtle);border-radius:9px;font-size:12px}#ce-global-find article p{color:var(--text-secondary)}#ce-global-find [data-fall]{width:100%}';
+    document.head.append(st);document.body.append(findPanel);
+    findPanel.addEventListener("click",async ev=>{
+      if(ev.target.closest("[data-fclose]")){findPanel.classList.remove("open");return}
+      if(ev.target.closest("[data-fsearch]")){await findSearch();return}
+      const one=ev.target.closest("[data-fone]");if(one){await findReplace(one.dataset.fone);return}
+      if(ev.target.closest("[data-fall]"))await findReplace("*");
+    });return findPanel;
+  }
+  async function openGlobalFind(){const p=ensureFindPanel();p.classList.add("open");const d=await findReq("init");p.querySelector("[data-fnovel]").innerHTML='<option value="*">Semua novel</option>'+(d.novels||[]).map(n=>'<option value="'+escFind(n.id)+'">'+escFind(n.title)+'</option>').join("");}
+  async function findSearch(){const p=ensureFindPanel(),query=p.querySelector("[data-fquery]").value,novelId=p.querySelector("[data-fnovel]").value,mode=p.querySelector("[data-fmode]").value;if(!query){p.querySelector("[data-fsummary]").textContent="Masukkan teks pencarian.";return}p.querySelector("[data-fsummary]").textContent="Mencari…";const d=await findReq("search",{query,novelId,mode});const ms=d.matches||[];p.querySelector("[data-fsummary]").textContent=(d.total||0)+" kecocokan ditemukan di "+(d.chapters||0)+" bab.";p.querySelector("[data-fresults]").innerHTML=ms.map(m=>'<article><b>'+escFind(m.novelTitle)+' · '+escFind(m.chapterTitle)+'</b><p>'+escFind(m.location)+' — '+escFind(m.snippet)+'</p><button type="button" data-fone="'+escFind(m.key)+'">Ganti kecocokan ini</button></article>').join("")||"Tidak ada hasil.";p.querySelector("[data-fall]").disabled=!ms.length;}
+  async function findReplace(key){const p=ensureFindPanel(),query=p.querySelector("[data-fquery]").value,replacement=p.querySelector("[data-freplace]").value,mode=p.querySelector("[data-fmode]").value;if(!query)return;if(!confirm(key==="*"?"Ganti semua hasil pencarian?":"Ganti kecocokan terpilih?"))return;p.querySelector("[data-fsummary]").textContent="Menyimpan…";const d=await findReq("replace",{query,replacement,mode,keys:key==="*"?"*":[key]});p.querySelector("[data-fsummary]").textContent=d.message||"Selesai.";await findSearch();}
+
   document.addEventListener("selectionchange",()=>{if(canvas&&getSelection()?.rangeCount){const r=getSelection().getRangeAt(0);if(canvas.contains(r.commonAncestorContainer)&&!r.collapsed){range=r.cloneRange();showToolbar(r)}}});
   document.addEventListener("focusin",e=>{if(e.target?.id===CID)attach()});
   document.addEventListener("pointerdown",e=>{if(toolbar&&!toolbar.contains(e.target)&&!canvas?.contains(e.target)&&!notePanel?.contains(e.target))hideToolbar()});
