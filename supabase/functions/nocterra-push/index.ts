@@ -110,7 +110,7 @@ Deno.serve(async (req: Request) => {
       const payload = JSON.stringify({
         title: String(n.title || "NOCTERRA").slice(0, 120),
         body: String(n.body || "Ada pembaruan baru di NOCTERRA.").slice(0, 220),
-        url: n.chapter_id ? `/?chapter=${encodeURIComponent(n.chapter_id)}` : n.novel_id ? `/?novel=${encodeURIComponent(n.novel_id)}` : "/",
+        url: String(n.activity_url || (n.chapter_id ? `/?chapter=${encodeURIComponent(n.chapter_id)}` : n.novel_id ? `/?novel=${encodeURIComponent(n.novel_id)}` : "/")).slice(0, 500),
         tag: String(n.id || "nocterra-update").slice(0, 120),
       });
       let sent = 0, expired = 0;
