@@ -2174,12 +2174,9 @@ footer { background:transparent !important; }
         };
         await loadLibraryFromServer({ loadSchedules: false });
         const novels = (state.novels || []).filter(n => d.novelId === "*" || String(n.id) === String(d.novelId));
-        const chapters = (state.chapters || []).filter(c => d.novelId === "*" || String(c.novelId) === String(d.novelId));
-        const getFullChapter = async chapter => {
-          const response = await readerApi("/chapters/" + encodeURIComponent(chapter.id) + "/content");
-          if (!response?.chapter) throw new Error("Konten bab " + (chapter.title || chapter.id) + " tidak berhasil dimuat.");
-          return response.chapter;
-        };
+        const chapterResponse = await libraryApi("/admin/chapters/content" + (d.novelId === "*" ? "" : "?novel_id=" + encodeURIComponent(d.novelId)));
+        const chapters = Array.isArray(chapterResponse.chapters) ? chapterResponse.chapters : [];
+        const getFullChapter = async chapter => chapter;
         if (d.action === "search") {
           const matches = [];
           for (const novel of novels) {
@@ -2187,13 +2184,7 @@ footer { background:transparent !important; }
               matches.push({ key: "novel:" + novel.id, novelTitle: novel.title, chapterTitle: novel.title, location: "Judul novel", snippet: novel.title, replaceable: false });
             }
           }
-          for (let offset = 0; offset < chapters.length; offset += 8) {
-            const batch = chapters.slice(offset, offset + 8);
-            const loaded = await Promise.all(batch.map(async meta => {
-              try { return await getFullChapter(meta); }
-              catch (error) { console.warn("Find & Replace gagal memuat bab:", meta.id, error); return null; }
-            }));
-            for (const c of loaded.filter(Boolean)) {
+          for (const c of chapters) {
               const novel = novels.find(n => String(n.id) === String(c.novelId)) || (state.novels || []).find(n => String(n.id) === String(c.novelId));
               if (positions(c.title || "", query).length) {
                 matches.push({ key: c.id + ":title", chapterId: c.id, novelTitle: novel?.title || "Novel", chapterTitle: c.title, location: "Judul bab", snippet: c.title });
@@ -2207,7 +2198,6 @@ footer { background:transparent !important; }
                 if (count) matches.push({ key: c.id + ":" + index, chapterId: c.id, novelTitle: novel?.title || "Novel", chapterTitle: c.title, location: "Isi bab · " + count + " kecocokan", snippet: textContent.slice(0, 220) });
               });
             }
-          }
           const matchedChapterIds = new Set(matches.filter(m => m.chapterId).map(m => String(m.chapterId)));
           done({ matches, total: matches.reduce((sum, item) => sum + (item.location.startsWith("Isi") ? Number(item.location.match(/\d+/)?.[0] || 1) : 1), 0), chapters: matchedChapterIds.size });
           return;
@@ -2215,9 +2205,8 @@ footer { background:transparent !important; }
         if (d.action === "replace") {
           const selected = d.keys === "*" ? null : new Set(d.keys || []);
           let changed = 0, total = 0;
-          for (const meta of chapters) {
-            const titleKey = meta.id + ":title";
-            const c = await getFullChapter(meta);
+          for (const c of chapters) {
+            const titleKey = c.id + ":title";
             let title = c.title || "", paragraphs = (c.paragraphs || []).map(p => ({ ...p })), touched = false;
             if ((!selected || selected.has(titleKey)) && positions(title, query).length) {
               const result = replaceText(title, query, String(d.replacement ?? ""));
