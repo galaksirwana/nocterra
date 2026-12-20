@@ -2217,8 +2217,6 @@ footer { background:transparent !important; }
           let changed = 0, total = 0;
           for (const meta of chapters) {
             const titleKey = meta.id + ":title";
-            const paragraphKeys = (meta.paragraphs || []).map((_, index) => meta.id + ":" + index);
-            if (selected && !selected.has(titleKey) && !paragraphKeys.some(key => selected.has(key))) continue;
             const c = await getFullChapter(meta);
             let title = c.title || "", paragraphs = (c.paragraphs || []).map(p => ({ ...p })), touched = false;
             if ((!selected || selected.has(titleKey)) && positions(title, query).length) {
