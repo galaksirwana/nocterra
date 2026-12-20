@@ -2303,6 +2303,56 @@ footer { background:transparent !important; }
       saveState();
     }
 
+    function base64UrlToUint8Array(value) {
+      const padding = "=".repeat((4 - value.length % 4) % 4);
+      const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/");
+      const raw = atob(base64);
+      return Uint8Array.from(raw, char => char.charCodeAt(0));
+    }
+
+    async function enablePushNotifications() {
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+        showToast("Browser ini belum mendukung push notification.");
+        return;
+      }
+      try {
+        const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+        const permission = await Notification.requestPermission();
+        if (permission !== "granted") {
+          showToast("Izin notifikasi belum diberikan.");
+          return;
+        }
+        const authToken = currentAuthSession?.access_token || NOCTERRA_SUPABASE_KEY;
+        const configResponse = await fetch(`${NOCTERRA_SUPABASE_URL}/functions/v1/nocterra-push`, {
+          headers: { apikey: NOCTERRA_SUPABASE_KEY, Authorization: `Bearer ${authToken}` }
+        });
+        const config = await configResponse.json().catch(() => ({}));
+        if (!configResponse.ok || !config.publicKey) throw new Error(config.error || "Kunci push belum tersedia.");
+        let subscription = await registration.pushManager.getSubscription();
+        if (!subscription) {
+          subscription = await registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: base64UrlToUint8Array(config.publicKey)
+          });
+        }
+        const saveResponse = await fetch(`${NOCTERRA_SUPABASE_URL}/functions/v1/nocterra-push`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: NOCTERRA_SUPABASE_KEY,
+            Authorization: `Bearer ${authToken}`
+          },
+          body: JSON.stringify({ action: "subscribe", subscription: subscription.toJSON() })
+        });
+        const saved = await saveResponse.json().catch(() => ({}));
+        if (!saveResponse.ok || !saved.success) throw new Error(saved.error || "Gagal menyimpan izin notifikasi.");
+        showToast("Notifikasi NOCTERRA berhasil diaktifkan di perangkat ini.");
+      } catch (error) {
+        console.error("NOCTERRA push setup:", error);
+        showToast(error.message || "Gagal mengaktifkan notifikasi.");
+      }
+    }
+
     function persistNotificationRead(notificationId) {
       if (!currentAuthSession?.access_token || !notificationId) return;
       readerApi(`/notifications/${encodeURIComponent(notificationId)}/read`, { method: "POST" })
@@ -3355,6 +3405,7 @@ footer { background:transparent !important; }
           <div class="flex items-center justify-between pb-2 border-b border-sub">
             <span class="text-xs font-semibold tracking-wide uppercase text-sec">Nexus Dispatches</span>
             <div class="flex items-center gap-2">
+              <button data-action="enable-push" class="text-[11px] text-acc font-semibold">Aktifkan Notifikasi HP</button>
               <button data-action="mark-all-notifs-read" class="text-[11px] text-acc font-medium">Mark All as Read</button>
               <button data-action="close-overlays" class="text-xs text-mut px-1.5 py-0.5 rounded border border-sub">✕</button>
             </div>
@@ -7302,6 +7353,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             }
             return;
           }
+          case "enable-push":
+            await enablePushNotifications();
+            return;
           case "toggle-notifications":
             ui.showNotifikasi = !ui.showNotifikasi;
             render();
