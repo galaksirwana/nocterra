@@ -2144,6 +2144,21 @@ footer { background:transparent !important; }
       return result;
     }
 
+
+    document.addEventListener("nocterra-global-find", async event => {
+      const d=event.detail||{}, done=d.resolve||(()=>{});
+      try {
+        if(!state.isAdminUnlocked||!currentAuthSession?.access_token)throw new Error("Hanya admin yang sudah masuk.");
+        if(d.action==="init"){done({novels:state.novels||[]});return;}
+        const mode=d.mode||"insensitive", eq=(a,b)=>mode==="insensitive"?a.toLocaleLowerCase()===b.toLocaleLowerCase():a===b;
+        const positions=(text,q)=>{const a=mode==="insensitive"?String(text).toLocaleLowerCase():String(text),b=mode==="insensitive"?String(q).toLocaleLowerCase():String(q),out=[];let i=0;while((i=a.indexOf(b,i))!==-1){out.push(i);i+=Math.max(1,b.length);}return out;};
+        const replaceText=(text,q,r,only=null)=>{const ps=positions(text,q);if(!ps.length)return {text,count:0};let out="",last=0,count=0;ps.forEach((p,i)=>{if(only!==null&&i!==only)return;out+=text.slice(last,p)+r;last=p+q.length;count++;});return {text:out+text.slice(last),count};};
+        const chapters=(state.chapters||[]).filter(c=>d.action!=="search"||d.novelId==="*"||String(c.novelId)===String(d.novelId));
+        if(d.action==="search"){const matches=[];for(const c of chapters){const novel=(state.novels||[]).find(n=>String(n.id)===String(c.novelId));if(positions(c.title||"",d.query).length)matches.push({key:c.id+":title",chapterId:c.id,novelTitle:novel?.title||"Novel",chapterTitle:c.title,location:"Judul bab",snippet:c.title});(c.paragraphs||[]).forEach((p,i)=>{const doc=new DOMParser().parseFromString(String(p.html??p.text??""),"text/html"),txt=doc.body.textContent||"",n=positions(txt,d.query).length;if(n)matches.push({key:c.id+":"+i,chapterId:c.id,novelTitle:novel?.title||"Novel",chapterTitle:c.title,location:"Isi bab · "+n+" kecocokan",snippet:txt.slice(0,220)});});}done({matches,total:matches.reduce((n,m)=>n+(m.location.startsWith("Isi")?Number(m.location.match(/\d+/)?.[0]||1):1),0),chapters:new Set(matches.map(m=>m.chapterId)).size});return;}
+        if(d.action==="replace"){const selected=d.keys==="*"?null:new Set(d.keys||[]);let changed=0,total=0;for(const c of chapters){let title=c.title||"",paras=(c.paragraphs||[]).map(p=>({...p})),touched=false;const tk=c.id+":title";if((!selected||selected.has(tk))&&positions(title,d.query).length){const r=replaceText(title,d.query,String(d.replacement));title=r.text;total+=r.count;touched=true;}paras=paras.map((p,i)=>{if(selected&&!selected.has(c.id+":"+i))return p;const doc=new DOMParser().parseFromString(String(p.html??p.text??""),"text/html"),walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT),nodes=[];let node;while(node=walker.nextNode())nodes.push(node);let count=0;nodes.forEach(n=>{const r=replaceText(n.nodeValue||"",d.query,String(d.replacement));if(r.count){n.nodeValue=r.text;count+=r.count;}});if(count){total+=count;touched=true;return {...p,html:doc.body.innerHTML};}return p;});if(!touched)continue;const result=await libraryApi("/admin/chapters/"+encodeURIComponent(c.id),{method:"PATCH",body:JSON.stringify({novelId:c.novelId,number:c.number,title,category:c.category,paragraphs:paras,translatorNote:c.translatorNote||"",isDraft:!!c.isDraft,publishedAt:c.publishedAt??null,publishDate:c.publishDate||"Draf",appreciations:c.appreciations||0})});if(!result.chapter)throw new Error("Server tidak mengonfirmasi bab "+c.id);state.chapters=state.chapters.map(x=>x.id===c.id?result.chapter:x);changed++;}saveState();done({message:"Selesai: "+total+" teks diganti pada "+changed+" bab."});return;}
+      }catch(err){done({message:"Gagal: "+(err.message||"Kesalahan tidak diketahui")});}
+    });
+
     async function readerApi(path, options = {}) {
       const headers = { ...(options.body != null ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) };
       if (currentAuthSession?.access_token) headers.Authorization = `Bearer ${currentAuthSession.access_token}`;
