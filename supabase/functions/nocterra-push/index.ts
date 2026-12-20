@@ -36,13 +36,26 @@ async function getVapidConfig() {
   const validPrivateKey = (value: unknown) =>
     typeof value === "string" && /^[A-Za-z0-9_-]{43}$/.test(value);
   if (!Array.isArray(rows) || !rows[0]?.public_key || !validPrivateKey(rows[0]?.private_key)) {
-    const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
-    const privateJwk = await crypto.subtle.exportKey("jwk", pair.privateKey);
-    const publicRaw = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey));
-    if (!privateJwk.d) throw new Error("VAPID private key export failed");
-    const publicKey = b64url(publicRaw);
+    let privateKey: string | undefined;
+    let publicKey = rows?.[0]?.public_key as string | undefined;
+    const stored = rows?.[0]?.private_key as string | undefined;
+    if (stored?.includes("-----BEGIN PRIVATE KEY-----") && publicKey) {
+      const encoded = stored.replace(/-----[^-]+-----/g, "").replace(/\\s/g, "");
+      const binary = atob(encoded);
+      const der = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+      const imported = await crypto.subtle.importKey("pkcs8", der, { name: "ECDSA", namedCurve: "P-256" }, true, ["sign"]);
+      const jwk = await crypto.subtle.exportKey("jwk", imported);
+      privateKey = jwk.d;
+    } else {
+      const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+      const jwk = await crypto.subtle.exportKey("jwk", pair.privateKey);
+      const publicRaw = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey));
+      privateKey = jwk.d;
+      publicKey = b64url(publicRaw);
+    }
+    if (!privateKey || !publicKey) throw new Error("VAPID key conversion failed");
     await rpc("nocterra_save_webpush_config", {
-      p_private_key: privateJwk.d,
+      p_private_key: privateKey,
       p_public_key: publicKey,
     });
     rows = await rpc("nocterra_get_webpush_config");
