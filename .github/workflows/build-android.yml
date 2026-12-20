@@ -35,6 +35,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$HOME/.bubblewrap"
+          # Bubblewrap expects a legacy bin/ or tools/ directory at the SDK root.
+          mkdir -p "$ANDROID_HOME/bin"
+          test -d "$ANDROID_HOME/platform-tools"
+          test -d "$ANDROID_HOME/platforms"
+          test -d "$ANDROID_HOME/build-tools"
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME_17_X64" "$ANDROID_HOME" > "$HOME/.bubblewrap/config.json"
           cat "$HOME/.bubblewrap/config.json"
 
