@@ -3413,7 +3413,10 @@ footer { background:transparent !important; }
     try {
       const savedTheme = localStorage.getItem("nocterra_appearance");
       const isAndroidApp = /Android/i.test(navigator.userAgent) && (window.matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://"));
-      const shouldUseAndroidTheme = isAndroidApp && (!savedTheme || savedTheme === "clarity");
+      // Give Android's first launch the Eclipse palette only when no preference
+      // exists. Once the visitor explicitly chooses any theme (including Clarity),
+      // that saved choice always wins on refresh and subsequent app launches.
+      const shouldUseAndroidTheme = isAndroidApp && !savedTheme;
       const initialTheme = shouldUseAndroidTheme ? "eclipse-aureate" : "clarity";
       document.documentElement.dataset.noctTheme = shouldUseAndroidTheme ? "eclipse-aureate" : (NOCTERRA_THEMES.some(theme => theme.id === savedTheme) ? savedTheme : initialTheme);
       if (shouldUseAndroidTheme || !NOCTERRA_THEMES.some(theme => theme.id === savedTheme)) localStorage.setItem("nocterra_appearance", document.documentElement.dataset.noctTheme);
