@@ -7909,14 +7909,15 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               return;
             }
             const previewNovelId = actionEl.getAttribute("data-novel-id") || state.editorSelectedNovelId;
-            const previewNovel = state.novels.find(item => String(item.id) === String(previewNovelId));
-            if (!previewNovel) { showToast("Novel yang akan dipratinjau tidak ditemukan."); return; }
             try {
               if (!window.NocterraAdminPreview) throw new Error("Modul preview belum termuat. Coba refresh halaman.");
+              const previewLibrary = await libraryApi("/library");
+              const previewNovel = (Array.isArray(previewLibrary.novels) ? previewLibrary.novels : []).find(item => String(item.id) === String(previewNovelId));
+              if (!previewNovel) throw new Error("Novel yang akan dipratinjau tidak ditemukan.");
               window.NocterraAdminPreview.open({
                 isAdmin: currentServerIsAdmin,
                 novel: previewNovel,
-                chapters: state.chapters.filter(item => String(item.novelId) === String(previewNovelId)),
+                chapters: (Array.isArray(previewLibrary.chapters) ? previewLibrary.chapters : []).filter(item => String(item.novelId) === String(previewNovelId)),
                 loadChapter: async chapterId => {
                   const result = await readerApi("/chapters/" + encodeURIComponent(chapterId) + "/content");
                   if (!result.chapter) throw new Error("Naskah chapter tidak ditemukan.");
