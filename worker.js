@@ -596,6 +596,27 @@ async function createPublicNotification(env, { type, title, body, novelId = null
   catch (error) { /* Publishing must not fail because notification delivery failed. */ }
 }
 
+async function createAdminActivityNotification(env, { type, title, body, url = "/" }) {
+  try {
+    const admins = await readRows(env, "admin_users", "select=user_id");
+    const now = new Date().toISOString();
+    await Promise.all(admins.map(admin => admin.user_id).filter(Boolean).map(recipientUserId =>
+      writeRow(env, "reader_notifications", "POST", {
+        id: "rn_" + crypto.randomUUID(),
+        type,
+        title: String(title || "Aktivitas NOCTERRA").slice(0, 120),
+        body: String(body || "").slice(0, 240),
+        recipient_user_id: recipientUserId,
+        created_at: now,
+        timestamp_label: "Baru saja",
+        activity_url: String(url || "/").slice(0, 500)
+      })
+    ));
+  } catch (error) {
+    console.warn("NOCTERRA admin activity notification failed:", error);
+  }
+}
+
 function withCors(response, headers) {
   const merged = new Headers(response.headers);
   for (const [k, v] of Object.entries(headers)) {
@@ -856,6 +877,12 @@ export default {
           subject,
           message
         });
+        await createAdminActivityNotification(env, {
+          type: "complaint",
+          title: "Pesan baru masuk",
+          body: `${name || "Pembaca NOCTERRA"} mengirim pesan: ${subject}`,
+          url: "/?admin=complaints"
+        });
         return json({ success: true, complaintId: rows[0]?.id ?? null }, 201, headers);
       } catch (error) {
         return json({ error: "Pengaduan gagal disimpan." }, 502, headers);
@@ -995,6 +1022,12 @@ export default {
         }
 
         const rows = resultText ? JSON.parse(resultText) : [];
+        await createAdminActivityNotification(env, {
+          type: "member",
+          title: "Wanderer baru bergabung",
+          body: `${penName} baru saja mendaftarkan akun NOCTERRA.`,
+          url: "/?admin=members"
+        });
         return json({ success: true, member: rows[0] || null }, 201, headers);
       } catch (error) {
         return json({ error: "Pembuatan profil gagal.", detail: String(error.message || "") }, 502, headers);
@@ -2343,8 +2376,15 @@ export default {
           if (res.status === 409) return json({ error: "Apresiasi sudah pernah diberikan." }, 409, headers);
           throw new Error(`appreciation_${res.status}: ${raw.slice(0, 300)}`);
         }
-        const countRows = await readRows(env, "chapters", `id=eq.${encodeURIComponent(chapterId)}&select=appreciations&limit=1`);
-        return json({ success: true, appreciations: Number(countRows[0]?.appreciations || 0) }, 201, headers);
+        const countRows = await readRows(env, "chapters", `id=eq.${encodeURIComponent(chapterId)}&select=appreciations,number,title,novel_id&limit=1`);
+        const chapter = countRows[0] || {};
+        await createAdminActivityNotification(env, {
+          type: "appreciation",
+          title: "Apresiasi baru diterima",
+          body: `${auth.member.pen_name || "Seorang Wanderer"} memberi apresiasi pada ${chapter.title || "sebuah chapter"}.`,
+          url: chapter.novel_id ? `/?novel=${encodeURIComponent(chapter.novel_id)}` : "/?admin=activity"
+        });
+        return json({ success: true, appreciations: Number(chapter.appreciations || 0) }, 201, headers);
       } catch (error) {
         return json({ error: "Gagal menyimpan apresiasi.", detail: String(error.message || "") }, 502, headers);
       }
