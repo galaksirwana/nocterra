@@ -2353,6 +2353,33 @@ footer { background:transparent !important; }
       }
     }
 
+    async function disablePushNotifications() {
+      try {
+        const registration = await navigator.serviceWorker.getRegistration("/");
+        const subscription = await registration?.pushManager.getSubscription();
+        if (!subscription) {
+          showToast("Notifikasi perangkat ini memang belum aktif.");
+          return;
+        }
+        const authToken = currentAuthSession?.access_token || NOCTERRA_SUPABASE_KEY;
+        const result = await fetch(`${NOCTERRA_SUPABASE_URL}/functions/v1/nocterra-push`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: NOCTERRA_SUPABASE_KEY,
+            Authorization: `Bearer ${authToken}`
+          },
+          body: JSON.stringify({ action: "unsubscribe", subscription: subscription.toJSON() })
+        });
+        if (!result.ok) throw new Error("Gagal menghapus langganan notifikasi.");
+        await subscription.unsubscribe();
+        showToast("Notifikasi NOCTERRA dimatikan di perangkat ini.");
+      } catch (error) {
+        console.error("NOCTERRA push disable:", error);
+        showToast(error.message || "Gagal mematikan notifikasi.");
+      }
+    }
+
     function persistNotificationRead(notificationId) {
       if (!currentAuthSession?.access_token || !notificationId) return;
       readerApi(`/notifications/${encodeURIComponent(notificationId)}/read`, { method: "POST" })
@@ -3406,6 +3433,7 @@ footer { background:transparent !important; }
             <span class="text-xs font-semibold tracking-wide uppercase text-sec">Nexus Dispatches</span>
             <div class="flex items-center gap-2">
               <button data-action="enable-push" class="text-[11px] text-acc font-semibold">Aktifkan Notifikasi HP</button>
+              <button data-action="disable-push" class="text-[11px] text-mut font-medium">Matikan</button>
               <button data-action="mark-all-notifs-read" class="text-[11px] text-acc font-medium">Mark All as Read</button>
               <button data-action="close-overlays" class="text-xs text-mut px-1.5 py-0.5 rounded border border-sub">✕</button>
             </div>
@@ -4665,7 +4693,7 @@ footer { background:transparent !important; }
           </div>
           <article class="p-5 sm:p-7 rounded-2xl surface space-y-5 text-sm text-sec leading-7 font-reading-serif">
             <header class="pb-4 border-b border-sub space-y-2"><h2 class="font-literary text-2xl font-bold text-pri">Your Data, Your Reading Realm</h2><p>Dokumen ini menjelaskan bagaimana NOCTERRA menangani informasi ketika Anda mengakses situs, menggunakan akun, membaca karya, atau berpartisipasi dalam komunitas.</p><p class="text-xs text-mut font-ui">Last updated: 5 December 2026</p></header>
-            <section class="space-y-2"><h3 class="font-literary text-lg font-bold text-pri">1. Data yang Kami Proses</h3><p>Bergantung pada fitur yang digunakan, NOCTERRA dapat memproses:</p><ul class="list-disc pl-5 space-y-1"><li><strong>Data autentikasi:</strong> nama, alamat email, dan foto profil dari Google apabila tersedia dalam proses login.</li><li><strong>Data akun dan profil:</strong> pen name, avatar atau emblem, informasi profil, serta preferensi yang Anda atur.</li><li><strong>Aktivitas membaca:</strong> bookmark, progres atau riwayat membaca, dan informasi interaksi akun.</li><li><strong>Aktivitas komunitas:</strong> komentar, balasan, apresiasi, notifikasi, serta aktivitas pendukung Resonance, Hierarchy, Marks, dan ranking.</li><li><strong>Pesan kepada pengelola:</strong> nama, email, subjek, dan isi pesan yang Anda kirim melalui Service Desk atau formulir pengaduan.</li><li><strong>Data teknis:</strong> informasi permintaan, perangkat atau browser, alamat jaringan, dan log keamanan yang mungkin diproses penyedia infrastruktur.</li></ul><p>Jangan mengirimkan kata sandi, data pembayaran, nomor identitas, atau informasi sensitif yang tidak diperlukan melalui profil, komentar, maupun pesan umum.</p></section>
+            <section class="space-y-2"><h3 class="font-literary text-lg font-bold text-pri">1. Data yang Kami Proses</h3><p>Bergantung pada fitur yang digunakan, NOCTERRA dapat memproses:</p><ul class="list-disc pl-5 space-y-1"><li><strong>Data autentikasi:</strong> nama, alamat email, dan foto profil dari Google apabila tersedia dalam proses login.</li><li><strong>Data akun dan profil:</strong> pen name, avatar atau emblem, informasi profil, serta preferensi yang Anda atur.</li><li><strong>Aktivitas membaca:</strong> bookmark, progres atau riwayat membaca, dan informasi interaksi akun.</li><li><strong>Aktivitas komunitas:</strong> komentar, balasan, apresiasi, notifikasi, serta aktivitas pendukung Resonance, Hierarchy, Marks, dan ranking.</li><li><strong>Pesan kepada pengelola:</strong> nama, email, subjek, dan isi pesan yang Anda kirim melalui Service Desk atau formulir pengaduan.</li><li><strong>Data teknis:</strong> informasi permintaan, perangkat atau browser, alamat jaringan, dan log keamanan yang mungkin diproses penyedia infrastruktur.</li><li><strong>Data push notification:</strong> endpoint langganan dan kunci teknis dari browser/perangkat apabila Anda mengaktifkan notifikasi. Data ini digunakan untuk mengirim pemberitahuan NOCTERRA dan dapat dihapus dengan mematikan notifikasi pada panel aplikasi atau pengaturan perangkat.</li></ul><p>Jangan mengirimkan kata sandi, data pembayaran, nomor identitas, atau informasi sensitif yang tidak diperlukan melalui profil, komentar, maupun pesan umum.</p></section>
             <section class="space-y-2"><h3 class="font-literary text-lg font-bold text-pri">2. Tujuan Penggunaan</h3><p>Informasi digunakan untuk menyediakan login dan sesi akun, menampilkan profil, menyimpan preferensi serta aktivitas membaca, menjalankan fitur komunitas dan ranking, mengirim notifikasi layanan, menanggapi pertanyaan atau laporan, mencegah spam dan penyalahgunaan, menjaga keamanan, serta memperbaiki keandalan NOCTERRA.</p></section>
             <section class="space-y-2"><h3 class="font-literary text-lg font-bold text-pri">3. Penyimpanan Lokal dan Sesi</h3><p>Situs menggunakan penyimpanan browser seperti local storage untuk menyimpan sebagian status aplikasi, preferensi tampilan, dan informasi antarmuka. Informasi autentikasi dan sesi dikelola melalui mekanisme login yang digunakan NOCTERRA. Menghapus data browser dapat menghapus preferensi atau status lokal dan membuat Anda perlu masuk kembali; tindakan itu tidak otomatis menghapus data yang telah tersimpan di server.</p></section>
             <section class="space-y-2"><h3 class="font-literary text-lg font-bold text-pri">4. Penyedia Infrastruktur dan Pihak Ketiga</h3><p>NOCTERRA menggunakan Google untuk autentikasi, Supabase untuk layanan database dan autentikasi, serta Cloudflare untuk hosting, jaringan, dan pemrosesan API/infrastruktur. Penyedia tersebut dapat memproses data yang diperlukan sesuai perannya, pengaturan layanan, dan kebijakan privasi masing-masing.</p><p>Jika Anda membuka tautan eksternal, termasuk halaman dukungan Saweria, Anda berinteraksi dengan layanan pihak ketiga yang memiliki ketentuan dan kebijakan privasi sendiri. NOCTERRA tidak mengendalikan praktik privasi situs eksternal tersebut.</p></section>
@@ -7355,6 +7383,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           }
           case "enable-push":
             await enablePushNotifications();
+            return;
+          case "disable-push":
+            await disablePushNotifications();
             return;
           case "toggle-notifications":
             ui.showNotifikasi = !ui.showNotifikasi;
