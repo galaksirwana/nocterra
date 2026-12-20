@@ -1389,6 +1389,25 @@ footer { background:transparent !important; }
 :root[data-noct-theme="umbral-veil"] #reader-story-article .hl-biru,:root[data-noct-theme="umbral-veil"] #chapter-rte-canvas .hl-biru{background:#214B70!important;color:#D8EEFF!important}
 :root[data-noct-theme="umbral-veil"] :is(button,[role="button"],select,input):focus-visible{outline:2px solid #D0B8FF!important;outline-offset:2px}
 </style>
+
+<style id="nocterra-new-theme-contrast-coverage">
+:root[data-noct-theme="astral-archive"] :is(.bg-white,[class~="bg-slate-50"],[class~="bg-gray-50"],[class~="bg-neutral-50"]){background-color:#F8FCFD!important;color:#17313A!important}
+:root[data-noct-theme="astral-archive"] :is([class~="text-black"],[class~="text-gray-900"],[class~="text-slate-900"],[class~="text-neutral-900"]){color:#17313A!important}
+:root[data-noct-theme="astral-archive"] :is([class~="text-gray-700"],[class~="text-slate-700"],[class~="text-neutral-700"],[class~="text-gray-600"],[class~="text-slate-600"]){color:#36545E!important}
+:root[data-noct-theme="astral-archive"] :is([class~="border-gray-200"],[class~="border-slate-200"],[class~="border-gray-300"],[class~="border-slate-300"]){border-color:#B6D0D8!important}
+:root[data-noct-theme="astral-archive"] #reader-story-article :is(.footnote-ref,sup a){color:#075F70!important}
+:root[data-noct-theme="astral-archive"] #reader-story-article :is(blockquote,pre){border-color:#8DB6BF!important}
+:root[data-noct-theme="astral-archive"] #reader-story-article :is(hr){border-color:#B6D0D8!important}
+:root[data-noct-theme="astral-archive"] :is(button,[role="button"],select,input,textarea):focus-visible{outline:2px solid #246D78!important;outline-offset:2px}
+:root[data-noct-theme="umbral-veil"] :is(.bg-white,[class~="bg-slate-50"],[class~="bg-gray-50"],[class~="bg-neutral-50"],[class~="bg-gray-100"],[class~="bg-slate-100"]){background-color:#1B1A2B!important;color:#EEEAF8!important}
+:root[data-noct-theme="umbral-veil"] :is([class~="text-black"],[class~="text-gray-900"],[class~="text-slate-900"],[class~="text-neutral-900"],[class~="text-gray-800"],[class~="text-slate-800"]){color:#EEEAF8!important}
+:root[data-noct-theme="umbral-veil"] :is([class~="text-gray-700"],[class~="text-slate-700"],[class~="text-neutral-700"],[class~="text-gray-600"],[class~="text-slate-600"],[class~="text-neutral-600"]){color:#D0C9E4!important}
+:root[data-noct-theme="umbral-veil"] :is([class~="border-gray-200"],[class~="border-slate-200"],[class~="border-gray-300"],[class~="border-slate-300"]){border-color:#45405D!important}
+:root[data-noct-theme="umbral-veil"] #reader-story-article :is(.footnote-ref,sup a){color:#C4CFFF!important}
+:root[data-noct-theme="umbral-veil"] #reader-story-article :is(blockquote,pre){border-color:#766A99!important}
+:root[data-noct-theme="umbral-veil"] #reader-story-article :is(hr){border-color:#45405D!important}
+:root[data-noct-theme="umbral-veil"] :is(button,[role="button"],select,input,textarea):focus-visible{outline:2px solid #D0B8FF!important;outline-offset:2px}
+</style>
 </head>
 <body>
   <div id="app" class="app-shell w-full relative flex flex-col"></div>
@@ -3274,7 +3293,7 @@ footer { background:transparent !important; }
     }
 
     function renderThemePicker() {
-      const activeTheme = document.documentElement.dataset.noctTheme || "frost";
+      const activeTheme = document.documentElement.dataset.noctTheme || "clarity";
       return `
         <section class="noct-theme-picker absolute right-3 top-[calc(100%+8px)] z-[1200] w-[min(290px,calc(100vw-24px))] rounded-2xl border border-sub bg-sur p-3 shadow-2xl" aria-label="Pilih tema">
           <div class="flex items-center justify-between gap-2 px-1 pb-2.5">
