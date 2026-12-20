@@ -561,7 +561,23 @@ async function writeRow(env, table, method, row, id) {
   });
   const raw = await response.text();
   if (!response.ok) throw new Error(`${table}_${response.status}: ${raw.slice(0, 400)}`);
-  return raw ? JSON.parse(raw) : [];
+  const result = raw ? JSON.parse(raw) : [];
+  if (table === "reader_notifications" && method === "POST" && env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      await fetch(`${env.SUPABASE_URL}/functions/v1/nocterra-push`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`
+        },
+        body: JSON.stringify({ action: "send", notification: Array.isArray(result) ? (result[0] || row) : row })
+      });
+    } catch (pushError) {
+      console.warn("NOCTERRA web push dispatch failed:", pushError);
+    }
+  }
+  return result;
 }
 
 async function createPublicNotification(env, { type, title, body, novelId = null, chapterId = null }) {
