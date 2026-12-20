@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "NOCTERRA",
+  "short_name": "NOCTERRA",
+  "description": "NOCTERRA — ruang membaca dan menjelajahi realm.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0e16",
+  "theme_color": "#0c0e16",
+  "icons": [
+    {
+      "src": "/icons/nocterra.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
