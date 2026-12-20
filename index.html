@@ -2197,7 +2197,7 @@ footer { background:transparent !important; }
                 const count = positions(textContent, query).length;
                 if (count) matches.push({ key: c.id + ":" + index, chapterId: c.id, novelTitle: novel?.title || "Novel", chapterTitle: c.title, location: "Isi bab · " + count + " kecocokan", snippet: textContent.slice(0, 220) });
               });
-            }
+          }
           const matchedChapterIds = new Set(matches.filter(m => m.chapterId).map(m => String(m.chapterId)));
           done({ matches, total: matches.reduce((sum, item) => sum + (item.location.startsWith("Isi") ? Number(item.location.match(/\d+/)?.[0] || 1) : 1), 0), chapters: matchedChapterIds.size });
           return;
