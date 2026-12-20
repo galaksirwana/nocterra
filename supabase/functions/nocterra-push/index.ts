@@ -18,12 +18,6 @@ function b64url(bytes: Uint8Array) {
   for (const byte of bytes) binary += String.fromCharCode(byte);
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
-function pem(bytes: Uint8Array) {
-  let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  const encoded = btoa(binary).match(/.{1,64}/g)?.join("\n") ?? "";
-  return `-----BEGIN PRIVATE KEY-----\n${encoded}\n-----END PRIVATE KEY-----`;
-}
 async function rpc(name: string, args: Record<string, unknown> = {}) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
     method: "POST",
@@ -39,18 +33,21 @@ async function rpc(name: string, args: Record<string, unknown> = {}) {
 }
 async function getVapidConfig() {
   let rows = await rpc("nocterra_get_webpush_config");
-  if (!Array.isArray(rows) || !rows[0]?.public_key || !rows[0]?.private_key) {
+  const validPrivateKey = (value: unknown) =>
+    typeof value === "string" && /^[A-Za-z0-9_-]{43}$/.test(value);
+  if (!Array.isArray(rows) || !rows[0]?.public_key || !validPrivateKey(rows[0]?.private_key)) {
     const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
-    const privateDer = new Uint8Array(await crypto.subtle.exportKey("pkcs8", pair.privateKey));
+    const privateJwk = await crypto.subtle.exportKey("jwk", pair.privateKey);
     const publicRaw = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey));
+    if (!privateJwk.d) throw new Error("VAPID private key export failed");
     const publicKey = b64url(publicRaw);
     await rpc("nocterra_save_webpush_config", {
-      p_private_key: pem(privateDer),
+      p_private_key: privateJwk.d,
       p_public_key: publicKey,
     });
     rows = await rpc("nocterra_get_webpush_config");
   }
-  if (!Array.isArray(rows) || !rows[0]?.public_key || !rows[0]?.private_key) {
+  if (!Array.isArray(rows) || !rows[0]?.public_key || !validPrivateKey(rows[0]?.private_key)) {
     throw new Error("VAPID key initialization failed");
   }
   return { publicKey: rows[0].public_key, privateKey: rows[0].private_key };
