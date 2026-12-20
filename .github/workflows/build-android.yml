@@ -1,0 +1,94 @@
+name: Build NOCTERRA Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Prepare signing key
+        id: signing
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.NOCTERRA_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD_SECRET: ${{ secrets.NOCTERRA_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD_SECRET: ${{ secrets.NOCTERRA_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$KEYSTORE_BASE64" && -n "$KEYSTORE_PASSWORD_SECRET" && -n "$KEY_PASSWORD_SECRET" ]]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > android.keystore
+            STORE_PASS="$KEYSTORE_PASSWORD_SECRET"
+            KEY_PASS="$KEY_PASSWORD_SECRET"
+            echo "mode=persistent" >> "$GITHUB_OUTPUT"
+          else
+            STORE_PASS="$(openssl rand -hex 24)"
+            KEY_PASS="$STORE_PASS"
+            keytool -genkeypair -v \
+              -keystore android.keystore \
+              -alias nocterra \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
+              -dname "CN=NOCTERRA, OU=Android, O=NOCTERRA, L=Palembang, ST=South Sumatra, C=ID"
+            echo "mode=first-run" >> "$GITHUB_OUTPUT"
+            mkdir -p signing-backup
+            cp android.keystore signing-backup/android.keystore
+            printf 'NOCTERRA_KEYSTORE_PASSWORD=%s\nNOCTERRA_KEY_PASSWORD=%s\n' "$STORE_PASS" "$KEY_PASS" > signing-backup/passwords.txt
+            base64 -w 0 android.keystore > signing-backup/NOCTERRA_KEYSTORE_BASE64.txt
+          fi
+          echo "BUBBLEWRAP_KEYSTORE_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
+          echo "BUBBLEWRAP_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
+
+      - name: Generate Android project
+        run: |
+          npx --yes @bubblewrap/cli update --skipVersionUpgrade --manifest=./twa-manifest.json
+
+      - name: Build signed APK and App Bundle
+        run: |
+          npx --yes @bubblewrap/cli build --manifest=./twa-manifest.json --signingKeyPath=./android.keystore --signingKeyAlias=nocterra
+
+      - name: Create Digital Asset Links file
+        shell: bash
+        run: |
+          set -euo pipefail
+          FINGERPRINT="$(keytool -list -v -keystore android.keystore -alias nocterra -storepass "$BUBBLEWRAP_KEYSTORE_PASSWORD" | awk -F': ' '/SHA256:/{print $2; exit}')"
+          mkdir -p asset-links
+          printf '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"id.nocterra.app","sha256_cert_fingerprints":["%s"]}}]\n' "$FINGERPRINT" > asset-links/assetlinks.json
+          echo "SHA-256 fingerprint: $FINGERPRINT"
+
+      - name: Upload APK and Digital Asset Links
+        uses: actions/upload-artifact@v4
+        with:
+          name: nocterra-android-build
+          path: |
+            app-release-signed.apk
+            app-release-bundle.aab
+            asset-links/assetlinks.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload first-run signing backup
+        if: steps.signing.outputs.mode == 'first-run'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nocterra-signing-backup-KEEP-PRIVATE
+          path: signing-backup/
+          if-no-files-found: error
+          retention-days: 30
