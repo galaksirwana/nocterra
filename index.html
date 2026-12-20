@@ -4429,13 +4429,14 @@ footer { background:transparent !important; }
             </div>
           </section>
 
-          <section class="rounded-xl border border-str surface p-3.5 sm:p-4 space-y-2.5" aria-label="Pengumuman aplikasi NOCTERRA">
-            <div class="flex items-center gap-2"><span class="text-acc text-sm" aria-hidden="true">✦</span><span class="text-[9px] font-extrabold tracking-[.18em] text-acc">NOCTERRA UPDATE</span><span class="ml-auto text-[9px] text-mut">PENGUMUMAN</span></div>
-            <h2 class="font-literary text-base font-bold">NOCTERRA kini hadir sebagai aplikasi!</h2>
+          <aside id="nocterra-app-announcement" role="dialog" aria-modal="false" aria-labelledby="nocterra-announcement-title" class="fixed z-[90] left-3 right-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] sm:left-auto sm:right-5 sm:bottom-5 sm:w-[min(390px,calc(100vw-2rem))] rounded-2xl border border-str surface p-4 shadow-2xl space-y-2.5" style="background:var(--bg-surface);box-shadow:0 18px 60px rgba(0,0,0,.48)">
+            <div class="flex items-center gap-2"><span class="text-acc text-sm" aria-hidden="true">✦</span><span class="text-[9px] font-extrabold tracking-[.18em] text-acc">NOCTERRA UPDATE</span><button type="button" aria-label="Tutup pengumuman" onclick="localStorage.setItem('nocterraAppAnnouncementDismissed','1');document.getElementById('nocterra-app-announcement')?.remove()" class="ml-auto w-8 h-8 grid place-items-center rounded-full border border-sub text-sec text-lg leading-none">×</button></div>
+            <h2 id="nocterra-announcement-title" class="font-literary text-lg font-bold">NOCTERRA kini hadir sebagai aplikasi!</h2>
             <p class="text-[11px] text-sec leading-relaxed">Nikmati akses lebih praktis langsung dari layar utama HP. Pengguna Android dapat memasang aplikasi resmi, sementara pengguna iPhone bisa menambahkan NOCTERRA ke Layar Utama melalui Safari.</p>
-            <p class="text-[11px] text-sec leading-relaxed">Jangan lewatkan kabar terbaru: buka ikon lonceng lalu pilih <strong>Aktifkan Notifikasi HP</strong>. Di iPhone, gunakan iOS/iPadOS 16.4+ dan tambahkan NOCTERRA ke Layar Utama terlebih dahulu.</p>
+            <p class="text-[11px] text-sec leading-relaxed">Aktifkan kabar terbaru melalui ikon lonceng. Di iPhone, gunakan iOS/iPadOS 16.4+ dan tambahkan NOCTERRA ke Layar Utama terlebih dahulu.</p>
             <a href="/download.html" class="inline-flex items-center gap-1.5 rounded-lg btn-accent px-3 py-2 text-[11px] font-bold">Unduh / Pasang NOCTERRA <span aria-hidden="true">→</span></a>
-          </section>
+          </aside>
+          <script>if(localStorage.getItem('nocterraAppAnnouncementDismissed')==='1'){document.getElementById('nocterra-app-announcement')?.remove()}</script>
 
           <section>
             <div class="flex items-center justify-between mb-2.5">
