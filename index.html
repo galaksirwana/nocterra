@@ -2,7 +2,7 @@
 <html lang="en" data-noct-theme="clarity">
 <head>
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0c0e16">
+<meta name="theme-color" content="#08090D">
 <style>
 :where(html) { font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
 :where(code,pre,kbd,samp) { font-family:'JetBrains Mono',ui-monospace,monospace; }
@@ -3396,9 +3396,10 @@ footer { background:transparent !important; }
     try {
       const savedTheme = localStorage.getItem("nocterra_appearance");
       const isAndroidApp = /Android/i.test(navigator.userAgent) && (window.matchMedia("(display-mode: standalone)").matches || document.referrer.startsWith("android-app://"));
-      const initialTheme = isAndroidApp ? "eclipse-aureate" : "clarity";
-      document.documentElement.dataset.noctTheme = NOCTERRA_THEMES.some(theme => theme.id === savedTheme) ? savedTheme : initialTheme;
-      if (!NOCTERRA_THEMES.some(theme => theme.id === savedTheme)) localStorage.setItem("nocterra_appearance", initialTheme);
+      const shouldUseAndroidTheme = isAndroidApp && (!savedTheme || savedTheme === "clarity");
+      const initialTheme = shouldUseAndroidTheme ? "eclipse-aureate" : "clarity";
+      document.documentElement.dataset.noctTheme = shouldUseAndroidTheme ? "eclipse-aureate" : (NOCTERRA_THEMES.some(theme => theme.id === savedTheme) ? savedTheme : initialTheme);
+      if (shouldUseAndroidTheme || !NOCTERRA_THEMES.some(theme => theme.id === savedTheme)) localStorage.setItem("nocterra_appearance", document.documentElement.dataset.noctTheme);
     } catch (error) {
       document.documentElement.dataset.noctTheme = "clarity";
     }
