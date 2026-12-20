@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "id.nocterra.app",
+      "sha256_cert_fingerprints": [
+        "E5:14:21:74:7F:FC:D8:11:0C:61:3B:CA:B9:C1:08:4E:EA:F4:73:39:8E:69:7E:1D:1D:E3:85:22:D8:DC:0A:BC"
+      ]
+    }
+  }
+]
