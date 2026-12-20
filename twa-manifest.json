@@ -1,0 +1,27 @@
+{
+  "name": "NOCTERRA",
+  "launcherName": "NOCTERRA",
+  "packageId": "id.nocterra.app",
+  "host": "nocterra.pages.dev",
+  "startUrl": "/",
+  "iconUrl": "https://nocterra.pages.dev/icons/nocterra.svg",
+  "maskableIconUrl": "https://nocterra.pages.dev/icons/nocterra.svg",
+  "themeColor": "#0c0e16",
+  "themeColorDark": "#0c0e16",
+  "navigationColor": "#0c0e16",
+  "navigationColorDark": "#0c0e16",
+  "backgroundColor": "#0c0e16",
+  "display": "standalone",
+  "orientation": "portrait",
+  "enableNotifications": false,
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "android.keystore",
+    "alias": "nocterra"
+  },
+  "fallbackType": "customtabs",
+  "webManifestUrl": "https://nocterra.pages.dev/manifest.webmanifest",
+  "appVersion": "1.0.0",
+  "appVersionCode": 1,
+  "minSdkVersion": 24
+}
