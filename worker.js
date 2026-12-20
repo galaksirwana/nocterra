@@ -596,7 +596,7 @@ async function createPublicNotification(env, { type, title, body, novelId = null
   catch (error) { /* Publishing must not fail because notification delivery failed. */ }
 }
 
-async function createAdminActivityNotification(env, { type, title, body, url = "/" }) {
+async function createAdminActivityNotification(env, { type, title, body }) {
   try {
     const admins = await readRows(env, "admin_users", "select=user_id");
     const now = new Date().toISOString();
@@ -609,7 +609,6 @@ async function createAdminActivityNotification(env, { type, title, body, url = "
         recipient_user_id: recipientUserId,
         created_at: now,
         timestamp_label: "Baru saja",
-        activity_url: String(url || "/").slice(0, 500)
       })
     ));
   } catch (error) {
@@ -881,7 +880,6 @@ export default {
           type: "complaint",
           title: "Pesan baru masuk",
           body: `${name || "Pembaca NOCTERRA"} mengirim pesan: ${subject}`,
-          url: "/?admin=complaints"
         });
         return json({ success: true, complaintId: rows[0]?.id ?? null }, 201, headers);
       } catch (error) {
@@ -1026,7 +1024,6 @@ export default {
           type: "member",
           title: "Wanderer baru bergabung",
           body: `${penName} baru saja mendaftarkan akun NOCTERRA.`,
-          url: "/?admin=members"
         });
         return json({ success: true, member: rows[0] || null }, 201, headers);
       } catch (error) {
@@ -2382,7 +2379,6 @@ export default {
           type: "appreciation",
           title: "Apresiasi baru diterima",
           body: `${auth.member.pen_name || "Seorang Wanderer"} memberi apresiasi pada ${chapter.title || "sebuah chapter"}.`,
-          url: chapter.novel_id ? `/?novel=${encodeURIComponent(chapter.novel_id)}` : "/?admin=activity"
         });
         return json({ success: true, appreciations: Number(chapter.appreciations || 0) }, 201, headers);
       } catch (error) {
