@@ -1124,6 +1124,23 @@ footer { background:transparent !important; }
 :root[data-noct-theme="eclipse-aureate"] .noct-chip{background:#292216!important;color:#F0D18C!important;border-color:#806638!important}
 :root[data-noct-theme="eclipse-aureate"] #reader-story-article{background:#101116!important;color:#F1EEE7!important;border-color:#514027!important;color-scheme:dark}
 :root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical{color:#F1EEE7!important}
+/* Eclipse Aureate: enforce readable default text inside imported chapter markup.
+   Authored text colors are normalized for this dark reader, while semantic
+   color classes, links, highlights and designed callout boxes keep their roles. */
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical,
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical .story-block-item,
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical .story-paragraph-content,
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical .story-paragraph-content :not(a):not(mark):not(.kotak-sistem):not(.kotak-biasa):not(.txt-merah):not(.txt-abu):not(.txt-biru):not(.txt-dongker) {
+  color:#F1EEE7!important;
+}
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical :is(h1,h2,h3,h4,h5,h6,strong,b){color:#FFF8E9!important}
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical a{color:#F0CC7A!important}
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical mark{background:#FDE68A!important;color:#30220A!important}
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical .txt-merah{color:#FF9B9B!important}
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical .txt-abu{color:#D2CCC2!important}
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical .txt-biru{color:#9DD4FF!important}
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .story-flow-identical .txt-dongker{color:#C5D0FF!important}
+:root[data-noct-theme="eclipse-aureate"] #reader-story-article .reader-chapter-heading .text-mut{color:#C2BBAE!important}
 :root[data-noct-theme="eclipse-aureate"] #reader-story-article a{color:#E7C477!important;text-decoration-color:#98783E}
 :root[data-noct-theme="eclipse-aureate"] #reader-story-article .kotak-sistem{background:#211B12!important;color:#F4E8CE!important;border:1px solid #98763D!important;border-left:4px solid #D8B15B!important}
 :root[data-noct-theme="eclipse-aureate"] #reader-story-article .kotak-biasa{background:#191A20!important;color:#EAE5DA!important;border:1px solid #49434A!important}
