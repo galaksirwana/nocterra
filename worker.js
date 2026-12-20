@@ -1566,20 +1566,6 @@ export default {
       }
     }
 
-    if (path === "/admin/chapters/content" && request.method === "GET") {
-      const auth = await requireAdmin(request, env);
-      if (auth.error) return withCors(auth.error, headers);
-      try {
-        const novelId = String(url.searchParams.get("novel_id") || "").trim();
-        let filter = "select=id,novel_id,number,title,category,publish_date,published_at,is_draft,appreciations,translator_note,paragraphs&order=number.asc";
-        if (novelId && novelId !== "*") filter += "&novel_id=eq." + encodeURIComponent(novelId);
-        const rows = await readRowsPaged(env, "chapters", filter, 500);
-        return json({ chapters: rows.map(row => mapChapter(row, true)) }, 200, { ...headers, "Cache-Control": "private, no-store" });
-      } catch (error) {
-        return json({ error: "Gagal memuat seluruh konten bab.", detail: String(error.message || "") }, 502, headers);
-      }
-    }
-
     if (path === "/admin/chapters" && request.method === "POST") {
       const auth = await requireAdmin(request, env);
       if (auth.error) return withCors(auth.error, headers);
