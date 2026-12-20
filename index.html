@@ -4995,8 +4995,21 @@ footer { background:transparent !important; }
     }
 
     function renderAccount() {
-      if (state.isAdminUnlocked && currentServerIsAdmin === true) {
-        return renderAdminPanel();
+      // Administrator accounts must never fall through to the public Sanctum/member
+      // profile. When the control room is locked, show an admin-only locked state.
+      if (currentServerIsAdmin === true) {
+        if (state.isAdminUnlocked) return renderAdminPanel();
+        return `
+          <main class="px-4 pt-8 pb-24 space-y-4 flex-1">
+            <section class="p-6 rounded-2xl surface border border-str text-center space-y-3">
+              <div class="text-3xl text-acc" aria-hidden="true">⌑</div>
+              <div class="text-[10px] font-bold uppercase tracking-[.2em] text-acc">ADMINISTRATOR</div>
+              <h1 class="font-literary text-2xl font-bold">Ruang Admin Terkunci</h1>
+              <p class="text-xs text-sec leading-relaxed">Sesi administrator tetap aktif. Tahan logo NOCTERRA di bagian atas selama 5 detik untuk membuka kembali pusat kendali.</p>
+              <button type="button" data-action="logout-account" class="px-4 py-2 rounded-lg border border-str text-xs font-semibold">Keluar dari Akun</button>
+            </section>
+          </main>
+        `;
       }
 
       if (!state.user.isRegistered) {
