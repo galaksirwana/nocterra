@@ -11,7 +11,7 @@ on:
       - '.github/workflows/build-android.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -108,6 +108,20 @@ jobs:
             asset-links/assetlinks.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish stable public APK download
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp app-release-signed.apk nocterra-android.apk
+          if ! gh release view android-latest >/dev/null 2>&1; then
+            gh release create android-latest \
+              --title "NOCTERRA Android" \
+              --notes "Official NOCTERRA Android application. Download nocterra-android.apk and install it on your Android device."
+          fi
+          gh release upload android-latest nocterra-android.apk --clobber
 
       - name: Upload first-run signing backup
         if: steps.signing.outputs.mode == 'first-run'
