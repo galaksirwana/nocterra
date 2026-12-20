@@ -6555,7 +6555,11 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           case "terms": content += renderTermsHalaman(); break;
           default: content += renderHome();
         }
-        content += renderBottomNav();
+        // Keep the public member navigation out of the administrator control room.
+        // The admin can leave the control room using its own lock action.
+        if (!(state.isAdminUnlocked && currentServerIsAdmin === true)) {
+          content += renderBottomNav();
+        }
       }
 
       content += renderModals();
