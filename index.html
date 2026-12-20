@@ -6554,47 +6554,34 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         const fontSize = Math.min(24, Math.max(12, Number(state.readerSettings.fontSize) || 15));
         const paragraphSpacing = Math.min(28, Math.max(8, Number(state.readerSettings.paragraphSpacing) || 12));
 
-        html += `
-          <div class="fixed inset-0 z-[70] bg-pri overflow-y-auto flex flex-col">
-            <div class="sticky top-0 z-10 px-4 py-3 border-b border-str bg-sur/95 backdrop-blur-md flex items-center justify-between gap-2">
-              <div>
-                <div class="text-[10px] font-bold uppercase tracking-widest text-acc">LIVE PREVIEW · READER VIEW</div>
-                <div class="text-xs font-bold truncate">${escapeHtml(previewNovel?.title || 'Novel')} • Chapter ${lp.number}</div>
-              </div>
-            </div>
-
-            <article class="px-5 py-6 space-y-6 flex-1 w-full">
-              <header class="chapter-reading-column pb-4 border-b border-sub space-y-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-semibold uppercase tracking-widest text-acc">${escapeHtml(previewNovel?.title || '')}</span>
-                  ${lp.category !== "Tidak Ada" ? `<span class="px-2 py-0.5 rounded bg-ele border border-sub text-[9px] font-semibold text-sec">${escapeHtml(lp.category)}</span>` : ""}
-                </div>
-                <h1 class="font-literary text-2xl font-bold leading-snug">${escapeHtml(lp.title)}</h1>
-                <div class="text-[11px] text-mut">Pratinjau naskah dengan tampilan yang sama seperti versi terbit.</div>
-              </header>
-
-              ${renderUnifiedChapterBody(lp.paragraphs, {
-                mode: "preview",
-                fontFamilyCss: currentFont,
-                fontSizePx: fontSize,
-                paragraphSpacingPx: paragraphSpacing
-              })}
-
-              ${lp.translatorNote ? `
-                <aside class="chapter-reading-column p-4 rounded-xl bg-ele border border-str space-y-1.5">
-                  <div class="text-[10px] font-bold uppercase tracking-widest text-acc">TRANSLATOR'S NOTE (TN)</div>
-                  <p class="text-xs text-sec leading-relaxed font-reading-serif">${escapeHtml(lp.translatorNote)}</p>
-                </aside>
-              ` : ""}
-
-              <div class="chapter-reading-column pt-4 border-t border-sub flex justify-center">
-                <button type="button" data-action="editor-preview-back" class="px-5 py-2.5 rounded-xl btn-accent text-xs font-semibold shadow-sm">
-                  ← Back to Chapter Editor
-                </button>
-              </div>
-            </article>
-          </div>
-        `;
+        html += '<div class="fixed inset-0 z-[70] bg-pri overflow-y-auto flex flex-col">' +
+          '<div class="sticky top-0 z-10 px-4 py-3 border-b border-str bg-sur/95 backdrop-blur-md flex items-center justify-between gap-2">' +
+            '<div><div class="text-[10px] font-bold uppercase tracking-widest text-acc">LIVE PREVIEW · READER VIEW</div>' +
+            '<div class="text-xs font-bold truncate">' + escapeHtml(previewNovel?.title || "Novel") + ' • Chapter ' + escapeHtml(lp.number) + '</div></div>' +
+          '</div>' +
+          '<article class="px-5 py-6 space-y-6 flex-1 w-full">' +
+            '<header class="chapter-reading-column pb-4 border-b border-sub space-y-1.5">' +
+              '<div class="flex items-center gap-2"><span class="text-[11px] font-semibold uppercase tracking-widest text-acc">' + escapeHtml(previewNovel?.title || "") + '</span>' +
+              (lp.category !== "Tidak Ada" ? '<span class="px-2 py-0.5 rounded bg-ele border border-sub text-[9px] font-semibold text-sec">' + escapeHtml(lp.category) + '</span>' : '') +
+              '</div>' +
+              '<h1 class="font-literary text-2xl font-bold leading-snug">' + escapeHtml(lp.title) + '</h1>' +
+              '<div class="text-[11px] text-mut">Pratinjau naskah dengan tampilan yang sama seperti versi terbit.</div>' +
+            '</header>' +
+            renderUnifiedChapterBody(lp.paragraphs, {
+              mode: "preview",
+              fontFamilyCss: currentFont,
+              fontSizePx: fontSize,
+              paragraphSpacingPx: paragraphSpacing
+            }) +
+            (lp.translatorNote ? '<aside class="chapter-reading-column p-4 rounded-xl bg-ele border border-str space-y-1.5">' +
+              '<div class="text-[10px] font-bold uppercase tracking-widest text-acc">TRANSLATOR\'S NOTE (TN)</div>' +
+              '<p class="text-xs text-sec leading-relaxed font-reading-serif">' + escapeHtml(lp.translatorNote) + '</p>' +
+            '</aside>' : '') +
+            '<div class="chapter-reading-column pt-4 border-t border-sub flex justify-center">' +
+              '<button type="button" data-action="editor-preview-back" class="px-5 py-2.5 rounded-xl btn-accent text-xs font-semibold shadow-sm">← Back to Chapter Editor</button>' +
+            '</div>' +
+          '</article>' +
+        '</div>';
       }
 
       if (ui.previewModalHtml) {
