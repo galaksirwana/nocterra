@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+  <rect width="900" height="900" fill="#08090D"/>
+  <g fill="none" stroke="#D8B15B" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="450" cy="300" r="145" stroke-width="2.5" opacity=".72" stroke-dasharray="270 22 270 22"/>
+    <path d="M450 120v42 M450 438v42 M270 300h42 M588 300h42" stroke-width="3"/>
+    <path d="M450 120l-9 18 9 18 9-18z M450 444l-9 18 9 18 9-18z M270 300l18-9 18 9-18 9z M594 300l18-9 18 9-18 9z" fill="#D8B15B" stroke="none"/>
+  </g>
+  <path d="M372 370V230L528 370V230" fill="none" stroke="#E6C77E" stroke-width="17" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M450 174v252" stroke="#D8B15B" stroke-width="3" opacity=".8"/>
+  <path d="M438 184l12-22 12 22-12 22z" fill="#D8B15B"/>
+  <circle cx="450" cy="300" r="5" fill="#F4E2B2"/>
+  <g fill="#D8B15B" text-anchor="middle">
+    <text x="450" y="650" font-family="Cormorant Garamond, Georgia, serif" font-size="91" letter-spacing="22">NOCTERRA</text>
+    <path d="M125 625h70 M705 625h70" stroke="#D8B15B" stroke-width="2"/>
+    <text x="450" y="710" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" letter-spacing="9">A REALM BEYOND THE WRITTEN WORD</text>
+  </g>
+</svg>
