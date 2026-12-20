@@ -136,7 +136,7 @@
   }
 
   let findPanel=null;
-  function findReq(action,payload={}){return new Promise(resolve=>document.dispatchEvent(new CustomEvent("nocterra-global-find",{detail:{action,...payload,resolve}})));}
+  function findReq(action,payload={}){return new Promise(resolve=>{let settled=false;const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);resolve(value||{});};const timer=setTimeout(()=>finish({message:"Pencarian ke server terlalu lama. Coba lagi; periksa koneksi atau sesi admin."}),60000);document.dispatchEvent(new CustomEvent("nocterra-global-find",{detail:{action,...payload,resolve:finish}}));});}
   function escFind(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
   function ensureFindPanel(){
     if(findPanel)return findPanel;
@@ -157,7 +157,21 @@
     return findPanel;
   }
   async function openGlobalFind(){const p=ensureFindPanel();p.classList.add("open");const d=await findReq("init");p.querySelector("[data-fnovel]").innerHTML='<option value="*">Semua novel</option>'+(d.novels||[]).map(n=>'<option value="'+escFind(n.id)+'">'+escFind(n.title)+'</option>').join("");}
-  let findSearchSeq=0;async function findSearch(){const seq=++findSearchSeq,p=ensureFindPanel(),query=p.querySelector("[data-fquery]").value,novelId=p.querySelector("[data-fnovel]").value,mode=p.querySelector("[data-fmode]").value;if(!query){p.querySelector("[data-fsummary]").textContent="Masukkan teks pencarian.";p.querySelector("[data-fresults]").innerHTML="";return}p.querySelector("[data-fsummary]").textContent="Mencari…";const d=await findReq("search",{query,novelId,mode});if(seq!==findSearchSeq||query!==p.querySelector("[data-fquery]").value||novelId!==p.querySelector("[data-fnovel]").value||mode!==p.querySelector("[data-fmode]").value)return;const ms=d.matches||[];p.querySelector("[data-fsummary]").textContent=(d.total||0)+" kecocokan ditemukan di "+(d.chapters||0)+" bab.";p.querySelector("[data-fresults]").innerHTML=ms.map(m=>'<article><b>'+escFind(m.novelTitle)+' · '+escFind(m.chapterTitle)+'</b><p>'+escFind(m.location)+' — '+escFind(m.snippet)+'</p>'+(m.replaceable===false?'<small>Judul novel terdeteksi (pencarian saja).</small>':'<button type="button" data-fone="'+escFind(m.key)+'">Ganti semua di bagian ini</button>')+'</article>').join("")||"Tidak ada hasil.";p.querySelector("[data-fall]").disabled=!ms.length;}
+  let findSearchSeq=0;
+  async function findSearch(){
+    const seq=++findSearchSeq,p=ensureFindPanel(),query=p.querySelector("[data-fquery]").value,novelId=p.querySelector("[data-fnovel]").value,mode=p.querySelector("[data-fmode]").value;
+    if(!query){p.querySelector("[data-fsummary]").textContent="Masukkan teks pencarian.";p.querySelector("[data-fresults]").innerHTML="";return;}
+    p.querySelector("[data-fsummary]").textContent="Mencari…";p.querySelector("[data-fresults]").innerHTML="";
+    try{
+      const d=await findReq("search",{query,novelId,mode});
+      if(seq!==findSearchSeq||query!==p.querySelector("[data-fquery]").value||novelId!==p.querySelector("[data-fnovel]").value||mode!==p.querySelector("[data-fmode]").value)return;
+      if(d.message&&!d.matches){p.querySelector("[data-fsummary]").textContent=d.message;return;}
+      const ms=d.matches||[];
+      p.querySelector("[data-fsummary]").textContent=(d.total||0)+" kecocokan ditemukan di "+(d.chapters||0)+" bab.";
+      p.querySelector("[data-fresults]").innerHTML=ms.map(m=>'<article><b>'+escFind(m.novelTitle)+' · '+escFind(m.chapterTitle)+'</b><p>'+escFind(m.location)+' — '+escFind(m.snippet)+'</p>'+(m.replaceable===false?'<small>Judul novel terdeteksi (pencarian saja).</small>':'<button type="button" data-fone="'+escFind(m.key)+'">Ganti semua di bagian ini</button>')+'</article>').join("")||"Tidak ada hasil.";
+      p.querySelector("[data-fall]").disabled=!ms.length;
+    }catch(error){if(seq===findSearchSeq)p.querySelector("[data-fsummary]").textContent="Pencarian gagal: "+(error.message||"Kesalahan tidak diketahui");}
+  }
   async function findReplace(key){const p=ensureFindPanel(),query=p.querySelector("[data-fquery]").value,replacement=p.querySelector("[data-freplace]").value,mode=p.querySelector("[data-fmode]").value;if(!query)return;if(!confirm(key==="*"?"Ganti semua hasil pencarian?":"Ganti kecocokan terpilih?"))return;p.querySelector("[data-fsummary]").textContent="Menyimpan…";const d=await findReq("replace",{query,replacement,mode,novelId:p.querySelector("[data-fnovel]").value,keys:key==="*"?"*":[key]});p.querySelector("[data-fsummary]").textContent=d.message||"Selesai.";await findSearch();}
 
   document.addEventListener("selectionchange",()=>{if(canvas&&getSelection()?.rangeCount){const r=getSelection().getRangeAt(0);if(canvas.contains(r.commonAncestorContainer)&&!r.collapsed){range=r.cloneRange();showToolbar(r)}}});
