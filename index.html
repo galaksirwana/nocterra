@@ -6345,7 +6345,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               </div>
               <button type="button" data-action="appreciate-chapter" data-chapter-id="${chap.id}" aria-label="${state.user.appreciatedChapterIds.includes(chap.id) ? "Kamu sudah memberi apresiasi" : "Beri apresiasi pada chapter ini"}" title="Translation Appreciation" ${state.user.appreciatedChapterIds.includes(chap.id) ? "disabled" : ""} class="shrink-0 min-w-10 min-h-10 px-2.5 rounded-full text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-colors ${state.user.appreciatedChapterIds.includes(chap.id) ? "bg-ele border border-str text-acc opacity-90 cursor-default" : "btn-accent"}">
                 <span aria-hidden="true">♥</span>
-                ${Number(chap.appreciations || 0) > 0 ? `<span class="text-xs tabular-nums">${Number(chap.appreciations).toLocaleString("id-ID")}</span>` : ""}
+                ${state.user.appreciatedChapterIds.includes(chap.id) && Number(chap.appreciations || 0) > 0 ? `<span class="text-xs tabular-nums">${Number(chap.appreciations).toLocaleString("id-ID")}</span>` : ""}
               </button>
             </div>
 
