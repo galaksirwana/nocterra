@@ -82,6 +82,20 @@
   function restore(){if(!canvas||!range)return false;try{canvas.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();s.addRange(range);return true}catch(_){return false}}
   function cmd(name,value=null){restore();document.execCommand("styleWithCSS",false,true);document.execCommand(name,false,value);remember();}
   function insert(html){restore();document.execCommand("insertHTML",false,html);remember();}
+  function insertFootnoteMarker(value){
+    if(!restore())return;
+    const sel=getSelection();if(!sel||!sel.rangeCount)return;
+    const r=sel.getRangeAt(0);
+    // Preserve selected manuscript text and put the footnote marker after it.
+    r.collapse(false);
+    const safe=String(value).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    const n=nextFootnoteNumber();
+    const marker=document.createElement("sup");
+    marker.className="footnote-ref";marker.setAttribute("data-footnote",value);marker.setAttribute("data-footnote-number",String(n));marker.title="Catatan kaki "+n;marker.textContent=String(n);
+    r.insertNode(marker);
+    const after=document.createRange();after.setStartAfter(marker);after.collapse(true);
+    sel.removeAllRanges();sel.addRange(after);range=after.cloneRange();canvas.focus();remember();
+  }
   function toolbarClick(e){
     const align=e.target.closest("[data-image-align]");if(align){applyImageAlign(align.dataset.imageAlign);return;}
     const sw=e.target.closest("[data-color]"); if(sw){cmd(sw.dataset.kind==="text"?"foreColor":"hiliteColor",sw.dataset.color);toolbar.querySelectorAll(".ce-palette").forEach(p=>p.hidden=true);return}
@@ -91,8 +105,8 @@
     if(a==="image"){restore();imageInput.click();return}
     if(a==="heading"){cmd("formatBlock","h2");return}if(a==="paragraph"){cmd("formatBlock","p");return}if(a==="quote"){cmd("formatBlock","blockquote");return}
     if(a==="font-smaller"){adjustSelectionFont(-1);return}if(a==="font-larger"){adjustSelectionFont(1);return}
-    if(a==="box"){insert('<div class="kotak-biasa"><p>Catatan...</p></div><p></p>');return}
-    if(a==="system"){insert('<div class="kotak-sistem"><p><strong>Catatan penting</strong></p><p>Tulis informasi penting...</p></div><p></p>');return}
+    if(a==="box"){wrapSelectionInBox("kotak-biasa");return}
+    if(a==="system"){wrapSelectionInBox("kotak-sistem");return}
     cmd(a);
   }
   function selectImage(img){
@@ -106,7 +120,7 @@
   function wrapSelectionInBox(className){
     if(!restore())return;const sel=getSelection();if(!sel||!sel.rangeCount)return;const r=sel.getRangeAt(0);
     const box=document.createElement("div");box.className=className;
-    if(!r.collapsed){box.appendChild(r.extractContents());r.insertNode(box);}else{box.appendChild(document.createElement("div"));r.insertNode(box);}
+    if(!r.collapsed){box.appendChild(r.extractContents());r.insertNode(box);}else{const line=document.createElement("div");line.appendChild(document.createElement("br"));box.appendChild(line);r.insertNode(box);}
     const caret=document.createRange();caret.selectNodeContents(box);caret.collapse(false);sel.removeAllRanges();sel.addRange(caret);range=caret.cloneRange();canvas.focus();remember();
   }
   function adjustSelectionFont(delta){
@@ -126,7 +140,7 @@
     if(e.target.closest("[data-note-save]")){
       const value=notePanel.querySelector("textarea").value.trim();if(!value){notePanel.querySelector("textarea").focus();return}
       if(editingNote){editingNote.setAttribute("data-footnote",value);editingNote.setAttribute("title",value)}
-      else {const safe=value.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");const n=nextFootnoteNumber();insert('<sup class="footnote-ref" data-footnote="'+safe+'" data-footnote-number="'+n+'" title="Catatan kaki '+n+'">'+n+'</sup>');}
+      else {insertFootnoteMarker(value);}
       notePanel.classList.remove("open");editingNote=null;
     }
   }
