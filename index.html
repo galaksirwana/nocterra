@@ -2671,7 +2671,7 @@ footer { background:transparent !important; }
             ? parsed.leaderboardSeed.filter(item => !defaultSeedIds.has(item.id))
             : [];
           const savedReaderFont = String(parsed.readerSettings?.fontFamily || "lora").toLowerCase();
-          const normalizedReaderFont = savedReaderFont === "georgia" ? "georgia" : (["sans","opensans","roboto","plus-jakarta"].includes(savedReaderFont) ? "plus-jakarta" : "lora");
+          const normalizedReaderFont = savedReaderFont === "system" ? "system" : (savedReaderFont === "georgia" ? "georgia" : (["sans","opensans","roboto","plus-jakarta"].includes(savedReaderFont) ? "plus-jakarta" : "lora"));
           return {
             ...DEFAULT_STATE,
             ...parsed,
@@ -6119,7 +6119,8 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       const fontFamilies = {
         georgia: "Georgia, 'Times New Roman', serif",
         lora: "'Lora', Georgia, serif",
-        "plus-jakarta": "'Plus Jakarta Sans', Arial, sans-serif"
+        "plus-jakarta": "'Plus Jakarta Sans', Arial, sans-serif",
+        system: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
       };
       const currentFont = fontFamilies[state.readerSettings.fontFamily] || fontFamilies.lora;
       const fontSize = Math.min(24, Math.max(12, Number(state.readerSettings.fontSize) || 15));
@@ -6184,7 +6185,8 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                     ${[
                       ["lora", "Lora (Literary)", "reader-font-lora"],
                       ["georgia", "Georgia (Classic)", "reader-font-georgia"],
-                      ["plus-jakarta", "Plus Jakarta Sans (Modern)", "reader-font-plus-jakarta"]
+                      ["plus-jakarta", "Plus Jakarta Sans (Modern)", "reader-font-plus-jakarta"],
+                      ["system", "System Default (Device)", "reader-font-system"]
                     ].map(([id, label, cls]) => `<button data-action="reader-font-family" data-family="${id}" class="py-2.5 px-3 rounded-lg border text-xs text-left flex items-center justify-between ${cls} ${state.readerSettings.fontFamily === id ? 'btn-accent font-semibold' : 'border-sub bg-pri text-sec'}"><span>${label}</span><span class="text-[11px] opacity-80">Aa Bb</span></button>`).join("")}
                   </div>
                 </div>
@@ -6563,7 +6565,8 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
         const fontFamilies = {
           lora: "var(--font-body-serif)",
           georgia: "Georgia, 'Times New Roman', serif",
-          "plus-jakarta": "var(--font-sans)"
+          "plus-jakarta": "var(--font-sans)",
+          system: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
         };
         const currentFont = fontFamilies[state.readerSettings.fontFamily] || fontFamilies.lora;
         const fontSize = Math.min(24, Math.max(12, Number(state.readerSettings.fontSize) || 15));
