@@ -1498,7 +1498,7 @@ export default {
         }
         const returningReaders30d = [...readerActivity.values()].filter(days => days.size >= 2).length;
         const identifiedReaders30d = readerActivity.size;
-        const appreciatedMembers30d = new Set(appreciations30d.map(row => row.member_id).filter(Boolean));
+        const appreciatedMembers30d = new Set(appreciations30d.map(row => row.member_id).filter(memberId => memberId && memberReaders30d.has(memberId)));
         const memberAppreciationRate30d = memberReaders30d.size
           ? Math.round((appreciatedMembers30d.size / memberReaders30d.size) * 1000) / 10
           : 0;
