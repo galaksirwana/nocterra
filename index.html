@@ -2564,7 +2564,23 @@ footer { background:transparent !important; }
       currentServerMember = result.member || null;
       currentServerIsAdmin = result.isAdmin === true;
       state.isAdminUnlocked = currentServerIsAdmin === true;
-      if (currentServerMember) {
+
+      // Admin identity must never reuse a cached public-member profile on this device.
+      // This only clears the local UI/session snapshot; it does not delete the member
+      // account or any member data from Supabase.
+      if (currentServerIsAdmin) {
+        state.user.isRegistered = false;
+        state.user.penName = "";
+        state.user.emblem = "quill";
+        state.user.readingHistory = [];
+        state.user.lastRead = null;
+        state.user.readChapterIds = [];
+        state.user.bookmarks = [];
+        state.user.readingSeconds = 0;
+        state.user.appreciatedChapterIds = [];
+      }
+
+      if (currentServerMember && !currentServerIsAdmin) {
         state.user.isRegistered = true;
         state.user.penName = currentServerMember.pen_name || "";
         state.user.emblem = currentServerMember.emblem || "quill";
