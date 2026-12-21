@@ -1492,7 +1492,12 @@ export default {
           const dayKey = ts ? new Date(ts).toISOString().slice(0, 10) : "";
           const day = retentionDayMap.get(dayKey);
           if (day) { day.reads += 1; day.readers.add(identity); }
-          if (event.user_id) memberReaders30d.add(event.user_id);
+          if (event.user_id) {
+            // Read events store the Supabase auth user ID, while
+            // chapter_appreciations.member_id references members.id.
+            const member = memberByAuthId.get(event.user_id);
+            if (member?.id) memberReaders30d.add(member.id);
+          }
           if (!readerActivity.has(identity)) readerActivity.set(identity, new Set());
           if (dayKey) readerActivity.get(identity).add(dayKey);
         }
