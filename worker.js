@@ -1432,13 +1432,16 @@ export default {
         if (auth.error) return withCors(auth.error, headers);
 
         const sevenDaysAgoIso = new Date(Date.now() - 7 * 86400000).toISOString();
+        const thirtyDaysAgoIso = new Date(Date.now() - 30 * 86400000).toISOString();
 
-        const [members, novels, chapters, recentReads, comments] = await Promise.all([
+        const [members, novels, chapters, recentReads, comments, readEvents30d, appreciations30d] = await Promise.all([
           readRows(env, "members", "select=id,auth_user_id,pen_name&limit=10000"),
           readRows(env, "novels", "select=id,title,is_draft&limit=500"),
           readRows(env, "chapters", "select=id,novel_id,is_draft&limit=5000"),
           readRows(env, "member_read_chapters", `select=user_id,chapter_id,read_at&read_at=gte.${encodeURIComponent(sevenDaysAgoIso)}&order=read_at.desc&limit=5000`),
-          readRows(env, "reader_comments", "select=id&limit=10000")
+          readRows(env, "reader_comments", "select=id&limit=10000"),
+          readRows(env, "novel_read_events", `select=event_type,user_id,session_key,novel_id,chapter_id,created_at&created_at=gte.${encodeURIComponent(thirtyDaysAgoIso)}&order=created_at.desc&limit=10000`),
+          readRows(env, "chapter_appreciations", `select=member_id,created_at&created_at=gte.${encodeURIComponent(thirtyDaysAgoIso)}&order=created_at.desc&limit=10000`)
         ]);
 
         const now = Date.now();
@@ -1473,6 +1476,33 @@ export default {
           }
         }
 
+        const readerActivity = new Map();
+        const dailyRetention = Array.from({ length: 30 }, (_, index) => {
+          const date = new Date(now - (29 - index) * dayMs);
+          date.setUTCHours(0, 0, 0, 0);
+          return { date: date.toISOString().slice(0, 10), reads: 0, readers: new Set() };
+        });
+        const retentionDayMap = new Map(dailyRetention.map(day => [day.date, day]));
+        const memberReaders30d = new Set();
+        for (const event of readEvents30d) {
+          if (event.event_type !== "read") continue;
+          const identity = event.user_id ? `member:${event.user_id}` : (event.session_key ? `guest:${event.session_key}` : "");
+          if (!identity) continue;
+          const ts = event.created_at ? new Date(event.created_at).getTime() : 0;
+          const dayKey = ts ? new Date(ts).toISOString().slice(0, 10) : "";
+          const day = retentionDayMap.get(dayKey);
+          if (day) { day.reads += 1; day.readers.add(identity); }
+          if (event.user_id) memberReaders30d.add(event.user_id);
+          if (!readerActivity.has(identity)) readerActivity.set(identity, new Set());
+          if (dayKey) readerActivity.get(identity).add(dayKey);
+        }
+        const returningReaders30d = [...readerActivity.values()].filter(days => days.size >= 2).length;
+        const identifiedReaders30d = readerActivity.size;
+        const appreciatedMembers30d = new Set(appreciations30d.map(row => row.member_id).filter(Boolean));
+        const memberAppreciationRate30d = memberReaders30d.size
+          ? Math.round((appreciatedMembers30d.size / memberReaders30d.size) * 1000) / 10
+          : 0;
+
         const topNovels = [...topNovelReads.entries()]
           .map(([id, count]) => ({ id, title: novelById.get(id)?.title || "Novel", reads: count }))
           .sort((a, b) => b.reads - a.reads).slice(0, 5);
@@ -1488,6 +1518,17 @@ export default {
             comments: comments.length
           },
           daily: last7.map(day => ({ date: day.label, reads: day.reads, activeMembers: day.activeUsers.size })),
+          retention: {
+            periodDays: 30,
+            identifiedReaders: identifiedReaders30d,
+            returningReaders: returningReaders30d,
+            returningRate: identifiedReaders30d ? Math.round((returningReaders30d / identifiedReaders30d) * 1000) / 10 : 0,
+            memberReaders: memberReaders30d.size,
+            appreciatedMembers: appreciatedMembers30d.size,
+            appreciationActions: appreciations30d.length,
+            appreciationRate: memberAppreciationRate30d,
+            daily: dailyRetention.map(day => ({ date: day.date, reads: day.reads, readers: day.readers.size }))
+          },
           topNovels,
           recentActivity
         }, 200, headers);
