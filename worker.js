@@ -1319,7 +1319,7 @@ export default {
           metric.uniqueReaders = metric._readers.size;
           delete metric._readers;
         }
-        return json({ counts }, 200, { ...headers, "Cache-Control": "public, max-age=60" });
+        return json({ counts }, 200, { ...headers, "Cache-Control": "no-store, no-cache, must-revalidate" });
       } catch (error) {
         return json({ error: "Gagal memuat jumlah pembaca novel.", detail: String(error.message || "") }, 502, headers);
       }
