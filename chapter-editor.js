@@ -3,7 +3,7 @@
   "use strict";
   const CID = "chapter-rte-canvas", TID = "chapter-manuscript-toolbar";
   const colors = [["#FF3030","Merah"],["#FFC400","Kuning"],["#007BFF","Biru"],["#00A650","Hijau"],["#FF6A00","Oranye"],["#D000A8","Magenta"],["#263F91","Dongker"],["#808080","Abu-abu"]];
-  const marks = [["#FFE45C","Kuning"],["#FF7777","Merah"],["#55BFFF","Biru"],["#55D98A","Hijau"]];
+  const marks = [["#FFE45C","Kuning"],["#FFB4C8","Pink"],["#FF7777","Merah"],["#C8A7FF","Ungu"],["#55BFFF","Biru"],["#55D98A","Hijau"],["#FFC58A","Peach"],["#B8C0CC","Abu-abu"]];
   let canvas=null, toolbar=null, range=null, imageInput=null, notePanel=null, editingNote=null, selectedImage=null;
 
   const btn=(label,tip,act)=>'<button type="button" data-act="'+act+'" title="'+tip+'" aria-label="'+tip+'">'+label+'</button>';
@@ -19,7 +19,7 @@
       '<span class="ce-sep"></span>'+btn("•≡","Bullet","insertUnorderedList")+btn("1≡","Nomor","insertOrderedList")+btn("▢","Kotak biasa","box")+btn("▣","Kotak sistem","system")+
       '<span class="ce-sep"></span>'+btn("▧","Gambar","image")+btn("x²","Catatan kaki","footnote")+btn("↶","Urungkan","undo")+btn("↷","Ulangi","redo")+btn("A−","Kecilkan ukuran teks","font-smaller")+btn("A+","Besarkan ukuran teks","font-larger")+
       '<span class="ce-sep"></span><div class="ce-image-tools" hidden><label for="ce-image-width">Ukuran</label><input id="ce-image-width" data-image-width type="range" min="10" max="100" step="5" value="100"><output data-image-width-value>100%</output><span>Posisi</span><button type="button" data-image-align="left" title="Rata kiri" aria-label="Gambar rata kiri">☰</button><button type="button" data-image-align="center" title="Tengah" aria-label="Gambar rata tengah">≡</button><button type="button" data-image-align="right" title="Rata kanan" aria-label="Gambar rata kanan">☷</button></div></div><div class="ce-palette" data-palette="text" hidden>Warna teks '+colors.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="text" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>'+
-      '<div class="ce-palette" data-palette="mark" hidden>Highlight '+marks.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="mark" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>';
+      '<div class="ce-palette" data-palette="mark" hidden>Warna stabilo '+marks.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="mark" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>';
     const style=document.createElement("style"); style.id="chapter-editor-floating-style";
     style.textContent=`
       #${TID}{position:fixed;z-index:9999;display:none;max-width:min(96vw,720px);padding:6px;border:1px solid var(--border-strong);border-radius:13px;background:var(--bg-surface);box-shadow:0 8px 28px rgba(0,0,0,.28);transform:translateX(-50%);color:var(--text-primary)}
