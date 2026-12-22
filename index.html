@@ -2997,7 +2997,7 @@ footer { background:transparent !important; }
       confirmDeleteModal: null,
       adminReplyModal: null,
       editingNotificationId: null,
-      leaderboardPeriod: "realtime",
+      leaderboardPeriod: "weekly",
       periodicLeaderboards: {}
     };
 
@@ -4997,9 +4997,8 @@ footer { background:transparent !important; }
     }
 
     function renderLeaderboard() {
-      const baseBoard = getCombinedLeaderboard();
-      const period = ui.leaderboardPeriod || "realtime";
-      const board = period === "realtime" ? baseBoard : (ui.periodicLeaderboards[period] || []).map(item => ({...item, readCount:Number(item.readCount||0), xp:Number(item.readCount||0)*10, readerProgress:getReaderProgress(Number(item.readCount||0)), isCurrentUser:state.user.isRegistered && item.penName===state.user.penName}));
+      const period = ui.leaderboardPeriod || "weekly";
+      const board = (ui.periodicLeaderboards[period] || []).map(item => ({...item, readCount:Number(item.readCount||0), xp:Number(item.readCount||0)*10, readerProgress:getReaderProgress(Number(item.readCount||0)), isCurrentUser:state.user.isRegistered && item.penName===state.user.penName}));
       const top3 = board.slice(0, 3);
       const userReadCount = state.user.readChapterIds.length;
       const userTier = getTierForCount(userReadCount);
@@ -5015,8 +5014,8 @@ footer { background:transparent !important; }
             <p class="text-xs text-sec mt-0.5">Papan peringkat Wanderers berdasarkan aktivitas membaca yang tercatat di NOCTERRA.</p>
           </div>
 
-          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl surface" role="tablist" aria-label="Periode Ascendants">
-            ${[{id:"weekly",label:"Weekly"},{id:"monthly",label:"Monthly"},{id:"realtime",label:"Real-time"}].map(item=>`<button type="button" data-action="set-leaderboard-period" data-period="${item.id}" role="tab" aria-selected="${period===item.id}" class="rounded-lg px-2 py-2.5 text-[11px] font-bold ${period===item.id?'btn-accent':'text-sec bg-pri'}">${item.label}</button>`).join("")}
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl surface" role="tablist" aria-label="Periode Ascendants">
+            ${[{id:"weekly",label:"Weekly"},{id:"monthly",label:"Monthly"}].map(item=>`<button type="button" data-action="set-leaderboard-period" data-period="${item.id}" role="tab" aria-selected="${period===item.id}" class="rounded-lg px-2 py-2.5 text-[11px] font-bold ${period===item.id?'btn-accent':'text-sec bg-pri'}">${item.label}</button>`).join("")}
           </div>
           <section class="p-4 rounded-xl surface">
             ${board.length === 0 ? `
@@ -6700,16 +6699,15 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
     }
 
     async function loadLeaderboardPeriod(period) {
-      if (!['weekly','monthly','realtime'].includes(period)) return;
+      if (!['weekly','monthly'].includes(period)) return;
       ui.leaderboardPeriod = period;
       render();
       
       try {
-        const response = await fetch(period === "realtime" ? `${NOCTERRA_API_URL}/leaderboard` : `${NOCTERRA_API_URL}/leaderboard?period=${period}`);
+        const response = await fetch(`${NOCTERRA_API_URL}/leaderboard?period=${period}`);
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error || "Gagal memuat ranking periode.");
-        if (period === "realtime") state.leaderboardSeed = Array.isArray(result.leaderboard) ? result.leaderboard : [];
-        else ui.periodicLeaderboards[period] = Array.isArray(result.leaderboard) ? result.leaderboard : [];
+        ui.periodicLeaderboards[period] = Array.isArray(result.leaderboard) ? result.leaderboard : [];
       } catch (error) { showToast(error.message || "Gagal memuat ranking."); }
       render();
     }
@@ -7613,7 +7611,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             return;
           }
           case "set-leaderboard-period":
-            loadLeaderboardPeriod(actionEl.getAttribute("data-period") || "realtime");
+            loadLeaderboardPeriod(actionEl.getAttribute("data-period") || "weekly");
             return;
           case "select-reg-emblem":
             selectedRegEmblem = actionEl.getAttribute("data-emblem-id");
