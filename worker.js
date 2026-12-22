@@ -1107,8 +1107,25 @@ export default {
       const requestedPeriod = url.searchParams.get("period") || "realtime";
       if (requestedPeriod === "weekly" || requestedPeriod === "monthly") {
         try {
-          const days = requestedPeriod === "weekly" ? 7 : 30;
-          const since = new Date(Date.now() - days * 86400000).toISOString();
+          // Periode leaderboard mengikuti kalender WIB (UTC+7), bukan rolling window.
+          const now = new Date();
+          const wibParts = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Jakarta",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).formatToParts(now);
+          const part = type => wibParts.find(item => item.type === type)?.value;
+          const year = Number(part("year"));
+          const month = Number(part("month"));
+          const day = Number(part("day"));
+          const localDate = new Date(Date.UTC(year, month - 1, day));
+          const mondayOffset = (localDate.getUTCDay() + 6) % 7;
+          const startDate = requestedPeriod === "weekly"
+            ? new Date(Date.UTC(year, month - 1, day - mondayOffset))
+            : new Date(Date.UTC(year, month - 1, 1));
+          // WIB adalah UTC+7; simpan batas periode sebagai timestamp UTC.
+          const since = new Date(startDate.getTime() - 7 * 60 * 60 * 1000).toISOString();
           const [reads, members, adminRows] = await Promise.all([
             readRows(env, "member_read_chapters", `select=user_id,chapter_id,read_at&read_at=gte.${encodeURIComponent(since)}&order=read_at.desc&limit=20000`),
             readRows(env, "members", "select=id,auth_user_id,pen_name,emblem&limit=10000"),
@@ -1129,7 +1146,7 @@ export default {
             const member = memberByAuthId.get(authId);
             return { id: member.id, penName: member.pen_name || "Wanderer", emblem: member.emblem || "quill", readCount: chapters.size };
           }).sort((a,b) => b.readCount - a.readCount || a.penName.localeCompare(b.penName, "id")).slice(0,100);
-          return json({ period: requestedPeriod, days, leaderboard }, 200, { ...headers, "Cache-Control": "no-store" });
+          return json({ period: requestedPeriod, periodStart: since, timezone: "Asia/Jakarta", leaderboard }, 200, { ...headers, "Cache-Control": "no-store" });
         } catch (error) {
           return json({ error: "Gagal memuat leaderboard berkala.", detail: String(error.message || "") }, 502, headers);
         }
