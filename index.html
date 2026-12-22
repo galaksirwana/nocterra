@@ -398,9 +398,18 @@
     }#chapter-rte-canvas{
       line-height: 1.5 !important;
     }#chapter-rte-canvas > :is(div,blockquote,pre,ul,ol){
-      margin: 0 !important;
+      margin: 0 0 0.85em 0 !important;
       padding: 0 !important;
-      line-height: 1.5 !important;
+      line-height: 1.6 !important;
+    }#chapter-rte-canvas > p{
+      margin: 0 0 0.85em 0 !important;
+      padding: 0 !important;
+      line-height: 1.6 !important;
+    }#chapter-rte-canvas > :is(div,blockquote,pre,ul,ol):last-child,
+    #chapter-rte-canvas > p:last-child{
+      margin-bottom: 0 !important;
+    }#chapter-rte-canvas > :is(ul,ol){
+      padding-left: 2.25em !important;
     }.editor-no-callout{
       -webkit-touch-callout: none !important;
       line-height: 1.5 !important;
