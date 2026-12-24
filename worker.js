@@ -813,6 +813,47 @@ export default {
 
     const path = url.pathname.replace(/\/+$/, "") || "/";
 
+    // Public website identity and administrator announcement.
+    if (path === "/site-info" && request.method === "GET") {
+      try {
+        const rows = await readRows(env, "site_settings", "id=eq.true&select=tagline,site_notice,updated_at&limit=1");
+        const row = rows[0] || {};
+        return json({ settings: { tagline: row.tagline || "", siteNotice: row.site_notice || "", updatedAt: row.updated_at || null } }, 200,
+          { ...headers, "Cache-Control": "public, max-age=60, stale-while-revalidate=300" });
+      } catch (error) {
+        return json({ error: "Gagal memuat informasi situs." }, 502, headers);
+      }
+    }
+
+    if (path === "/admin/site-info" && request.method === "PATCH") {
+      const auth = await requireAdmin(request, env);
+      if (auth.error) return withCors(auth.error, headers);
+      try {
+        const parsed = await readJsonWithLimit(request, 12000);
+        if (parsed.error) return json({ error: parsed.error }, 413, headers);
+        const body = parsed.body && typeof parsed.body === "object" && !Array.isArray(parsed.body) ? parsed.body : {};
+        const patch = {};
+        if (Object.hasOwn(body, "tagline")) {
+          const tagline = String(body.tagline || "").trim();
+          if (tagline.length > 160) return json({ error: "Tagline maksimal 160 karakter." }, 400, headers);
+          patch.tagline = tagline;
+        }
+        if (Object.hasOwn(body, "siteNotice")) {
+          const siteNotice = String(body.siteNotice || "").trim();
+          if (siteNotice.length > 4000) return json({ error: "Pengumuman maksimal 4.000 karakter." }, 400, headers);
+          patch.site_notice = siteNotice;
+        }
+        if (!Object.keys(patch).length) return json({ error: "Tidak ada perubahan." }, 400, headers);
+        patch.updated_at = new Date().toISOString();
+        const rows = await writeRow(env, "site_settings", "PATCH", patch, "true");
+        const row = rows[0];
+        if (!row) return json({ error: "Pengaturan situs tidak ditemukan." }, 404, headers);
+        return json({ settings: { tagline: row.tagline || "", siteNotice: row.site_notice || "", updatedAt: row.updated_at || null } }, 200, headers);
+      } catch (error) {
+        return json({ error: "Gagal menyimpan informasi situs.", detail: String(error.message || "") }, 502, headers);
+      }
+    }
+
     if ((path === "/reader/comments" || path.startsWith("/reader/comments/")) && request.method !== "GET") {
       try {
         if (!(await allowReaderCommentMutation(request, env))) {

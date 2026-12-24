@@ -692,3 +692,36 @@ main:has(#catalog-search-input) > .space-y-3 > [data-action="open-novel"] [class
   .bottom-nav-bar { padding-inline: .2rem !important; }
   .bottom-nav-bar > button span { font-size: 8px !important; }
 }
+
+
+/* Home refresh — compact membership hero, admin announcement and weekly novel schedule. */
+.home-hero-member-card {
+  position: relative; display: grid; grid-template-columns: minmax(0,1fr) auto;
+  align-items: center; gap: .55rem 1rem; padding: clamp(1rem,2.4vw,1.35rem) !important;
+  border: 1px solid color-mix(in srgb,var(--noct-accent) 34%,var(--noct-border)) !important;
+  border-radius: var(--noct-radius-lg) !important;
+  background: radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--noct-accent) 12%,transparent),transparent 48%),linear-gradient(135deg,var(--noct-surface),var(--noct-bg)) !important;
+  box-shadow: var(--noct-shadow-card);
+}
+.home-hero-member-card > .home-kicker { grid-column: 1 / -1; margin: 0 !important; font-size: 9px !important; letter-spacing: .16em !important; }
+.home-hero-member-card .home-hero-copy { display: block; min-width: 0; max-width: none; }
+.home-hero-member-card .home-hero-copy h1 { max-width: 18ch; margin: 0; color: var(--noct-text) !important; font-size: clamp(1.45rem,4vw,2.1rem) !important; line-height: 1.02 !important; letter-spacing: -.035em !important; }
+.home-hero-member-card .home-hero-copy p { max-width: 42rem; margin-top: .4rem; padding: 0; color: var(--noct-text-secondary) !important; font-size: var(--noct-text-xs) !important; line-height: 1.55 !important; }
+.home-hero-member-card .home-hero-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: .6rem; margin: .1rem 0 0 !important; }
+.home-hero-member-card .home-hero-actions button { min-height: 36px; padding: .55rem .85rem !important; border-radius: var(--noct-radius-sm) !important; font-size: 10px !important; }
+.home-hero-member-card .home-hero-secondary { color: var(--noct-accent); background: transparent; border: 0; box-shadow: none !important; }
+.home-announcement-card { display: flex; align-items: flex-start; gap: .8rem; min-width: 0; padding: .95rem 1rem; border: 1px solid var(--noct-border); border-left: 3px solid var(--noct-accent); border-radius: var(--noct-radius-md); background: var(--noct-surface); box-shadow: var(--noct-shadow-card); }
+.home-announcement-card .home-kicker { font-size: 9px !important; letter-spacing: .16em !important; }
+.home-announcement-icon,.home-release-novel-mark { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border: 1px solid color-mix(in srgb,var(--noct-accent) 36%,var(--noct-border)); border-radius: 10px; background: var(--noct-accent-soft); color: var(--noct-accent); }
+.home-release-chronicle { min-width: 0; }
+.home-release-today { border-color: color-mix(in srgb,var(--noct-accent) 30%,var(--noct-border)) !important; background: color-mix(in srgb,var(--noct-accent-soft) 24%,var(--noct-surface)) !important; }
+.home-release-novel-row { min-width: 0; background: var(--noct-surface) !important; border-color: var(--noct-border) !important; }
+.home-release-queue { border-color: var(--noct-border) !important; }
+@media (max-width:560px) {
+  .home-hero-member-card { grid-template-columns: minmax(0,1fr); gap: .65rem; padding: 1rem !important; border-radius: var(--noct-radius-lg) !important; }
+  .home-hero-member-card > .home-kicker,.home-hero-member-card .home-hero-actions { grid-column: 1; }
+  .home-hero-member-card .home-hero-copy h1 { max-width: 16ch; font-size: clamp(1.55rem,7vw,2rem) !important; }
+  .home-hero-member-card .home-hero-copy p { max-width: 36rem; }
+  .home-announcement-card { padding: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) { .home-release-novel-row { transition: none !important; } }
