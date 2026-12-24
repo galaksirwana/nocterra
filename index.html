@@ -4644,7 +4644,7 @@ footer { background:transparent !important; }
               const activeRules=(state.novelReleaseSchedules||[]).filter(rule=>{
                 if(!rule||!rule.isActive||!Array.isArray(rule.weekdays)||!rule.weekdays.length)return false;
                 const novel=publishedNovels.find(item=>String(item.id)===String(rule.novelId));
-                return !!novel&&!novel.isDraft&&String(novel.status||"").toLowerCase()==="ongoing";
+                return !!novel&&!novel.isDraft;
               }).map(rule=>({...rule,novel:publishedNovels.find(item=>String(item.id)===String(rule.novelId))}))
                 .sort((a,b)=>String(a.novel?.title||"").localeCompare(String(b.novel?.title||""),"id"));
               if(!activeRules.length)return `<div class="p-4 rounded-xl border border-dashed border-sub text-center text-[11px] text-mut">Belum ada jadwal aktif untuk novel berstatus Ongoing.</div>`;
