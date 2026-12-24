@@ -5771,8 +5771,18 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
     function getUpcomingReleaseEntries(daysAhead = 30) {
       const now = Date.now();
-      const entries = state.releaseSchedules
-        .filter(item => !["cancelled", "failed"].includes(item.status) && Date.parse(item.scheduledAt) > now)
+      // Public Chapter Schedule shows only concrete chapter records explicitly
+      // placed in the publication queue. Recurring novel rules belong to the
+      // Novel Schedule and must never create placeholder "Next Chapter" cards.
+      return state.releaseSchedules
+        .filter(item =>
+          item &&
+          item.chapter &&
+          item.novel &&
+          !["cancelled", "failed"].includes(String(item.status || "").toLowerCase()) &&
+          Number.isFinite(Date.parse(item.scheduledAt)) &&
+          Date.parse(item.scheduledAt) > now
+        )
         .map(item => ({
           novel: item.novel,
           chapter: item.chapter,
@@ -5780,37 +5790,9 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           timezone: item.timezone || "Asia/Jakarta",
           status: item.status || "pending",
           source: "queue"
-        }));
-
-      // Expand recurring rules into real calendar dates; a rule is not a promise of a daily release.
-      state.novelReleaseSchedules.filter(rule => rule.isActive && Array.isArray(rule.weekdays) && rule.weekdays.length)
-        .forEach(rule => {
-          const timezone = rule.timezone || "Asia/Jakarta";
-          const offset = timezone === "Asia/Makassar" ? 480 : timezone === "Asia/Jayapura" ? 540 : 420;
-          const localNow = new Date(now + offset * 60000);
-          const [hour, minute] = String(rule.releaseTime || "08:00").split(":").map(Number);
-          for (let ahead = 0; ahead <= daysAhead; ahead++) {
-            const weekday = (localNow.getUTCDay() + ahead) % 7;
-            if (!rule.weekdays.includes(weekday)) continue;
-            const timestamp = Date.UTC(localNow.getUTCFullYear(), localNow.getUTCMonth(), localNow.getUTCDate() + ahead, hour, minute) - offset * 60000;
-            if (timestamp <= now + 30000) continue;
-            const alreadyQueued = entries.some(entry =>
-              String(entry.novel?.id || "") === String(rule.novelId) &&
-              Math.abs(entry.scheduledAt.getTime() - timestamp) < 60000
-            );
-            if (alreadyQueued) continue;
-            entries.push({
-              novel: rule.novel,
-              chapter: null,
-              scheduledAt: new Date(timestamp),
-              timezone,
-              status: "pending",
-              source: "rule"
-            });
-          }
-        });
-
-      return entries.sort((a, b) => a.scheduledAt - b.scheduledAt).slice(0, 30);
+        }))
+        .sort((a, b) => a.scheduledAt - b.scheduledAt)
+        .slice(0, 30);
     }
 
     function formatReleaseDate(value, timezone = "Asia/Jakarta", options = {}) {
