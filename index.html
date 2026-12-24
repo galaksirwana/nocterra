@@ -2096,33 +2096,47 @@ footer { background:transparent !important; }
     }
 
     function normalizeReaderTextContrast(html) {
-      // Light reading palettes cannot display near-white authored text on a
-      // pale page. Normalize only near-white foreground colors at render time;
-      // preserve all other authored colors, formatting, and stored chapter HTML.
+      // Keep legacy manuscript colors readable on light reading surfaces:
+      // near-white becomes the theme foreground, while gray becomes subdued ink.
+      // Stored chapter HTML remains untouched; this is a presentation/editor transform.
       const theme = document.documentElement.dataset.noctTheme || "clarity";
       if (!["clarity", "astral-archive"].includes(theme)) return String(html || "");
 
-      const isNearWhite = (rawColor) => {
+      const classifyColor = (rawColor) => {
         const value = String(rawColor || "").trim().toLowerCase().replace(/\s*!important\s*$/, "");
-        if (value === "white" || value === "#fff" || value === "#ffffff") return true;
+        if (["white", "#fff", "#ffffff"].includes(value)) return "light";
+        if (["gray", "grey", "darkgray", "darkgrey", "dimgray", "dimgrey", "lightgray", "lightgrey", "silver"].includes(value)) return "gray";
+        let channels = null;
         const hex = value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
         if (hex) {
           const digits = hex[1].length === 3 ? hex[1].split("").map(ch => ch + ch).join("") : hex[1];
-          const channels = [0, 2, 4].map(index => parseInt(digits.slice(index, index + 2), 16));
-          return channels.every(channel => channel >= 245);
+          channels = [0, 2, 4].map(index => parseInt(digits.slice(index, index + 2), 16));
+        } else {
+          const rgb = value.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*[,/]\s*[\d.%]+)?\s*\)$/);
+          if (rgb) channels = [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
         }
-        const rgb = value.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*[\d.]+)?\s*\)$/);
-        return !!rgb && [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])].every(channel => channel >= 245);
+        if (!channels) return null;
+        if (channels.every(channel => channel >= 245)) return "light";
+        const [r, g, b] = channels;
+        const spread = Math.max(r, g, b) - Math.min(r, g, b);
+        const brightness = (r + g + b) / 3;
+        return spread <= 18 && brightness >= 65 && brightness <= 220 ? "gray" : null;
+      };
+      const replacementColor = color => {
+        const kind = classifyColor(color);
+        return kind === "light" ? "var(--text-primary)" : kind === "gray" ? "#292929" : null;
       };
 
       return String(html || "").replace(/\bstyle\s*=\s*(["'])([\s\S]*?)\1/gi, (attribute, quote, style) => {
-        const adjusted = style.replace(/(^|;)\s*color\s*:\s*([^;]+)(?=;|$)/gi, (declaration, prefix, color) =>
-          isNearWhite(color) ? `${prefix} color: var(--text-primary)` : declaration
-        );
-        return `style=${quote}${adjusted}${quote}`;
-      }).replace(/\bcolor\s*=\s*(["'])(.*?)\1/gi, (attribute, quote, color) =>
-        isNearWhite(color) ? `color=${quote}var(--text-primary)${quote}` : attribute
-      );
+        const adjusted = style.replace(/(^|;)\s*color\s*:\s*([^;]+)(?=;|$)/gi, (declaration, prefix, color) => {
+          const replacement = replacementColor(color);
+          return replacement ? \`\${prefix} color: \${replacement}\` : declaration;
+        });
+        return \`style=\${quote}\${adjusted}\${quote}\`;
+      }).replace(/\bcolor\s*=\s*(["'])(.*?)\1/gi, (attribute, quote, color) => {
+        const replacement = replacementColor(color);
+        return replacement ? \`color=\${quote}\${replacement}\` : attribute;
+      });
     }
 
     function renderUnifiedChapterBody(paragraphs, options = {}) {
