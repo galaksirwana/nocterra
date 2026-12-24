@@ -507,7 +507,7 @@
       pointer-events: auto;
     }body.keyboard-open .bottom-nav-bar{
       display: none !important;
-    }.announcement-richtext{ display:flex; flex-direction:column; gap:12px; line-height:1.65; white-space:normal; overflow-wrap:anywhere; }.announcement-richtext p{ margin:0; }#admin-site-tagline,#admin-site-notice,#admin-ann-content{ font-size:14px !important; line-height:1.65 !important; }#admin-site-notice,#admin-ann-content{ min-height:144px; }.app-shell{ padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }/* Header utama tetap menempel di bagian atas saat halaman digulir. */
+    }.announcement-richtext{ display:flex; flex-direction:column; gap:12px; line-height:1.65; white-space:normal; overflow-wrap:anywhere; }.announcement-richtext p{ margin:0; }#admin-site-notice,#admin-ann-content{ font-size:14px !important; line-height:1.65 !important; }#admin-site-notice,#admin-ann-content{ min-height:144px; }.app-shell{ padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }/* Header utama tetap menempel di bagian atas saat halaman digulir. */
     #main-app-header{
       position:-webkit-sticky !important;
       position:sticky !important;
@@ -2554,7 +2554,6 @@ footer { background:transparent !important; }
       if (!response.ok) throw new Error("Gagal memuat pengumuman situs.");
       const result = await response.json().catch(() => ({}));
       if (result.settings) {
-        state.tagline = String(result.settings.tagline || "");
         state.siteNotice = String(result.settings.siteNotice || "");
         saveState();
       }
@@ -2697,7 +2696,6 @@ footer { background:transparent !important; }
       chapterSearchQuery: "",
       activeReminderNovelIds: [],
       reminderNotifiedKeys: [],
-      tagline: "A Realm Beyond the Written Word",
       siteNotice: "",
       isAdminUnlocked: false,
       adminLastActiveAt: 0,
@@ -3647,7 +3645,6 @@ footer { background:transparent !important; }
                   }
                 </span>
               </div>
-              <p class="text-xs text-mut mt-1">${escapeHtml(state.tagline)}</p>
             </div>
 
             <div class="flex items-center gap-3">
@@ -6120,11 +6117,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       return `
         <section class="space-y-4">
           <div class="p-4 rounded-xl surface space-y-3">
-            <h3 class="font-literary text-lg font-bold">Pengaturan dan Identitas Realm</h3>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Slogan Situs</label>
-              <input type="text" id="admin-site-tagline" value="${escapeHtml(state.tagline)}" class="w-full min-h-12 py-3 px-3.5 rounded-lg border border-str bg-pri text-sm" />
-            </div>
+            <h3 class="font-literary text-lg font-bold">Pengaturan Situs</h3>
             <div>
               <label class="block text-xs font-semibold mb-1">Pengumuman Situs / Admin</label><p class="text-[10px] text-mut mb-2">Informasi resmi website. Pengumuman per novel tetap dikelola melalui Novel Notices.</p>
               <textarea id="admin-site-notice" rows="6" class="w-full min-h-36 py-3 px-3.5 rounded-lg border border-str bg-pri text-sm leading-relaxed resize-y" placeholder="Tulis informasi untuk pengunjung...">${escapeHtml(state.siteNotice)}</textarea>
@@ -8565,14 +8558,12 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
           }
 
           case "admin-save-site-info": {
-            const tagline = document.getElementById("admin-site-tagline")?.value.trim() || "";
             const siteNotice = document.getElementById("admin-site-notice")?.value.trim() || "";
             try {
               const result = await readerApi("/admin/site-info", {
                 method: "PATCH",
-                body: JSON.stringify({ tagline, siteNotice })
+                body: JSON.stringify({ siteNotice })
               });
-              state.tagline = String(result.settings?.tagline ?? tagline);
               state.siteNotice = String(result.settings?.siteNotice ?? siteNotice);
               saveState();
               render();
