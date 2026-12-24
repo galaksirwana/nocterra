@@ -2507,13 +2507,26 @@ footer { background:transparent !important; }
       state.novelReleaseSchedules = Array.isArray(result.novelSchedules) ? result.novelSchedules : [];
       return result;
     }
+    async function loadSiteSettingsFromServer() {
+      const response = await fetch(`${NOCTERRA_API_URL}/site-info`);
+      if (!response.ok) throw new Error("Gagal memuat pengumuman situs.");
+      const result = await response.json().catch(() => ({}));
+      if (result.settings) {
+        state.tagline = String(result.settings.tagline || "");
+        state.siteNotice = String(result.settings.siteNotice || "");
+        saveState();
+      }
+      return result.settings || null;
+    }
+
     async function loadLibraryFromServer({ loadSchedules = true } = {}) {
       const result = await libraryApi("/library");
       state.novels = Array.isArray(result.novels) ? result.novels : [];
       state.chapters = Array.isArray(result.chapters) ? result.chapters : [];
       state.upcomingRealms = Array.isArray(result.upcomingRealms) ? result.upcomingRealms : [];
-      // Jadwal bukan prasyarat untuk menampilkan katalog/reader. Muat terpisah hanya bila diperlukan.
+      // Jadwal dan identitas situs dimuat terpisah agar kegagalannya tidak memblokir katalog/reader.
       if (loadSchedules) loadReleaseScheduleData(false).catch(error => console.warn("NOCTERRA release schedule:", error));
+      loadSiteSettingsFromServer().catch(error => console.warn("NOCTERRA site settings:", error));
       saveState();
       return result;
     }
@@ -4465,16 +4478,27 @@ footer { background:transparent !important; }
 
       return `
         <main class="home-page px-3 sm:px-4 pt-4 pb-4 space-y-5 flex-1 max-w-4xl mx-auto w-full">
-          <section class="home-hero space-y-4">
+          <section class="home-hero home-hero-member-card">
             <div class="home-kicker">THE ENDLESS NEXUS · A CONVERGENCE OF REALMS</div>
             <div class="home-hero-copy">
-              <h1 class="font-literary font-bold">Beyond the<br/>Written Word.</h1>
+              <h1 class="font-literary font-bold">Beyond the Written Word.</h1>
               <p class="text-xs text-sec leading-relaxed">Berbagai realitas bertemu di sini. Masuki Realm yang berdiri sendiri, temukan kisahnya, dan ikuti jejak yang tertinggal di Endless Nexus.</p>
             </div>
             <div class="home-hero-actions flex flex-wrap items-center gap-2">
-              <button data-action="nav" data-tab="katalog" class="px-4 py-2.5 rounded-lg btn-accent text-xs font-bold">ENTER THE GRAND ARCHIVE <span class="ml-1">→</span></button><button data-action="nav" data-tab="codex" class="px-4 py-2.5 rounded-lg border border-str bg-pri/70 text-acc text-xs font-bold">THE CHRONICLES</button>
+              <button data-action="nav" data-tab="katalog" class="px-4 py-2.5 rounded-lg btn-accent text-xs font-bold">ENTER THE GRAND ARCHIVE <span class="ml-1">→</span></button>
+              <button data-action="nav" data-tab="codex" class="home-hero-secondary text-xs font-semibold">THE CHRONICLES <span aria-hidden="true">↗</span></button>
             </div>
           </section>
+          ${String(state.siteNotice || "").trim() ? `
+            <section class="home-announcement-card" aria-label="Pengumuman resmi NOCTERRA">
+              <div class="home-announcement-icon" aria-hidden="true">✦</div>
+              <div class="min-w-0 flex-1">
+                <div class="home-kicker">NOCTERRA · ADMIN ANNOUNCEMENT</div>
+                <h2 class="font-literary text-lg font-bold mt-0.5">Announcements</h2>
+                <p class="text-xs text-sec leading-relaxed mt-1 whitespace-pre-line">${escapeHtml(state.siteNotice)}</p>
+              </div>
+            </section>
+          ` : ""}
 
           
 
@@ -4565,10 +4589,80 @@ footer { background:transparent !important; }
               <p class="text-[11px] text-mut">Belum ada chapter yang diterbitkan. Rilisan terbaru akan muncul di sini setelah tersedia.</p>
             </div>
           </section>`}
-          <section class="noct-panel space-y-3">
-            <div class="flex items-center justify-between gap-2"><div><div class="home-kicker">THE NEXT ARRIVALS</div><h2 class="font-literary text-xl font-bold">Upcoming Releases</h2><p class="text-[11px] text-mut mt-1">Jadwal terdekat, kapan pun chapter berikutnya tiba.</p></div><button data-action="nav" data-tab="release-schedule" class="shrink-0 px-3 py-2 rounded-lg border border-sub bg-sur text-[10px] font-semibold text-acc">Full Schedule →</button></div>
-            ${(()=>{const entries=getUpcomingReleaseEntries(30).slice(0,3);if(entries.length)return `<div class="space-y-2">${entries.map(entry=>{const time=entry.scheduledAt.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:entry.timezone}),date=formatReleaseDate(entry.scheduledAt,entry.timezone,{weekday:"short",day:"numeric",month:"short"});return `<div class="flex items-center gap-3 p-2.5 rounded-lg bg-pri border border-sub"><div class="w-14 shrink-0 text-center"><div class="text-xs font-bold text-acc">${escapeHtml(date)}</div><div class="text-[10px] text-mut mt-0.5">${escapeHtml(time)} · ${entry.timezone==="Asia/Jayapura"?"WIT":entry.timezone==="Asia/Makassar"?"WITA":"WIB"}</div></div><div class="min-w-0 flex-1"><div class="text-xs font-semibold truncate">${escapeHtml(entry.novel?.title||"Novel")}</div><div class="text-[10px] text-mut">${entry.chapter?`Chapter ${escapeHtml(String(entry.chapter.number))}`:"Next Chapter"} · ${entry.status==="delayed"?"Delayed":"Scheduled"}</div></div><span class="text-acc">✦</span></div>`;}).join("")}</div>`;
-              return `<div class="p-3 rounded-lg border border-dashed border-sub text-center text-[11px] text-mut">Belum ada jadwal berikutnya. Nantikan jadwal rilis chapter selanjutnya di sini.</div>`})()}
+          <section class="noct-panel home-release-chronicle space-y-3" aria-label="Novel Schedule">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="home-kicker">THE RELEASE CHRONICLE</div>
+                <h2 class="font-literary text-xl font-bold">Novel Schedule</h2>
+                <p class="text-[11px] text-mut mt-1">Jadwal rutin publikasi setiap novel.</p>
+              </div>
+              <button data-action="nav" data-tab="release-schedule" class="shrink-0 px-3 py-2 rounded-lg border border-sub bg-sur text-[10px] font-semibold text-acc">Chapter Schedule →</button>
+            </div>
+            ${(()=>{
+              const activeRules=(state.novelReleaseSchedules||[]).filter(rule=>{
+                if(!rule||!rule.isActive||!Array.isArray(rule.weekdays)||!rule.weekdays.length)return false;
+                const novel=publishedNovels.find(item=>String(item.id)===String(rule.novelId));
+                return !!novel&&!novel.isDraft&&String(novel.status||"").toLowerCase()==="ongoing";
+              }).map(rule=>({...rule,novel:publishedNovels.find(item=>String(item.id)===String(rule.novelId))}))
+                .sort((a,b)=>String(a.novel?.title||"").localeCompare(String(b.novel?.title||""),"id"));
+              if(!activeRules.length)return `<div class="p-4 rounded-xl border border-dashed border-sub text-center text-[11px] text-mut">Belum ada jadwal aktif untuk novel berstatus Ongoing.</div>`;
+              const todayRules=activeRules.filter(rule=>rule.weekdays.includes(releaseWeekdayInZone(Date.now(),rule.timezone||"Asia/Jakarta")));
+              const weekdayNames=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+              const todayLabel=new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+              return `
+                <div class="home-release-today rounded-xl border border-sub bg-pri p-3">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="text-[10px] font-bold tracking-wider text-acc uppercase">Today's Releases</div>
+                    <span class="text-[10px] text-mut">${escapeHtml(todayLabel)}</span>
+                  </div>
+                  ${todayRules.length?`<div class="space-y-2">${todayRules.sort((a,b)=>String(a.releaseTime).localeCompare(String(b.releaseTime))).map(rule=>{
+                    const zone=rule.timezone||"Asia/Jakarta";
+                    const zoneLabel=zone==="Asia/Makassar"?"WITA":zone==="Asia/Jayapura"?"WIT":"WIB";
+                    return `<div class="flex items-center gap-3 min-w-0">
+                      <div class="shrink-0 text-sm font-bold text-acc tabular-nums">${escapeHtml(String(rule.releaseTime||"08:00").slice(0,5))}<span class="ml-1 text-[9px] text-mut">${zoneLabel}</span></div>
+                      <div class="min-w-0 flex-1 text-xs font-semibold truncate">${escapeHtml(rule.novel.title)}</div>
+                    </div>`;
+                  }).join("")}</div>`:`<p class="text-[11px] text-mut">Tidak ada novel dengan jadwal rutin hari ini.</p>`}
+                </div>
+                <div class="space-y-2">
+                  <div class="text-[10px] font-bold tracking-wider text-mut uppercase">Weekly Novel Lineup</div>
+                  ${activeRules.map(rule=>{
+                    const zone=rule.timezone||"Asia/Jakarta";
+                    const zoneLabel=zone==="Asia/Makassar"?"WITA":zone==="Asia/Jayapura"?"WIT":"WIB";
+                    const days=rule.weekdays.slice().sort((a,b)=>a-b).map(day=>weekdayNames[day]).join(" · ");
+                    return `<article class="home-release-novel-row flex items-center gap-3 rounded-xl border border-sub bg-pri p-3">
+                      <div class="home-release-novel-mark" aria-hidden="true">✦</div>
+                      <div class="min-w-0 flex-1">
+                        <h3 class="text-xs font-semibold leading-snug">${escapeHtml(rule.novel.title)}</h3>
+                        <p class="text-[10px] text-mut mt-1">${escapeHtml(days)}</p>
+                      </div>
+                      <div class="shrink-0 text-right">
+                        <div class="text-xs font-bold text-acc tabular-nums">${escapeHtml(String(rule.releaseTime||"08:00").slice(0,5))}</div>
+                        <div class="text-[9px] text-mut">${zoneLabel}</div>
+                      </div>
+                    </article>`;
+                  }).join("")}
+                </div>`;
+            })()}
+            ${(()=>{
+              const queued=(state.releaseSchedules||[]).filter(item=>item&&item.scheduledAt&&Date.parse(item.scheduledAt)>Date.now()&&!["cancelled","failed","published"].includes(item.status))
+                .sort((a,b)=>Date.parse(a.scheduledAt)-Date.parse(b.scheduledAt)).slice(0,2);
+              if(!queued.length)return "";
+              return `<div class="home-release-queue pt-2 border-t border-sub">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="text-[10px] font-bold tracking-wider text-mut uppercase">Next Chapter Queue</div>
+                  <button data-action="nav" data-tab="release-schedule" class="text-[10px] font-semibold text-acc">View queue →</button>
+                </div>
+                <div class="space-y-2">${queued.map(item=>{
+                  const zone=item.timezone||"Asia/Jakarta";
+                  const when=new Date(item.scheduledAt).toLocaleString("id-ID",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:zone});
+                  return `<div class="flex items-center justify-between gap-3 text-[10px]">
+                    <span class="min-w-0 truncate text-sec">${escapeHtml(item.novel?.title||"Novel")} · Chapter ${escapeHtml(String(item.chapter?.number??""))}</span>
+                    <span class="shrink-0 text-mut">${escapeHtml(when)}</span>
+                  </div>`;
+                }).join("")}</div>
+              </div>`;
+            })()}
           </section>
           <section class="noct-panel space-y-3" id="upcoming-realms">
             <div class="home-section-heading mb-0">
@@ -6008,7 +6102,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
               <input type="text" id="admin-site-tagline" value="${escapeHtml(state.tagline)}" class="w-full min-h-12 py-3 px-3.5 rounded-lg border border-str bg-pri text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1">Pengumuman Realm</label>
+              <label class="block text-xs font-semibold mb-1">Pengumuman Situs / Admin</label><p class="text-[10px] text-mut mb-2">Informasi resmi website. Pengumuman per novel tetap dikelola melalui Novel Notices.</p>
               <textarea id="admin-site-notice" rows="6" class="w-full min-h-36 py-3 px-3.5 rounded-lg border border-str bg-pri text-sm leading-relaxed resize-y" placeholder="Tulis informasi untuk pengunjung...">${escapeHtml(state.siteNotice)}</textarea>
             </div>
             <button type="button" data-action="admin-save-site-info" class="px-4 py-2 rounded-lg btn-accent text-xs font-semibold">Simpan Pengaturan Situs</button>
@@ -8446,13 +8540,24 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             return;
           }
 
-          case "admin-save-site-info":
-            state.tagline = document.getElementById("admin-site-tagline")?.value.trim() || state.tagline;
-            state.siteNotice = document.getElementById("admin-site-notice")?.value.trim() || state.siteNotice;
-            saveState();
-            render();
-            showToast("Identitas dan pengumuman halaman utama berhasil diperbarui.");
+          case "admin-save-site-info": {
+            const tagline = document.getElementById("admin-site-tagline")?.value.trim() || "";
+            const siteNotice = document.getElementById("admin-site-notice")?.value.trim() || "";
+            try {
+              const result = await readerApi("/admin/site-info", {
+                method: "PATCH",
+                body: JSON.stringify({ tagline, siteNotice })
+              });
+              state.tagline = String(result.settings?.tagline ?? tagline);
+              state.siteNotice = String(result.settings?.siteNotice ?? siteNotice);
+              saveState();
+              render();
+              showToast("Identitas dan pengumuman situs berhasil disimpan.");
+            } catch (error) {
+              showToast(error.message || "Pengumuman situs gagal disimpan ke server.");
+            }
             return;
+          }
           case "admin-delete-notification": {
             const id = actionEl.getAttribute("data-notif-id");
             if (!id) return;
