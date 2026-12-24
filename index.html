@@ -5853,7 +5853,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 <button type="button" data-action="synopsis-fmt" data-cmd="justifyKanan" class="px-2 py-1 rounded border border-str bg-pri text-[10px] font-semibold">Kanan</button>
               </div>
 
-              <div id="admin-novel-synopsis" contenteditable="true" data-placeholder="Tulis sinopsis novel di sini..." class="editor-no-callout min-h-[110px] p-3 rounded-lg border border-str bg-pri text-xs leading-relaxed focus:outline-none">${editorNovelDraftBuffer.synopsis}</div>
+              <div id="admin-novel-synopsis" contenteditable="true" data-placeholder="Tulis sinopsis novel di sini..." class="editor-no-callout min-h-[110px] p-3 rounded-lg border border-str bg-pri text-xs leading-relaxed focus:outline-none">${normalizeReaderTextContrast(editorNovelDraftBuffer.synopsis)}</div>
             </div>
 
             <div class="grid grid-cols-3 gap-2 pt-2">
@@ -6005,7 +6005,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                 id="chapter-rte-canvas"
                 contenteditable="true"
                 class="editor-no-callout min-h-[240px] p-3.5 rounded-xl border border-str bg-pri font-reading-serif text-sm focus:outline-none overflow-y-auto"
-              >${adaptReaderInlineColorsForTheme(editorChapterDraftBuffer.bodyHtml)}</div>
+              >${normalizeReaderTextContrast(adaptReaderInlineColorsForTheme(editorChapterDraftBuffer.bodyHtml))}</div>
             </div>
 
             <div>
