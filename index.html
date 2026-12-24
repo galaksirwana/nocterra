@@ -2091,10 +2091,38 @@ footer { background:transparent !important; }
     }
 
     function adaptReaderInlineColorsForTheme(html) {
-      // Authored colors are content, not decoration: never strip them merely
-      // because they are gray, black, white, or low-saturation. Theme defaults
-      // are applied by Reader CSS only to elements without an authored color.
+      // Keep authored manuscript colors intact in storage and the editor.
       return String(html || "");
+    }
+
+    function normalizeReaderTextContrast(html) {
+      // Light reading palettes cannot display near-white authored text on a
+      // pale page. Normalize only near-white foreground colors at render time;
+      // preserve all other authored colors, formatting, and stored chapter HTML.
+      const theme = document.documentElement.dataset.noctTheme || "clarity";
+      if (!["clarity", "astral-archive"].includes(theme)) return String(html || "");
+
+      const isNearWhite = (rawColor) => {
+        const value = String(rawColor || "").trim().toLowerCase().replace(/\\s*!important\\s*$/, "");
+        if (value === "white" || value === "#fff" || value === "#ffffff") return true;
+        const hex = value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+        if (hex) {
+          const digits = hex[1].length === 3 ? hex[1].split("").map(ch => ch + ch).join("") : hex[1];
+          const channels = [0, 2, 4].map(index => parseInt(digits.slice(index, index + 2), 16));
+          return channels.every(channel => channel >= 245);
+        }
+        const rgb = value.match(/^rgba?\\(\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})(?:\\s*,\\s*[\\d.]+)?\\s*\\)$/);
+        return !!rgb && [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])].every(channel => channel >= 245);
+      };
+
+      return String(html || "").replace(/\\bstyle\\s*=\\s*(["'])([\\s\\S]*?)\\1/gi, (attribute, quote, style) => {
+        const adjusted = style.replace(/(^|;)\\s*color\\s*:\\s*([^;]+)(?=;|$)/gi, (declaration, prefix, color) =>
+          isNearWhite(color) ? `${prefix} color: var(--text-primary)` : declaration
+        );
+        return `style=${quote}${adjusted}${quote}`;
+      }).replace(/\\bcolor\\s*=\\s*(["'])(.*?)\\1/gi, (attribute, quote, color) =>
+        isNearWhite(color) ? `color=${quote}var(--text-primary)${quote}` : attribute
+      );
     }
 
     function renderUnifiedChapterBody(paragraphs, options = {}) {
@@ -2113,7 +2141,7 @@ footer { background:transparent !important; }
       const list = normalizeStoryParagraphRecords(paragraphs);
 
       const blocksHtml = list.map((p, idx) => {
-        const htmlContent = (p && typeof p.html === "string") ? adaptReaderInlineColorsForTheme(sanitizeHtml(p.html)) : "";
+        const htmlContent = (p && typeof p.html === "string") ? normalizeReaderTextContrast(adaptReaderInlineColorsForTheme(sanitizeHtml(p.html))) : "";
         const hasContent = blockHasMeaningfulContent(htmlContent);
         if (!hasContent) {
           return `<div class="story-empty-line" aria-hidden="true"></div>`;
