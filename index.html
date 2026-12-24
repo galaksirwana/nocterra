@@ -2135,7 +2135,7 @@ footer { background:transparent !important; }
         return `style=${quote}${adjusted}${quote}`;
       }).replace(/\bcolor\s*=\s*(["'])(.*?)\1/gi, (attribute, quote, color) => {
         const replacement = replacementColor(color);
-        return replacement ? `color=${quote}${replacement}` : attribute;
+        return replacement ? `color=${quote}${replacement}${quote}` : attribute;
       });
     }
 
