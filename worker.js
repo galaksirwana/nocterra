@@ -2627,7 +2627,17 @@ export default {
             novel: novel ? { id: novel.id, title: novel.title || "Unknown Realm", customCover: novel.custom_cover || "" } : null
           };
         });
-        return json({ schedules, novelSchedules: [] }, 200, headers);
+        const rules = await readRows(env, "novel_release_schedules",
+          "select=novel_id,weekdays,release_time,timezone,is_active,novels(id,title)&order=updated_at.desc&limit=1000");
+        const novelSchedules = rules.map(rule => ({
+          novelId: rule.novel_id,
+          weekdays: Array.isArray(rule.weekdays) ? rule.weekdays.map(Number) : [],
+          releaseTime: String(rule.release_time || "08:00").slice(0, 5),
+          timezone: rule.timezone || "Asia/Jakarta",
+          isActive: rule.is_active === true,
+          novel: rule.novels ? { id: rule.novels.id, title: rule.novels.title || "Novel" } : null
+        }));
+        return json({ schedules, novelSchedules }, 200, headers);
       } catch (error) {
         return json({ error: "Gagal memuat jadwal rilis.", detail: String(error.message || "") }, 502, headers);
       }
