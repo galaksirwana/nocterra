@@ -2103,7 +2103,7 @@ footer { background:transparent !important; }
       if (!["clarity", "astral-archive"].includes(theme)) return String(html || "");
 
       const isNearWhite = (rawColor) => {
-        const value = String(rawColor || "").trim().toLowerCase().replace(/\\s*!important\\s*$/, "");
+        const value = String(rawColor || "").trim().toLowerCase().replace(/\s*!important\s*$/, "");
         if (value === "white" || value === "#fff" || value === "#ffffff") return true;
         const hex = value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
         if (hex) {
@@ -2111,16 +2111,16 @@ footer { background:transparent !important; }
           const channels = [0, 2, 4].map(index => parseInt(digits.slice(index, index + 2), 16));
           return channels.every(channel => channel >= 245);
         }
-        const rgb = value.match(/^rgba?\\(\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})(?:\\s*,\\s*[\\d.]+)?\\s*\\)$/);
+        const rgb = value.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*[\d.]+)?\s*\)$/);
         return !!rgb && [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])].every(channel => channel >= 245);
       };
 
-      return String(html || "").replace(/\\bstyle\\s*=\\s*(["'])([\\s\\S]*?)\\1/gi, (attribute, quote, style) => {
-        const adjusted = style.replace(/(^|;)\\s*color\\s*:\\s*([^;]+)(?=;|$)/gi, (declaration, prefix, color) =>
+      return String(html || "").replace(/\bstyle\s*=\s*(["'])([\s\S]*?)\1/gi, (attribute, quote, style) => {
+        const adjusted = style.replace(/(^|;)\s*color\s*:\s*([^;]+)(?=;|$)/gi, (declaration, prefix, color) =>
           isNearWhite(color) ? `${prefix} color: var(--text-primary)` : declaration
         );
         return `style=${quote}${adjusted}${quote}`;
-      }).replace(/\\bcolor\\s*=\\s*(["'])(.*?)\\1/gi, (attribute, quote, color) =>
+      }).replace(/\bcolor\s*=\s*(["'])(.*?)\1/gi, (attribute, quote, color) =>
         isNearWhite(color) ? `color=${quote}var(--text-primary)${quote}` : attribute
       );
     }
