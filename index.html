@@ -2130,12 +2130,12 @@ footer { background:transparent !important; }
       return String(html || "").replace(/\bstyle\s*=\s*(["'])([\s\S]*?)\1/gi, (attribute, quote, style) => {
         const adjusted = style.replace(/(^|;)\s*color\s*:\s*([^;]+)(?=;|$)/gi, (declaration, prefix, color) => {
           const replacement = replacementColor(color);
-          return replacement ? \`\${prefix} color: \${replacement}\` : declaration;
+          return replacement ? `${prefix} color: ${replacement}` : declaration;
         });
-        return \`style=\${quote}\${adjusted}\${quote}\`;
+        return `style=${quote}${adjusted}${quote}`;
       }).replace(/\bcolor\s*=\s*(["'])(.*?)\1/gi, (attribute, quote, color) => {
         const replacement = replacementColor(color);
-        return replacement ? \`color=\${quote}\${replacement}\` : attribute;
+        return replacement ? `color=${quote}${replacement}` : attribute;
       });
     }
 
