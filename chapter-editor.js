@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const CID = "chapter-rte-canvas", TID = "chapter-manuscript-toolbar";
-  const colors = [["#FF3030","Merah"],["#FFC400","Kuning"],["#007BFF","Biru"],["#00A650","Hijau"],["#FF6A00","Oranye"],["#D000A8","Magenta"],["#263F91","Dongker"],["#292929","Hitam redup"]];
+  const colors = [["#FF3030","Merah"],["#FFC400","Kuning"],["#007BFF","Biru"],["#00A650","Hijau"],["#FF6A00","Oranye"],["#D000A8","Magenta"],["#263F91","Dongker"],["theme-ink","Warna utama tema"]];
   const marks = [["#FFE45C","Kuning"],["#FFB4C8","Pink"],["#FF7777","Merah"],["#C8A7FF","Ungu"],["#55BFFF","Biru"],["#55D98A","Hijau"],["#FFC58A","Peach"],["#B8C0CC","Abu-abu"]];
   let canvas=null, toolbar=null, range=null, imageInput=null, notePanel=null, editingNote=null, selectedImage=null;
 
@@ -18,7 +18,7 @@
       '<span class="ce-sep"></span>'+btn("☰","Rata kiri","justifyLeft")+btn("≡","Rata tengah","justifyCenter")+btn("☷","Rata kanan","justifyRight")+btn("▤","Rata penuh","justifyFull")+
       '<span class="ce-sep"></span>'+btn("•≡","Bullet","insertUnorderedList")+btn("1≡","Nomor","insertOrderedList")+btn("▢","Kotak biasa","box")+btn("▣","Kotak sistem","system")+
       '<span class="ce-sep"></span>'+btn("▧","Gambar","image")+btn("x²","Catatan kaki","footnote")+btn("↶","Urungkan","undo")+btn("↷","Ulangi","redo")+btn("A−","Kecilkan ukuran teks","font-smaller")+btn("A+","Besarkan ukuran teks","font-larger")+
-      '<span class="ce-sep"></span><div class="ce-image-tools" hidden><label for="ce-image-width">Ukuran</label><input id="ce-image-width" data-image-width type="range" min="10" max="100" step="5" value="100"><output data-image-width-value>100%</output><span>Posisi</span><button type="button" data-image-align="left" title="Rata kiri" aria-label="Gambar rata kiri">☰</button><button type="button" data-image-align="center" title="Tengah" aria-label="Gambar rata tengah">≡</button><button type="button" data-image-align="right" title="Rata kanan" aria-label="Gambar rata kanan">☷</button></div></div><div class="ce-palette" data-palette="text" hidden>Warna teks '+colors.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="text" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>'+
+      '<span class="ce-sep"></span><div class="ce-image-tools" hidden><label for="ce-image-width">Ukuran</label><input id="ce-image-width" data-image-width type="range" min="10" max="100" step="5" value="100"><output data-image-width-value>100%</output><span>Posisi</span><button type="button" data-image-align="left" title="Rata kiri" aria-label="Gambar rata kiri">☰</button><button type="button" data-image-align="center" title="Tengah" aria-label="Gambar rata tengah">≡</button><button type="button" data-image-align="right" title="Rata kanan" aria-label="Gambar rata kanan">☷</button></div></div><div class="ce-palette" data-palette="text" hidden>Warna teks '+colors.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="text" title="'+c[1]+'" style="background:'+(c[0]==="theme-ink"?"var(--text-primary)":c[0])+'"></button>').join("")+'</div>'+
       '<div class="ce-palette" data-palette="mark" hidden>Warna stabilo '+marks.map(c=>'<button type="button" data-color="'+c[0]+'" data-kind="mark" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join("")+'</div>';
     const style=document.createElement("style"); style.id="chapter-editor-floating-style";
     style.textContent=`
@@ -98,7 +98,7 @@
   }
   function toolbarClick(e){
     const align=e.target.closest("[data-image-align]");if(align){applyImageAlign(align.dataset.imageAlign);return;}
-    const sw=e.target.closest("[data-color]"); if(sw){cmd(sw.dataset.kind==="text"?"foreColor":"hiliteColor",sw.dataset.color);toolbar.querySelectorAll(".ce-palette").forEach(p=>p.hidden=true);return}
+    const sw=e.target.closest("[data-color]"); if(sw){const picked=sw.dataset.color==="theme-ink"?(getComputedStyle(document.documentElement).getPropertyValue("--text-primary").trim()||"#F0EDF4"):sw.dataset.color;cmd(sw.dataset.kind==="text"?"foreColor":"hiliteColor",picked);toolbar.querySelectorAll(".ce-palette").forEach(p=>p.hidden=true);return}
     const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
     if(a==="palette-text"||a==="palette-mark"){const key=a==="palette-text"?"text":"mark",p=toolbar.querySelector('[data-palette="'+key+'"]');p.hidden=!p.hidden;return}
     if(a==="footnote"){openNote("",toolbar.getBoundingClientRect().left,toolbar.getBoundingClientRect().bottom);return}
