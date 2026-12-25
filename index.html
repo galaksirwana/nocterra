@@ -8850,6 +8850,17 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 :root #chapter-rte-canvas .txt-biru { color: var(--txt-biru) !important; }
 :root #reader-story-article .story-flow-identical .txt-dongker,
 :root #chapter-rte-canvas .txt-dongker { color: var(--txt-dongker) !important; }
+
+/* Astral Archive is a light theme: keep the brand mark light as well. */
+:root[data-noct-theme="astral-archive"] #nocterra-logo-trigger > .w-8 {
+  background:#DCEFF1!important;
+  color:#246D78!important;
+  border-color:#7899A3!important;
+  box-shadow:0 0 0 3px rgba(36,109,120,.08)!important;
+}
+:root[data-noct-theme="astral-archive"] #nocterra-logo-trigger > .w-8 svg {
+  stroke:#246D78!important;
+}
 </style>
 </body>
 </html>
