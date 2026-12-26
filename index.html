@@ -1866,7 +1866,7 @@ footer { background:transparent !important; }
       return plainText.length > 0;
     }
 
-    function paragraphsToEditorHtml(paragraphs, novelId = null) {
+    function paragraphsToEditorHtml(paragraphs, novelId = null, chapterNumber = null) {
       if (!Array.isArray(paragraphs) || paragraphs.length === 0) {
         return `<div data-noct-paragraph-id="p_empty_editor"><br/></div>`;
       }
@@ -1889,9 +1889,33 @@ footer { background:transparent !important; }
         }));
       }).flat();
 
-      // Keep the existing imported-novel spacing behavior, but never depend on
-      // it to create paragraph boundaries: every saved paragraph is a block.
-      if (normalizeImportedBlocks && editorBlocks.length > 1 && !editorBlocks.some(block => !blockHasMeaningfulContent(block.html))) {
+      // These chapter ranges use the same full blank-line rhythm as the
+      // established reference chapters. Fill only missing separators so
+      // existing authored blank paragraphs are preserved, never duplicated.
+      const referenceSpacingStartByNovel = {
+        "nov_1796183030363": 1997, // Return Of The Mount Hua Sect
+        "nov_1795324030781": 26,   // I'm Debuting With The Bias I Killed
+        "nov_1796168730017": 658   // The Laws of the Hunt
+      };
+      const referenceSpacingStart = referenceSpacingStartByNovel[String(novelId)];
+      const useReferenceSpacing = referenceSpacingStart !== undefined
+        && Number.isFinite(Number(chapterNumber))
+        && Number(chapterNumber) >= referenceSpacingStart;
+
+      if (useReferenceSpacing && editorBlocks.length > 1) {
+        const spacedBlocks = [];
+        let previousWasMeaningful = false;
+        editorBlocks.forEach(block => {
+          const isMeaningful = blockHasMeaningfulContent(block.html);
+          if (isMeaningful && previousWasMeaningful) {
+            spacedBlocks.push({ id: `${block.id}__spacing`, html: "" });
+          }
+          spacedBlocks.push(block);
+          previousWasMeaningful = isMeaningful;
+        });
+        editorBlocks = spacedBlocks;
+      } else if (normalizeImportedBlocks && editorBlocks.length > 1 && !editorBlocks.some(block => !blockHasMeaningfulContent(block.html))) {
+        // Preserve the legacy behavior for older imported novels.
         const spacedBlocks = [];
         editorBlocks.forEach((block, index) => {
           if (index > 0) spacedBlocks.push({ id: `${block.id}__spacing`, html: "" });
@@ -5683,7 +5707,7 @@ footer { background:transparent !important; }
           title: normalizeChapterTitle(editingChapter?.title || ""),
           category: editingChapter?.category || "Tidak Ada",
           bodyHtml: editingChapter
-            ? paragraphsToEditorHtml(editingChapter.paragraphs, editingChapter.novelId)
+            ? paragraphsToEditorHtml(editingChapter.paragraphs, editingChapter.novelId, editingChapter.number)
             : `<div>Write the translated chapter manuscript here. Letakkan kursor di akhir kalimat rujukan lalu tekan + Catatan Kaki.</div>`,
           translatorNote: editingChapter?.translatorNote || ""
         };
@@ -8353,7 +8377,7 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
                     number: ch.number,
                     title: ch.title || "",
                     category: ch.category || "Tidak Ada",
-                    bodyHtml: paragraphsToEditorHtml(ch.paragraphs, ch.novelId),
+                    bodyHtml: paragraphsToEditorHtml(ch.paragraphs, ch.novelId, ch.number),
                     translatorNote: ch.translatorNote || ""
                   };
                   render();
