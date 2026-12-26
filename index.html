@@ -1593,9 +1593,11 @@ footer { background:transparent !important; }
       if (push && window.location.search !== url.search) {
         window.history.pushState(
           {
+            nocterraRoute: true,
             tab: state.activeTab,
             novelId: state.selectedNovelId || null,
-            chapterId: state.selectedChapterId || null
+            chapterId: state.selectedChapterId || null,
+            detailSubTab: state.detailSubTab || null
           },
           pageTitle,
           url.toString()
@@ -1633,14 +1635,25 @@ footer { background:transparent !important; }
       syncUrlAndSeo({ push: false });
     }
 
-    window.addEventListener("popstate", () => {
+    window.addEventListener("popstate", (event) => {
       if (ui.chapterLivePreview) {
         captureCurrentChapterEditorFields();
         ui.chapterLivePreview = null;
         render();
         return;
       }
-      applyRouteFromUrl();
+
+      const route = event.state;
+      if (route?.nocterraRoute && typeof route.tab === "string") {
+        state.activeTab = route.tab;
+        if (route.novelId !== undefined) state.selectedNovelId = route.novelId;
+        if (route.chapterId !== undefined) state.selectedChapterId = route.chapterId;
+        if (route.detailSubTab) state.detailSubTab = route.detailSubTab;
+        syncUrlAndSeo({ push: false });
+      } else {
+        applyRouteFromUrl();
+      }
+
       const savedRouteScroll = getSavedHalamanScroll();
       render();
       restoreHalamanScroll(savedRouteScroll);
@@ -3346,7 +3359,20 @@ footer { background:transparent !important; }
       if (extra.detailSubTab) state.detailSubTab = extra.detailSubTab;
 
       saveState();
+      const previousRouteUrl = window.location.href;
       syncUrlAndSeo({ push: true });
+      // URL query changes already create a history entry in syncUrlAndSeo.
+      // Tab-only navigation still needs its own native browser history entry.
+      if (window.location.href === previousRouteUrl) {
+        const routeTitle = document.title;
+        window.history.pushState({
+          nocterraRoute: true,
+          tab: state.activeTab,
+          novelId: state.selectedNovelId || null,
+          chapterId: state.selectedChapterId || null,
+          detailSubTab: state.detailSubTab || null
+        }, routeTitle, window.location.href);
+      }
       const targetHalamanScroll = getSavedHalamanScroll();
       render();
       if (resumeParagraphId) {
@@ -8818,6 +8844,15 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
       try {
         await loadLibraryFromServer();
         applyRouteFromUrl();
+        if (!window.history.state?.nocterraRoute) {
+          window.history.replaceState({
+            nocterraRoute: true,
+            tab: state.activeTab,
+            novelId: state.selectedNovelId || null,
+            chapterId: state.selectedChapterId || null,
+            detailSubTab: state.detailSubTab || null
+          }, document.title, window.location.href);
+        }
         render();
       } catch (error) { console.warn("NOCTERRA library load:", error); }
 
