@@ -2139,7 +2139,10 @@ footer { background:transparent !important; }
         const spread = Math.max(...channels) - Math.min(...channels);
         return spread <= 24 ? "neutral" : null;
       };
-      const replacementColor = color => classifyColor(color) === "neutral" ? "var(--text-primary)" : null;
+      // Neutral imported manuscript ink follows a dedicated, high-contrast
+      // chapter color for the active theme (dark ink on light themes,
+      // soft near-white ink on dark themes).
+      const replacementColor = color => classifyColor(color) === "neutral" ? "var(--chapter-ink, var(--text-primary))" : null;
       return String(html || "")
         .replace(/\\bstyle\\s*=\\s*(["'])([\\s\\S]*?)\\1/gi, (attribute, quote, style) => {
           const adjusted = style.replace(/(^|;)\\s*color\\s*:\\s*([^;]+)(?=;|$)/gi, (declaration, prefix, color) => {
@@ -8871,25 +8874,33 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
 
 <style id="nocterra-global-contrast-fix">
-/* Keep secondary UI copy readable without changing each theme's palette. */
-:root[data-noct-theme] { --text-muted: var(--text-secondary); }
+/* Chapter ink is theme-aware: dark, softened ink on light surfaces and
+   light, softened ink on dark surfaces for reliable reading contrast. */
+:root[data-noct-theme="clarity"] { --chapter-ink:#292929; }
+:root[data-noct-theme="astral-archive"] { --chapter-ink:#263238; }
+:root[data-noct-theme="frost"] { --chapter-ink:#26313B; }
+:root[data-noct-theme="eclipse-aureate"] { --chapter-ink:#E2DED5; }
+:root[data-noct-theme="nocturne"] { --chapter-ink:#DCE3EE; }
+:root[data-noct-theme="umbral-veil"] { --chapter-ink:#E2DDED; }
+:root[data-noct-theme] { --text-muted:var(--text-secondary); }
+
+/* Neutral/gray manuscript text is normalized in both Reader and Editor.
+   Explicit semantic colors (red, blue, navy) and highlights remain intact. */
 :root .txt-abu,
 :root .story-flow-identical .txt-abu,
 :root #chapter-rte-canvas .txt-abu {
-  color: var(--text-primary) !important;
+  color:var(--chapter-ink,var(--text-primary))!important;
 }
-/* Manuscript base ink always follows the active theme. Authored chromatic
-   formatting and highlight classes retain their own semantic colors. */
 :root #reader-story-article .story-flow-identical,
 :root #chapter-rte-canvas {
-  color: var(--text-primary) !important;
+  color:var(--chapter-ink,var(--text-primary))!important;
 }
 :root #reader-story-article .story-flow-identical .txt-merah,
-:root #chapter-rte-canvas .txt-merah { color: var(--txt-merah) !important; }
+:root #chapter-rte-canvas .txt-merah { color:var(--txt-merah)!important; }
 :root #reader-story-article .story-flow-identical .txt-biru,
-:root #chapter-rte-canvas .txt-biru { color: var(--txt-biru) !important; }
+:root #chapter-rte-canvas .txt-biru { color:var(--txt-biru)!important; }
 :root #reader-story-article .story-flow-identical .txt-dongker,
-:root #chapter-rte-canvas .txt-dongker { color: var(--txt-dongker) !important; }
+:root #chapter-rte-canvas .txt-dongker { color:var(--txt-dongker)!important; }
 
 /* Astral Archive is a light theme: keep the brand mark light as well. */
 :root[data-noct-theme="astral-archive"] #nocterra-logo-trigger > .w-8 {
