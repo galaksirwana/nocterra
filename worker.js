@@ -745,6 +745,21 @@ async function processScheduledReleases(env, now = new Date()) {
 
   const due = await readRows(env, "chapter_release_schedules",
     `select=id,chapter_id,scheduled_at,attempts&status=eq.pending&scheduled_at=lte.${encodeURIComponent(nowIso)}&order=scheduled_at.asc&limit=25`);
+  // Resolve chapter metadata before processing so equal-time releases are still queued by episode number.
+  const dueChapterIds = [...new Set(due.map(item => String(item.chapter_id)))];
+  const dueChapters = dueChapterIds.length ? await readRows(env, "chapters",
+    `id=in.(${dueChapterIds.map(id => encodeURIComponent(id)).join(",")})&select=id,novel_id,number,title,is_draft,published_at`) : [];
+  const dueChapterById = new Map(dueChapters.map(chapter => [String(chapter.id), chapter]));
+  due.sort((a, b) => {
+    const timeDiff = new Date(a.scheduled_at).getTime() - new Date(b.scheduled_at).getTime();
+    if (timeDiff) return timeDiff;
+    const chapterA = dueChapterById.get(String(a.chapter_id));
+    const chapterB = dueChapterById.get(String(b.chapter_id));
+    if (String(chapterA?.novel_id || "") === String(chapterB?.novel_id || "")) {
+      return (Number(chapterA?.number) || 0) - (Number(chapterB?.number) || 0);
+    }
+    return String(chapterA?.novel_id || "").localeCompare(String(chapterB?.novel_id || ""));
+  });
   let published = 0, failed = 0;
   for (const item of due) {
     const attempts = Number(item.attempts || 0) + 1;
@@ -754,16 +769,23 @@ async function processScheduledReleases(env, now = new Date()) {
     if (!claimed.length) continue;
 
     try {
-      const chapters = await readRows(env, "chapters",
-        `id=eq.${encodeURIComponent(item.chapter_id)}&select=id,novel_id,title,is_draft&limit=1`);
-      const chapter = chapters[0];
+      const chapter = dueChapterById.get(String(item.chapter_id));
       if (!chapter) throw new Error("Chapter not found.");
+      let releaseAtIso = chapter.published_at || item.scheduled_at || nowIso;
       if (chapter.is_draft === true) {
-        const publishDate = now.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+        const scheduledTime = new Date(item.scheduled_at || nowIso).getTime();
+        if (!Number.isFinite(scheduledTime)) throw new Error("Invalid scheduled release timestamp.");
+        // Never give a later episode an earlier/equal publication timestamp than a preceding episode.
+        const previous = await readRows(env, "chapters",
+          `novel_id=eq.${encodeURIComponent(chapter.novel_id)}&number=lt.${encodeURIComponent(chapter.number)}&is_draft=eq.false&select=published_at&order=number.desc&limit=1`);
+        const previousTime = previous[0]?.published_at ? new Date(previous[0].published_at).getTime() : 0;
+        const releaseTime = Math.max(scheduledTime, Number.isFinite(previousTime) ? previousTime + 1 : 0);
+        releaseAtIso = new Date(releaseTime).toISOString();
+        const publishDate = new Date(releaseTime).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
         const updated = await supabaseRequest(env, `/rest/v1/chapters?id=eq.${encodeURIComponent(chapter.id)}&is_draft=eq.true`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json", Prefer: "return=representation" },
-          body: JSON.stringify({ is_draft: false, published_at: nowIso, publish_date: publishDate })
+          body: JSON.stringify({ is_draft: false, published_at: releaseAtIso, publish_date: publishDate })
         });
         const raw = await updated.text();
         if (!updated.ok) throw new Error(`chapter_publish_${updated.status}: ${raw.slice(0, 300)}`);
@@ -779,7 +801,7 @@ async function processScheduledReleases(env, now = new Date()) {
         });
       }
       const completed = await updateReleaseSchedule(env, item.id, "processing", {
-        status: "published", published_at: nowIso, last_error: null
+        status: "published", published_at: releaseAtIso, last_error: null
       });
       if (completed.length) published++;
     } catch (error) {
