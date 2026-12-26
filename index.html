@@ -4857,9 +4857,16 @@ footer { background:transparent !important; }
       const publishedChapters = state.chapters
         .filter(chap => !chap.isDraft && publishedNovelIds.has(String(chap.novelId)))
         .sort((a, b) => {
+          const mode = state.releaseSort || "terbaru";
+          // For the imported series, preserve canonical episode order even if
+          // publication timestamps were identical or repaired after the fact.
+          if (String(a.novelId) === "nov_1795324030781" && String(b.novelId) === "nov_1795324030781") {
+            const an = Number(a.number), bn = Number(b.number);
+            if (Number.isFinite(an) && Number.isFinite(bn) && an !== bn) return mode === "terlama" ? an - bn : bn - an;
+          }
           const at = Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0;
           const bt = Number(b.publishedAt) || Date.parse(b.publishDate || "") || 0;
-          return (state.releaseSort || "terbaru") === "terlama" ? at - bt : bt - at;
+          return mode === "terlama" ? at - bt : bt - at;
         });
       return `
         <main class="px-4 pt-4 space-y-4 flex-1">
@@ -5110,13 +5117,11 @@ footer { background:transparent !important; }
       const formatDisplayedChapterTitle = title => normalizeChapterTitle(title);
       const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
       const allChaps = getSortedChaptersForNovel(novel.id, false).sort((a, b) => {
-        // Keep this imported serial in canonical episode order; publication timestamps can collide when Cron catches up.
-        if (novel.id === "nov_1795324030781") {
-          return (Number(a.number) || 0) - (Number(b.number) || 0);
-        }
-        if (isGhostStoryVolume || novel.id === "nov_1796183030363" || novel.id === "nov_1796281171377") {
-          const an = Number(a.number) || 0;
-          const bn = Number(b.number) || 0;
+        // Latest/Oldest always follows the actual chapter number, not timestamps
+        // that may collide or be rewritten when scheduled releases catch up.
+        const an = Number(a.number);
+        const bn = Number(b.number);
+        if (Number.isFinite(an) && Number.isFinite(bn) && an !== bn) {
           return chapterSort === "terlama" ? an - bn : bn - an;
         }
         const at = Number(a.publishedAt) || Date.parse(a.publishDate || "") || 0;
@@ -8035,17 +8040,40 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
             if(state.novelReleaseSchedules.some(rule=>String(rule.novelId)===String(novelId))){showToast("Novel ini sudah memiliki jadwal mingguan. Hapus jadwal lama sebelum membuat yang baru.");return;}
             try{await readerApi("/admin/novel-release-schedules",{method:"POST",body:JSON.stringify({novelId,weekdays,releaseTime,timezone})});await loadReleaseScheduleData(true);render();showToast("Jadwal rilis mingguan berhasil disimpan.");}catch(error){showToast(error.message||"Gagal menyimpan jadwal mingguan.");}return;
           }
+          case "release-chapters-select-all": {
+            document.querySelectorAll('input[name="release-chapter-select"]').forEach(input=>{input.checked=true;});
+            return;
+          }
+          case "release-chapters-clear": {
+            document.querySelectorAll('input[name="release-chapter-select"]').forEach(input=>{input.checked=false;});
+            return;
+          }
           case "admin-schedule-chapter": {
-            const chapterId=document.getElementById("release-chapter-id")?.value||"",v=document.getElementById("release-chapter-time")?.value||"",scheduledAt=v?new Date(v):null;
-            if(!chapterId||!scheduledAt||!Number.isFinite(scheduledAt.getTime())){showToast("Pilih chapter dan waktu publikasi.");return;}
-            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Chapter added to the automatic publication queue.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}return;
+            const chapterIds=Array.from(document.querySelectorAll('input[name="release-chapter-select"]:checked')).map(input=>input.value);
+            const v=document.getElementById("release-chapter-time")?.value||"",scheduledAt=v?new Date(v):null;
+            if(!chapterIds.length||!scheduledAt||!Number.isFinite(scheduledAt.getTime())){showToast("Centang minimal satu chapter dan tentukan waktu publikasi.");return;}
+            try{
+              for(let i=0;i<chapterIds.length;i++){
+                const chapterId=chapterIds[i],chapter=state.chapters.find(item=>String(item.id)===String(chapterId));
+                const releaseAt=new Date(scheduledAt.getTime()+i*1000);
+                await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:releaseAt.toISOString()})});
+              }
+              await loadReleaseScheduleData(true);render();showToast(`${chapterIds.length} chapter berhasil dimasukkan ke antrean publikasi.`);
+            }catch(error){await loadReleaseScheduleData(true).catch(()=>{});render();showToast(error.message||"Gagal menjadwalkan chapter.");}return;
           }
           case "admin-schedule-next-slot": {
-            const chapterId=document.getElementById("release-chapter-id")?.value||"",chapter=state.chapters.find(item=>String(item.id)===String(chapterId));
-            if(!chapterId||!chapter){showToast("Pilih chapter draft terlebih dahulu.");return;}
-            const scheduledAt=getNextNovelReleaseSlot(chapter.novelId,chapter.id);
-            if(!scheduledAt){showToast("Novel ini belum memiliki jadwal mingguan aktif.");return;}
-            try{await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId,scheduledAt:scheduledAt.toISOString()})});await loadReleaseScheduleData(true);render();showToast("Chapter scheduled for the novel's next release slot.");}catch(error){showToast(error.message||"Gagal menjadwalkan chapter.");}
+            const chapterIds=Array.from(document.querySelectorAll('input[name="release-chapter-select"]:checked')).map(input=>input.value);
+            const chapters=chapterIds.map(id=>state.chapters.find(item=>String(item.id)===String(id))).filter(Boolean);
+            if(!chapters.length){showToast("Centang minimal satu chapter draft terlebih dahulu.");return;}
+            try{
+              for(const chapter of chapters){
+                const scheduledAt=getNextNovelReleaseSlot(chapter.novelId,chapter.id);
+                if(!scheduledAt)throw new Error(`Novel untuk Chapter ${chapter.number} belum memiliki jadwal mingguan aktif atau slot berikutnya sudah penuh.`);
+                await readerApi("/admin/release-schedules",{method:"POST",body:JSON.stringify({chapterId:chapter.id,scheduledAt:scheduledAt.toISOString()})});
+                state.releaseSchedules.push({chapterId:chapter.id,scheduledAt:scheduledAt.toISOString(),status:"pending",novel:{id:chapter.novelId}});
+              }
+              await loadReleaseScheduleData(true);render();showToast(`${chapters.length} chapter dijadwalkan ke slot mingguan berikutnya.`);
+            }catch(error){await loadReleaseScheduleData(true).catch(()=>{});render();showToast(error.message||"Gagal menjadwalkan chapter.");}
             return;
           }
           case "admin-reschedule-chapter": {
