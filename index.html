@@ -3084,6 +3084,41 @@ footer { background:transparent !important; }
       }
     }
 
+    function addPasteParagraphSpacing(root) {
+      const blockTags = new Set(["DIV", "P", "BLOCKQUOTE", "PRE", "H1", "H2", "H3", "H4", "H5", "H6"]);
+      const containers = [root, ...Array.from(root.querySelectorAll("*")).filter(el =>
+        !el.closest(".kotak-sistem, .kotak-biasa")
+      )];
+
+      containers.forEach(container => {
+        if (container.closest?.(".kotak-sistem, .kotak-biasa")) return;
+        const children = Array.from(container.childNodes);
+        let previousWasParagraph = false;
+
+        children.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) return;
+          const isEmptySpacer = node.nodeType === Node.ELEMENT_NODE
+            && blockTags.has(node.tagName)
+            && !blockHasMeaningfulContent(node.innerHTML);
+          const isParagraph = node.nodeType === Node.ELEMENT_NODE
+            && blockTags.has(node.tagName)
+            && blockHasMeaningfulContent(node.innerHTML);
+
+          if (isEmptySpacer) {
+            previousWasParagraph = false;
+            return;
+          }
+          if (isParagraph && previousWasParagraph) {
+            const spacer = document.createElement("div");
+            spacer.appendChild(document.createElement("br"));
+            container.insertBefore(spacer, node);
+          }
+          previousWasParagraph = isParagraph;
+        });
+      });
+      return root;
+    }
+
     function buildEditorPasteFragment(html, plainText) {
       const template = document.createElement("template");
       const sourceHtml = String(html || "").trim();
@@ -3137,7 +3172,9 @@ footer { background:transparent !important; }
           if (align) block.style.textAlign = align;
           node.replaceWith(block);
         });
-        if (template.content.childNodes.length) return template.content;
+        if (template.content.childNodes.length) {
+          return addPasteParagraphSpacing(template.content);
+        }
       }
       const text = String(plainText || "").replace(/\r\n?/g, "\n");
       const fragment = document.createDocumentFragment();
@@ -3174,7 +3211,7 @@ footer { background:transparent !important; }
         }
       }
       flushParagraph();
-      return fragment;
+      return addPasteParagraphSpacing(fragment);
     }
 
     function restoreChapterCursorRange() {
