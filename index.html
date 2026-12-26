@@ -5110,6 +5110,10 @@ footer { background:transparent !important; }
       const formatDisplayedChapterTitle = title => normalizeChapterTitle(title);
       const isGhostStoryVolume = novel.id === "nov_1795573022663" || novel.id === "nov_1795244769555";
       const allChaps = getSortedChaptersForNovel(novel.id, false).sort((a, b) => {
+        // Keep this imported serial in canonical episode order; publication timestamps can collide when Cron catches up.
+        if (novel.id === "nov_1795324030781") {
+          return (Number(a.number) || 0) - (Number(b.number) || 0);
+        }
         if (isGhostStoryVolume || novel.id === "nov_1796183030363" || novel.id === "nov_1796281171377") {
           const an = Number(a.number) || 0;
           const bn = Number(b.number) || 0;
