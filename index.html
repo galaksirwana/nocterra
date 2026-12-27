@@ -1430,8 +1430,35 @@ footer { background:transparent !important; }
     const MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const DAYS_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 
+    function normalizeLegacyGrayBlockWrappers(html) {
+      let raw = String(html || "");
+      const openings = [];
+      const openRe = /<span\\b[^>]*class\\s*=\\s*(["'])[^"']*\\btxt-abu\\b[^"']*\\1[^>]*>/gi;
+      let match;
+      while ((match = openRe.exec(raw))) openings.push({ start: match.index, end: openRe.lastIndex, tag: match[0] });
+      const edits = [];
+      for (const item of openings) {
+        const tokens = /<\\/?span\\b[^>]*>/gi;
+        tokens.lastIndex = item.end;
+        let depth = 1, token, closeStart = -1, closeEnd = -1;
+        while ((token = tokens.exec(raw))) {
+          if (/^<\\//.test(token[0])) depth--;
+          else depth++;
+          if (depth === 0) { closeStart = token.index; closeEnd = tokens.lastIndex; break; }
+        }
+        if (closeStart < 0) continue;
+        const inner = raw.slice(item.end, closeStart);
+        if (!/<(?:div|p|blockquote|pre|ul|ol|li|h[1-6])\\b/i.test(inner)) continue;
+        edits.push({ start:item.start, end:item.end, value:item.tag.replace(/^<span\\b/i,"<div") });
+        edits.push({ start:closeStart, end:closeEnd, value:"</div>" });
+      }
+      edits.sort((x,y)=>y.start-x.start);
+      for (const edit of edits) raw = raw.slice(0,edit.start)+edit.value+raw.slice(edit.end);
+      return raw;
+    }
+
     function sanitizeHtml(dirtyHtml) {
-      let raw = String(dirtyHtml || "");
+      let raw = normalizeLegacyGrayBlockWrappers(String(dirtyHtml || ""));
       // Older/imported chapters (including HTML copied from external novels)
       // often encode author colors with the legacy <font color> element.
       // Convert it to semantic inline styling before sanitizing so the color
@@ -8985,11 +9012,14 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
 
 <style id="nocterra-muted-ink-final">
-/* All legacy gray manuscript text uses the same softened ink as the editor muted-ink swatch. */
+/* Fixed muted black for every legacy gray manuscript run, in Reader and Editor. */
 :root .txt-abu,
+:root .txt-abu *,
 :root #reader-story-article .story-flow-identical .txt-abu,
-:root #chapter-rte-canvas .txt-abu {
-  color:var(--chapter-ink,var(--text-primary))!important;
+:root #reader-story-article .story-flow-identical .txt-abu *,
+:root #chapter-rte-canvas .txt-abu,
+:root #chapter-rte-canvas .txt-abu * {
+  color:#292929!important;
 }
 </style>
 </body>
