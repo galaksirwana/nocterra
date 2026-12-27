@@ -2109,11 +2109,11 @@ footer { background:transparent !important; }
 
     function normalizeReaderTextContrast(html) {
       // Normalize malformed legacy wrappers before the browser parses them.
-      // Then force every node inside .txt-abu to the toolbar's muted-black ink.
-      // Inline colors on nested spans must also be replaced, not merely inherited.
+      // Force every node inside .txt-abu to the toolbar's muted-black ink,
+      // including nested inline colors that would otherwise override inheritance.
       const classifyColor = (rawColor) => {
-        const value = String(rawColor || "").trim().toLowerCase().replace(/\\s*!important\\s*$/, "");
-        if (/^var\\(\\s*--(?:txt-abu|text-muted|text-secondary|noct-text-secondary)\\s*\\)$/.test(value)) return "neutral";
+        const value = String(rawColor || "").trim().toLowerCase().replace(/\s*!important\s*$/, "");
+        if (/^var\(\s*--(?:txt-abu|text-muted|text-secondary|noct-text-secondary)\s*\)$/.test(value)) return "neutral";
         if (["white", "#fff", "#ffffff", "black", "#000", "#000000", "gray", "grey", "darkgray", "darkgrey", "dimgray", "dimgrey", "lightgray", "lightgrey", "silver"].includes(value)) return "neutral";
         let channels = null;
         const hex = value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
@@ -2121,7 +2121,7 @@ footer { background:transparent !important; }
           const digits = hex[1].length === 3 ? hex[1].split("").map(ch => ch + ch).join("") : hex[1];
           channels = [0, 2, 4].map(index => parseInt(digits.slice(index, index + 2), 16));
         } else {
-          const rgb = value.match(/^rgba?\\(\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})(?:\\s*[,/]\\s*[\\d.%]+)?\\s*\\)$/);
+          const rgb = value.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*[,/]\s*[\d.%]+)?\s*\)$/);
           if (rgb) channels = [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
         }
         if (!channels) return null;
@@ -2130,21 +2130,21 @@ footer { background:transparent !important; }
       };
       const replacementColor = color => classifyColor(color) === "neutral" ? "var(--chapter-ink, var(--text-primary))" : null;
       let normalized = normalizeLegacyGrayBlockWrappers(String(html || ""))
-        .replace(/\\bstyle\\s*=\\s*(["'])([\\s\\S]*?)\\1/gi, (attribute, quote, style) => {
-          const adjusted = style.replace(/(^|;)\\s*color\\s*:\\s*([^;]+)(?=;|$)/gi, (declaration, prefix, color) => {
+        .replace(/\bstyle\s*=\s*(["'])([\s\S]*?)\1/gi, (attribute, quote, style) => {
+          const adjusted = style.replace(/(^|;)\s*color\s*:\s*([^;]+)(?=;|$)/gi, (declaration, prefix, color) => {
             const replacement = replacementColor(color);
-            return replacement ? `${prefix} color: ${replacement}` : declaration;
+            return replacement ? prefix + " color: " + replacement : declaration;
           });
-          return `style=${quote}${adjusted}${quote}`;
+          return "style=" + quote + adjusted + quote;
         })
-        .replace(/\\bcolor\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/gi, (attribute, doubleQuoted, singleQuoted, unquoted) => {
+        .replace(/\bcolor\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi, (attribute, doubleQuoted, singleQuoted, unquoted) => {
           const color = doubleQuoted ?? singleQuoted ?? unquoted ?? "";
           const replacement = replacementColor(color);
           if (!replacement) return attribute;
           const quote = doubleQuoted !== undefined ? '"' : singleQuoted !== undefined ? "'" : '"';
-          return `color=${quote}${replacement}${quote}`;
+          return "color=" + quote + replacement + quote;
         });
-      if (typeof document !== "undefined" && /\\btxt-abu\\b/i.test(normalized)) {
+      if (typeof document !== "undefined" && /\btxt-abu\b/i.test(normalized)) {
         const template = document.createElement("template");
         template.innerHTML = normalized;
         template.content.querySelectorAll(".txt-abu, .txt-abu *").forEach(node => {
