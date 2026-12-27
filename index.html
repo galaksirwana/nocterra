@@ -1433,23 +1433,23 @@ footer { background:transparent !important; }
     function normalizeLegacyGrayBlockWrappers(html) {
       let raw = String(html || "");
       const openings = [];
-      const openRe = /<span\\b[^>]*class\\s*=\\s*(["'])[^"']*\\btxt-abu\\b[^"']*\\1[^>]*>/gi;
+      const openRe = /<span\b[^>]*class\s*=\s*(["'])[^"']*\btxt-abu\b[^"']*\1[^>]*>/gi;
       let match;
       while ((match = openRe.exec(raw))) openings.push({ start: match.index, end: openRe.lastIndex, tag: match[0] });
       const edits = [];
       for (const item of openings) {
-        const tokens = /<\\/?span\\b[^>]*>/gi;
+        const tokens = /<\/?span\b[^>]*>/gi;
         tokens.lastIndex = item.end;
         let depth = 1, token, closeStart = -1, closeEnd = -1;
         while ((token = tokens.exec(raw))) {
-          if (/^<\\//.test(token[0])) depth--;
+          if (/^<\//.test(token[0])) depth--;
           else depth++;
           if (depth === 0) { closeStart = token.index; closeEnd = tokens.lastIndex; break; }
         }
         if (closeStart < 0) continue;
         const inner = raw.slice(item.end, closeStart);
-        if (!/<(?:div|p|blockquote|pre|ul|ol|li|h[1-6])\\b/i.test(inner)) continue;
-        edits.push({ start:item.start, end:item.end, value:item.tag.replace(/^<span\\b/i,"<div") });
+        if (!/<(?:div|p|blockquote|pre|ul|ol|li|h[1-6])\b/i.test(inner)) continue;
+        edits.push({ start:item.start, end:item.end, value:item.tag.replace(/^<span\b/i,"<div") });
         edits.push({ start:closeStart, end:closeEnd, value:"</div>" });
       }
       edits.sort((x,y)=>y.start-x.start);
