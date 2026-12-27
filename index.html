@@ -8983,6 +8983,15 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 :root[data-noct-theme] :is(#reader-story-article,#chapter-rte-canvas) [style*="#B8C0CC"]{background-color:var(--hl-gray)!important}
 </style>
 
+
+<style id="nocterra-muted-ink-final">
+/* All legacy gray manuscript text uses the same softened ink as the editor muted-ink swatch. */
+:root .txt-abu,
+:root #reader-story-article .story-flow-identical .txt-abu,
+:root #chapter-rte-canvas .txt-abu {
+  color:var(--chapter-ink,var(--text-primary))!important;
+}
+</style>
 </body>
 </html>
 <!-- Reader UI experiment removed; original reader controls retained. -->
