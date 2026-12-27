@@ -2108,8 +2108,9 @@ footer { background:transparent !important; }
     }
 
     function normalizeReaderTextContrast(html) {
-      // All neutral manuscript colors use the active theme's foreground.
-      // Chromatic author formatting (red/blue/etc.) remains intact.
+      // Normalize malformed legacy wrappers before the browser parses them.
+      // Then force every node inside .txt-abu to the toolbar's muted-black ink.
+      // Inline colors on nested spans must also be replaced, not merely inherited.
       const classifyColor = (rawColor) => {
         const value = String(rawColor || "").trim().toLowerCase().replace(/\\s*!important\\s*$/, "");
         if (/^var\\(\\s*--(?:txt-abu|text-muted|text-secondary|noct-text-secondary)\\s*\\)$/.test(value)) return "neutral";
@@ -2127,11 +2128,8 @@ footer { background:transparent !important; }
         const spread = Math.max(...channels) - Math.min(...channels);
         return spread <= 24 ? "neutral" : null;
       };
-      // Neutral imported manuscript ink follows a dedicated, high-contrast
-      // chapter color for the active theme (dark ink on light themes,
-      // soft near-white ink on dark themes).
       const replacementColor = color => classifyColor(color) === "neutral" ? "var(--chapter-ink, var(--text-primary))" : null;
-      return String(html || "")
+      let normalized = normalizeLegacyGrayBlockWrappers(String(html || ""))
         .replace(/\\bstyle\\s*=\\s*(["'])([\\s\\S]*?)\\1/gi, (attribute, quote, style) => {
           const adjusted = style.replace(/(^|;)\\s*color\\s*:\\s*([^;]+)(?=;|$)/gi, (declaration, prefix, color) => {
             const replacement = replacementColor(color);
@@ -2146,6 +2144,16 @@ footer { background:transparent !important; }
           const quote = doubleQuoted !== undefined ? '"' : singleQuoted !== undefined ? "'" : '"';
           return `color=${quote}${replacement}${quote}`;
         });
+      if (typeof document !== "undefined" && /\\btxt-abu\\b/i.test(normalized)) {
+        const template = document.createElement("template");
+        template.innerHTML = normalized;
+        template.content.querySelectorAll(".txt-abu, .txt-abu *").forEach(node => {
+          node.style.setProperty("color", "#292929", "important");
+          node.removeAttribute("color");
+        });
+        normalized = template.innerHTML;
+      }
+      return normalized;
     }
 
     function renderUnifiedChapterBody(paragraphs, options = {}) {
