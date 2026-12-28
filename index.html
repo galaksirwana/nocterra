@@ -1032,7 +1032,7 @@ footer { background:transparent !important; }
 @media(max-width:420px){.admin-identity-card{padding:13px!important;border-radius:20px!important}.admin-identity-sigil{flex-basis:50px;width:50px;height:50px;font-size:28px;border-radius:15px}.admin-identity-main{gap:9px}.admin-identity-eyebrow{font-size:7px;letter-spacing:.14em}.admin-identity-role{font-size:8px}.admin-identity-card .admin-menu-trigger{padding:8px 9px;font-size:11px}}
 </style>
 <style id="nocterra-clarity-appearance">
-:root[data-noct-theme="clarity"]{color-scheme:light;--bg-primary:#E8EDF2;--bg-surface:#FFF;--bg-elevated:#DCE4EC;--border-subtle:#C2CDD8;--border-strong:#8798AA;--text-primary:#142334;--text-secondary:#2D4054;--text-muted:#526579;--accent-primary:#245B83;--accent-contrast:#FFF;--accent-soft:#D8E6F1;--txt-merah:#B42332;--txt-abu:#526174;--txt-biru:#075FA8;--txt-dongker:#263F91}
+:root[data-noct-theme="clarity"]{color-scheme:light;--bg-primary:#E8EDF2;--bg-surface:#FFF;--bg-elevated:#DCE4EC;--border-subtle:#C2CDD8;--border-strong:#8798AA;--text-primary:#142334;--text-secondary:#2D4054;--text-muted:#526579;--accent-primary:#245B83;--accent-contrast:#FFF;--accent-soft:#D8E6F1;--txt-merah:#B42332;--txt-abu:#444444;--txt-biru:#075FA8;--txt-dongker:#263F91}
 :root[data-noct-theme="clarity"],:root[data-noct-theme="clarity"] body,:root[data-noct-theme="clarity"] #app,:root[data-noct-theme="clarity"] #main-app,:root[data-noct-theme="clarity"] .app-shell{background:#E8EDF2!important;color:#142334!important}
 :root[data-noct-theme="clarity"] body{background-image:none!important}
 :root[data-noct-theme="clarity"] #main-app-header{background:#FFF!important;color:#142334!important;border-bottom:1px solid #C2CDD8!important;box-shadow:0 4px 18px rgba(20,35,52,.1)!important}
@@ -1234,7 +1234,7 @@ footer { background:transparent !important; }
 .hl-merah{background-color:var(--hl-merah-bg,#FECACA)!important;color:var(--hl-merah-fg,#7F1D1D)!important;padding:1px 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hl-biru{background-color:var(--hl-biru-bg,#BAE6FD)!important;color:var(--hl-biru-fg,#0C4A6E)!important;padding:1px 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 :root[data-noct-theme="clarity"]{
- --txt-merah:#B42332;--txt-abu:#526174;--txt-biru:#075FA8;--txt-dongker:#263F91;
+ --txt-merah:#B42332;--txt-abu:#444444;--txt-biru:#075FA8;--txt-dongker:#263F91;
  --hl-kuning-bg:#FDE68A;--hl-kuning-fg:#3B2B08;--hl-merah-bg:#FECACA;--hl-merah-fg:#7F1D1D;--hl-biru-bg:#BAE6FD;--hl-biru-fg:#0C4A6E;
 }
 :root[data-noct-theme="nocturne"]{
@@ -9020,16 +9020,14 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
 
 <style id="nocterra-muted-ink-final">
-/* Subdued manuscript ink follows the active theme: medium gray on light,
-   softened light gray on dark. Apply to descendants to defeat legacy inline colors. */
-:root[data-noct-theme] { --txt-abu: color-mix(in srgb, var(--text-primary) 70%, var(--bg-primary) 30%) !important; }
+/* Use the explicit per-theme muted-ink palette. Never force black on dark themes. */
 :root .txt-abu,
 :root .txt-abu *,
 :root #reader-story-article .story-flow-identical .txt-abu,
 :root #reader-story-article .story-flow-identical .txt-abu *,
 :root #chapter-rte-canvas .txt-abu,
 :root #chapter-rte-canvas .txt-abu * {
-  color:var(--txt-abu, #526174)!important;
+  color:var(--txt-abu, #444444)!important;
 }
 </style>
 </body>
