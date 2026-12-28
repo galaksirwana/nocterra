@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const CID = "chapter-rte-canvas", TID = "chapter-manuscript-toolbar";
-  const colors = [["#FF3030","Merah"],["#FFC400","Kuning"],["#007BFF","Biru"],["#00A650","Hijau"],["#FF6A00","Oranye"],["#D000A8","Magenta"],["#263F91","Dongker"],["theme-ink","Abu-abu"]];
+  const colors = [["#FF3030","Merah"],["#FFC400","Kuning"],["#007BFF","Biru"],["#00A650","Hijau"],["#FF6A00","Oranye"],["#D000A8","Magenta"],["#263F91","Dongker"],["theme-ink","Warna utama tema"]];
   const marks = [["#FFE45C","Kuning"],["#FFB4C8","Pink"],["#FF7777","Merah"],["#C8A7FF","Ungu"],["#55BFFF","Biru"],["#55D98A","Hijau"],["#FFC58A","Peach"],["#B8C0CC","Abu-abu"]];
   let canvas=null, toolbar=null, range=null, imageInput=null, notePanel=null, editingNote=null, selectedImage=null;
 
@@ -33,7 +33,7 @@
       #chapter-footnote-pop button{min-height:32px;padding:6px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-elevated);color:var(--text-primary);font-size:12px;font-weight:650}
       #chapter-footnote-pop button[data-note-save]{background:var(--accent-primary);border-color:var(--accent-primary);color:var(--accent-contrast,var(--bg-primary))}
       #chapter-footnote-pop button:focus-visible,#chapter-footnote-pop textarea:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
-      html[data-noct-theme="clarity"] #${CID},html[data-noct-theme="astral-archive"] #${CID}{color:#292929}html[data-noct-theme="clarity"] #${CID} .noct-muted-ink,html[data-noct-theme="astral-archive"] #${CID} .noct-muted-ink,html[data-noct-theme="frost"] #${CID} .noct-muted-ink,html[data-noct-theme="eclipse-aureate"] #${CID} .noct-muted-ink,html[data-noct-theme="nocturne"] #${CID} .noct-muted-ink,html[data-noct-theme="umbral-veil"] #${CID} .noct-muted-ink{color:var(--chapter-ink,var(--text-primary))!important}\n      #${CID} .footnote-ref{color:var(--accent-primary);font-size:.75em;vertical-align:super;cursor:pointer;text-decoration:underline}
+      html[data-noct-theme="clarity"] #${CID},html[data-noct-theme="astral-archive"] #${CID}{color:#292929}#${CID} .noct-muted-ink{color:#292929!important}\n      #${CID} .footnote-ref{color:var(--accent-primary);font-size:.75em;vertical-align:super;cursor:pointer;text-decoration:underline}
       #${CID} img{max-width:100%;height:auto}#${CID} blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid var(--accent-primary);background:var(--bg-elevated)}
       #${CID} > :is(ul,ol){display:block!important;margin:0 0 1em!important;padding:0 0 0 2.25em!important;line-height:1.6!important}
       #${CID} ul{list-style:disc outside!important}#${CID} ol{list-style:decimal outside!important}
