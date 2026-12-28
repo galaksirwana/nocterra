@@ -2148,7 +2148,7 @@ footer { background:transparent !important; }
         const template = document.createElement("template");
         template.innerHTML = normalized;
         template.content.querySelectorAll(".txt-abu, .txt-abu *").forEach(node => {
-          node.style.setProperty("color", "#292929", "important");
+          node.style.setProperty("color", "var(--txt-abu, #526174)", "important");
           node.removeAttribute("color");
         });
         normalized = template.innerHTML;
@@ -9020,14 +9020,16 @@ ${state.adminSubTab === "editor" ? renderAdminChapterEditorModule(editingChapter
 
 
 <style id="nocterra-muted-ink-final">
-/* Fixed muted black for every legacy gray manuscript run, in Reader and Editor. */
+/* Subdued manuscript ink follows the active theme: medium gray on light,
+   softened light gray on dark. Apply to descendants to defeat legacy inline colors. */
+:root[data-noct-theme] { --txt-abu: color-mix(in srgb, var(--text-primary) 70%, var(--bg-primary) 30%) !important; }
 :root .txt-abu,
 :root .txt-abu *,
 :root #reader-story-article .story-flow-identical .txt-abu,
 :root #reader-story-article .story-flow-identical .txt-abu *,
 :root #chapter-rte-canvas .txt-abu,
 :root #chapter-rte-canvas .txt-abu * {
-  color:#292929!important;
+  color:var(--txt-abu, #526174)!important;
 }
 </style>
 </body>
